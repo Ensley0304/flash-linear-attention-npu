@@ -1,6 +1,6 @@
 # A3 C32 V2 数值修订：居中 score 因子
 
-2026-12-01。本文件修订 [design.md](design.md) 的 S0/S1 数值形式和静态存储表；S2—S8b 的功能分界、单 owner、整 Delta 交接、L0C 累加、两代 metadata 与 CP 回退不变。以下仍是开发候选；仅 S0 因子与 S2 逆矩阵的局部探针已在 Ascend910_9362 上用 CCEC 编译，完整 kernel 与精度门禁未通过。
+2026-12-01。本文件修订 [design.md](design.md) 的 S0/S1 数值形式和静态存储表；S2—S8b 的功能分界、单 owner、整 Delta 交接、L0C 累加、两代 metadata 与 CP 回退不变。以下仍是开发候选；仅 S0 归一化/因子与 S2 逆矩阵的局部探针已在 Ascend910_9362 上用 CCEC 编译，完整 kernel 与精度门禁未通过。
 
 ## 为什么必须改
 
@@ -21,7 +21,7 @@ Kres_i,k      = K_i,k * exp(G_(m-1),k - G_i,k)
 
 S1 用前 3 张计算 `B=KscorePlus@KscoreMinus^T`、`Araw=Qscore@KscoreMinus^T`。每通道乘积的实数指数仍为 `G_i-G_j`，与原式一致。S3/S8a 分别使用原始衰减的 Kplus/Qplus，S6 使用 Kres。gamma 与 beta 的位置不变。`use_exp2` 路径需先将自然对数转换为 log2，按现有标杆的变换和舍入边界执行。
 
-当前局部实现以完成 FP32 L2 归一化的 Q/K 和自然对数域 FP32 前缀为输入，直接产生六张 BF16 因子；中间不先把归一化后的 Q/K cast 为 BF16。S0 的原始 BF16 装载、L2 归一化、gate 激活与前缀、beta/gamma 仍需接入，并在相同输入下核对现有标杆的舍入位置。
+当前局部因子实现以完成 FP32 L2 归一化的 Q/K 和自然对数域 FP32 前缀为输入，直接产生六张 BF16 因子；中间不先把归一化后的 Q/K cast 为 BF16。另有独立的 Arch22 归一化子步骤把每 AIV 的 16×128 BF16 原始 Q/K 转为 FP32 并按行乘以 `rsqrt(sum(x²)+1e-6)`。两个子步骤均只通过目标 CCEC 编译。S0 的完整原始输入装载、gate 激活与前缀、beta/gamma 及异步交接仍需接入，并在相同输入下核对现有标杆的舍入位置。
 
 在已确认的 gate 区间 `[-5,0)` 内，`G_i` 单调不增，跨度最多 160；居中后的每个单独指数绝对值最多 80，低于 FP32/BF16 正指数可表示范围。这个界限只证明指数因子本身；scale、输入值域、BF16 cast、矩阵累加和长期 state 精度仍须验证。
 
@@ -29,7 +29,7 @@ S1 用前 3 张计算 `B=KscorePlus@KscoreMinus^T`、`Araw=Qscore@KscoreMinus^T`
 
 ## 修订的静态容量
 
-代码常量见 `op_kernel/arch22/chunk_kda_fwd_32_layout.h`。每代 P 由 32 增至 48 KiB；其余每代 GM 字段大小不变，因此 record 180 KiB/head/bank。L1 六张 P 各两代共 96 KiB，原其它对象顺移，合计 200 KiB。S0 每 AIV 半片输入 Q/K 8 KiB、完整 gate 16 KiB、六输出 24 KiB、FP32 临时 16 KiB、小量 1 KiB，候选峰值 65 KiB；两个工作槽各 68 KiB，使每 AIV UB 总占用 180 KiB，名义剩余 12 KiB。L0C 仍是 128 KiB。
+代码常量见 `op_kernel/arch22/chunk_kda_fwd_32_layout.h`。每代 P 由 32 增至 48 KiB；其余每代 GM 字段大小不变，因此 record 180 KiB/head/bank。L1 六张 P 各两代共 96 KiB，原其它对象顺移，合计 200 KiB。当前 S0 因子子步骤每 AIV 半片同时占用归一化 FP32 Q/K 16 KiB、半片 gate 前缀 8 KiB、六张 BF16 输出 24 KiB、指数与乘积 FP32 临时 16 KiB、末行/居中向量 1 KiB，合计 65 KiB。归一化前的 BF16 Q/K 装载、平方和与广播临时区须复用因子输出/临时区，并在首次因子写入前全部结束；完整 32 行 gate 前缀也须在因子阶段之前缩减为本 AIV 的 16 行和末行向量。这个生命周期尚未在整 S0 kernel 验证。两个工作槽各 68 KiB，使每 AIV UB 总占用 180 KiB，名义剩余 12 KiB。L0C 仍是 128 KiB。
 
 |资源|修订值|备注|
 |---|---:|---|
