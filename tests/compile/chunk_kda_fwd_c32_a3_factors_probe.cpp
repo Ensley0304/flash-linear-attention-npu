@@ -3,7 +3,7 @@
 #include "kernel_operator.h"
 #include "../../fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_factors.h"
 
-extern "C" __global__ __aicore__ void chunk_kda_fwd_c32_factors_compile_probe(
+extern "C" __global__ __vector__ void chunk_kda_fwd_c32_factors_compile_probe(
     GM_ADDR q, GM_ADDR k, GM_ADDR prefix, GM_ADDR anchor, GM_ADDR lastPrefix, GM_ADDR output)
 {
     AscendC::TPipe pipe;

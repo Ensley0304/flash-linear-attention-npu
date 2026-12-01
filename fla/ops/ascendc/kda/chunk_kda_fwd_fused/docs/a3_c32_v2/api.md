@@ -18,6 +18,7 @@
 |Dk/Dv|128/128|
 |S|16384或131072；固定算子输入，不自行再除PCP|
 |目标|同条件耗时≤现有C64的50%|
+|C32调用边界|完整前向恰好一次融合 kernel launch；Prepare/FwdH/Finalize 及 S0—S8b 只是这次 launch 内的逻辑阶段|
 |CP|必须保留已接入CP路径的状态与输出语义；中间通信位置待核对|
 
 q/k/v逻辑shape为[B,S,N,128]；kernel中按(batch,head,chunk)寻址，不因此承诺公开接口只支持该物理layout。q/k/v和attention输出BF16是参考现有A5注册文件的候选dtype，需与目标C64实测输入一致；gate/beta支持范围、布局和可选属性以最终调用合同为准。

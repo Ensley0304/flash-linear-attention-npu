@@ -1,8 +1,8 @@
 """Fixed-shape full forward call for the A3 C64 baseline and C32 candidate.
 
 Both chunk sizes use the same generated tensors. The printed wall clock time is
-only a smoke signal; the acceptance metric comes from msprof Task Duration for
-all kernels in one forward call.
+only a smoke signal; the acceptance metric is the sum of the three C64 kernel
+Task Durations versus the single C32 fused kernel Task Duration in msprof.
 """
 
 import argparse

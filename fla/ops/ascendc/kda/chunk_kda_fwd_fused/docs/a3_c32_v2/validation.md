@@ -2,7 +2,7 @@
 
 > **验收范围**：以[四个固定性能case](performance-cases.md)为准，不再使用历史1K范围。
 
-状态：局部 Arch22 子步骤已编码并经目标 CCEC 编译；完整 kernel、算子安装、设备精度与性能仍未完成。对应方案见design.md，唯一接口事实见api.md。
+状态：局部 Arch22 子步骤已编码并经目标 CCEC 编译及隔离设备运行；完整单 launch 融合 kernel、算子安装、整算子精度与候选性能仍未完成。对应方案见design.md，唯一接口事实见api.md。
 
 本分支增量状态见[implementation-status.md](implementation-status.md)。本机使用 Python 3.12 标准库执行
 `python -m unittest tests/test_chunk_kda_fwd_c32_a3_inverse_math.py -v`，2 个 CPU 数学用例通过；仅检查单 owner 前代的代数结果，不是 A3 指令或精度证据。A3 构建、安装、运行与四个性能 case 均未执行。
@@ -11,7 +11,7 @@
 
 原输出目录的 `python outputs/chunk-kda-c32-design/check_v2.py` 已运行，静态区间检查通过；它检查的是被 S0 指数溢出问题阻塞的原稿预算，不表示修改数值分解后的资源仍满足上限。本机无 CANN 编译器，现已在授权服务器上确认 `aclrtGetSocName()` 为 Ascend910_9362，CANN 为 9.3.0.P009。
 
-2026-12-01 在该服务器的隔离目录 `/data/codex-kda-c32-a3-v2` 中，用 `ccec -xcce -c -O2 -std=c++17 --cce-aicore-arch=dav-c220-vec` 和目标 CANN/ascend-toolkit 头文件，分别编译 `tests/compile/chunk_kda_fwd_c32_a3_{inverse,factors,norm}_probe.cpp`，三者生成对象文件且日志无错误。此证据只覆盖 API 语法/编译，不表示它们已被注册、执行或通过数值比较；因子探针以预先归一化的 FP32 Q/K 与自然对数域 gate 前缀为输入，归一化探针只覆盖单个 16×128 BF16 输入，不覆盖完整 S0。
+2026-12-01 在该服务器的隔离目录 `/data/codex-kda-c32-a3-v2` 中，最初用旧 `--cce-aicore-arch=dav-c220-vec` 编译三个探针虽成功，但首个直调发生 507015。核对当前 `ccec --help` 和目标 SoC 后，改为 `ccec -xcce -c -O2 -std=c++17 --npu-arch=dav-2201`，隔离探针显式标为 `__vector__`，从对象文件提取 `.aicore_binary` 后经 ACL 直调。归一化 16×128 BF16 输入的 FP32 输出与 CPU 参考最大绝对误差 `2.98023e-08`；强衰减 `-5` 的后半个 chunk 六张 BF16 因子最大相对误差 `0.00386089`、无非有限值；32 阶前代与 CPU 顺序参考最大绝对误差 `4.65661e-10`。首次逆矩阵探针用 UB 标量 `SetValue` 初始化单位阵得到全零，改为从 GM 明确加载单位阵后通过；生产 S2 的单位阵初始化仍须在融合 kernel 内验证。三个隔离探针分别只有一次测试 launch，它们不是 C32 热路径的三个 stage kernel，不能证明融合路径的正确性或单 launch 合同。
 
 同一服务器从分支快照 `d7fba0ca` 构建 `ascend910_93` wheel 成功，安装到 `/data/codex-kda-c32-a3-v2/venv`；`fla_npu.__file__` 指向该 venv。Python 为 3.12，torch/torch_npu 均为 2.10.0，导入时提示 torch_npu 低于推荐的 2.10.0.post2；本次 C64 前向调用实际成功，但此环境警告需保留在精度验收记录中。三个局部新头文件尚未接入 wheel，不将这次 wheel 构建算作完整 C32 构建。
 
@@ -20,7 +20,7 @@
 - A5参考代码快照：gdn-cp-main b517e2cd。
 - 历史V1静态生成器：outputs/c32-review-pipeline/build.py；其检查结果不覆盖V2。V2现有检查仅覆盖check_v2.py的静态容量与地址区间。
 - 容量算术：L1 168KiB、每AIV UB164KiB候选；这些不是编译后的真实峰值。
-- 无完整 C32 算子的目标设备运行日志、sanitizer、精度或 msprof 证据；三个局部 CCEC 编译探针不替代这些门禁。
+- 无完整 C32 算子的目标设备运行日志、sanitizer、精度或 msprof 证据；三个局部 CCEC 编译/直调探针不替代这些门禁。
 
 ## 测试矩阵与门禁
 
@@ -38,7 +38,7 @@ CP验收必须在原通信边界和真实数据布局下执行；本地无通信
 
 目标配置：相同输入预热20次，采样100次，每个case重复3轮；用逐次调用聚合后的Task Duration中位数报告，并记录P10/P90及轮间波动。开发期首轮基线仅预热2次、测量3次，用来固定 kernel 集合和量级；不是最终验收统计。候选实现后基线与候选共同提高到目标配置，若 profiler 开销过大则共同调整并记录。
 
-多kernel基线：列出实际kernel名称，按每次调用所含kernel时长求和；候选同样计入所有转换/适配kernel。不要比较基线全调用和候选某一个局部kernel。同步流水诊断使用MTE、Cube/Vector、等待等指标；端到端CP耗时单列。
+多 kernel C64 基线：列出实际 kernel 名称，按每次调用所含 kernel 时长求和。C32 候选每次完整前向必须在 `op_summary` 中恰好出现一条融合 kernel 任务；任何预处理、初始化、转置、输出适配或 state 处理的额外 kernel 均视为单 launch 合同失败，不得只取其中一段与基线比较。同步流水诊断使用 MTE、Cube/Vector、等待等指标；端到端 CP 耗时单列。
 
 命令模板（入口未冻结，不可直接运行）：
 
@@ -70,6 +70,7 @@ msprof --application="python <实际同口径benchmark入口> <case参数>" --ou
 ## 进入实现前的待闭环项
 
 - P0：CP兼容接口与S含义；C64基线commit和kernel集合。
+- P0：C32 完整前向每次调用恰好一个融合 kernel launch；S0—S8b、initial/final state 和输出布局均在内部完成。局部探针不能替代这项核验。
 - P0：gate值域/稳定性、精度合同与BF16 state长序列误差。
 - P0：S2单owner前代算法的性能与精度、真实临时峰值及相应同步。
 - P0：metadata两代驻留的FREE约束，重新生成带该依赖的最终流水。

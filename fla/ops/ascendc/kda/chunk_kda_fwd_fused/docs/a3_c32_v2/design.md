@@ -6,7 +6,7 @@
 > 文档版本：V2，2026-12-01，设计评审稿
 > 状态：结构选择已确认；空间/同步/CP/性能门禁尚未通过。本文不是现有 A5 的逐指令说明，也不是已实现算子的验收报告。
 
-> 当前分支增量与主线差异核对见 [implementation-status.md](implementation-status.md)。独立 Arch22 布局与 S2 前代候选已开始编码，但因 S0 数值稳定性、CP 输出合同及目标 A3 验证未闭合，本设计仍不是可启用的完整 kernel。
+> 当前分支增量与主线差异核对见 [implementation-status.md](implementation-status.md)。Arch22 的 S0 局部子步骤与 S2 前代已开始编码并做隔离测试，但完整融合 kernel、CP 输出合同及四 case 精度/性能门禁未闭合，本设计仍不是可启用的完整 kernel。
 
 > **实现采用的静态布局已按 [design-errata.md](design-errata.md) 修订。** 下文 S0/S1 四张 P 及 164 KiB GM/UB、168 KiB L1 表是原 V2 草案，不能直接按表编码；其它 stage 功能分界仍有效。
 
@@ -19,6 +19,7 @@
 固定以下结构：
 
 - Prepare=S0/S1/S2，FwdH=S3—S7，Finalize=S8a/S8b；原S9取消，功能分界不混入相邻阶段。
+- **C32 完整前向只允许一次融合 kernel launch。** Prepare/FwdH/Finalize 和 S0—S8b 都是同一次 AIC/AIV 混合执行内部的逻辑划分；输入预处理、initial/final state 与最终输出布局也在这次 launch 内完成。不得将任一 stage 拆成独立 kernel，不得增加转置、输出适配或初始化 launch。局部 Vector 探针仅用于指令验证，不是热路径实现。
 - state在UB以BF16双buffer保存，更新乘加使用FP32，更新后cast回BF16。每AIV的两份state共32KiB。
 - 一个group包含四个连续chunk；group是展开和索引分组，不是barrier。group0收尾期间允许group1准备进入。
 - 当前一个AIC与两个AIV协作处理一个head，不引入多head核内流水。
@@ -26,15 +27,15 @@
 - 每层每类对象最多两代，不允许在存活期间移动UB/L1中的数据。UB、GM、L1分别管理FREE。
 - 不修改现有公共ABI；保留CP路径的外部语义。当前全融合局部DAG不能自动替代带阶段间通信的CP调用链。
 
-此次仅写设计及验证计划，不修改kernel、host、测试或安装环境。
+本分支已进入局部编码和隔离验证；完整单 launch 融合实现仍未完成。
 
 ### 1.2 模型case、基线及验收口径
 
 正式模型为 B1、N∈{4,8}、S∈{16384,131072} 的四个组合，K=V128。完整登记见api.md及performance-cases.md；不再从PCP推导或再次缩小这些输入shape。CP通信语义另行核对。
 
-基线必须冻结：C64实现commit、kernel列表、输入dtype、gate/beta处理选项、state选项、CP边界、软件/驱动/CANN版本、设备与频率。当前没有这些完整实测记录，不能承诺目标可达。
+首轮 C64 基线已在 Ascend910_9362 上按相同输入记录三段 kernel Task Duration，见 validation.md；CP 边界和候选实现仍未闭合，不能承诺目标可达。
 
-性能判定采用同条件 `msprof op_summary` 的 `Task Duration(us)`。多kernel调用逐次相加构成一次调用样本，再统计；CP通信用另一项端到端指标报告，不能在候选删除通信后与保留通信的基线比较。预热/采样和命令模板详见validation.md，属于待执行计划。
+性能判定采用同条件 `msprof op_summary` 的 `Task Duration(us)`。C64 基线的三个 kernel 逐次相加构成一次调用样本；C32 候选每次调用必须恰好一条融合 kernel 任务，若出现额外计算 kernel 即不满足本方案。CP 通信用另一项端到端指标报告，不能在候选删除通信后与保留通信的基线比较。预热/采样和命令详见 validation.md。
 
 ### 1.3 任务分配及可达性分析
 
@@ -279,7 +280,7 @@ E不Fixpipe到GM，也不进UB。记录E_READY(j)给S8b；不得在S8b前清零�
 
 `Oacc=E + A[C,C] @ Y[C,V]`，BF16乘数、FP32累加。输入来自S8a/S2/S5；使能累加、不初始化覆盖E。A/Y位于L1原bank，可复用S6的L0B Y。优先S6推进state；S8b可与S7在不同单元重叠。
 
-最终Fixpipe从E所在L0C按接口布局转换BF16写O，完成后E槽FREE。scale已包含Qplus，不重复缩放。Fixpipe布局转换是否能直接覆盖实际输出stride，必须目标API验证；若需要额外转置kernel，须预算并计入完整耗时。
+最终Fixpipe从E所在L0C按接口布局转换BF16写O，完成后E槽FREE。scale已包含Qplus，不重复缩放。Fixpipe 必须在本次融合 launch 内直接覆盖实际输出 stride；若目标 API 无法实现所需布局，本候选在该布局下不能启用，不得以额外转置 kernel 规避。
 
 ### 2.14 原Stage 9：取消
 
