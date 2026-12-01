@@ -11,7 +11,9 @@
 - `op_kernel/arch22/chunk_kda_fwd_32_gate.h`：S0 在 FP32 中执行 safe gate 激活、完整 32 行前缀、末行/居中向量/gamma 及 32 个 beta sigmoid；当前只覆盖 FP32 raw gate/beta 子步骤，完整寻址与 BF16 gate/beta 仍待融合接入。
 - `op_kernel/arch22/chunk_kda_fwd_32_score.h`：S1 的三张居中因子 GM→L1、两张三角 score 的 16×16 Cube MMAD 与 FP32 Fixpipe。上右 tile 不计算，S2 不得读取。当前复用 L0 后需保守的 `PIPE_ALL` 屏障；隔离 A3 测试在强 gate 下通过，仍未与完整流水的资源与同步合并。
 - `op_kernel/arch22/chunk_kda_fwd_32_solve.h`：S2 单 owner 在本次执行内构造单位阵、完整下三角 mask/`-L` 并调用前代，最后输出 BF16 M/A。输入上三角不读取；标量初始化的设备直调已通过，性能与长期递推精度未测。
+- `op_kernel/arch22/chunk_kda_fwd_32_projection.h`：S3 的 Kplus@state、S8a 的 Qplus@state 驻留 L0C、S8b 的 A@Y 原位累加与最终 BF16 Fixpipe。目标 A3 隔离测试已验证 K×V 右操作数需分形转置，BSND 512 元素行距直写未覆盖相邻 head；仍未接入完整流水及 H8 实际行距。
 - `tests/compile/chunk_kda_fwd_c32_a3_{score,solve,score_solve_mix}_probe.cpp` 及对应 ACL runner：`__cube__`、`__vector__` 和一次 MIX launch 的隔离校验；MIX 只覆盖 S1→S2，不代表生产完整 C32 只有一次 launch。
+- `tests/compile/chunk_kda_fwd_c32_a3_projection_probe.cpp` 及 ACL runner：隔离验证 S3/S8a/S8b 的 Cube 数值、L0C 累加和输出 stride；它不是额外的生产 kernel。
 - `tests/compile/chunk_kda_fwd_c32_a3_{inverse,factors,norm,gate}_probe.cpp` 及对应 ACL runner：仅用于目标 CCEC 与局部数值验证的 Vector 探针；各自单独启动测试，不是生产 C32 的 stage kernel。生产路径必须为一次 AIC/AIV 融合 launch。
 - `tests/test_chunk_kda_fwd_c32_a3_inverse_math.py`：标准库 Gauss-Jordan 逆矩阵与残差比较，验证上述前代的数学顺序。
 - `tests/test_chunk_kda_fwd_c32_a3_gate_math.py`：检查强衰减边界和居中按通道 score 因子的因式分解。

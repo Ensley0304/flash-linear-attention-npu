@@ -15,6 +15,8 @@
 
 新增 S1 `__cube__` 三角 score 探针：常数、零 Q、逐行、逐通道、普通 gate 与强 gate 输入均通过；已计算的下三角两张 32×32 FP32 score 与 BF16 因子点积参考最大绝对误差 `3.72529e-09`、规范化相对误差 `8.72128e-08`，上右 16×16 tile 保持未写。开始的 `LoadData3D` 右操作数布局错误，改用 NZ 分形直接加载；复用 L0 时原局部事件仍发生旧值串扰，加 `PipeBarrier<PIPE_ALL>` 后通过。这个保守屏障的性能待完整 kernel 优化。S2 新增 `SolveScore32` 探针，输入上三角为 NaN，单 AIV 内以标量写入完整单位阵和掩码、完成 FP32 前代，再 cast BF16；M/A 对 CPU 参考的最大绝对误差分别为 `5.52535e-05`、`2.43597e-04`。S1→S2 的一次 `KERNEL_TYPE_MIX_AIC_1_2` 直调 launch 在普通/强 gate 下通过，M 最大绝对误差分别为 `4.60129e-05`/`1.65193e-07`，A 为 `7.62404e-06`/`5.09806e-06`。该测试确认了这一段的 AIC→AIV GM 交接与 owner0；它没有包含 S0、S3—S8b，也不是生产 C32 完整调用的单 launch 证据。
 
+S3/S8a/S8b 的隔离 Cube 探针在同一 A3 上按 BF16 输入的 CPU 点积参考通过：`D=Kplus@H` 最大绝对误差 `7.27596e-11`；`E=Qplus@H` 留在 L0C，`A@Y` 原位累加并经 BF16 Fixpipe 直接写 512 元素行距的输出，最大绝对误差 `1.90613e-06`，相邻 head 区域无写入。初版按 S1 的右操作数布局直接加载 state/Y 数值错误；对 K×V 和 C×V 原始 ND 右操作数改用 16×16 分形转置后通过。该探针只验证这些 Cube 子步骤和 H4 BSND stride，不覆盖 H8、递推 state、两代缓存、完整精度或生产单 launch。
+
 同一服务器从分支快照 `d7fba0ca` 构建 `ascend910_93` wheel 成功，安装到 `/data/codex-kda-c32-a3-v2/venv`；`fla_npu.__file__` 指向该 venv。Python 为 3.12，torch/torch_npu 均为 2.10.0，导入时提示 torch_npu 低于推荐的 2.10.0.post2；本次 C64 前向调用实际成功，但此环境警告需保留在精度验收记录中。Arch22 局部头文件尚未接入生产 fused entry，不将这次 wheel 构建算作完整 C32 构建。
 
 ## 已有证据
