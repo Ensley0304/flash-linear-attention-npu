@@ -1,0 +1,53 @@
+{
+  "UB_per_AIV": {
+    "allocated_KiB": 164,
+    "capacity_KiB": 192,
+    "contiguous_free_KiB": 28
+  },
+  "L1": {
+    "allocated_KiB": 168,
+    "capacity_KiB": 512,
+    "contiguous_free_KiB": 344
+  },
+  "L0C": {
+    "allocated_KiB": 128,
+    "capacity_KiB": 128,
+    "contiguous_free_KiB": 0
+  },
+  "GM_record": {
+    "allocated_KiB": 164,
+    "capacity_KiB": 164,
+    "contiguous_free_KiB": 0
+  },
+  "cases": [
+    {
+      "H": 4,
+      "T": 16384,
+      "chunks_per_head": 512,
+      "workspace_KiB": 1312,
+      "core_GM_MiB": 656
+    },
+    {
+      "H": 4,
+      "T": 131072,
+      "chunks_per_head": 4096,
+      "workspace_KiB": 1312,
+      "core_GM_MiB": 5248
+    },
+    {
+      "H": 8,
+      "T": 16384,
+      "chunks_per_head": 512,
+      "workspace_KiB": 2624,
+      "core_GM_MiB": 1312
+    },
+    {
+      "H": 8,
+      "T": 131072,
+      "chunks_per_head": 4096,
+      "workspace_KiB": 2624,
+      "core_GM_MiB": 10496
+    }
+  ],
+  "scope": "Static intervals and byte counts of the archived draft only; S0 Kminus overflows for legal gates, so these intervals are not a valid complete A3 implementation budget. No runtime/precision/performance proof."
+}

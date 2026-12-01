@@ -4,6 +4,8 @@ Ascend950 专用的 KDA 前向 chunk32 单 kernel 大融合算子（L0）。由
 `aclnnChunkKdaFwdV2` 在 `chunk_size=32` 场景下路由调用（`l0op::KdaChunkForwardFused`），
 不对最终用户直接暴露 aclnn 入口。
 
+A3 C32 V2 候选设计与开发进度见 [docs/a3_c32_v2/implementation-status.md](docs/a3_c32_v2/implementation-status.md)。该候选尚未接入 kernel 或路由；下述能力契约仍仅适用于现有 Ascend950 实现。
+
 ## 能力契约
 
 - 平台：仅 Ascend950（DAV_3510）；其它 SoC 无实现，路由侧显式拒绝。
