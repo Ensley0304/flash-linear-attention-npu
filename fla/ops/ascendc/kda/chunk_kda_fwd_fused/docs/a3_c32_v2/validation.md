@@ -2,29 +2,31 @@
 
 > **验收范围**：以[四个固定性能case](performance-cases.md)为准，不再使用历史1K范围。
 
-状态：局部 Arch22 子步骤已编码并经目标 CCEC 编译及隔离设备运行；完整单 launch 融合 kernel、算子安装、整算子精度与候选性能仍未完成。对应方案见design.md，唯一接口事实见api.md。
+状态：Arch22 的 S0、S1、S2 局部代码和 S1→S2 单次 MIX 测试 launch 已在 Ascend910_9362 上隔离验证；完整 S0—S8b 融合 kernel、C32 wheel 路由、四个整算子精度与候选性能仍未完成。对应方案见design.md，唯一接口事实见api.md。
 
 本分支增量状态见[implementation-status.md](implementation-status.md)。本机使用 Python 3.12 标准库执行
-`python -m unittest tests/test_chunk_kda_fwd_c32_a3_inverse_math.py -v`，2 个 CPU 数学用例通过；仅检查单 owner 前代的代数结果，不是 A3 指令或精度证据。A3 构建、安装、运行与四个性能 case 均未执行。
+`python -m unittest tests/test_chunk_kda_fwd_c32_a3_inverse_math.py -v`，2 个 CPU 数学用例通过；仅检查单 owner 前代的代数结果，不是 A3 指令或整算子精度证据。
 
 追加 `python -m unittest tests/test_chunk_kda_fwd_c32_a3_inverse_math.py tests/test_chunk_kda_fwd_c32_a3_gate_math.py -v`，共 4 个 CPU 数学用例通过；gate 用例仅检查[数值修订](design-errata.md)的实数代数与指数界限，不覆盖 BF16/Cube 精度。
 
 原输出目录的 `python outputs/chunk-kda-c32-design/check_v2.py` 已运行，静态区间检查通过；它检查的是被 S0 指数溢出问题阻塞的原稿预算，不表示修改数值分解后的资源仍满足上限。本机无 CANN 编译器，现已在授权服务器上确认 `aclrtGetSocName()` 为 Ascend910_9362，CANN 为 9.3.0.P009。
 
-2026-12-01 在该服务器的隔离目录 `/data/codex-kda-c32-a3-v2` 中，最初用旧 `--cce-aicore-arch=dav-c220-vec` 编译局部探针虽成功，但首个直调发生 507015。核对当前 `ccec --help` 和目标 SoC 后，改为 `ccec -xcce -c -O2 -std=c++17 --npu-arch=dav-2201`，隔离探针显式标为 `__vector__`，从对象文件提取 `.aicore_binary` 后经 ACL 直调。归一化 16×128 BF16 输入的 FP32 输出与 CPU 参考最大绝对误差 `2.98023e-08`；强衰减 `-5` 的后半个 chunk 六张 BF16 因子最大相对误差 `0.00386089`、无非有限值；32 阶前代与 CPU 顺序参考最大绝对误差 `4.65661e-10`；safe gate 32 行前缀与 CPU 参考最大绝对误差 `7.62939e-06`，beta sigmoid 最大绝对误差 `5.96046e-08`，强衰减通道末端前缀为 `-159.998`、gamma 为零。首次逆矩阵探针用 UB 标量 `SetValue` 初始化单位阵得到全零，改为从 GM 明确加载单位阵后通过；生产 S2 的单位阵初始化仍须在融合 kernel 内验证。四个隔离探针分别只有一次测试 launch，它们不是 C32 热路径的 stage kernel，不能证明融合路径的正确性或单 launch 合同。
+2026-12-01 在该服务器的隔离目录 `/data/codex-kda-c32-a3-v2` 中，最初用旧 `--cce-aicore-arch=dav-c220-vec` 编译局部探针虽成功，但首个直调发生 507015。核对当前 `ccec --help` 和目标 SoC 后，改为 `ccec -xcce -c -O2 -std=c++17 --npu-arch=dav-2201`，从对象文件提取 `.aicore_binary` 后经 ACL 直调。归一化 16×128 BF16 输入的 FP32 输出与 CPU 参考最大绝对误差 `2.98023e-08`；强衰减 `-5` 的后半个 chunk 六张 BF16 因子最大相对误差 `0.00386089`、无非有限值；32 阶前代与 CPU 顺序参考最大绝对误差 `4.65661e-10`；safe gate 32 行前缀与 CPU 参考最大绝对误差 `7.62939e-06`，beta sigmoid 最大绝对误差 `5.96046e-08`，强衰减通道末端前缀为 `-159.998`、gamma 为零。首次逆矩阵探针用 UB 标量 `SetValue` 初始化单位阵得到全零，改为从 GM 明确加载单位阵后通过。
 
-同一服务器从分支快照 `d7fba0ca` 构建 `ascend910_93` wheel 成功，安装到 `/data/codex-kda-c32-a3-v2/venv`；`fla_npu.__file__` 指向该 venv。Python 为 3.12，torch/torch_npu 均为 2.10.0，导入时提示 torch_npu 低于推荐的 2.10.0.post2；本次 C64 前向调用实际成功，但此环境警告需保留在精度验收记录中。三个局部新头文件尚未接入 wheel，不将这次 wheel 构建算作完整 C32 构建。
+新增 S1 `__cube__` 三角 score 探针：常数、零 Q、逐行、逐通道、普通 gate 与强 gate 输入均通过；已计算的下三角两张 32×32 FP32 score 与 BF16 因子点积参考最大绝对误差 `3.72529e-09`、规范化相对误差 `8.72128e-08`，上右 16×16 tile 保持未写。开始的 `LoadData3D` 右操作数布局错误，改用 NZ 分形直接加载；复用 L0 时原局部事件仍发生旧值串扰，加 `PipeBarrier<PIPE_ALL>` 后通过。这个保守屏障的性能待完整 kernel 优化。S2 新增 `SolveScore32` 探针，输入上三角为 NaN，单 AIV 内以标量写入完整单位阵和掩码、完成 FP32 前代，再 cast BF16；M/A 对 CPU 参考的最大绝对误差分别为 `5.52535e-05`、`2.43597e-04`。S1→S2 的一次 `KERNEL_TYPE_MIX_AIC_1_2` 直调 launch 在普通/强 gate 下通过，M 最大绝对误差分别为 `4.60129e-05`/`1.65193e-07`，A 为 `7.62404e-06`/`5.09806e-06`。该测试确认了这一段的 AIC→AIV GM 交接与 owner0；它没有包含 S0、S3—S8b，也不是生产 C32 完整调用的单 launch 证据。
+
+同一服务器从分支快照 `d7fba0ca` 构建 `ascend910_93` wheel 成功，安装到 `/data/codex-kda-c32-a3-v2/venv`；`fla_npu.__file__` 指向该 venv。Python 为 3.12，torch/torch_npu 均为 2.10.0，导入时提示 torch_npu 低于推荐的 2.10.0.post2；本次 C64 前向调用实际成功，但此环境警告需保留在精度验收记录中。Arch22 局部头文件尚未接入生产 fused entry，不将这次 wheel 构建算作完整 C32 构建。
 
 ## 已有证据
 
 - A5参考代码快照：gdn-cp-main b517e2cd。
 - 历史V1静态生成器：outputs/c32-review-pipeline/build.py；其检查结果不覆盖V2。V2现有检查仅覆盖check_v2.py的静态容量与地址区间。
-- 容量算术：L1 168KiB、每AIV UB164KiB候选；这些不是编译后的真实峰值。
-- 无完整 C32 算子的目标设备运行日志、sanitizer、精度或 msprof 证据；四个局部 CCEC 编译/直调探针不替代这些门禁。
+- 修订后容量算术：L1 200KiB、每AIV UB180KiB 候选；这些不是编译后的真实峰值。S1/S2 隔离探针只分配其局部资源，未证明完整布局可用。
+- 无完整 C32 算子的目标设备运行日志、sanitizer、精度或 msprof 证据；局部及 S1→S2 MIX 探针不替代这些门禁。
 
 ## 测试矩阵与门禁
 
-正式性能点为B1、N={4,8}、S={16384,131072}的四个组合，K=V128。另增加非2幂长度、31/32/33以及127/128/129附近的边界，只在接口允许时进入支持域，不用这些点替代用户模型case。
+当前迭代精度门禁只采用 B1、N={4,8}、S={16384,131072} 的四个组合，K=V128；这四个 case 达到既定标杆和数值阈值后直接进入性能优化。非 2 幂长度及 31/32/33、127/128/129 附近边界留待支持域与回归验证，不阻塞这四个 case 的迭代，但不放宽四个 case 的阈值。
 
 逐stage保存Qplus/Kplus/Kminus/Kres、B/Araw、M/A、D/Ccorr/Y、Delta、state、E/Z/O，和唯一CPU标杆比较；重点检查门控强衰减、零输入、极小范数、极端beta、非零initial_state、长序列累积及非有限值。
 
