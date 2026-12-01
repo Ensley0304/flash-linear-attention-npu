@@ -8,6 +8,8 @@
 
 > 当前分支增量与主线差异核对见 [implementation-status.md](implementation-status.md)。独立 Arch22 布局与 S2 前代候选已开始编码，但因 S0 数值稳定性、CP 输出合同及目标 A3 验证未闭合，本设计仍不是可启用的完整 kernel。
 
+> **实现采用的静态布局已按 [design-errata.md](design-errata.md) 修订。** 下文 S0/S1 四张 P 及 164 KiB GM/UB、168 KiB L1 表是原 V2 草案，不能直接按表编码；其它 stage 功能分界仍有效。
+
 ## 1. 目标
 
 ### 1.1 已确认的方案与边界

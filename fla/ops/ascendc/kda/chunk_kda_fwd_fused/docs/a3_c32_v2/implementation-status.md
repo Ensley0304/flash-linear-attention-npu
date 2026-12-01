@@ -4,9 +4,10 @@
 
 ## 已落地代码
 
-- `op_kernel/arch22/chunk_kda_fwd_32_layout.h`：将 V2 的 GM/L1/UB/L0C 地址和代际映射写为可共享常量，并通过静态断言检查静态区间。
+- `op_kernel/arch22/chunk_kda_fwd_32_layout.h`：将 [S0 数值修订](design-errata.md)后的 GM/L1/UB/L0C 地址和代际映射写为可共享常量，并通过静态断言检查静态区间。
 - `op_kernel/arch22/chunk_kda_fwd_32_inverse.h`：单 AIV 32 阶单位下三角前代。输入为列主序 `-L`、初始化为单位阵的 FP32 输出；它只负责 S2 的求逆步骤。调用者必须准备输入、管理物理地址、完成 DMA 和单 owner 通知。
 - `tests/test_chunk_kda_fwd_c32_a3_inverse_math.py`：标准库 Gauss-Jordan 逆矩阵与残差比较，验证上述前代的数学顺序。
+- `tests/test_chunk_kda_fwd_c32_a3_gate_math.py`：检查强衰减边界和居中按通道 score 因子的因式分解。
 
 这些头文件尚未包含到 `chunk_kda_fwd_fused.cpp`，A3 host 也继续明确拒绝 C32。它们不是可运行热路径，不能据此声称构建、精度、同步或性能通过。
 
@@ -16,10 +17,10 @@
 2. `aclnnChunkKdaFwdV2` 的 C32 分支在 `RunChunkKdaFwd32Fused` 对非 DAV_3510 显式报错。C64 V2 分支由 `ChunkKdaFwdPrepare -> ChunkFwdH -> ChunkKdaFwdFinalize` 组成，允许按 output mode 产出 `w/u/v_new/h` 等中间结果。C32 路由拒绝保存值，不能替换依赖这些中间结果的 CP 边界；CP 路径保持原样。
 3. A3 现有 Prepare 的 Arch22 `LeafInverse32` 已使用 `Brcb` 和 `MulAddDst` 完成两张独立 32 阶前代；本候选借用其 API 模式，但尚无目标 CANN 编译和真实耗时证据。A5 的 RegBase `vec_tril_inv1/2` 不是 Arch22 可直接复用实现。
    [Brcb 官方 API](https://www.hiascend.com/doc_center/source/en/CANNCommunityEdition/900/API/ascendcopapi/atlasascendc_api_07_0089.html) 的 32B 起址及 repeat 参数与此候选一致；目标安装 CANN 版本仍需在 A3 上核对。
-4. 设计中的独立 `exp(-G_i)` 对允许的强衰减 gate 存在溢出风险：若每步为 -5，C32 末端 `-G=160`，超过 FP32 `exp` 的有限范围。主线 Arch22 C64 Prepare 对相关指数因子分 band 并有明确界限处理；因此不能照设计直接实现 S0 的四张 P。需先给出与 C64/CPU 标杆一致的稳定因子分解及精度合同，重新计算 S0 的临时空间和搬运。
-5. 仓内 Arch22 `chunk_kda_fwd_finalize_cube.h::StoreOutput` 已使用 `FixpipeParamsV220` 的 `dstStride` 支持 head-major/sequence-major 输出；仓内 Arch22 `solve_tri_cube.h` 已使用 `cmatrixInitVal=false` 累加。但 V2 的 L0C `E + A@Y` 组合、具体输出 stride、168 KiB L1/164 KiB UB、事件编号与最坏交错仍只做了静态预算。目标 CANN 版本、设备和编译资源未取得，原预算不得标为可用峰值。
+4. 设计中的独立 `exp(-G_i)` 对允许的强衰减 gate 会溢出：若每步为 -5，C32 末端 `-G=160`，超过 FP32 `exp` 的有限范围。已补充[按通道居中的 S0/S1 修订](design-errata.md)与 180 KiB GM record、200 KiB L1、180 KiB UB 候选预算；还必须验证 S1 上三角 tile 不计算、与 C64/CPU 标杆的 BF16 舍入差异及真实性能。
+5. 仓内 Arch22 `chunk_kda_fwd_finalize_cube.h::StoreOutput` 已使用 `FixpipeParamsV220` 的 `dstStride` 支持 head-major/sequence-major 输出；仓内 Arch22 `solve_tri_cube.h` 已使用 `cmatrixInitVal=false` 累加。但本候选的 L0C `E + A@Y` 组合、具体输出 stride、200 KiB L1/180 KiB UB、事件编号与最坏交错仍只做了静态预算。目标 CANN 版本、设备和编译资源未取得，原预算不得标为可用峰值。
 6. 从旧参考提交 `b517e2cd` 到当前主线，A5 C32 改了 BSND 输出寻址和 beta FP32 保留位置，并将一个 block 限定为一个 task；旧快照不能继续作为逐行代码基准。Arch22 C32 必须按当前实际输出 stride 和 beta 舍入边界重新验证。
 
 ## 下一闭环
 
-先闭合 S0 的数值与真实输入布局，定点实现并在 A3 上编译、验证输出与现有 CPU 标杆一致；再逐 stage 开发 S1/S2 等。完整路线保留现有 C64 V2 三段式及 CP 调用。四个 H/T case 的 2×目标仍未实测。
+先按修订的 S0 数值与真实输入布局定点实现，并在 A3 上编译、验证输出与现有 CPU 标杆一致；再逐 stage 开发 S1/S2 等。完整路线保留现有 C64 V2 三段式及 CP 调用。四个 H/T case 的 2×目标仍未实测。

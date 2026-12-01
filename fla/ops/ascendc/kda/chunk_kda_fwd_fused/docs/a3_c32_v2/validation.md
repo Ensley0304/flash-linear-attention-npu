@@ -7,6 +7,8 @@
 本分支增量状态见[implementation-status.md](implementation-status.md)。本机使用 Python 3.12 标准库执行
 `python -m unittest tests/test_chunk_kda_fwd_c32_a3_inverse_math.py -v`，2 个 CPU 数学用例通过；仅检查单 owner 前代的代数结果，不是 A3 指令或精度证据。A3 构建、安装、运行与四个性能 case 均未执行。
 
+追加 `python -m unittest tests/test_chunk_kda_fwd_c32_a3_inverse_math.py tests/test_chunk_kda_fwd_c32_a3_gate_math.py -v`，共 4 个 CPU 数学用例通过；gate 用例仅检查[数值修订](design-errata.md)的实数代数与指数界限，不覆盖 BF16/Cube 精度。
+
 原输出目录的 `python outputs/chunk-kda-c32-design/check_v2.py` 已运行，静态区间检查通过；它检查的是被 S0 指数溢出问题阻塞的原稿预算，不表示修改数值分解后的资源仍满足上限。当前本机无 CANN 编译器，也未指定已确认的 A3 测试入口。
 
 ## 已有证据
