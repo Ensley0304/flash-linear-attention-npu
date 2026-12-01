@@ -16,6 +16,16 @@ constexpr uint32_t GroupChunks = 4;
 // Each value head owns two independently recycled GM records. Fields may be
 // released separately after their last asynchronous consumer has finished.
 constexpr uint32_t P = 0;
+// Each P field is a full 32x128 BF16 matrix; AIV0/1 write adjacent 4 KiB
+// token halves. The same ordering is used by the two fixed L1 generations.
+constexpr uint32_t QscoreP = P;
+constexpr uint32_t KscorePlusP = P + 8 * KiB;
+constexpr uint32_t KscoreMinusP = P + 16 * KiB;
+constexpr uint32_t QplusP = P + 24 * KiB;
+constexpr uint32_t KplusP = P + 32 * KiB;
+constexpr uint32_t KresP = P + 40 * KiB;
+constexpr uint32_t PFieldBytes = 8 * KiB;
+constexpr uint32_t PHalfBytes = PFieldBytes / 2;
 constexpr uint32_t MA = 48 * KiB;
 constexpr uint32_t Ccorr = 52 * KiB;
 constexpr uint32_t Score = 60 * KiB;
@@ -60,6 +70,7 @@ constexpr uint64_t RecordOffset(uint64_t valueHead, uint64_t chunk) {
 }
 
 static_assert(P + 48 * KiB == MA && MA + 4 * KiB == Ccorr);
+static_assert(KresP + PFieldBytes == MA && PHalfBytes == 4 * KiB);
 static_assert(Ccorr + 8 * KiB == Score && Score + 8 * KiB == D);
 static_assert(D + 16 * KiB == Delta && Delta + 64 * KiB == State);
 static_assert(State + 32 * KiB == RecordBytes);
