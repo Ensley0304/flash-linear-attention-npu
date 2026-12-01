@@ -1,6 +1,6 @@
 # A3 C32 V2 数值修订：居中 score 因子
 
-2026-12-01。本文件修订 [design.md](design.md) 的 S0/S1 数值形式和静态存储表；S2—S8b 的功能分界、单 owner、整 Delta 交接、L0C 累加、两代 metadata 与 CP 回退不变。以下仍是开发候选；S0 归一化/因子与 S2 逆矩阵的局部探针已在 Ascend910_9362 上编译并分别直调数值通过，完整单 launch 融合 kernel 与整算子精度门禁未通过。
+2026-12-01。本文件修订 [design.md](design.md) 的 S0/S1 数值形式和静态存储表；S2—S8b 的功能分界、单 owner、整 Delta 交接、L0C 累加、两代 metadata 与 CP 回退不变。以下仍是开发候选；S0 gate/归一化/因子与 S2 逆矩阵的局部探针已在 Ascend910_9362 上编译并分别直调数值通过，完整单 launch 融合 kernel 与整算子精度门禁未通过。
 
 ## 为什么必须改
 
@@ -21,7 +21,7 @@ Kres_i,k      = K_i,k * exp(G_(m-1),k - G_i,k)
 
 S1 用前 3 张计算 `B=KscorePlus@KscoreMinus^T`、`Araw=Qscore@KscoreMinus^T`。每通道乘积的实数指数仍为 `G_i-G_j`，与原式一致。S3/S8a 分别使用原始衰减的 Kplus/Qplus，S6 使用 Kres。gamma 与 beta 的位置不变。`use_exp2` 路径需先将自然对数转换为 log2，按现有标杆的变换和舍入边界执行。
 
-当前局部因子实现以完成 FP32 L2 归一化的 Q/K 和自然对数域 FP32 前缀为输入，直接产生六张 BF16 因子；中间不先把归一化后的 Q/K cast 为 BF16。另有 Arch22 归一化子步骤把每 AIV 的 16×128 BF16 原始 Q/K 转为 FP32 并按行乘以 `rsqrt(sum(x²)+1e-6)`。两个子步骤分别通过目标 Vector 探针直调；这些探针不作为生产阶段拆分。S0 的完整原始输入装载、gate 激活与前缀、beta/gamma 及异步交接仍需接入，并在相同输入下核对现有标杆的舍入位置。
+当前局部因子实现以完成 FP32 L2 归一化的 Q/K 和自然对数域 FP32 前缀为输入，直接产生六张 BF16 因子；中间不先把归一化后的 Q/K cast 为 BF16。Arch22 归一化子步骤把每 AIV 的 16×128 BF16 原始 Q/K 转为 FP32 并按行乘以 `rsqrt(sum(x²)+1e-6)`；safe gate 子步骤计算完整 32 行 FP32 前缀、gamma/anchor 和 FP32 beta sigmoid。三者分别通过目标 Vector 探针直调；这些探针不作为生产阶段拆分。S0 的真实布局输入装载、BF16 gate/beta、异步交接及三子步骤合成仍需接入，并在相同输入下核对现有标杆的舍入位置。
 
 在已确认的 gate 区间 `[-5,0)` 内，`G_i` 单调不增，跨度最多 160；居中后的每个单独指数绝对值最多 80，低于 FP32/BF16 正指数可表示范围。这个界限只证明指数因子本身；scale、输入值域、BF16 cast、矩阵累加和长期 state 精度仍须验证。
 

@@ -11,7 +11,7 @@
 
 原输出目录的 `python outputs/chunk-kda-c32-design/check_v2.py` 已运行，静态区间检查通过；它检查的是被 S0 指数溢出问题阻塞的原稿预算，不表示修改数值分解后的资源仍满足上限。本机无 CANN 编译器，现已在授权服务器上确认 `aclrtGetSocName()` 为 Ascend910_9362，CANN 为 9.3.0.P009。
 
-2026-12-01 在该服务器的隔离目录 `/data/codex-kda-c32-a3-v2` 中，最初用旧 `--cce-aicore-arch=dav-c220-vec` 编译三个探针虽成功，但首个直调发生 507015。核对当前 `ccec --help` 和目标 SoC 后，改为 `ccec -xcce -c -O2 -std=c++17 --npu-arch=dav-2201`，隔离探针显式标为 `__vector__`，从对象文件提取 `.aicore_binary` 后经 ACL 直调。归一化 16×128 BF16 输入的 FP32 输出与 CPU 参考最大绝对误差 `2.98023e-08`；强衰减 `-5` 的后半个 chunk 六张 BF16 因子最大相对误差 `0.00386089`、无非有限值；32 阶前代与 CPU 顺序参考最大绝对误差 `4.65661e-10`。首次逆矩阵探针用 UB 标量 `SetValue` 初始化单位阵得到全零，改为从 GM 明确加载单位阵后通过；生产 S2 的单位阵初始化仍须在融合 kernel 内验证。三个隔离探针分别只有一次测试 launch，它们不是 C32 热路径的三个 stage kernel，不能证明融合路径的正确性或单 launch 合同。
+2026-12-01 在该服务器的隔离目录 `/data/codex-kda-c32-a3-v2` 中，最初用旧 `--cce-aicore-arch=dav-c220-vec` 编译局部探针虽成功，但首个直调发生 507015。核对当前 `ccec --help` 和目标 SoC 后，改为 `ccec -xcce -c -O2 -std=c++17 --npu-arch=dav-2201`，隔离探针显式标为 `__vector__`，从对象文件提取 `.aicore_binary` 后经 ACL 直调。归一化 16×128 BF16 输入的 FP32 输出与 CPU 参考最大绝对误差 `2.98023e-08`；强衰减 `-5` 的后半个 chunk 六张 BF16 因子最大相对误差 `0.00386089`、无非有限值；32 阶前代与 CPU 顺序参考最大绝对误差 `4.65661e-10`；safe gate 32 行前缀与 CPU 参考最大绝对误差 `7.62939e-06`，beta sigmoid 最大绝对误差 `5.96046e-08`，强衰减通道末端前缀为 `-159.998`、gamma 为零。首次逆矩阵探针用 UB 标量 `SetValue` 初始化单位阵得到全零，改为从 GM 明确加载单位阵后通过；生产 S2 的单位阵初始化仍须在融合 kernel 内验证。四个隔离探针分别只有一次测试 launch，它们不是 C32 热路径的 stage kernel，不能证明融合路径的正确性或单 launch 合同。
 
 同一服务器从分支快照 `d7fba0ca` 构建 `ascend910_93` wheel 成功，安装到 `/data/codex-kda-c32-a3-v2/venv`；`fla_npu.__file__` 指向该 venv。Python 为 3.12，torch/torch_npu 均为 2.10.0，导入时提示 torch_npu 低于推荐的 2.10.0.post2；本次 C64 前向调用实际成功，但此环境警告需保留在精度验收记录中。三个局部新头文件尚未接入 wheel，不将这次 wheel 构建算作完整 C32 构建。
 
@@ -20,7 +20,7 @@
 - A5参考代码快照：gdn-cp-main b517e2cd。
 - 历史V1静态生成器：outputs/c32-review-pipeline/build.py；其检查结果不覆盖V2。V2现有检查仅覆盖check_v2.py的静态容量与地址区间。
 - 容量算术：L1 168KiB、每AIV UB164KiB候选；这些不是编译后的真实峰值。
-- 无完整 C32 算子的目标设备运行日志、sanitizer、精度或 msprof 证据；三个局部 CCEC 编译/直调探针不替代这些门禁。
+- 无完整 C32 算子的目标设备运行日志、sanitizer、精度或 msprof 证据；四个局部 CCEC 编译/直调探针不替代这些门禁。
 
 ## 测试矩阵与门禁
 
