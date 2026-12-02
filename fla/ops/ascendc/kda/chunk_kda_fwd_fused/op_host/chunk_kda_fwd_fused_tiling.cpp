@@ -200,20 +200,13 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
     const char *prefetchEnv = std::getenv("KDA_A3_C32_PC_FACTOR_PREFETCH");
     const bool factorPrefetch = chunkOwner && prefetchEnv != nullptr &&
                                 std::strcmp(prefetchEnv, "1") == 0;
-    const char *projectorS3Env = std::getenv("KDA_A3_C32_PC_PROJECTOR_S3");
-    const bool projectorS3 = factorPrefetch && headNum == 4 && nSeq == 1 &&
-                            (seqLen == 16384 || seqLen == 131072) &&
-                            !hasInitialState && !outputFinalState &&
-                            projectorS3Env != nullptr &&
-                            std::strcmp(projectorS3Env, "1") == 0;
     // The three independent fixed segments share resident P/C pairs. H4
     // uses eight pairs and H8 ten; no waiting block is scheduled in a later
     // physical wave on the 20-AIC target die.
     const bool balancedPc = pcExperiment && isVarlen && nSeq == 3 &&
                             candidateSegments;
     const uint64_t pcPairs = balancedPc ? (headNum == 4 ? 8 : 10) : headNum;
-    const uint64_t blockNum = pcExperiment
-        ? (projectorS3 ? 3 : 2) * pcPairs : taskCount;
+    const uint64_t blockNum = pcExperiment ? 2 * pcPairs : taskCount;
     if (pcExperiment &&
         (blockNum > platform.GetCoreNumAic() ||
          2 * blockNum > platform.GetCoreNumAiv())) {
@@ -240,8 +233,7 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
             ? platform.GetLibApiWorkSpaceSize() +
                   (pcExperiment
                     ? pcPairs * 4 * (180 + 1) * 1024 + 128 +
-                          ((2 * 4 + 1) * 32 + 12 * 128) * blockNum * 2 +
-                          (projectorS3 ? (2 * blockNum + pcPairs) * 128 : 0)
+                          ((2 * 4 + 1) * 32 + 12 * 128) * blockNum * 2
                     : taskCount * 2 * 180 * 1024)
             : 0;
     }
@@ -267,8 +259,7 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
     tiling.set_gateFlags(gateFlags | (pcExperiment ? 4U : 0U) |
                          (balancedPc ? 8U : 0U) |
                          (chunkOwner ? 16U : 0U) |
-                         (factorPrefetch ? 64U : 0U) |
-                         (projectorS3 ? 256U : 0U));
+                         (factorPrefetch ? 64U : 0U));
     tiling.set_cuData(cuData);
     if (isVarlen && !arch22) {
         tiling.set_nChunks(0);

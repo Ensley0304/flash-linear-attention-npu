@@ -54,25 +54,6 @@ __aicore__ inline __gm__ int32_t *PcSolveEpochPtr(
         (uint64_t(slot)*aivCount+producerIndex)*PcFreeEpochStride);
 }
 
-__aicore__ inline __gm__ int32_t *PcStateEpochPtr(
-    GM_ADDR flagBase,uint32_t aivCount,uint32_t consumerIndex)
-{
-    const uint64_t stateBase=2*PcSlots*aivCount*32ULL+
-        3ULL*PcSlots*aivCount*PcFreeEpochStride+aivCount*32ULL;
-    return reinterpret_cast<__gm__ int32_t *>(flagBase+stateBase+
-        uint64_t(consumerIndex)*PcFreeEpochStride);
-}
-
-__aicore__ inline __gm__ int32_t *PcDEpochPtr(
-    GM_ADDR flagBase,uint32_t aivCount,uint32_t pair)
-{
-    const uint64_t dBase=2*PcSlots*aivCount*32ULL+
-        3ULL*PcSlots*aivCount*PcFreeEpochStride+aivCount*32ULL+
-        uint64_t(aivCount)*PcFreeEpochStride;
-    return reinterpret_cast<__gm__ int32_t *>(flagBase+dBase+
-        uint64_t(pair)*PcFreeEpochStride);
-}
-
 __aicore__ inline void PcWaitEpoch(__gm__ int32_t *epoch,uint32_t expected)
 {
     while(AscendC::ReadGmBypassDCache<int32_t>(epoch)<int32_t(expected)) {
@@ -139,10 +120,7 @@ __aicore__ inline void RunProducerConsumer(
     const bool balancedVarlen=(td->gateFlags&8U)!=0;
     const bool chunkOwner=(td->gateFlags&16U)!=0;
     const bool factorPrefetch=(td->gateFlags&64U)!=0;
-    const bool projectorS3=(td->gateFlags&256U)!=0;
-    const uint32_t groupsPerHead=projectorS3 ? 3U : 2U;
-    const uint32_t pairCount=static_cast<uint32_t>(td->blockNum)/groupsPerHead;
-    const uint32_t aivCount=static_cast<uint32_t>(td->blockNum)*2;
+    const uint32_t pairCount=static_cast<uint32_t>(td->blockNum)/2;
 #if defined(__DAV_C220_VEC__)
     const uint32_t index=AscendC::GetBlockIdx();
     const uint32_t group=index/2;
@@ -150,8 +128,7 @@ __aicore__ inline void RunProducerConsumer(
 #else
     const uint32_t group=AscendC::GetBlockIdx();
 #endif
-    const uint32_t pair=group/groupsPerHead,role=group%groupsPerHead;
-    const uint32_t pairAivBase=2*groupsPerHead*pair;
+    const uint32_t pair=group/2,role=group&1;
     GM_ADDR recordBase=workspace+pair*PcHeadBytes;
     GM_ADDR metadataBase=recordBase+PcSlots*RecordBytes;
     const uint64_t flagStart=reinterpret_cast<uint64_t>(
@@ -196,14 +173,8 @@ __aicore__ inline void RunProducerConsumer(
     const uint32_t pairTasks=balancedVarlen
         ? (heads==4 ? (pair<4 ? 1U : 2U) : (pair<8 ? 2U : 4U))
         : sequences;
-#if defined(__DAV_C220_CUBE__)
-    if(projectorS3 && role==2) {
-        AscendC::WriteGmBypassDCache<int32_t>(
-            PcDEpochPtr(flagBase,aivCount,pair),0);
-        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-    }
-#endif
 #if defined(__DAV_C220_VEC__)
+    const uint32_t aivCount=static_cast<uint32_t>(td->blockNum)*2;
     AscendC::GlobalTensor<int32_t> syncFlags,doneFlags;
     syncFlags.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(flagBase));
     doneFlags.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(
@@ -223,7 +194,7 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::WriteGmBypassDCache<int32_t>(
                     PcFreeEpochPtr(flagBase,aivCount,slot,index-2),0);
             AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-        } else if(role==0) {
+        } else {
             for(uint32_t slot=0;slot<PcSlots;++slot) {
                 if(!chunkOwner || (slot&1U)==lane) {
                     AscendC::WriteGmBypassDCache<int32_t>(
@@ -293,11 +264,8 @@ __aicore__ inline void RunProducerConsumer(
                 for(uint32_t freeSlot=0;freeSlot<PcSlots;++freeSlot)
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcFreeEpochPtr(flagBase,aivCount,freeSlot,index-2),0);
-                if(projectorS3)
-                    AscendC::WriteGmBypassDCache<int32_t>(
-                        PcStateEpochPtr(flagBase,aivCount,index),0);
                 AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-            } else if(role==0) {
+            } else {
                 for(uint32_t factorSlot=0;factorSlot<PcSlots;++factorSlot) {
                     if(!chunkOwner || (factorSlot&1U)==lane) {
                         AscendC::WriteGmBypassDCache<int32_t>(
@@ -342,11 +310,6 @@ __aicore__ inline void RunProducerConsumer(
             AscendC::DataCopy(state[lane*8192],oldState,8192);
             AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
             AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-            if(projectorS3) {
-                AscendC::WriteGmBypassDCache<int32_t>(
-                    PcStateEpochPtr(flagBase,aivCount,index),1);
-                AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-            }
         }
 #endif
         for(uint32_t chunk=0;chunk<chunks;++chunk) {
@@ -391,7 +354,7 @@ __aicore__ inline void RunProducerConsumer(
 #endif
                 // Score(j) is retired by Fixpipe. Its GM slot remains owned
                 // until FREE, so S1(j+1) does not depend on S2(j).
-            } else if(role==1) {
+            } else {
 #if defined(KDA_PC_TRACE)
                 int64_t cubeAt=AscendC::GetSystemCycle();
 #endif
@@ -405,17 +368,13 @@ __aicore__ inline void RunProducerConsumer(
                 state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(previous));
                 if(!factorPrefetch || chunk==0) {
                     LoadProjectFactor32(nz[QplusL1/2+pb],p[QplusP/2]);
-                    if(!projectorS3)
-                        LoadProjectFactor32(nz[KplusL1/2+pb],p[KplusP/2]);
+                    LoadProjectFactor32(nz[KplusL1/2+pb],p[KplusP/2]);
                     LoadProjectFactor32(nz[KresL1/2+pb],p[KresP/2]);
                 }
                 LoadProjectState128(nz[StateL1/2+sb],state);
-                if(!projectorS3) {
-                    ProjectState32<false>(nz[KplusL1/2+pb],
-                        nz[StateL1/2+sb],aa,bb,cc[Short0L0C/4],d);
-                    AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(
-                        CubeReadyFlag(flagOrdinal,1));
-                }
+                ProjectState32<false>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
+                                      aa,bb,cc[Short0L0C/4],d);
+                AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,1));
 #if defined(KDA_PC_TRACE)
                 cubeS3+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();
@@ -463,7 +422,7 @@ __aicore__ inline void RunProducerConsumer(
                     const uint32_t nextSlot=nextChunk%PcSlots;
                     const uint32_t nextBank=nextChunk&1U;
                     const uint32_t nextPb=nextBank*(PFieldBytes/2);
-                    const uint32_t producerIndex=pairAivBase+nextBank;
+                    const uint32_t producerIndex=4*pair+nextBank;
                     const uint32_t producerAivCount=
                         static_cast<uint32_t>(td->blockNum)*2;
                     PcWaitEpoch(PcFactorEpochPtr(flagBase,producerAivCount,
@@ -473,8 +432,7 @@ __aicore__ inline void RunProducerConsumer(
                     nextP.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
                         recordBase+nextSlot*RecordBytes));
                     LoadProjectFactor32(nz[QplusL1/2+nextPb],nextP[QplusP/2]);
-                    if(!projectorS3)
-                        LoadProjectFactor32(nz[KplusL1/2+nextPb],nextP[KplusP/2]);
+                    LoadProjectFactor32(nz[KplusL1/2+nextPb],nextP[KplusP/2]);
                     LoadProjectFactor32(nz[KresL1/2+nextPb],nextP[KresP/2]);
                 }
 #if defined(KDA_PC_STATE_TRACE)
@@ -509,24 +467,6 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                 cubeWaitState+=AscendC::GetSystemCycle()-cubeAt;
 #endif
-            } else if(projectorS3) {
-                const uint32_t ownerIndex=pairAivBase+bank;
-                PcWaitEpoch(PcFactorEpochPtr(flagBase,aivCount,slot,
-                    ownerIndex),factorEpochBase+chunk/PcSlots+1);
-                LoadProjectFactor32(nz[KplusL1/2+pb],p[KplusP/2]);
-                PcWaitEpoch(PcStateEpochPtr(flagBase,aivCount,
-                    pairAivBase+2),chunk+1);
-                PcWaitEpoch(PcStateEpochPtr(flagBase,aivCount,
-                    pairAivBase+3),chunk+1);
-                const uint32_t previousSlot=chunk==0 ? 0 : (chunk-1)%PcSlots;
-                state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
-                    recordBase+previousSlot*RecordBytes+State));
-                LoadProjectState128(nz[StateL1/2+sb],state);
-                ProjectState32<false>(nz[KplusL1/2+pb],
-                    nz[StateL1/2+sb],aa,bb,cc[Short0L0C/4],d);
-                AscendC::WriteGmBypassDCache<int32_t>(
-                    PcDEpochPtr(flagBase,aivCount,pair),int32_t(chunk+1));
-                AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
             }
 #elif defined(__DAV_C220_VEC__)
             p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(rec));
@@ -732,7 +672,7 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                 traceSolve+=AscendC::GetSystemCycle()-traceAt;
 #endif
-            } else if(role==1) {
+            } else {
 #if defined(KDA_PC_TRACE)
                 int64_t traceAt=AscendC::GetSystemCycle();
 #endif
@@ -751,11 +691,7 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                 traceAt=AscendC::GetSystemCycle();
 #endif
-                if(projectorS3)
-                    PcWaitEpoch(PcDEpochPtr(flagBase,aivCount,pair),chunk+1);
-                else
-                    AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(
-                        CubeReadyFlag(flagOrdinal,1));
+                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,1));
 #if defined(KDA_PC_TRACE)
                 traceDWait+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
@@ -848,13 +784,6 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::DataCopy(state[lane*8192],nextState,8192);
                 AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
-                if(projectorS3) {
-                    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
-                    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-                    AscendC::WriteGmBypassDCache<int32_t>(
-                        PcStateEpochPtr(flagBase,aivCount,index),int32_t(chunk+2));
-                    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-                }
 #if defined(KDA_PC_STATE_TRACE_DRAIN)
                 // Diagnostic A/B at sparse samples only: wait for the state
                 // GM store on the existing MTE3_S event ID 0. The production
