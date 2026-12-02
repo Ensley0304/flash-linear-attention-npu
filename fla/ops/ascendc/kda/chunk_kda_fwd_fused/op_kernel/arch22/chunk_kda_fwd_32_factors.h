@@ -47,6 +47,12 @@ __aicore__ inline void BuildCenteredScoreFactors16(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Cast(out.qScore, product, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::PipeBarrier<PIPE_V>();
+    // kScorePlus uses the same centered exponent as qScore. Keep exponent
+    // live until both FP32 products have been rounded to BF16.
+    AscendC::Mul(product, k, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(out.kScorePlus, product, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::PipeBarrier<PIPE_V>();
 
     AscendC::Adds(exponent, prefix, 0.0F, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -58,16 +64,10 @@ __aicore__ inline void BuildCenteredScoreFactors16(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Cast(out.qPlus, product, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::PipeBarrier<PIPE_V>();
-
-    for (uint32_t row = 0; row < rows; ++row) {
-        AscendC::Sub(exponent[row * KeyDim], prefix[row * KeyDim], anchor, KeyDim);
-    }
-    AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Exp(exponent, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    // kPlus uses the same uncentered exponent as qPlus.
     AscendC::Mul(product, k, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Cast(out.kScorePlus, product, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::Cast(out.kPlus, product, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::PipeBarrier<PIPE_V>();
 
     for (uint32_t row = 0; row < rows; ++row) {
@@ -79,15 +79,6 @@ __aicore__ inline void BuildCenteredScoreFactors16(
     AscendC::Mul(product, k, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Cast(out.kScoreMinus, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
-
-    AscendC::Adds(exponent, prefix, 0.0F, elems);
-    AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Exp(exponent, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Mul(product, k, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Cast(out.kPlus, product, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::PipeBarrier<PIPE_V>();
 
     for (uint32_t row = 0; row < rows; ++row) {
