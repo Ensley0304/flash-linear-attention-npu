@@ -100,6 +100,9 @@ __aicore__ inline void RunFixed(
     LoadProjectState128(nz[StateL1/2+sb],state);
     ProjectState32<false>(nz[KplusL1/2+pb],nz[StateL1/2+sb],aa,bb,
                           cc[Short0L0C/4],d);
+    // S4 only consumes D. Its Fixpipe is complete here, so let AIV start
+    // S4 while Cube computes S8a and waits for the S2 M/A matrices below.
+    AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(chunk,1));
     ProjectState32<true>(nz[QplusL1/2+pb],nz[StateL1/2+sb],aa,bb,
                          cc[E0L0C/4+eb],d);
     AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(chunk,1));
@@ -108,7 +111,6 @@ __aicore__ inline void RunFixed(
     small.srcDValue=Chunk;small.dstNzNStride=1;small.dstNzC0Stride=Chunk;
     AscendC::DataCopy(nz[ML1/2+mb],ma,small);
     AscendC::DataCopy(nz[AL1/2+mb],ma[(Chunk*Chunk)],small);
-    AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(chunk,1));
 
     AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(chunk,2));
     LoadProjectFactor32(nz[CcorrL1/2+cb],corr);
@@ -266,9 +268,10 @@ __aicore__ inline void RunFixed(
     AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(chunk,2));
     auto d64=ub.GetWithOffset<float>(8192,W);
     auto work7=ub.GetWithOffset<float>(8192,W+32*KiB);
+    auto rowScale7=ub.GetWithOffset<float>(512,W+64*KiB);
     auto gamma=ub.GetWithOffset<float>(KeyDim,MetadataUb+bank*2*KiB+128);
     AscendC::DataCopy(d64,delta[lane*8192],8192);
-    UpdateState64(currentState,d64,gamma[lane*64],work7,nextState);
+    UpdateState64(currentState,d64,gamma[lane*64],work7,rowScale7,nextState);
     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::DataCopy(state[lane*8192],nextState,8192);

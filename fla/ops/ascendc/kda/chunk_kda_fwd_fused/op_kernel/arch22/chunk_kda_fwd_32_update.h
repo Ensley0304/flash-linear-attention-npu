@@ -44,6 +44,7 @@ __aicore__ inline void UpdateState64(
     AscendC::LocalTensor<float> delta,
     AscendC::LocalTensor<float> gamma,
     AscendC::LocalTensor<float> work,
+    AscendC::LocalTensor<float> rowScale,
     AscendC::LocalTensor<bfloat16_t> newState)
 {
     constexpr uint32_t rows = KeyDim / 2;
@@ -52,12 +53,15 @@ __aicore__ inline void UpdateState64(
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
     AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    // Brcb makes one 32-byte block per row. The two strided Mul calls cover
+    // columns 0..63 and 64..127 without 64 scalar reads or row-sized V calls.
+    AscendC::Brcb(rowScale, gamma, rows / 8, {1, 8});
     AscendC::Cast(work, oldState, AscendC::RoundMode::CAST_NONE, count);
-    for (uint32_t row = 0; row < rows; ++row) {
-        const float weight = gamma.GetValue(row);
-        AscendC::Muls(work[row * ValueDim], work[row * ValueDim],
-                      weight, ValueDim);
-    }
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(work, work, rowScale, 64, rows,
+                 {1, 1, 0, 16, 16, 1});
+    AscendC::Mul(work[64], work[64], rowScale, 64, rows,
+                 {1, 1, 0, 16, 16, 1});
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Add(work,work,delta,count);
     AscendC::PipeBarrier<PIPE_V>();

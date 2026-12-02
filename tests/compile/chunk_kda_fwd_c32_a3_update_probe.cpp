@@ -22,6 +22,7 @@ extern "C" __global__ __vector__ void chunk_kda_fwd_c32_update_probe(
     auto gammaLocal=s7.GetWithOffset<float>(64,49152);
     auto s7Work=s7.GetWithOffset<float>(8192,49664);
     auto next=s7.GetWithOffset<bfloat16_t>(8192,82432);
+    auto rowScale=s7.GetWithOffset<float>(512,98816);
     AscendC::GlobalTensor<bfloat16_t> vGm,hGm,cGm,nGm;
     AscendC::GlobalTensor<float> dGm,bGm,deltaGm,gGm;
     vGm.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(values));
@@ -40,7 +41,7 @@ extern "C" __global__ __vector__ void chunk_kda_fwd_c32_update_probe(
     AscendC::DataCopy(gammaLocal,gGm,64);
     KdaForward::Arch22::Chunk32::CorrectValues16(v,dLocal,betaLocal,s4Work,c);
     KdaForward::Arch22::Chunk32::UpdateState64(
-        h,deltaLocal,gammaLocal,s7Work,next);
+        h,deltaLocal,gammaLocal,s7Work,rowScale,next);
     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::DataCopy(cGm,c,2048);

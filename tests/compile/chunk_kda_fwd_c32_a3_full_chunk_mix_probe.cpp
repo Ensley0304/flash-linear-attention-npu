@@ -185,9 +185,10 @@ extern "C" __global__ __aicore__ void chunk_kda_fwd_c32_full_chunk_mix_probe(
     AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(5);
     auto d64=ub.GetWithOffset<float>(8192,W);
     auto work7=ub.GetWithOffset<float>(8192,W+32*KiB);
+    auto rowScale7=ub.GetWithOffset<float>(512,W+64*KiB);
     auto gamma=ub.GetWithOffset<float>(KeyDim,MetadataUb+bank*2*KiB+128);
     AscendC::DataCopy(d64,delta[lane*8192],8192);
-    UpdateState64(currentState,d64,gamma[lane*64],work7,nextState);
+    UpdateState64(currentState,d64,gamma[lane*64],work7,rowScale7,nextState);
     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::DataCopy(state[lane*8192],nextState,8192);
