@@ -212,18 +212,18 @@ __aicore__ inline void RunFixed(
         auto scores=ub.GetWithOffset<float>(2048,W);
         auto inverse=ub.GetWithOffset<float>(1024,W+8*KiB);
         auto lower=ub.GetWithOffset<float>(1024,W+12*KiB);
-        auto broadcast=ub.GetWithOffset<float>(256,W+16*KiB);
-        auto rowCopy=ub.GetWithOffset<float>(32,W+17*KiB);
-        auto baseIndex=ub.GetWithOffset<int32_t>(32,W+22*KiB);
-        auto gatherIndex=ub.GetWithOffset<int32_t>(32,W+22*KiB+128);
-        auto column=ub.GetWithOffset<float>(32,W+22*KiB+256);
-        auto negativeBeta=ub.GetWithOffset<float>(32,W+22*KiB+384);
-        auto mOut=ub.GetWithOffset<bfloat16_t>(1024,W+18*KiB);
-        auto aOut=ub.GetWithOffset<bfloat16_t>(1024,W+20*KiB);
+        auto negativeBeta=ub.GetWithOffset<float>(32,W+16*KiB);
+        auto rowCopy=ub.GetWithOffset<float>(32,W+16*KiB+128);
+        auto baseIndex=ub.GetWithOffset<int32_t>(32,W+16*KiB+256);
+        auto gatherIndex=ub.GetWithOffset<int32_t>(Chunk*Chunk,W+20*KiB);
+        auto gathered=ub.GetWithOffset<float>(Chunk*Chunk,W+24*KiB);
+        auto coefficients=ub.GetWithOffset<float>((Chunk-1)*Chunk*8,W+28*KiB);
+        auto mOut=ub.GetWithOffset<bfloat16_t>(1024,W+60*KiB);
+        auto aOut=ub.GetWithOffset<bfloat16_t>(1024,W+62*KiB);
         auto betas=ub.GetWithOffset<float>(Chunk,MetadataUb+bank*2*KiB);
         AscendC::DataCopy(scores,score,2048);
-        SolveScore32(scores,betas,inverse,lower,broadcast,rowCopy,
-                     baseIndex,gatherIndex,column,negativeBeta,mOut,aOut);
+        SolveScore32(scores,betas,inverse,lower,coefficients,rowCopy,
+                     baseIndex,gatherIndex,gathered,negativeBeta,mOut,aOut);
         AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
         AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
         AscendC::DataCopy(ma,mOut,1024);

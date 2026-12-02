@@ -223,3 +223,5 @@ msprof --application="python <实际同口径benchmark入口> <case参数>" --ou
 按当前用户要求，后续候选直接用 Python 脚本检查精度，不跑 ATK。单例 FP64 方程诊断入口为 `python tests/check_chunk_kda_fwd_c32_a3_fp64.py --heads H --tokens T [--varlen]`；八例顺序入口为 `python tests/check_chunk_kda_fwd_c32_a3_fp64_matrix.py --output <json>`。其 CPU FP64 参考在长序列耗时较长。为检查纯调度/投影形状改动，用 `tests/check_chunk_kda_fwd_c32_a3_checkpoint.py` 对相同 CPU 生成输入分别 `--mode capture` 和 `--mode compare`，与已经完成八项 FP64 诊断的 wheel 逐位比较 BF16 输出。当前整块投影 wheel `f11728cf...` 的八项全部 `bitwise_equal=true`、`mismatch_count=0`、`nonfinite=0`；另对 H4/T16K 定长及 H8/T128K 变长直接跑过 FP64 方程诊断。逐位检查只覆盖输出，不单独证明 final_state、其他输入或正式 ATK 阈值。
 
 物理 die6 上相同输入、预热一次和采样两次的 `msprof --task-time=l0 --ai-core=off` 八项完整调用比值：定长 H4/T16K `2.797`、H4/T128K `2.830`、H8/T16K `2.261`、H8/T128K `2.323`；三段变长依次 `2.098/2.058/1.844/1.883`。每次 C32 一条融合任务、C64 三条任务；全部未达 `≤0.5`。原始报告和瓶颈说明见[结构瓶颈分析](structural-bottleneck-2026-12-02.md)。
+
+随后 S2 批量 Gather/Brcb wheel `5376d822...` 的八项 Python checkpoint 输出仍逐位相等；同机重新配对完整调用比值 dense `2.579/2.588/2.105/2.131`、varlen `1.890/1.899/1.686/1.693`，C32 一次 launch、C64 三次 launch，仍全部未达目标。原始证据见[结构瓶颈分析](structural-bottleneck-2026-12-02.md)。

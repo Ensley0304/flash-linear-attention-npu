@@ -43,3 +43,11 @@ A5 当前源码 `arch35/chunk_kda_fwd_fused/chunk_kda_fwd_32_common.h` 定义一
 八项均未达到 ≤0.5。原始摘要在服务器 `/data/codex-kda-c32-a3-v2/msprof_full_projection_die6_all/summary.json` 和本地 `outputs/chunk-kda-c32-design/msprof-full-projection-die6-summary.json`。初次在物理 die1 的 profiling 没采到 `device_1/data`，因此没有 `op_summary`，不得将该次运行当作性能数据；改用空闲 die6 后采集正常。
 
 H4/T16K dense 的 die6 pipe 采样中，AIC Fixpipe 约 1.40–1.44 ms（原版约 3.8 ms），MAC 约 0.38 ms；AIV Vector 约 3.13 ms、Scalar 约 2.47–2.50 ms，几乎未变。它们是各单元忙碌时间，不能相加。当前同机 C64 半数门槛为 1.24 ms，仅 AIV Vector 工作就约为门槛的 2.5 倍。因此继续减 AIC tile 数即使完全隐藏 Cube 等待，也不足以达到目标。下一项需要量化 AIV 的 S0/S2/S4/S7 分段耗时与等待，优先评估将 S0(j+1) 从 S7(j) 关键链移开、两 AIV 在同一 chunk 上分工，以及 A5 式跨 iter 事件驱动流水；不能未经计时把局部通知提前当作数倍收益。原始 pipe CSV 为服务器 `/data/codex-kda-c32-a3-v2/pipe_full_projection_die6/PROF_*/mindstudio_profiler_output/op_summary_*.csv` 和本地 `outputs/chunk-kda-c32-design/pipe-full-projection-die6-op-summary.csv`。
+
+## 批量 S2 实验
+
+基于仓内 Arch22 Prepare `LeafInverse32` 已使用的批量 Gather/Brcb 模式，S2 将 32 次逐列 Gather、31 次逐步 Brcb 改为一张 32×32 列主序 Gather 表及 31 列一次 Brcb；矩阵求逆仍由单 AIV owner 执行。S1 未写的上三角在 S2 的 UB 中先清零，不能直接批量读取未初始化 GM。S2 scratch 峰值落在原 68 KiB Work 槽内。wheel SHA256 为 `5376d82241139d17b881cd9225910c97db259f6e66c38173574f2710d43d7f0a`。H4/T16K 定长的直接 Python FP64 方程诊断与前版误差一致；八项定长/三段变长输出对 FP64 对照 wheel 逐位一致、无非有限值。原始比较在服务器 `/data/codex-kda-c32-a3-v2/checkpoint_outputs/compare_5376d822.json` 与本地 `outputs/chunk-kda-c32-design/checkpoint-batched-s2-compare.json`。
+
+同一 die6、相同输入重新配对 C64 V2 完整调用，预热一次采样两次，每次 C32 一条/C64 三条。比值 dense H4/T16K `2.579`、H4/T128K `2.588`、H8/T16K `2.105`、H8/T128K `2.131`，三段变长依次 `1.890/1.899/1.686/1.693`，八项仍未达 `≤0.5`。原始摘要在服务器 `/data/codex-kda-c32-a3-v2/msprof_batched_s2_die6_all/summary.json` 与本地 `outputs/chunk-kda-c32-design/msprof-batched-s2-die6-summary.json`。H4/T16K 的 AIV Vector 忙碌时间从前版约 3.13 ms 降到约 2.90 ms，AIC Fixpipe 仍约 1.4 ms；单纯削减 S2 barrier 只改善约 8–9% 的完整调用，离目标需要的数倍改进很远。下一更高收益结构候选是 S0 32 行串行 prefix 的并行扫描，以及跨 chunk 的 A5 式阶段排布；并行扫描改变 FP32 求和顺序，必须重新核对误差，不能靠逐位继承。
+
+`msprof op simulator --soc-version=Ascend910_9362` 的合法 T16K 输入在 3 分钟超时后保存了约 420 µs 的**局部快照**，AIC 与两条 AIV lane 均存在，不能把快照当成完整 kernel 耗时。原始目录为服务器 `/data/codex-kda-c32-a3-v2/simulator_full_projection_t16k_a3/`。T128 输入被正式 Python/Host 固定候选门禁拒绝；为诊断暂时放宽 Python T 门禁后，Host 仍拒绝，Python 文件随后已按 SHA256 核实恢复。未从这些失败入口提取性能结论。
