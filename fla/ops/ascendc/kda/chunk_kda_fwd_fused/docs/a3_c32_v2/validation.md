@@ -92,6 +92,23 @@ S3 全块 MMAD/分 tile Fixpipe wheel SHA256 `59a045f344f26e25dbd79fb36734b09864
 
 该 S3 wheel 随后完成八项固定 ATK CPU 标杆，`Total Task: 8, success 8, failed 0`、`acc_pass_result:Pass`，日志 `/data/codex-kda-c32-a3-v2/atk_project_d_all8.log`。S7 候选以 `Broadcast<float,2,1>` 将 64 个 gamma 复制为 64×128 FP32，再对完整 8192 元素做 Mul/Add，使用第二个 Work UB 槽的 32 KiB 广播矩阵和 4 KiB 临时区；独立 A3 直调与原 S4/S7 参考比较通过：Ccorr 最大绝对误差 `1.22048e-4`、BF16 state `6.09513e-5`、无非有限值。该 S7 变更的完整融合 wheel 正在构建，尚未通过八项门禁。
 
+S7 Broadcast 实验 wheel SHA256 `76253321cb342ddbed210429338379ca4675847aa60a196a623e7ed0c71d2868` 在同一 Ascend910_9362 上完成八项 Python FP64 方程诊断：定长与三段变长各四项均无非有限值，最大绝对误差 `3.19e-5`—`5.40e-5`，归一化 RMSE `0.004135`—`0.004228`。脚本为 `tests/check_chunk_kda_fwd_c32_a3_fp64_matrix.py`，逐项调用 `tests/check_chunk_kda_fwd_c32_a3_fp64.py`；原始结果在 `/data/codex-kda-c32-a3-v2/fp64_s7_all8.json` 与本地 `outputs/chunk-kda-c32-design/fp64-s7-all8.json`。用户要求改用 Python 脚本后，运行中的 ATK 已停止；以上指标不是 ATK `mixed_tolerance_bm` 的通过判定。
+
+相同 wheel 的完整调用八项 msprof 原始摘要在 `/data/codex-kda-c32-a3-v2/msprof_s7_all/summary.json`，本地副本为 `outputs/chunk-kda-c32-design/msprof-s7-all-summary.json`。每项预热一次、采样两次，逐调用 Task Duration 中位数；C32 均一条 `ChunkKdaFwdFused`，同输入 C64 V2 均三条 Prepare/FwdH/Finalize。八项均未达到 C32≤0.5×C64 目标。
+
+|路径|H|T|C32/C64 (us)|比值|
+|---|---:|---:|---:|---:|
+|dense|4|16384|9953.90/2458.31|4.049|
+|dense|4|131072|80182.66/20045.80|4.000|
+|dense|8|16384|10031.46/3132.47|3.202|
+|dense|8|131072|80529.62/24614.34|3.272|
+|varlen|4|16384|6248.19/2095.18|2.982|
+|varlen|4|131072|50044.26/17093.26|2.928|
+|varlen|8|16384|7566.04/2895.71|2.613|
+|varlen|8|131072|60009.27/23072.69|2.601|
+
+与 S3 稳定版已测的 H4/T16K dense `4.058×` 和 H8/T128K varlen `2.594×` 相比，S7 Broadcast 的 `4.049×`/`2.601×` 没有可确认的完整调用收益，且增加 36 KiB UB 占用；本分支撤回该实验源码，保留 wheel 和数据以便复查。
+
 ### 下一轮流水依赖审查（尚未修改生产调度）
 
 当前 AIC 在 `VecReady(j,1)` 后才加载 M/A 并做 S3、S8a；从源码输入看，S3/S8a 只用 S0 的 Kplus/Qplus 与旧 state，S2 的 M/A 是 S5/S8b 的输入。这是可消除的 S2→S3 人工依赖。S3 的 D 全部 Fixpipe 写出后才可通知 AIV S4；现有 `CubeReady(j,1)` 在 S8a 后发出，进一步推迟 S4。若移动通知，需保持 AIC 对 E 的 L0C 驻留与 M/A、state 的 L1 生命周期，并逐项验证 `VecReady/CubeReady` 计数。以上是代码依赖推断，尚无该改动的编译、精度或收益证据。
