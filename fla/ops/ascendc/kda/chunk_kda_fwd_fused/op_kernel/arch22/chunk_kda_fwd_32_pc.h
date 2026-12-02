@@ -120,7 +120,6 @@ __aicore__ inline void RunProducerConsumer(
     const bool balancedVarlen=(td->gateFlags&8U)!=0;
     const bool chunkOwner=(td->gateFlags&16U)!=0;
     const bool factorPrefetch=(td->gateFlags&64U)!=0;
-    const bool l0bReuse=(td->gateFlags&128U)!=0;
     const uint32_t pairCount=static_cast<uint32_t>(td->blockNum)/2;
 #if defined(__DAV_C220_VEC__)
     const uint32_t index=AscendC::GetBlockIdx();
@@ -380,14 +379,8 @@ __aicore__ inline void RunProducerConsumer(
                 cubeS3+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();
 #endif
-                if(l0bReuse) {
-                    // S3 has retired its B2 reader; only this group uses B2.
-                    ProjectState32<true,false>(nz[QplusL1/2+pb],
-                        nz[StateL1/2+sb],aa,bb,cc[E0L0C/4+eb],d);
-                } else {
-                    ProjectState32<true>(nz[QplusL1/2+pb],
-                        nz[StateL1/2+sb],aa,bb,cc[E0L0C/4+eb],d);
-                }
+                ProjectState32<true>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
+                                     aa,bb,cc[E0L0C/4+eb],d);
 #if defined(KDA_PC_TRACE)
                 cubeS8a+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();

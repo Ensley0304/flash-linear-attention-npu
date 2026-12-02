@@ -64,7 +64,7 @@ __aicore__ inline void LoadProjectRight128x16(
 // S3 projects Kplus@H to FP32 D in GM. S8a projects Qplus@H into a
 // dedicated 16 KiB L0C bank and leaves it there until S8b. Both issue one
 // full 32x128 MMAD; KeepL0C determines whether Fixpipe runs.
-template <bool KeepL0C, bool LoadStateOperand = true>
+template <bool KeepL0C>
 __aicore__ inline void ProjectState32(
     AscendC::LocalTensor<bfloat16_t> leftL1,
     AscendC::LocalTensor<bfloat16_t> stateL1,
@@ -84,16 +84,14 @@ __aicore__ inline void ProjectState32(
             AscendC::LoadData(
                 l0a[rowBand*KeyDim*16+kBand*16*16],
                 leftL1[kBand*Chunk*16+rowBand*16*16],left);
-    if constexpr (LoadStateOperand) {
-        AscendC::LoadData2dTransposeParams right{};
-        right.repeatTimes=1;
-        right.srcStride=1;
-        for(uint32_t colBand=0;colBand<ValueDim/16;++colBand)
-            for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
-                AscendC::LoadDataWithTranspose(
-                    l0b[kBand*ValueDim*16+colBand*16*16],
-                    stateL1[colBand*KeyDim*16+kBand*16*16],right);
-    }
+    AscendC::LoadData2dTransposeParams right{};
+    right.repeatTimes=1;
+    right.srcStride=1;
+    for(uint32_t colBand=0;colBand<ValueDim/16;++colBand)
+        for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
+            AscendC::LoadDataWithTranspose(
+                l0b[kBand*ValueDim*16+colBand*16*16],
+                stateL1[colBand*KeyDim*16+kBand*16*16],right);
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::MmadParams mm{};
