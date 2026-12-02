@@ -116,3 +116,19 @@ Per-slot flag wheel SHA256 `8fb3a5daf3ff94acea203ecf98320fc09d7b9cada08067009d0b
 | 三段变长 | 8/131072 | 30437.582 | 22754.745 | 1.3376 | 25627.288 | 1.1877 |
 
 定长较稳定单组快约 11%–14%，但八项仍全部未追平 C64。三段变长较固定稳定仍慢 H4 39%–40%、H8 19%左右，因为三段在同一 pair 上串行处理；下一步优先将这三个独立 sequence/head 任务分给固定常驻 pair，同时保持活跃互等 group 不超过实际 20 AIC。最终要求八项至少 C64/C32 1.8×，即 `C32/C64≤0.555556`；目前 1× 都未达。该实验保持 opt-in，不提升默认。
+
+## 三段变长固定常驻 pair 候选（待 NPU 验证）
+
+已编译 wheel SHA256 `47c5ae3fd8aa63dcefab636726b293abad7fc91877693171e3d63f822ffa7f8a`，OPP 最前层 `0aba8eafc279453f985c66fb04a7a338`；尚未运行 Python 精度或 msprof。只在实验开关与固定 `cu=[0,T/8,3T/8,T]` 同时满足时设置独立 tiling bit3。定长、默认单组、CP/C64 路由不切此模式。H4 用 8 对 =16 MIX group，pair 0–3 各处理一个长度 `5T/8` 的 seq2/head，pair 4–7 各处理同一 head 的 seq0+seq1（`3T/8`）；理论最大任务工作量从每 pair `T` 降到 `5T/8`。H8 用 10 对 =20 MIX group：pair 0–3 各做 seq2+seq1，pair 4–7 各做 seq2+seq0，pair 8/9 平分剩余四个 seq1 与四个 seq0 任务；最大每 pair 为 `7T/8`。这些是长度配平上界，非性能结论。
+
+每 pair 独享四个 180 KiB record、四个 1 KiB metadata slot 和自己的 factor/solve/FREE flags；workspace 按物理 pair 数而非 head 数分配。所有 AIV 仅在 kernel 开始初始化 flag，全部 group 一次 `SyncAll<false>()` 后按各自静态任务清单运行。任务之间不使用全组 barrier；consumer 两 AIV 完成最后 S7 后分别向对应 producer AIV 发单独 `done`，producer 下一任务写 ring 前等待。尾 FREE 仅在未来确有 slot 复用时发送，防止未消费的 IB flag 堵塞下一代。不同 pair 的任务列表长度可不同，完成后退出，没有跨 pair 互等。这个同步协议必须通过 H4/H8 变长 Python 长链与重复启动验证；编译成功不代表无死锁、数值正确或性能改善。若失败，保留固定稳定默认路由。
+
+当前 die6 上有其它用户的 NPU fuzz 进程，单组优化窗口独占 die3 采样。本候选仅完成远端 CPU 构建/私有 venv OPP 装载，等待无并发的 NPU 测量窗口；已归档的 die6 P/C/C64 比较带有潜在并发扰动，需在空闲设备同输入复测后用于正式验收。
+
+后续静态审计修正：`CrossCore` 本组 flag ID 以每 pair 累积的 chunk ordinal 旋转，避免第二任务在没有全组 barrier 的情况下把硬件计数代际重置为 chunk0。consumer AIC 在消费最后 `StateReady` 后用专用 flag 6 向本组两 AIV 确认，后者完成 S7 且收到 AIC 确认后才向 producer 发 `done`。CPU 任务映射检查 H4 覆盖 12/12、H8 覆盖 24/24 个 `(seq,head)` 且无重复；各 pair 的八分之一 T 负载分别为 H4 `[5,5,5,5,3,3,3,3]`、H8 `[7,7,7,7,6,6,6,6,6,6]`。这两处同步修正均已 CCEC/包构建，尚无可信 NPU 验证。
+
+首版（未含跨任务 ordinal/AIC 确认）的 card4 H4/T16K 变长试跑一次超时、一次完成但与 checkpoint 有 `2,047,428` 个不相等 BF16 元素（数量接近 seq1 全段）、再一次 dispatch 后同步超时；原始日志在 `/data/codex-kda-c32-a3-v2-rowbulk-20261202/checkpoint-pc-balanced-h4t16-varlen-card4*.log`。同期另一用户 0–7 卡全测进程进入 card4，宿主机 load 40–60，16/20 个互等 MIX group 的同驻留不再有保证，不能据这些记录将错值/超时只归因于源码或只归因于外部干扰。该失败如实保留，不能视为精度通过。新同步版须在空闲设备重新做最小 case、八项 Python 和完整三方性能；若仍错，先按每 `(seq,head)` 分区差异定位，不自动上升为默认。
+
+最终同步版 wheel SHA256 `9d9c001d0b8572d5def07d26e68adf68308afa46ea3ef3edccbaebe8d77d2a63`、OPP 最前层 `d48dce8ce71c48b3b5f9d2935325d0f0` 已完成最小真实 NPU 门禁：card5 上 H4/T16K 与 H8/T16K 三段 Python checkpoint 对 FP64 已核对基线逐位相同，所有 `(seq,head)` 分区 RMSE 0，非有限值 0；H8 路由为 20 MIX group。原始日志为 `checkpoint-pc-balanced-boundary-h4t16-varlen-card5.log` 与 `checkpoint-pc-balanced-boundary-h8t16-varlen-card5.log`。长链 128K、定长四项、八项单 launch/msprof 和无并发性能均未验证；这两项正确性不能推断整轮通过或加速达标。card5 已释放给其它工作窗口，后续测量前须重新确认物理卡与宿主负载。
+
+同 wheel 后续在 card5 补齐了 H4/H8×T131072 三段变长和四项定长 Python，八项全部与固定 checkpoint 逐位相同、非有限0；四个变长 case 每个 `(seq,head)` RMSE 均0。日志为 `checkpoint-pc-balanced-boundary-h4t128-varlen-card5.log`、`checkpoint-pc-balanced-boundary-h8t128-varlen-card5.log` 和 `checkpoint-pc-balanced-boundary-dense-card5.log`。此前“长链/定长未验证”已被本段更新；**实际 launch 数、三方同机完整性能和是否达到 1×/1.8× 仍未验证**。这些 Python 检查在另一窗口 card4 上做 msprof 时使用 card5，仅作精度证据，不作为性能数据。

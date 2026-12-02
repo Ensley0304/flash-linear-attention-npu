@@ -18,6 +18,8 @@ __aicore__ inline void RunProducerConsumer(
         reinterpret_cast<const __gm__ FusedTilingData *>(tiling);
     const uint32_t heads=static_cast<uint32_t>(td->headNum);
     const uint32_t sequences=static_cast<uint32_t>(td->taskCount)/heads;
+    const bool balancedVarlen=(td->gateFlags&8U)!=0;
+    const uint32_t pairCount=static_cast<uint32_t>(td->blockNum)/2;
 #if defined(__DAV_C220_VEC__)
     const uint32_t index=AscendC::GetBlockIdx();
     const uint32_t group=index/2;
@@ -25,10 +27,10 @@ __aicore__ inline void RunProducerConsumer(
 #else
     const uint32_t group=AscendC::GetBlockIdx();
 #endif
-    const uint32_t head=group/2,role=group&1;
-    GM_ADDR recordBase=workspace+head*PcHeadBytes;
+    const uint32_t pair=group/2,role=group&1;
+    GM_ADDR recordBase=workspace+pair*PcHeadBytes;
     GM_ADDR metadataBase=recordBase+PcSlots*RecordBytes;
-    GM_ADDR flagBase=workspace+heads*PcHeadBytes;
+    GM_ADDR flagBase=workspace+pairCount*PcHeadBytes;
     AscendC::TPipe pipe;
 #if defined(__DAV_C220_CUBE__)
     AscendC::TBuf<AscendC::TPosition::A1> l1;
@@ -62,10 +64,48 @@ __aicore__ inline void RunProducerConsumer(
     lowerBits.bits=static_cast<uint32_t>(td->gateScaleBits);
     auto syncUb=ub.GetWithOffset<int32_t>(8,WorkUb+104*KiB);
     auto zero=ub.GetWithOffset<int32_t>(8,WorkUb+104*KiB+32);
-    AscendC::GlobalTensor<int32_t> syncFlags;
-    syncFlags.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(flagBase));
 #endif
-    for(uint32_t seq=0;seq<sequences;++seq) {
+    // Three-segment candidate: assign independent (sequence,head) tasks to
+    // resident pairs. H4 uses eight pairs; H8 uses ten pairs (20 AIC total).
+    const uint32_t pairTasks=balancedVarlen
+        ? (heads==4 ? (pair<4 ? 1U : 2U) : (pair<8 ? 2U : 4U))
+        : sequences;
+#if defined(__DAV_C220_VEC__)
+    const uint32_t aivCount=static_cast<uint32_t>(td->blockNum)*2;
+    AscendC::GlobalTensor<int32_t> syncFlags,doneFlags;
+    syncFlags.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(flagBase));
+    doneFlags.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(
+        flagBase+3*PcSlots*aivCount*32));
+    if(balancedVarlen) {
+        AscendC::Duplicate(zero,0,8);
+        AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+        for(uint32_t flagSlot=0;flagSlot<3*PcSlots;++flagSlot)
+            AscendC::DataCopy(syncFlags[(flagSlot*aivCount+index)*8],zero,8);
+        AscendC::DataCopy(doneFlags[index*8],zero,8);
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    }
+#endif
+    if(balancedVarlen)
+        AscendC::SyncAll<false>();
+    uint32_t flagChunkBase=0;
+    for(uint32_t step=0;step<pairTasks;++step) {
+        uint32_t seq=step,head=pair;
+        if(balancedVarlen) {
+            if(heads==4) {
+                head=pair<4 ? pair : pair-4;
+                seq=pair<4 ? 2U : step;
+            } else if(pair<4) {
+                head=pair;seq=step==0 ? 2U : 1U;
+            } else if(pair<8) {
+                head=pair;seq=step==0 ? 2U : 0U;
+            } else {
+                const uint32_t base=pair==8 ? 0U : 2U;
+                head=step<2 ? 4U+base+step : base+step-2;
+                seq=step<2 ? 1U : 0U;
+            }
+        }
         const uint32_t firstToken=static_cast<uint32_t>(td->cuData[seq]);
         const uint32_t endToken=static_cast<uint32_t>(td->cuData[seq+1]);
         const uint32_t chunks=(endToken-firstToken)/Chunk;
@@ -74,16 +114,21 @@ __aicore__ inline void RunProducerConsumer(
         // 32 B target flags per AIV.
         // The 4-slot queue can actually lead by four generations only when
         // distinct ready flags can hold four unconsumed notifications.
-        const uint32_t aivCount=heads*4;
-        AscendC::Duplicate(zero,0,8);
-        AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
-        AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
-        for(uint32_t flagSlot=0;flagSlot<3*PcSlots;++flagSlot)
-            AscendC::DataCopy(syncFlags[(flagSlot*aivCount+index)*8],zero,8);
-        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
-        AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+        if(!balancedVarlen) {
+            AscendC::Duplicate(zero,0,8);
+            AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+            AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+            for(uint32_t flagSlot=0;flagSlot<3*PcSlots;++flagSlot)
+                AscendC::DataCopy(syncFlags[(flagSlot*aivCount+index)*8],zero,8);
+            AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+            AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+        } else if(role==0 && step>0) {
+            // The consumer's final S7 has released the pair's record ring.
+            AscendC::IBWait<false>(doneFlags,syncUb,index,0);
+        }
 #endif
-        AscendC::SyncAll<false>();
+        if(!balancedVarlen)
+            AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)
         if(role==1) {
             const uint32_t task=seq*heads+head;
@@ -112,6 +157,9 @@ __aicore__ inline void RunProducerConsumer(
 #endif
         for(uint32_t chunk=0;chunk<chunks;++chunk) {
             const uint32_t slot=chunk%PcSlots,bank=chunk&1;
+            // Without a whole-grid barrier between independent pair tasks,
+            // keep CrossCore flag generations monotonic across their chunks.
+            const uint32_t flagOrdinal=balancedVarlen ? flagChunkBase+chunk : chunk;
             GM_ADDR rec=recordBase+slot*RecordBytes;
 #if defined(__DAV_C220_CUBE__)
             p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(rec));
@@ -123,17 +171,17 @@ __aicore__ inline void RunProducerConsumer(
             uint32_t pb=bank*(PFieldBytes/2),mb=bank*KiB,
                      cb=bank*(8*KiB/2),sb=bank*(32*KiB/2),eb=bank*(16*KiB/4);
             if(role==0) {
-                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(chunk,0));
+                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,0));
                 LoadScoreFactor32(nz[QscoreL1/2+pb],p[QscoreP/2]);
                 LoadScoreFactor32(nz[KscorePlusL1/2+pb],p[KscorePlusP/2]);
                 LoadScoreFactor32(nz[KscoreMinusL1/2+pb],p[KscoreMinusP/2]);
                 ComputeScoreTriangular32(
                     nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],
                     nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
-                AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(chunk,0));
-                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(chunk,1));
+                AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,0));
+                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,1));
             } else {
-                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(chunk,0));
+                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,0));
                 GM_ADDR previous=recordBase+
                     (chunk==0 ? slot : (chunk-1)%PcSlots)*RecordBytes+State;
                 state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(previous));
@@ -143,12 +191,12 @@ __aicore__ inline void RunProducerConsumer(
                 LoadProjectState128(nz[StateL1/2+sb],state);
                 ProjectState32<false>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
                                       aa,bb,cc[Short0L0C/4],d);
-                AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(chunk,1));
+                AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,1));
                 ProjectState32<true>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
                                      aa,bb,cc[E0L0C/4+eb],d);
                 // The producer's solve runs concurrently with S3/S8a/S4;
                 // only the M/A load and its later consumers wait for it.
-                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(chunk,1));
+                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,1));
                 AscendC::Nd2NzParams small{};
                 small.ndNum=1;small.nValue=Chunk;small.dValue=Chunk;
                 small.srcDValue=Chunk;small.dstNzNStride=1;
@@ -164,8 +212,8 @@ __aicore__ inline void RunProducerConsumer(
                     cc[E0L0C/4+eb],
                     out[((firstToken+chunk*Chunk)*heads+head)*ValueDim],
                     heads*ValueDim);
-                AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(chunk,2));
-                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(StateReadyFlag(chunk));
+                AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,2));
+                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(StateReadyFlag(flagOrdinal));
             }
 #elif defined(__DAV_C220_VEC__)
             p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(rec));
@@ -191,11 +239,11 @@ __aicore__ inline void RunProducerConsumer(
                 if(chunk==0)
                     PrepareFactors32<false,true>(ub,qGm,kGm,gGm,bGm,aGm,dtGm,p,
                         firstToken,head,heads,lane,bank,
-                        scaleBits.value,lowerBits.value,VecReadyFlag(chunk,0));
+                        scaleBits.value,lowerBits.value,VecReadyFlag(flagOrdinal,0));
                 else
                     PrepareFactors32<true,true>(ub,qGm,kGm,gGm,bGm,aGm,dtGm,p,
                         firstToken+chunk*Chunk,head,heads,lane,bank,
-                        scaleBits.value,lowerBits.value,VecReadyFlag(chunk,0));
+                        scaleBits.value,lowerBits.value,VecReadyFlag(flagOrdinal,0));
                 auto betas=ub.GetWithOffset<float>(Chunk,MetadataUb+bank*2*KiB);
                 auto gamma=ub.GetWithOffset<float>(KeyDim,MetadataUb+bank*2*KiB+128);
                 AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
@@ -211,7 +259,7 @@ __aicore__ inline void RunProducerConsumer(
                     PrepareGatePrefix32(ub,gGm,bGm,aGm,dtGm,
                         firstToken+(chunk+1)*Chunk,head,heads,
                         bank^1,lowerBits.value);
-                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(chunk,0));
+                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,0));
                 if(lane==bank) {
                     constexpr uint32_t W=WorkUb;
                     auto scores=ub.GetWithOffset<float>(2048,W);
@@ -236,7 +284,7 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::IBSet<false>(solveFlags,syncUb,peer,0);
                 }
-                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(chunk,1));
+                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,1));
             } else {
                 AscendC::IBWait<false>(factorFlags,syncUb,index,0);
                 auto betas=ub.GetWithOffset<float>(Chunk,MetadataUb+bank*2*KiB);
@@ -245,8 +293,8 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::DataCopy(gamma[lane*64],metadata[32+lane*64],64);
                 AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
-                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(chunk,0));
-                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(chunk,1));
+                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,0));
+                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,1));
                 constexpr uint32_t W=WorkUb;
                 auto values=ub.GetWithOffset<bfloat16_t>(2048,VUb);
                 auto dLocal=ub.GetWithOffset<float>(2048,W);
@@ -267,8 +315,8 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::IBWait<false>(solveFlags,syncUb,index,0);
                 // Ccorr and M/A are both ready. Preserve the local flag
                 // counter order: VecReady0 then VecReady1 on both lanes.
-                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(chunk,1));
-                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(chunk,2));
+                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,1));
+                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,2));
                 auto currentState=ub.GetWithOffset<bfloat16_t>(8192,StateUb+bank*16*KiB);
                 auto nextState=ub.GetWithOffset<bfloat16_t>(8192,StateUb+(bank^1)*16*KiB);
                 auto d64=ub.GetWithOffset<float>(8192,W);
@@ -289,7 +337,7 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
                 }
-                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(StateReadyFlag(chunk));
+                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(StateReadyFlag(flagOrdinal));
                 if(chunk>=1 && chunk-1+PcSlots<chunks) {
                     AscendC::GlobalTensor<int32_t> previousFree;
                     const uint32_t previousSlot=(chunk-1)%PcSlots;
@@ -300,7 +348,24 @@ __aicore__ inline void RunProducerConsumer(
             }
 #endif
         }
-        AscendC::SyncAll<false>();
+        flagChunkBase+=chunks;
+#if defined(__DAV_C220_CUBE__)
+        if(balancedVarlen && role==1 && step+1<pairTasks) {
+            // The last StateReady wait has retired; AIC no longer references
+            // any record in this task. Flag 6 is pair-local and reserved for
+            // this boundary, separate from the per-chunk flags 0..5.
+            AscendC::CrossCoreSetFlag<0x2,PIPE_MTE2>(6);
+        }
+#elif defined(__DAV_C220_VEC__)
+        if(balancedVarlen && role==1 && step+1<pairTasks) {
+            AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE3>(6);
+            // Both AIV lanes have finished S7 and AIC has consumed the last
+            // state notification. This pair's ring is now reusable.
+            AscendC::IBSet<false>(doneFlags,syncUb,index-2,0);
+        }
+#endif
+        if(!balancedVarlen)
+            AscendC::SyncAll<false>();
     }
 }
 } // namespace KdaForward::Arch22::Chunk32

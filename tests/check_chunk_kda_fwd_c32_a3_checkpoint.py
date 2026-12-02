@@ -8,6 +8,7 @@ are reported for follow-up FP64 comparison, not silently accepted.
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 
 import torch
@@ -27,6 +28,8 @@ def run_case(heads: int, tokens: int, varlen: bool, seed: int) -> torch.Tensor:
     a_log = (torch.randn((heads,), dtype=torch.float32) * 0.12).npu()
     dt_bias = (torch.randn((heads * 128,), dtype=torch.float32) * 1.65 - 3).npu()
     cu = [0, tokens // 8, 3 * tokens // 8, tokens] if varlen else None
+    if os.environ.get("KDA_C32_TRACE_PHASE") == "1":
+        print("inputs_ready", heads, tokens, varlen, flush=True)
     output = chunk_kda_fwd(
         q, k, v, g, beta, 1 / math.sqrt(128), 32, layout="BSND",
         initial_state=None, output_final_state=False, cu_seqlens=cu,
@@ -37,7 +40,11 @@ def run_case(heads: int, tokens: int, varlen: bool, seed: int) -> torch.Tensor:
         use_beta_sigmoid_in_kernel=True, allow_neg_eigval=False,
         use_exp2=True,
     )[0]
+    if os.environ.get("KDA_C32_TRACE_PHASE") == "1":
+        print("op_returned", heads, tokens, varlen, flush=True)
     torch.npu.synchronize()
+    if os.environ.get("KDA_C32_TRACE_PHASE") == "1":
+        print("npu_synchronized", heads, tokens, varlen, flush=True)
     return output.cpu().contiguous()
 
 
@@ -47,13 +54,18 @@ def main() -> None:
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--wheel-sha256", required=True)
     parser.add_argument("--seed", type=int, default=20261201)
+    parser.add_argument("--heads", type=int, nargs="*", choices=(4, 8), default=[4, 8])
+    parser.add_argument("--tokens", type=int, nargs="*", choices=(16384, 131072),
+                        default=[16384, 131072])
+    parser.add_argument("--paths", choices=("both", "dense", "varlen"), default="both")
     args = parser.parse_args()
     torch.npu.set_device(0)
     args.directory.mkdir(parents=True, exist_ok=True)
     results = []
-    for varlen in (False, True):
-        for heads in (4, 8):
-            for tokens in (16384, 131072):
+    paths = (False, True) if args.paths == "both" else (args.paths == "varlen",)
+    for varlen in paths:
+        for heads in args.heads:
+            for tokens in args.tokens:
                 name = f"h{heads}_t{tokens}_{'varlen' if varlen else 'dense'}"
                 path = args.directory / f"{name}.pt"
                 actual = run_case(heads, tokens, varlen, args.seed)
@@ -80,6 +92,13 @@ def main() -> None:
                                 "mismatch_count": int((actual != baseline).sum()),
                                 "max_abs": float(diff.abs().max()),
                                 "rmse": float(diff.square().mean().sqrt())})
+                    if varlen and os.environ.get("KDA_C32_TRACE_PHASE") == "1":
+                        edges = row["cu_seqlens"]
+                        row["per_task_rmse"] = [
+                            [float(diff[0, edges[s]:edges[s + 1], h].square()
+                                   .mean().sqrt()) for h in range(heads)]
+                            for s in range(len(edges) - 1)
+                        ]
                 results.append(row)
                 print(json.dumps(row, sort_keys=True), flush=True)
     summary = args.directory / f"{args.mode}_{args.wheel_sha256[:8]}.json"
