@@ -106,6 +106,37 @@ __aicore__ inline void PcPrepareOwnedFactors(
         int32_t(factorEpoch));
     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
 }
+
+// Runs the full 32-row solve in one AIV. Caller must own the record slot,
+// provide a complete beta vector, and publish readiness only after return.
+__aicore__ inline void PcSolveScoreRecord32(
+    AscendC::TBuf<AscendC::TPosition::VECCALC> &ub,
+    AscendC::GlobalTensor<float> score,
+    AscendC::GlobalTensor<bfloat16_t> ma,
+    AscendC::LocalTensor<float> betas)
+{
+    constexpr uint32_t W=WorkUb;
+    auto scores=ub.GetWithOffset<float>(2048,W);
+    auto inverse=ub.GetWithOffset<float>(1024,W+8*KiB);
+    auto lower=ub.GetWithOffset<float>(1024,W+12*KiB);
+    auto negativeBeta=ub.GetWithOffset<float>(32,W+16*KiB);
+    auto rowCopy=ub.GetWithOffset<float>(32,W+16*KiB+128);
+    auto baseIndex=ub.GetWithOffset<int32_t>(32,W+16*KiB+256);
+    auto gatherIndex=ub.GetWithOffset<int32_t>(Chunk*Chunk,W+20*KiB);
+    auto gathered=ub.GetWithOffset<float>(Chunk*Chunk,W+24*KiB);
+    auto coefficients=ub.GetWithOffset<float>((Chunk-1)*Chunk*8,W+28*KiB);
+    auto mOut=ub.GetWithOffset<bfloat16_t>(1024,W+60*KiB);
+    auto aOut=ub.GetWithOffset<bfloat16_t>(1024,W+62*KiB);
+    AscendC::DataCopy(scores,score,2048);
+    SolveScore32(scores,betas,inverse,lower,coefficients,rowCopy,
+        baseIndex,gatherIndex,gathered,negativeBeta,mOut,aOut);
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::DataCopy(ma,mOut,1024);
+    AscendC::DataCopy(ma[1024],aOut,1024);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+}
 #endif
 
 __aicore__ inline void RunProducerConsumer(
@@ -120,6 +151,7 @@ __aicore__ inline void RunProducerConsumer(
     const bool balancedVarlen=(td->gateFlags&8U)!=0;
     const bool chunkOwner=(td->gateFlags&16U)!=0;
     const bool factorPrefetch=(td->gateFlags&64U)!=0;
+    const bool consumerSolve=(td->gateFlags&128U)!=0;
     const uint32_t pairCount=static_cast<uint32_t>(td->blockNum)/2;
 #if defined(__DAV_C220_VEC__)
     const uint32_t index=AscendC::GetBlockIdx();
@@ -488,8 +520,9 @@ __aicore__ inline void RunProducerConsumer(
                 auto gamma=ub.GetWithOffset<float>(KeyDim,
                     MetadataUb+bank*2*KiB+128);
                 if(chunkOwner) {
-                    // Lane (j&1) owns all 32 factor rows and the solve of
-                    // chunk j. Its peer publishes a no-op local score flag
+                    // Lane (j&1) owns all 32 factor rows. With consumerSolve
+                    // the consumer owner performs S2 after score is ready.
+                    // Its peer publishes a no-op local score flag
                     // and prepares the whole next chunk concurrently.
                     const bool owner=lane==bank;
                     if(chunk==0 && !owner)
@@ -643,27 +676,10 @@ __aicore__ inline void RunProducerConsumer(
                 traceAt=AscendC::GetSystemCycle();
 #endif
                 if(lane==bank) {
-                    constexpr uint32_t W=WorkUb;
-                    auto scores=ub.GetWithOffset<float>(2048,W);
-                    auto inverse=ub.GetWithOffset<float>(1024,W+8*KiB);
-                    auto lower=ub.GetWithOffset<float>(1024,W+12*KiB);
-                    auto negativeBeta=ub.GetWithOffset<float>(32,W+16*KiB);
-                    auto rowCopy=ub.GetWithOffset<float>(32,W+16*KiB+128);
-                    auto baseIndex=ub.GetWithOffset<int32_t>(32,W+16*KiB+256);
-                    auto gatherIndex=ub.GetWithOffset<int32_t>(Chunk*Chunk,W+20*KiB);
-                    auto gathered=ub.GetWithOffset<float>(Chunk*Chunk,W+24*KiB);
-                    auto coefficients=ub.GetWithOffset<float>((Chunk-1)*Chunk*8,W+28*KiB);
-                    auto mOut=ub.GetWithOffset<bfloat16_t>(1024,W+60*KiB);
-                    auto aOut=ub.GetWithOffset<bfloat16_t>(1024,W+62*KiB);
-                    AscendC::DataCopy(scores,score,2048);
-                    SolveScore32(scores,betas,inverse,lower,coefficients,rowCopy,
-                        baseIndex,gatherIndex,gathered,negativeBeta,mOut,aOut);
-                    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
-                    AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
-                    AscendC::DataCopy(ma,mOut,1024);
-                    AscendC::DataCopy(ma[1024],aOut,1024);
-                    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
-                    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+                    if(!consumerSolve)
+                        PcSolveScoreRecord32(ub,score,ma,betas);
+                    // In consumerSolve mode this epoch means Score is
+                    // retired. Otherwise it means M/A is retired.
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcSolveEpochPtr(flagBase,aivCount,slot,index),
                         int32_t(solveEpochBase+chunk/PcSlots+1));
@@ -716,9 +732,18 @@ __aicore__ inline void RunProducerConsumer(
                 traceCorrect+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
 #endif
-                if(lane==bank)
-                    PcWaitEpoch(PcSolveEpochPtr(flagBase,aivCount,slot,peer),
-                        solveEpochBase+chunk/PcSlots+1);
+                if(lane==bank) {
+                    if(consumerSolve && chunk==0) {
+                        PcWaitEpoch(PcSolveEpochPtr(flagBase,aivCount,slot,peer),
+                            solveEpochBase+chunk/PcSlots+1);
+                        // The producer wrote all 32 beta values before S1.
+                        AscendC::DataCopy(betas,metadata,Chunk);
+                        PcSolveScoreRecord32(ub,score,ma,betas);
+                    } else if(!consumerSolve) {
+                        PcWaitEpoch(PcSolveEpochPtr(flagBase,aivCount,slot,peer),
+                            solveEpochBase+chunk/PcSlots+1);
+                    }
+                }
 #if defined(KDA_PC_TRACE)
                 traceSolveWait+=AscendC::GetSystemCycle()-traceAt;
 #endif
@@ -741,6 +766,26 @@ __aicore__ inline void RunProducerConsumer(
                         PcFreeEpochPtr(flagBase,aivCount,released%PcSlots,peer),
                         int32_t(freeEpochBase+released/PcSlots+1));
                     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+                }
+                if(consumerSolve && chunk+1<chunks && lane==((chunk+1)&1U)) {
+                    const uint32_t nextChunk=chunk+1;
+                    const uint32_t nextSlot=nextChunk%PcSlots;
+                    const uint32_t nextBank=nextChunk&1U;
+                    PcWaitEpoch(PcSolveEpochPtr(flagBase,aivCount,nextSlot,peer),
+                        solveEpochBase+nextChunk/PcSlots+1);
+                    GM_ADDR nextRec=recordBase+nextSlot*RecordBytes;
+                    AscendC::GlobalTensor<float> nextScore,nextMetadata;
+                    AscendC::GlobalTensor<bfloat16_t> nextMa;
+                    nextScore.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
+                        nextRec+Score));
+                    nextMetadata.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
+                        metadataBase+nextSlot*PcMetadataBytes));
+                    nextMa.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
+                        nextRec+MA));
+                    auto nextBetas=ub.GetWithOffset<float>(Chunk,
+                        MetadataUb+nextBank*2*KiB);
+                    AscendC::DataCopy(nextBetas,nextMetadata,Chunk);
+                    PcSolveScoreRecord32(ub,nextScore,nextMa,nextBetas);
                 }
 #if defined(KDA_PC_TRACE)
                 traceS7FreePublish+=AscendC::GetSystemCycle()-freePublishAt;
