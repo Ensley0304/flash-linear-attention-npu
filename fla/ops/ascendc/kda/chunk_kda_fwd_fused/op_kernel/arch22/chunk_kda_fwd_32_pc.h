@@ -465,6 +465,24 @@ __aicore__ inline void RunProducerConsumer(
                 // counter order: VecReady0 then VecReady1 on both lanes.
                 AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,1));
 #if defined(KDA_PC_TRACE)
+                const int64_t freePublishAt=AscendC::GetSystemCycle();
+#endif
+                // The producer only overwrites its factor/score/M-A fields
+                // and metadata on slot reuse. For slot j-1, all those GM
+                // reads finished in the preceding iteration. Its State GM
+                // read into L1 finished before CubeReady1(j); the two
+                // projections of j use that L1 copy. S4(j) has also finished
+                // its GM store before VecReady1(j), so release slot j-1 here
+                // while Cube computes S5-S8b(j), rather than after S7(j).
+                if(chunk>=1 && chunk-1+PcSlots<chunks) {
+                    AscendC::GlobalTensor<int32_t> previousFree;
+                    const uint32_t previousSlot=(chunk-1)%PcSlots;
+                    previousFree.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(
+                        flagBase+(2*PcSlots+previousSlot)*aivCount*32));
+                    AscendC::IBSet<false>(previousFree,syncUb,peer,0);
+                }
+#if defined(KDA_PC_TRACE)
+                traceS7FreePublish+=AscendC::GetSystemCycle()-freePublishAt;
                 traceAt=AscendC::GetSystemCycle();
 #endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,2));
@@ -511,17 +529,6 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(StateReadyFlag(flagOrdinal));
 #if defined(KDA_PC_TRACE)
                 traceS7StatePublish+=AscendC::GetSystemCycle()-statePublishAt;
-                const int64_t freePublishAt=AscendC::GetSystemCycle();
-#endif
-                if(chunk>=1 && chunk-1+PcSlots<chunks) {
-                    AscendC::GlobalTensor<int32_t> previousFree;
-                    const uint32_t previousSlot=(chunk-1)%PcSlots;
-                    previousFree.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(
-                        flagBase+(2*PcSlots+previousSlot)*aivCount*32));
-                    AscendC::IBSet<false>(previousFree,syncUb,peer,0);
-                }
-#if defined(KDA_PC_TRACE)
-                traceS7FreePublish+=AscendC::GetSystemCycle()-freePublishAt;
                 traceS7Notify+=AscendC::GetSystemCycle()-traceAt;
                 traceUpdate+=AscendC::GetSystemCycle()-updateAt;
 #endif
