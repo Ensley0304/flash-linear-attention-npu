@@ -30,3 +30,5 @@ Producer AIV UB 当前各 180 KiB：`StateUb[0,32 KiB)`、`VUb[32,40 KiB)` 在 p
 ### 第一版实现边界
 
 实验源码已让当前非 owner AIV 在 `CubeReady0(j)` 等待前，将 S0(j+1) 的自身 16 行写入下一 ring slot，并消耗该 lane 对应的 FREE credit；下一 chunk 成为 owner 时跳过重复 S0 和 credit wait。它保留原 `BuildScoreOperandsFirst16`/`BuildProjectionOperandsAfterScore16` 数值顺序，临时禁止在预取函数内部发布 `VecReady0(j+1)`，先等 `CubeReady0(j)`、发布 `VecReady1(j)`，再发布 `VecReady0(j+1)`；两次信号可能复用同一物理 flag，因此顺序不能颠倒。`factor IBSet` 在下一 slot 的 metadata 与全部六因子 DMA 完成后发布，跨 task 不预取。此候选只重叠一半 S0 和 owner S2，**不实现完整 S1(j+1)∥S2(j)**。私有 A2 910B3/CANN 9.2.0 仅 fused kernel 编译目标通过；未安装 A2 wheel、未运行 NPU 或精度/性能，且公开 `ascend910b` 注册未进入开发分支。A3 完整构建与八项门禁仍待执行。
+
+上段记录的是实现当时的状态。后续已完成 A3 八项 Python checkpoint 等价检查，以及 A2 私有 DEV 路由八项 FP64 精度和同机三方完整性能，详情见 [pc-lookahead-a2-measurement-2026-12-02.md](pc-lookahead-a2-measurement-2026-12-02.md)。A2 八项均未追平 C64，不是 A3 性能验收。
