@@ -60,7 +60,7 @@ __aicore__ inline void PrepareGatePrefix32(
 // Output P consists of six 32x128 BF16 ND matrices in a shared GM record.
 // AIV0/1 write disjoint 16-row halves, then the caller signals AIC only after
 // the final MTE3 transfer has retired. This stage consumes no state.
-template <bool GatePrepared = false>
+template <bool GatePrepared = false, bool PublishScoreEarly = false>
 __aicore__ inline void PrepareFactors32(
     AscendC::TBuf<AscendC::TPosition::VECCALC> &ub,
     AscendC::GlobalTensor<bfloat16_t> q,
@@ -71,7 +71,8 @@ __aicore__ inline void PrepareFactors32(
     AscendC::GlobalTensor<float> dtBiasInput,
     AscendC::GlobalTensor<bfloat16_t> record,
     uint32_t token, uint32_t head, uint32_t heads,
-    uint32_t lane, uint32_t bank, float scale, float lowerBound)
+    uint32_t lane, uint32_t bank, float scale, float lowerBound,
+    uint32_t scoreReadyFlag = 0)
 {
     constexpr uint32_t W = WorkUb;
     auto gate = ub.GetWithOffset<float>(Chunk * KeyDim, W + 116 * KiB);
@@ -118,20 +119,42 @@ __aicore__ inline void PrepareFactors32(
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
     NormalizeQkRows16(kNorm, raw, squares, rstd, ones, blocks, 1.0e-6F);
 
-    BuildCenteredScoreFactors16(
-        qNorm, kNorm, gate[lane * 16 * KeyDim], last, anchor,
-        factors, exponent, product, scale);
-    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
-    AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     constexpr uint32_t half = PHalfBytes / sizeof(bfloat16_t);
-    AscendC::DataCopy(record[(QscoreP / 2) + lane * half], factors.qScore, half);
-    AscendC::DataCopy(record[(KscorePlusP / 2) + lane * half], factors.kScorePlus, half);
-    AscendC::DataCopy(record[(KscoreMinusP / 2) + lane * half], factors.kScoreMinus, half);
-    AscendC::DataCopy(record[(QplusP / 2) + lane * half], factors.qPlus, half);
-    AscendC::DataCopy(record[(KplusP / 2) + lane * half], factors.kPlus, half);
-    AscendC::DataCopy(record[(KresP / 2) + lane * half], factors.kResidual, half);
-    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
-    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    if constexpr (PublishScoreEarly) {
+        BuildScoreOperandsFirst16(qNorm, kNorm,
+            gate[lane * 16 * KeyDim], anchor, factors, exponent, product, scale);
+        AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+        AscendC::DataCopy(record[(QscoreP / 2) + lane * half], factors.qScore, half);
+        AscendC::DataCopy(record[(KscorePlusP / 2) + lane * half], factors.kScorePlus, half);
+        AscendC::DataCopy(record[(KscoreMinusP / 2) + lane * half], factors.kScoreMinus, half);
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+        AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(scoreReadyFlag);
+        BuildProjectionOperandsAfterScore16(qNorm, kNorm,
+            gate[lane * 16 * KeyDim], last, factors, exponent, product, scale);
+        AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+        AscendC::DataCopy(record[(QplusP / 2) + lane * half], factors.qPlus, half);
+        AscendC::DataCopy(record[(KplusP / 2) + lane * half], factors.kPlus, half);
+        AscendC::DataCopy(record[(KresP / 2) + lane * half], factors.kResidual, half);
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    } else {
+        BuildCenteredScoreFactors16(
+            qNorm, kNorm, gate[lane * 16 * KeyDim], last, anchor,
+            factors, exponent, product, scale);
+        AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+        AscendC::DataCopy(record[(QscoreP / 2) + lane * half], factors.qScore, half);
+        AscendC::DataCopy(record[(KscorePlusP / 2) + lane * half], factors.kScorePlus, half);
+        AscendC::DataCopy(record[(KscoreMinusP / 2) + lane * half], factors.kScoreMinus, half);
+        AscendC::DataCopy(record[(QplusP / 2) + lane * half], factors.qPlus, half);
+        AscendC::DataCopy(record[(KplusP / 2) + lane * half], factors.kPlus, half);
+        AscendC::DataCopy(record[(KresP / 2) + lane * half], factors.kResidual, half);
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    }
 }
 
 } // namespace KdaForward::Arch22::Chunk32

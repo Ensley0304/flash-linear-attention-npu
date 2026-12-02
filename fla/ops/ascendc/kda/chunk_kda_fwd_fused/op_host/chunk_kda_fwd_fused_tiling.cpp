@@ -1,6 +1,7 @@
 #include "chunk_kda_fwd_fused_tiling.h"
 
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <string>
 #include <register/op_impl_registry.h>
@@ -189,15 +190,34 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
 
     // 每个 block 只处理一个 task；超出物理核数的 block 由 runtime 调度，
     // 避免软件多 task 共享同步状态时发生死锁。
-    const uint64_t blockNum = taskCount;
+    // Explicit opt-in keeps the verified one-group/head route as the default.
+    const char *pcEnv = std::getenv("KDA_A3_C32_PC_EXPERIMENT");
+    const bool pcExperiment = arch22 && pcEnv != nullptr &&
+                              std::strcmp(pcEnv, "1") == 0;
+    const uint64_t blockNum = pcExperiment ? 2 * headNum : taskCount;
+    if (pcExperiment &&
+        (blockNum > platform.GetCoreNumAic() ||
+         2 * blockNum > platform.GetCoreNumAiv())) {
+        OP_LOGE_FOR_INVALID_VALUE(
+            context->GetNodeName(), "A3 C32 P/C blockDim",
+            std::to_string(blockNum),
+            "all producer/consumer MIX blocks must reside concurrently: "
+            "blockDim<=AIC count and 2*blockDim<=AIV count");
+        return ge::GRAPH_FAILED;
+    }
     context->SetBlockDim(static_cast<uint32_t>(blockNum));
     if (context->GetWorkspaceSizes(1) != nullptr) {
         // The generated Arch22 kernel advances the workspace pointer by
         // GetLibApiWorkSpaceSize() before exposing it to GM_ADDR workspace.
         // Without this prefix, the last task's second record exceeds the
         // allocation even though each record offset is locally in range.
+        // P/C: four 180 KiB records and four 1 KiB metadata slots per head,
+        // plus per-slot factor/M/A/FREE 32 B flags for each AIV lane.
         context->GetWorkspaceSizes(1)[0] = arch22
-            ? platform.GetLibApiWorkSpaceSize() + taskCount * 2 * 180 * 1024
+            ? platform.GetLibApiWorkSpaceSize() +
+                  (pcExperiment
+                    ? headNum * 4 * (180 + 1) * 1024 + 3 * 4 * blockNum * 2 * 32
+                    : taskCount * 2 * 180 * 1024)
             : 0;
     }
 
@@ -219,7 +239,7 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
     tiling.set_epsilonBits(Fp32Bits(KDA_FD32_EPSILON));
     const uint64_t gateFlags = (context->GetInputDesc(INPUT_G_IDX)->GetDataType() == ge::DT_FLOAT ? 1 : 0) |
                                (context->GetInputDesc(INPUT_BETA_IDX)->GetDataType() == ge::DT_FLOAT ? 2 : 0);
-    tiling.set_gateFlags(gateFlags);
+    tiling.set_gateFlags(gateFlags | (pcExperiment ? 4U : 0U));
     tiling.set_cuData(cuData);
     if (isVarlen && !arch22) {
         tiling.set_nChunks(0);

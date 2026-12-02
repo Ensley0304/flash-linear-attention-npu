@@ -4,6 +4,7 @@
 #if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 2201)
 #define KDA_COMPILE_CHUNK32_ARCH22 1
 #include "arch22/chunk_kda_fwd_32.h"
+#include "arch22/chunk_kda_fwd_32_pc.h"
 #else
 #define KDA_COMPILE_CHUNK32_ARCH22 0
 #endif
@@ -23,9 +24,17 @@ extern "C" __global__ __aicore__ void chunk_kda_fwd_fused(
 {
     KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIC_1_2);
 #if KDA_COMPILE_CHUNK32_ARCH22
-    KdaForward::Arch22::Chunk32::RunFixed(
-        q,k,v,g,beta,a_log,dt_bias,initial_state,workspace,attn_out,
-        final_state,tiling);
+    const auto *td=reinterpret_cast<const __gm__
+        KdaForward::Arch22::Chunk32::FusedTilingData *>(tiling);
+    if((td->gateFlags&4U)!=0) {
+        KdaForward::Arch22::Chunk32::RunProducerConsumer(
+            q,k,v,g,beta,a_log,dt_bias,initial_state,workspace,attn_out,
+            final_state,tiling);
+    } else {
+        KdaForward::Arch22::Chunk32::RunFixed(
+            q,k,v,g,beta,a_log,dt_bias,initial_state,workspace,attn_out,
+            final_state,tiling);
+    }
 #elif KDA_COMPILE_CHUNK32_FUSED
     KdaForward::Chunk32::Run(
         q, k, v, g, beta, a_log, dt_bias, initial_state, cu_seqlens,

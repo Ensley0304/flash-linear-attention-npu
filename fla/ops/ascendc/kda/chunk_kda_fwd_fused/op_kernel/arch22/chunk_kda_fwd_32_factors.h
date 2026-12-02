@@ -92,4 +92,79 @@ __aicore__ inline void BuildCenteredScoreFactors16(
     AscendC::Cast(out.kResidual, product, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::PipeBarrier<PIPE_V>();
 }
+
+// Experimental P/C path: publish the three S1 operands before generating
+// projection factors. The established RunFixed path keeps the function above.
+__aicore__ inline void BuildScoreOperandsFirst16(
+    const AscendC::LocalTensor<float> q,
+    const AscendC::LocalTensor<float> k,
+    const AscendC::LocalTensor<float> prefix,
+    const AscendC::LocalTensor<float> anchor,
+    const ScoreFactors16 &out,
+    const AscendC::LocalTensor<float> exponent,
+    const AscendC::LocalTensor<float> product,
+    float scale)
+{
+    constexpr uint32_t elems = (Chunk / 2) * KeyDim;
+    for (uint32_t row = 0; row < Chunk / 2; ++row)
+        AscendC::Sub(exponent[row * KeyDim], prefix[row * KeyDim], anchor, KeyDim);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Exp(exponent, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(product, q, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Muls(product, product, scale, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(out.qScore, product, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(product, k, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(out.kScorePlus, product, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    for (uint32_t row = 0; row < Chunk / 2; ++row)
+        AscendC::Sub(exponent[row * KeyDim], anchor, prefix[row * KeyDim], KeyDim);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Exp(exponent, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(product, k, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(out.kScoreMinus, product, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+}
+
+__aicore__ inline void BuildProjectionOperandsAfterScore16(
+    const AscendC::LocalTensor<float> q,
+    const AscendC::LocalTensor<float> k,
+    const AscendC::LocalTensor<float> prefix,
+    const AscendC::LocalTensor<float> lastPrefix,
+    const ScoreFactors16 &out,
+    const AscendC::LocalTensor<float> exponent,
+    const AscendC::LocalTensor<float> product,
+    float scale)
+{
+    constexpr uint32_t elems = (Chunk / 2) * KeyDim;
+    AscendC::Adds(exponent, prefix, 0.0F, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Exp(exponent, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(product, q, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Muls(product, product, scale, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(out.qPlus, product, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(product, k, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(out.kPlus, product, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    for (uint32_t row = 0; row < Chunk / 2; ++row)
+        AscendC::Sub(exponent[row * KeyDim], lastPrefix, prefix[row * KeyDim], KeyDim);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Exp(exponent, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(product, k, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(out.kResidual, product, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+}
 } // namespace KdaForward::Arch22::Chunk32
