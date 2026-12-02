@@ -66,3 +66,19 @@ A2 Ascend910B3 card2/CANN9.2.0，`msprof --task-time=l0 --ai-core=off`，每项�
 | H8 T128K varlen | 21681.85 | 22560.85 | — | 19851.99 | 1.092 |
 
 H4 dense 新/旧 `0.9606/0.9607`，证明这项下一代 L1 因子预取在两项上约省 3.9%。八项仍均未达到 C64/候选 `1.8`；该预取只作为显式实验路由保留，默认稳定路由及 C64/CP 均不变。原始 `outputs/chunk-kda-c32-design/prefetch-card2-{summary.json,csv.tgz,occupancy.jsonl}`，CSV 包 SHA256 `b542e4020951d3352ef7e580d3c1032967575526d7ab0b747f7b20d749d0002c`，八项精度日志同目录 `quartet-prefetch-all8-checkpoint.log`。注意其他六项代码未改，它们的数值是本轮同机比较，不能与上轮 V-stride 数据作因果比较。
+
+### 预取版安全 trace 复核
+
+私有诊断 wheel `3892f9113e089ed451d81a008331532653ed2733751cd71dc3df48b63e718dfb`，`KDA_PC_TRACE_SAFE` 宏使输出独立于 trace GM 地址。H4/T128K 同输入 attention 输出对 FP64 已验 checkpoint mismatch/nonfinite 皆 0，48/48 记录齐全。诊断单次任务 `18080.94 µs`，生产同卡该轮两次任务 `17556.28/17484.56 µs`、中位 `17520.42 µs`，诊断约慢 `3.2%`；仅把分段计时用于相对定位，不作为无扰动生产 busy 或理论下界。原始 `outputs/chunk-kda-c32-design/quartet-prefetch-trace-h4t128.json` 和 `quartet-prefetch-trace-msprof-h4t128.csv`。
+
+以下均为各物理 group 本地 `GetSystemCycle` 累计后除本 group 的 chunk 数，未跨 group 相减。生产前的旧 quartet trace 与预取版 trace 是两个不同私有编译，比较仍受插桩扰动影响。
+
+| 本地阶段 | 旧 quartet tick | 预取版 tick |
+|---|---:|---:|
+| producer AIC 全程 / 等因子 / S1，每活跃 chunk | 450.17 / 402.28 / 46.57 | 423.64 / 376.07 / 46.53 |
+| producer AIV 全程 / FREE 等待 / S2，每活跃 chunk | 450.24 / 197.39 / 62.79 | 423.63 / 171.69 / 63.03 |
+| consumer AIC 全程 / S3 / S8a，每全局 chunk | 225.20 / 41.46 / 11.70 | 211.94 / 31.29 / 11.69 |
+| consumer AIC 等 M-A / S5 到 S8b / 等 state | 50.79 / 57.79 / 61.74 | 51.26 / 68.10 / 47.86 |
+| consumer AIV 等 D / S4 / 等 Delta / S7 | 77.87 / 23.15 / 78.45 / 15.58 | 61.40 / 23.23 / 78.29 / 14.52 |
+
+预取让下一代三因子从 S3 约 10 tick 移到被记录为 S5–S8b 的区间，后者增加约 10 tick，state 等待缩短约 14 tick；这与整核约 3.9% 提升方向一致。producer FREE 也随消费者变快而缩短约 26 tick/活跃 chunk，不能再把它解释为独立可删除开销。剩余 `M/A` 等待约 51、`Delta` 等待约 78、`S5–S8b` 含预取约 68 tick 都在依赖链上；单靠再搬一次 L1 装载、或再次提前通知，无法有证据地填平 H4/T128K 从 `17.52 ms` 到 C64/1.8 的约 `10.50 ms` 差距。下一结构应先改变消费者递推服务率或 producer/consumer 工作边界，并重新测当前生产关键链。
