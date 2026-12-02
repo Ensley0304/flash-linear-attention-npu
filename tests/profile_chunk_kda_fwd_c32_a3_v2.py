@@ -28,7 +28,7 @@ def main() -> None:
     parser.add_argument("--paths", choices=("both", "dense", "varlen"), default="both")
     parser.add_argument("--include-stable", action="store_true",
                         help="profile C64, default RunFixed C32, and opt-in P/C C32")
-    parser.add_argument("--routes", nargs="+", choices=("c64", "stable", "candidate"),
+    parser.add_argument("--routes", nargs="+", choices=("c64", "stable", "pc_before", "candidate"),
                         help="profile only these routes; useful for a separate fixed wheel")
     parser.add_argument("--target-speedup", type=float, default=1.8)
     parser.add_argument("--device-card", type=int,
@@ -110,7 +110,10 @@ def main() -> None:
                     print("profiling", name, flush=True)
                     env = os.environ.copy()
                     if (args.include_stable or args.routes) and chunk == 32:
-                        env["KDA_A3_C32_PC_EXPERIMENT"] = "1" if route == "candidate" else "0"
+                        env["KDA_A3_C32_PC_EXPERIMENT"] = "1" if route in (
+                            "pc_before", "candidate") else "0"
+                        if route == "pc_before":
+                            env["KDA_A3_C32_PC_PRODUCER_S3"] = "0"
                     with (args.output / f"{name}.log").open("w", encoding="utf-8") as log:
                         process = subprocess.Popen(
                             cmd, stdout=log, stderr=subprocess.STDOUT, env=env,
@@ -133,7 +136,7 @@ def main() -> None:
                     if len(tasks) != expected_count:
                         raise RuntimeError(f"{name}: {len(tasks)} tasks, expected {expected_count}")
                     if chunk == 32:
-                        pc_route = route == "candidate" or (
+                        pc_route = route in ("candidate", "pc_before") or (
                             route == "c32" and
                             env.get("KDA_A3_C32_PC_EXPERIMENT") == "1")
                         two_producer = (pc_route and not varlen and heads == 4 and
@@ -177,6 +180,9 @@ def main() -> None:
                         "candidate_over_c64": timings["candidate"] / timings["c64"],
                         "stable_over_c64": timings["stable"] / timings["c64"],
                         "candidate_over_stable": timings["candidate"] / timings["stable"],
+                        "candidate_over_pc_before":
+                            timings["candidate"] / timings["pc_before"]
+                            if "pc_before" in timings else None,
                         "target_met": timings["candidate"] <=
                                       timings["c64"] / args.target_speedup}
                        for (h, t, v), timings in pairs.items()
