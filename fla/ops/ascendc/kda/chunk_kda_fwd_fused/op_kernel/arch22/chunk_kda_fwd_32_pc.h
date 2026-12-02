@@ -179,7 +179,8 @@ __aicore__ inline void RunProducerConsumer(
                     nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],
                     nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
                 AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,0));
-                AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,1));
+                // Score(j) is retired by Fixpipe. Its GM slot remains owned
+                // until FREE, so S1(j+1) does not depend on S2(j).
             } else {
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,0));
                 GM_ADDR previous=recordBase+
@@ -234,10 +235,9 @@ __aicore__ inline void RunProducerConsumer(
             freeFlags.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(
                 flagBase+(2*PcSlots+slot)*aivCount*32));
             if(role==0) {
-                // The owner of chunk j prefetched its own 16 rows while it
-                // was the non-owner of j-1. It also consumed this slot's
-                // FREE credit then; do not consume that IB flag twice.
-                const bool prefetched=chunk>0 && lane==bank;
+                // Both lanes prepared their own 16 rows of chunk j in the
+                // preceding iteration and consumed this slot's FREE credit.
+                const bool prefetched=chunk>0;
                 if(!prefetched) {
                     if(chunk>=PcSlots)
                         AscendC::IBWait<false>(freeFlags,syncUb,index,0);
@@ -267,7 +267,7 @@ __aicore__ inline void RunProducerConsumer(
                     PrepareGatePrefix32(ub,gGm,bGm,aGm,dtGm,
                         firstToken+(chunk+1)*Chunk,head,heads,
                         bank^1,lowerBits.value);
-                const bool prefetchNext=lane!=bank && chunk+1<chunks;
+                const bool prefetchNext=chunk+1<chunks;
                 if(prefetchNext) {
                     const uint32_t nextSlot=(chunk+1)%PcSlots;
                     const uint32_t nextBank=bank^1;
@@ -282,12 +282,12 @@ __aicore__ inline void RunProducerConsumer(
                     p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(nextRec));
                     metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
                         metadataBase+nextSlot*PcMetadataBytes));
-                    // Preserve the original score/projection arithmetic, but
-                    // defer its CrossCore flag until VecReady1(j) is set.
-                    // Both handshakes may map to the same hardware flag.
+                    // Publish the score half as soon as its GM write retires.
+                    // The other lane does likewise; AIC may run S1(j+1)
+                    // while this lane subsequently waits for and solves j.
                     const uint32_t nextOrdinal=balancedVarlen
                         ? flagChunkBase+chunk+1 : chunk+1;
-                    PrepareFactors32<true,true,false>(ub,qGm,kGm,gGm,bGm,aGm,dtGm,p,
+                    PrepareFactors32<true,true>(ub,qGm,kGm,gGm,bGm,aGm,dtGm,p,
                         firstToken+(chunk+1)*Chunk,head,heads,lane,nextBank,
                         scaleBits.value,lowerBits.value,VecReadyFlag(nextOrdinal,0));
                     auto nextBetas=ub.GetWithOffset<float>(Chunk,
@@ -326,12 +326,6 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::IBSet<false>(solveFlags,syncUb,peer,0);
-                }
-                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,1));
-                if(prefetchNext) {
-                    const uint32_t nextOrdinal=balancedVarlen
-                        ? flagChunkBase+chunk+1 : chunk+1;
-                    AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(nextOrdinal,0));
                 }
             } else {
                 AscendC::IBWait<false>(factorFlags,syncUb,index,0);

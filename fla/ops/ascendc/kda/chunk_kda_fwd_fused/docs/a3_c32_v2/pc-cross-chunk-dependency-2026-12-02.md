@@ -32,3 +32,21 @@ Producer AIV UB 当前各 180 KiB：`StateUb[0,32 KiB)`、`VUb[32,40 KiB)` 在 p
 实验源码已让当前非 owner AIV 在 `CubeReady0(j)` 等待前，将 S0(j+1) 的自身 16 行写入下一 ring slot，并消耗该 lane 对应的 FREE credit；下一 chunk 成为 owner 时跳过重复 S0 和 credit wait。它保留原 `BuildScoreOperandsFirst16`/`BuildProjectionOperandsAfterScore16` 数值顺序，临时禁止在预取函数内部发布 `VecReady0(j+1)`，先等 `CubeReady0(j)`、发布 `VecReady1(j)`，再发布 `VecReady0(j+1)`；两次信号可能复用同一物理 flag，因此顺序不能颠倒。`factor IBSet` 在下一 slot 的 metadata 与全部六因子 DMA 完成后发布，跨 task 不预取。此候选只重叠一半 S0 和 owner S2，**不实现完整 S1(j+1)∥S2(j)**。私有 A2 910B3/CANN 9.2.0 仅 fused kernel 编译目标通过；未安装 A2 wheel、未运行 NPU 或精度/性能，且公开 `ascend910b` 注册未进入开发分支。A3 完整构建与八项门禁仍待执行。
 
 上段记录的是实现当时的状态。后续已完成 A3 八项 Python checkpoint 等价检查，以及 A2 私有 DEV 路由八项 FP64 精度和同机三方完整性能，详情见 [pc-lookahead-a2-measurement-2026-12-02.md](pc-lookahead-a2-measurement-2026-12-02.md)。A2 八项均未追平 C64，不是 A3 性能验收。
+
+## 第二版候选：完整下一 chunk score 生产与双 AIV S2
+
+A2 第一版的六项收益约 10–12%，H8 三段变长回退，说明半块 S0 隐藏不足。下一轮只改 producer 的跨 chunk 调度，不改 consumer 算术、GM record 布局或变长任务映射。每条 producer AIV 在准备本 chunk 自己的 16 行后，**均**预取下一 chunk 自己的 16 行；这使下一 chunk 的 32 行 score 因子可以在当前 owner S2 前全部写入，而非仅非 owner 的 16 行。每 lane 在下一 chunk 跳过已完成的 S0/metadata/credit，不重复发布 factor IB 信号。`PrepareGatePrefix32(j+1)` 使用另一个 metadata bank，之后 `PrepareFactors32` 原有数值顺序、BF16 cast 和 GM 写回不变；下一次循环的 `PrepareGatePrefix32(j+2)` 才回到当前 bank，此时本 lane 的 S2(j) 已结束，或本 lane 在 j 本来就是非 owner。
+
+producer AIC 的 `VecReady1(j)` 只用于旧调度中等待 S2 后才进入 S1(j+1)，**不是** Score(j) GM 的最后读保护：Score(j)、M/A(j) 和因子(j) 属于不同 ring slot，slot j 的下一代写入仍受 consumer 返回的 `FREE(j)` 约束。第二版删除这一 producer 侧 AIV→AIC stage1 通知及对应等待，只保留每 lane 每 chunk 恰好一次 `VecReady0(j)`。早到的 `VecReady0(j+1)` 使用原先已为 j 轮消费的计数方向；同一物理 flag 每五个 chunk 轮换，四槽 credit 限制生产者超前，低于 15 次计数上限。producer AIC 仍按 chunk 顺序等待两 lane 的 `VecReady0(j)`、运行 S1、Fixpipe 写 Score(j)、发布 `CubeReady0(j)`；各 lane 按自己的顺序等待 `CubeReady0(j)`，owner 才完整读取 Score(j) 并运行 S2，向对应 consumer owner 发布原有 solve IB 信号。这样 AIC S1(j+1) 可在 owner AIV S2(j) 期间运行，另一 AIV 可成为 j+1 的 owner 并在收到 `CubeReady0(j+1)` 后求逆；两次 S2 仅在不同 AIV 物理 UB 和不同 GM slot 中重叠。实际重叠量必须由新 trace 证明，不能从依赖图直接推导性能收益。
+
+| 对象/事件 | 第二版写入或发布 | 消费与释放条件 |
+| --- | --- | --- |
+| S0(j+1) score 因子 | 两条 AIV 各写 16 行 GM 后各发布一次 `VecReady0(j+1)`；projection 与 metadata 随后完成并各发一次 factor IB | AIC 两 lane ready 后读 score 因子；consumer 各 lane factor IB 后读 projection/metadata；slot 重用仍等各自 FREE |
+| Score(j) | producer AIC S1(j) 的 Fixpipe 完整写回后发 `CubeReady0(j)` | owner AIV 收到后 GM→UB 整块读取并完成 S2；四槽 FREE 比该最后读更晚 |
+| M/A(j) | owner AIV 完成 S2 和 GM DMA 后发 solve IB | consumer S5/S8b 读完；FREE(j) 在 consumer j+1 后返回 |
+| producer `VecReady1(j)` | 删除，AIC 不再以 S2 完成为 S1(j+1) 前置条件 | 不涉及数据最后消费者；省去该 stage 的 CrossCore 计数 |
+| UB metadata/Work | 当前 j 和下一 j+1 用相反 bank；S0(j+1) 与 S2(j) **在同 lane 顺序执行** | 不新增 UB；仍为 180 KiB/AIV。S2(j) 只需当前 beta bank，Work 可在 S0(j+1) 完成后复用 |
+
+四个 GM record 仍按 slot 独立，`FREE(nextSlot)` 必须在该 lane 预取前消费一次；consumer 只在当前 chunk+1 完成后返还上一 slot，不因 producer 无 state 而提前放行。跨三段 task 的 done/initial state 协议不变，不预取下一 task。需要先完成全八项 Python FP64/单 launch，再同机同输入 C64、固定稳定 C32、第二版 P/C 各两次以上 Task Duration；若 flag 复用触发等待错误或输出差异，本实验不得提升默认路由。
+
+第二版的八项 A2 私有 DEV 路由实测已完成：精度和单 launch 通过，性能仍未追平 C64，H8 三段变长仍回退。源哈希、wheel、逐项数值与 CSV 路径见 [pc-fullscore-a2-measurement-2026-12-02.md](pc-fullscore-a2-measurement-2026-12-02.md)。
