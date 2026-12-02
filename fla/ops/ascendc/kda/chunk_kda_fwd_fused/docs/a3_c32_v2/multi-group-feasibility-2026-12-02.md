@@ -142,3 +142,20 @@ Per-slot flag wheel SHA256 `8fb3a5daf3ff94acea203ecf98320fc09d7b9cada08067009d0b
 为下一轮三方验收，`tests/profile_chunk_kda_fwd_c32_a3_v2.py --include-stable --target-speedup 1.8` 已支持同一设备、同一随机种子每 case 依次采 C64 V2、默认稳定 C32、实验 P/C C32；逐次检查 C64 三条 kernel、两条 C32 路线各一条以及稳定/候选的实际 `Block Num`。输出每次 Task Duration 样本、median、原始 CSV 路径及 C32/C64、候选/稳定比值。当前只是脚本静态/语法检查通过，尚未得到本候选的 profiling CSV；性能结论仍空缺。
 
 随后在卡4 Chip0、物理8 的一次 H4/T16K 定长三方小样本中，C64 V2 三条 Task Duration 和中位数 `2426.522 us`、默认稳定 C32 `4235.7555 us`、P/C 候选 `3677.8965 us`；候选/稳定 `0.8683`、候选/C64 `1.5157`。两条 C32 路线分别恰好一条 `ChunkKdaFwdFused`，稳定/候选 `Block Num=4/8`；C64 为三条 kernel。配置预热1、采样2，逐次样本和原始 CSV 位于 `/data/codex-kda-c32-a3-v2-rowbulk-20261202/msprof-pc-balanced-threeway-physical8-smoke/`。这仅是脚本与量级检查，不是八项验收。紧接着启动的八项轮在首个 C64 profiler 期间遇到其他人的全卡 fulltest 占用同一物理8，未生成 CSV；已停止本轮自有进程，目录 `msprof-pc-balanced-threeway-physical8-all8/` 不用于性能结论。脚本现支持 `--device-card/--device-chip` 在每次 profiler 前后检查目标 Chip 的进程，并逐项写 `summary.partial.json`；当前 fulltest 占用全部 A3 物理 Chip，完整八项仍待空闲设备上重新采集。
+
+### balanced P/C 八项完整三方测量
+
+随后在 **Ascend910_9362、CANN 9.3.0.P009** 补齐八项。固定 wheel SHA256 `9d9c001d0b8572d5def07d26e68adf68308afa46ea3ef3edccbaebe8d77d2a63`，私有 venv 的 OPP 最前层 `d48dce8ce71c48b3b5f9d2935325d0f0` 已经 `fla_npu_opp_manage --status` 核对。每个 case 的 C64、默认稳定 C32、实验 P/C C32 使用相同生成种子、相同物理 Chip，分别预热1、采样2；表中为每次调用 `msprof op_summary Task Duration` 中位数（us）。C64 每调用 Prepare/FwdH/Finalize 三条 kernel；两条 C32 每调用各一条 `ChunkKdaFwdFused`，无额外预处理/输出 kernel。变长固定 `cu=[0,T/8,3T/8,T]`。前六项在卡4 Chip0/物理8，后两项在卡6 Chip0/物理12；**只在同一行内比较三方，不跨物理 Chip 混算耗时**。
+
+| 路径 | H | T | 物理 Chip | C64 us | 稳定 C32 us | P/C C32 us | P/C/C64 | P/C/稳定 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 定长 | 4 | 16384 | 8 | 2459.501 | 4156.527 | 3683.777 | 1.498 | 0.886 |
+| 定长 | 4 | 131072 | 8 | 19801.974 | 34313.305 | 30229.316 | 1.527 | 0.881 |
+| 定长 | 8 | 16384 | 8 | 3089.108 | 4277.695 | 3800.115 | 1.230 | 0.888 |
+| 定长 | 8 | 131072 | 8 | 24505.450 | 34216.716 | 30457.192 | 1.243 | 0.890 |
+| 三段变长 | 4 | 16384 | 8 | 2107.087 | 2641.567 | 2313.634 | 1.098 | 0.876 |
+| 三段变长 | 4 | 131072 | 8 | 17175.787 | 21444.072 | 18968.172 | 1.104 | 0.885 |
+| 三段变长 | 8 | 16384 | 12 | 2911.312 | 3212.336 | 3331.103 | 1.144 | 1.037 |
+| 三段变长 | 8 | 131072 | 12 | 22919.503 | 25633.949 | 26584.039 | 1.160 | 1.037 |
+
+原始 CSV 与逐次 Task Duration：`/data/codex-kda-c32-a3-v2-rowbulk-20261202/msprof-pc-balanced-threeway-physical8-all8-guarded/summary.partial.json`（前五项完整）、`msprof-pc-balanced-threeway-physical8-h4t128varlen-retry/summary.json`、`msprof-pc-balanced-threeway-physical12-h8t16varlen/summary.json`、`msprof-pc-balanced-threeway-physical12-h8t128varlen-retry/summary.json`，各 JSON 的 `csv` 字段直指原始文件。第一目录在 H4/T128K 变长稳定版后置占用检查时被别人进程打断，该项整行取独立重测；所有纳入表格的三方均通过各自前后占用检查。七项 P/C 比稳定版快约 11%–12% 的说法不成立：H8 两项变长反而慢约 3.7%。八项 P/C 均慢于 C64，阶段 1× 和最终 1.8× 都未达到；实验路由继续只在显式环境开关下使用，默认保持稳定单组版。

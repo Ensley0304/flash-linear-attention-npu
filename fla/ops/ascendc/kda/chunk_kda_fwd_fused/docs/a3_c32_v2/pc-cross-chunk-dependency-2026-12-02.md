@@ -1,10 +1,10 @@
 # P/C producer 跨 chunk 依赖审查（实验设计）
 
-本文只针对 `KDA_A3_C32_PC_EXPERIMENT=1`；默认 `RunFixed`、C64 V2 与 CP 路由不变。目标仍是固定八项 Python 精度、单 kernel/launch，以及同机完整前向相对 C64 V2 ≥1.8×。当前四项定长和 H4 的两项三段变长已在物理8得到完整三方数据，H8 两项变长尚待补齐；不能据此提升实验路由。
+本文只针对 `KDA_A3_C32_PC_EXPERIMENT=1`；默认 `RunFixed`、C64 V2 与 CP 路由不变。目标仍是固定八项 Python 精度、单 kernel/launch，以及同机完整前向相对 C64 V2 ≥1.8×。当前 balanced P/C 版八项三方数据已补齐且均未达到 1×，完整表、物理 Chip 与原始 CSV 见 [multi-group-feasibility-2026-12-02.md](multi-group-feasibility-2026-12-02.md)；不能提升实验路由。
 
-已完成六项的候选/C64 耗时比按 H4/T16K、H4/T128K、H8/T16K、H8/T128K 定长、H4/T16K、H4/T128K 变长顺序为 `1.498/1.527/1.230/1.243/1.098/1.104`；距 `1/1.8` 目标还需约 `2.70/2.75/2.21/2.24/1.98/1.99×` 候选自身加速。这是**整算子**缺口，不能用一次局部通知或半块预取的理论上限承诺达到。原始 CSV 在服务器 `msprof-pc-balanced-threeway-physical8-all8-guarded/` 和 `msprof-pc-balanced-threeway-physical8-h4t128varlen-retry/`，每 case C64 三 kernel、两条 C32 各一 kernel，预热1/采样2；前一目录在 H4/T128K 变长的稳定版后置设备检查遇到别人的进程并中止，该项只取后一目录的完整重测。
+物理8 完成的六项候选/C64 耗时比按 H4/T16K、H4/T128K、H8/T16K、H8/T128K 定长、H4/T16K、H4/T128K 变长顺序为 `1.498/1.527/1.230/1.243/1.098/1.104`；距 `1/1.8` 目标还需约 `2.70/2.75/2.21/2.24/1.98/1.99×` 候选自身加速。这是**整算子**缺口，不能用一次局部通知或半块预取的理论上限承诺达到。原始 CSV 在服务器 `msprof-pc-balanced-threeway-physical8-all8-guarded/` 和 `msprof-pc-balanced-threeway-physical8-h4t128varlen-retry/`，每 case C64 三 kernel、两条 C32 各一 kernel，预热1/采样2；前一目录在 H4/T128K 变长的稳定版后置设备检查遇到别人的进程并中止，该项只取后一目录的完整重测。
 
-物理12 随后完成 H8/T16K 三段变长：C64 `2911.312 us`、稳定 `3212.336 us`、P/C `3331.103 us`，P/C/C64 `1.144`，P/C/稳定 `1.037`，三方单次分别 3/1/1 kernel，原始 CSV 在 `msprof-pc-balanced-threeway-physical12-h8t16varlen/`。这是第七个完整 case，P/C 在此项反而比稳定版慢。H8/T128K 三段变长仍未得到完整三方数据；它在 profiler 预检时遇到其他进程，未产生可用样本。
+物理12 随后完成 H8 的两项三段变长。T16K 的 C64/稳定/P-C 为 `2911.312/3212.336/3331.103 us`，T128K 为 `22919.503/25633.949/26584.039 us`；P/C/C64 分别 `1.144/1.160`，P/C/稳定均约 `1.037`，三方单次分别 3/1/1 kernel。原始 CSV 在 `msprof-pc-balanced-threeway-physical12-h8t16varlen/` 与 `msprof-pc-balanced-threeway-physical12-h8t128varlen-retry/`。这两项 P/C 反而比稳定版慢；H8 三段任务映射的最大 pair 工作量为 7/8T，是需要单独处理的调度瓶颈，不能把 H4 变长收益外推到 H8。
 
 ## 当前每 chunk 的生产与消费
 
