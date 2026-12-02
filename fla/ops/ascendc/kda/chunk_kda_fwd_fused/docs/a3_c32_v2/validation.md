@@ -92,6 +92,12 @@ S3 全块 MMAD/分 tile Fixpipe wheel SHA256 `59a045f344f26e25dbd79fb36734b09864
 
 该 S3 wheel 随后完成八项固定 ATK CPU 标杆，`Total Task: 8, success 8, failed 0`、`acc_pass_result:Pass`，日志 `/data/codex-kda-c32-a3-v2/atk_project_d_all8.log`。S7 候选以 `Broadcast<float,2,1>` 将 64 个 gamma 复制为 64×128 FP32，再对完整 8192 元素做 Mul/Add，使用第二个 Work UB 槽的 32 KiB 广播矩阵和 4 KiB 临时区；独立 A3 直调与原 S4/S7 参考比较通过：Ccorr 最大绝对误差 `1.22048e-4`、BF16 state `6.09513e-5`、无非有限值。该 S7 变更的完整融合 wheel 正在构建，尚未通过八项门禁。
 
+### 下一轮流水依赖审查（尚未修改生产调度）
+
+当前 AIC 在 `VecReady(j,1)` 后才加载 M/A 并做 S3、S8a；从源码输入看，S3/S8a 只用 S0 的 Kplus/Qplus 与旧 state，S2 的 M/A 是 S5/S8b 的输入。这是可消除的 S2→S3 人工依赖。S3 的 D 全部 Fixpipe 写出后才可通知 AIV S4；现有 `CubeReady(j,1)` 在 S8a 后发出，进一步推迟 S4。若移动通知，需保持 AIC 对 E 的 L0C 驻留与 M/A、state 的 L1 生命周期，并逐项验证 `VecReady/CubeReady` 计数。以上是代码依赖推断，尚无该改动的编译、精度或收益证据。
+
+当前 `CubeReady(j,2)` 在 S8b 全部输出 Fixpipe 后才通知 AIV。`ComputeDelta32` 已等待完整 128×128 Delta 的 Fixpipe 与 `PIPE_ALL`，故 S7 的数学输入此时已就绪；S8b 只使用保留的 E、A、Y，可与 S7 更新整份 state 重叠。提前通知仍要核对 AIV 先执行 S0(j+1) 的顺序：预取可能使 AIV 到达 Delta 等待点过晚，不能仅凭移动 flag 认为已产生重叠。两代 metadata 和 GM record 也不等于 L0A/L0B 双槽；当前 AIC 只有 8 KiB L0A 与 32 KiB L0B 单槽，S1 每个 score tile 以及 S8a/S8b 多个 tile 都有保守 `PIPE_ALL`。A5 现行实现把连续 group 的 stage 交错展开并显式管理复用事件，没有 group barrier；Arch22 不能直接复制其 RegBase 排布。上述优化须先对完整调用采分段/pipe 证据，再一次只改一个调度变量并重新跑八项 ATK 与 msprof。
+
 修正 S6 的 wheel 在相同 Ascend910_9362 上用 `msprof --task-time=l0 --ai-core=off` 测得以下完整调用数据，预热 1 次、采样 2 次、逐调用 Task Duration 中位数。原始 `op_summary_*.csv` 和 `/data/codex-kda-c32-a3-v2/msprof_delta_layout_all/summary.json` 保存了每项实际 kernel 集合；八项 C32 均恰好 1 条 `ChunkKdaFwdFused`，同输入 C64 V2 均恰好 3 条 Prepare/FwdH/Finalize。八项性能目标全未达成。
 
 |路径|H|T|C32/C64 (us)|C32/C64 比值|≤0.5 目标|
