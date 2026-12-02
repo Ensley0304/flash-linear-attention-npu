@@ -26,9 +26,26 @@ def main() -> None:
     parser.add_argument("--include-stable", action="store_true",
                         help="profile C64, default RunFixed C32, and opt-in P/C C32")
     parser.add_argument("--target-speedup", type=float, default=1.8)
+    parser.add_argument("--device-card", type=int,
+                        help="npu-smi card ID for exclusive-chip checks")
+    parser.add_argument("--device-chip", type=int,
+                        help="npu-smi chip ID for exclusive-chip checks")
     args = parser.parse_args()
     if args.warmup < 0 or args.repeat < 1 or args.target_speedup <= 0:
         parser.error("warmup must be nonnegative; repeat and target-speedup positive")
+    if (args.device_card is None) != (args.device_chip is None):
+        parser.error("device-card and device-chip must be supplied together")
+
+    def check_device_idle(stage: str) -> None:
+        if args.device_card is None:
+            return
+        probe = subprocess.run(
+            ["npu-smi", "info", "-t", "proc-mem", "-i", str(args.device_card),
+             "-c", str(args.device_chip)], capture_output=True, text=True, check=True)
+        if "Process id:" in probe.stdout:
+            raise RuntimeError(f"{stage}: target chip has another NPU process; "
+                               "discard this profile and choose an idle chip")
+
     args.output.mkdir(parents=True, exist_ok=True)
     bench = Path(__file__).with_name("bench_chunk_kda_fwd_c32_a3_v2.py")
     rows = []
@@ -47,6 +64,7 @@ def main() -> None:
                            "--repeat", str(args.repeat)]
                     if varlen:
                         cmd.append("--varlen")
+                    check_device_idle(f"before {name}")
                     print("profiling", name, flush=True)
                     env = os.environ.copy()
                     if args.include_stable and chunk == 32:
@@ -54,6 +72,7 @@ def main() -> None:
                     with (args.output / f"{name}.log").open("w", encoding="utf-8") as log:
                         subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT,
                                        env=env)
+                    check_device_idle(f"after {name}")
                     csv_files = list(case_dir.glob("PROF_*/mindstudio_profiler_output/op_summary_*.csv"))
                     if len(csv_files) != 1:
                         raise RuntimeError(f"{name}: expected one op_summary, found {csv_files}")
@@ -95,6 +114,9 @@ def main() -> None:
                               "median_task_duration_us": statistics.median(calls[args.warmup:]),
                               "csv": str(csv_files[0])}
                     rows.append(report)
+                    (args.output / "summary.partial.json").write_text(
+                        json.dumps({"cases": rows, "warmup": args.warmup,
+                                    "repeat": args.repeat}, indent=2), encoding="utf-8")
                     print(json.dumps(report, sort_keys=True), flush=True)
     pairs = {}
     for row in rows:
