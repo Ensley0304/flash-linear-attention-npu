@@ -138,8 +138,11 @@ def main() -> None:
                             env.get("KDA_A3_C32_PC_EXPERIMENT") == "1")
                         two_producer = (pc_route and not varlen and heads == 4 and
                                         env.get("KDA_A3_C32_PC_TWO_PRODUCERS") == "1")
+                        quartet = (pc_route and not varlen and heads == 4 and
+                                   env.get("KDA_A3_C32_H4_QUARTET") == "1")
                         expected_blocks = (16 if heads == 4 else 20) if \
-                            pc_route and varlen else (3 * heads if two_producer
+                            pc_route and varlen else (4 * heads if quartet
+                            else 3 * heads if two_producer
                             else 2 * heads if pc_route
                             else (3 if varlen else 1) * heads)
                         block_nums = {int(row["Block Num"]) for row in tasks}

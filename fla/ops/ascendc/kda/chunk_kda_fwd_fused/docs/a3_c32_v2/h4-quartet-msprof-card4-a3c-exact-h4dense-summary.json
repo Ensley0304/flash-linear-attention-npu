@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "name": "h4_t16384_dense_candidate",
+      "route": "candidate",
+      "heads": 4,
+      "tokens": 16384,
+      "varlen": false,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        8
+      ],
+      "task_duration_us": [
+        2893.678,
+        2887.118
+      ],
+      "median_task_duration_us": 2890.398,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/msprof-card4-a3c-exact-h4dense/h4_t16384_dense_candidate/PROF_000001_20261203043335367_00549652EBJJROLL/mindstudio_profiler_output/op_summary_20261203043343.csv"
+    },
+    {
+      "name": "h4_t131072_dense_candidate",
+      "route": "candidate",
+      "heads": 4,
+      "tokens": 131072,
+      "varlen": false,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        8
+      ],
+      "task_duration_us": [
+        22866.297,
+        23387.868
+      ],
+      "median_task_duration_us": 23127.082499999997,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/msprof-card4-a3c-exact-h4dense/h4_t131072_dense_candidate/PROF_000001_20261203043350477_00550430AJADLDEG/mindstudio_profiler_output/op_summary_20261203043404.csv"
+    }
+  ],
+  "comparisons": [],
+  "target_speedup": 1.8,
+  "warmup": 1,
+  "repeat": 2
+}

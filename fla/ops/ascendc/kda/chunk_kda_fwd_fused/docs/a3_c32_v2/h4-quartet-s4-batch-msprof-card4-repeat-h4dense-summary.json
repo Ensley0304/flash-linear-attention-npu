@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "name": "h4_t16384_dense_c64",
+      "route": "c64",
+      "heads": 4,
+      "tokens": 16384,
+      "varlen": false,
+      "chunk_size": 64,
+      "launches_per_call": 3,
+      "block_nums": [
+        4,
+        20
+      ],
+      "task_duration_us": [
+        2266.306,
+        2242.305
+      ],
+      "median_task_duration_us": 2254.3055,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-new-h4dense-repeat/h4_t16384_dense_c64/PROF_000001_20261203050327109_00592882FJFGHFAG/mindstudio_profiler_output/op_summary_20261203050334.csv"
+    },
+    {
+      "name": "h4_t16384_dense_candidate",
+      "route": "candidate",
+      "heads": 4,
+      "tokens": 16384,
+      "varlen": false,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        16
+      ],
+      "task_duration_us": [
+        2358.527,
+        2372.648
+      ],
+      "median_task_duration_us": 2365.5875,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-new-h4dense-repeat/h4_t16384_dense_candidate/PROF_000001_20261203050342161_00593656MCFRKOCN/mindstudio_profiler_output/op_summary_20261203050349.csv"
+    },
+    {
+      "name": "h4_t131072_dense_c64",
+      "route": "c64",
+      "heads": 4,
+      "tokens": 131072,
+      "varlen": false,
+      "chunk_size": 64,
+      "launches_per_call": 3,
+      "block_nums": [
+        4,
+        20
+      ],
+      "task_duration_us": [
+        19193.804,
+        19186.283000000003
+      ],
+      "median_task_duration_us": 19190.0435,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-new-h4dense-repeat/h4_t131072_dense_c64/PROF_000001_20261203050356361_00594379CBAOCLKB/mindstudio_profiler_output/op_summary_20261203050412.csv"
+    },
+    {
+      "name": "h4_t131072_dense_candidate",
+      "route": "candidate",
+      "heads": 4,
+      "tokens": 131072,
+      "varlen": false,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        16
+      ],
+      "task_duration_us": [
+        18707.553,
+        18751.195
+      ],
+      "median_task_duration_us": 18729.374,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-new-h4dense-repeat/h4_t131072_dense_candidate/PROF_000001_20261203050419524_00595267KOGDDMLJ/mindstudio_profiler_output/op_summary_20261203050435.csv"
+    }
+  ],
+  "comparisons": [],
+  "target_speedup": 1.8,
+  "warmup": 1,
+  "repeat": 2
+}

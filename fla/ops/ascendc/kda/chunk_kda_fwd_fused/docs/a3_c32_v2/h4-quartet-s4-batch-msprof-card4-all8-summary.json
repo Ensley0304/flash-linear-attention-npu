@@ -1,0 +1,302 @@
+{
+  "cases": [
+    {
+      "name": "h4_t16384_dense_c64",
+      "route": "c64",
+      "heads": 4,
+      "tokens": 16384,
+      "varlen": false,
+      "chunk_size": 64,
+      "launches_per_call": 3,
+      "block_nums": [
+        4,
+        20
+      ],
+      "task_duration_us": [
+        2246.645,
+        2226.405
+      ],
+      "median_task_duration_us": 2236.525,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h4_t16384_dense_c64/PROF_000001_20261203045503203_00572952RCMCDJCE/mindstudio_profiler_output/op_summary_20261203045511.csv"
+    },
+    {
+      "name": "h4_t16384_dense_candidate",
+      "route": "candidate",
+      "heads": 4,
+      "tokens": 16384,
+      "varlen": false,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        16
+      ],
+      "task_duration_us": [
+        2376.407,
+        2371.087
+      ],
+      "median_task_duration_us": 2373.7470000000003,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h4_t16384_dense_candidate/PROF_000001_20261203045518319_00573734PCHRRQGO/mindstudio_profiler_output/op_summary_20261203045526.csv"
+    },
+    {
+      "name": "h4_t131072_dense_c64",
+      "route": "c64",
+      "heads": 4,
+      "tokens": 131072,
+      "varlen": false,
+      "chunk_size": 64,
+      "launches_per_call": 3,
+      "block_nums": [
+        4,
+        20
+      ],
+      "task_duration_us": [
+        19034.321,
+        18993.099000000002
+      ],
+      "median_task_duration_us": 19013.71,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h4_t131072_dense_c64/PROF_000001_20261203045533421_00574475QPEGERJG/mindstudio_profiler_output/op_summary_20261203045548.csv"
+    },
+    {
+      "name": "h4_t131072_dense_candidate",
+      "route": "candidate",
+      "heads": 4,
+      "tokens": 131072,
+      "varlen": false,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        16
+      ],
+      "task_duration_us": [
+        18787.775,
+        18731.774
+      ],
+      "median_task_duration_us": 18759.7745,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h4_t131072_dense_candidate/PROF_000001_20261203045555682_00575501RRPNJNKE/mindstudio_profiler_output/op_summary_20261203045612.csv"
+    },
+    {
+      "name": "h8_t16384_dense_c64",
+      "route": "c64",
+      "heads": 8,
+      "tokens": 16384,
+      "varlen": false,
+      "chunk_size": 64,
+      "launches_per_call": 3,
+      "block_nums": [
+        8,
+        20
+      ],
+      "task_duration_us": [
+        2912.778,
+        2921.0779999999995
+      ],
+      "median_task_duration_us": 2916.928,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h8_t16384_dense_c64/PROF_000001_20261203045619730_00576419RHCJKROK/mindstudio_profiler_output/op_summary_20261203045627.csv"
+    },
+    {
+      "name": "h8_t16384_dense_candidate",
+      "route": "candidate",
+      "heads": 8,
+      "tokens": 16384,
+      "varlen": false,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        16
+      ],
+      "task_duration_us": [
+        2934.859,
+        2941.299
+      ],
+      "median_task_duration_us": 2938.0789999999997,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h8_t16384_dense_candidate/PROF_000001_20261203045634749_00577234IRNOLCFK/mindstudio_profiler_output/op_summary_20261203045643.csv"
+    },
+    {
+      "name": "h8_t131072_dense_c64",
+      "route": "c64",
+      "heads": 8,
+      "tokens": 131072,
+      "varlen": false,
+      "chunk_size": 64,
+      "launches_per_call": 3,
+      "block_nums": [
+        8,
+        20
+      ],
+      "task_duration_us": [
+        23532.589,
+        23452.249
+      ],
+      "median_task_duration_us": 23492.419,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h8_t131072_dense_c64/PROF_000001_20261203045650877_00578036EEGLNLNQ/mindstudio_profiler_output/op_summary_20261203045712.csv"
+    },
+    {
+      "name": "h8_t131072_dense_candidate",
+      "route": "candidate",
+      "heads": 8,
+      "tokens": 131072,
+      "varlen": false,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        16
+      ],
+      "task_duration_us": [
+        23687.473,
+        23652.392
+      ],
+      "median_task_duration_us": 23669.932500000003,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h8_t131072_dense_candidate/PROF_000001_20261203045720108_00578996RHQRJELR/mindstudio_profiler_output/op_summary_20261203045742.csv"
+    },
+    {
+      "name": "h4_t16384_varlen_c64",
+      "route": "c64",
+      "heads": 4,
+      "tokens": 16384,
+      "varlen": true,
+      "chunk_size": 64,
+      "launches_per_call": 3,
+      "block_nums": [
+        12,
+        20
+      ],
+      "task_duration_us": [
+        1917.737,
+        1911.318
+      ],
+      "median_task_duration_us": 1914.5275000000001,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h4_t16384_varlen_c64/PROF_000001_20261203045750136_00580042KILPKBMB/mindstudio_profiler_output/op_summary_20261203045756.csv"
+    },
+    {
+      "name": "h4_t16384_varlen_candidate",
+      "route": "candidate",
+      "heads": 4,
+      "tokens": 16384,
+      "varlen": true,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        16
+      ],
+      "task_duration_us": [
+        1816.537,
+        1813.856
+      ],
+      "median_task_duration_us": 1815.1965,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h4_t16384_varlen_candidate/PROF_000001_20261203045803271_00580761HAJEFGQK/mindstudio_profiler_output/op_summary_20261203045811.csv"
+    },
+    {
+      "name": "h4_t131072_varlen_c64",
+      "route": "c64",
+      "heads": 4,
+      "tokens": 131072,
+      "varlen": true,
+      "chunk_size": 64,
+      "launches_per_call": 3,
+      "block_nums": [
+        12,
+        20
+      ],
+      "task_duration_us": [
+        16261.824999999999,
+        16470.769
+      ],
+      "median_task_duration_us": 16366.296999999999,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h4_t131072_varlen_c64/PROF_000001_20261203045818367_00581530PJJPGJLD/mindstudio_profiler_output/op_summary_20261203045831.csv"
+    },
+    {
+      "name": "h4_t131072_varlen_candidate",
+      "route": "candidate",
+      "heads": 4,
+      "tokens": 131072,
+      "varlen": true,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        16
+      ],
+      "task_duration_us": [
+        14748.594,
+        14739.694
+      ],
+      "median_task_duration_us": 14744.144,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h4_t131072_varlen_candidate/PROF_000001_20261203045838564_00582412MQJNCMFC/mindstudio_profiler_output/op_summary_20261203045854.csv"
+    },
+    {
+      "name": "h8_t16384_varlen_c64",
+      "route": "c64",
+      "heads": 8,
+      "tokens": 16384,
+      "varlen": true,
+      "chunk_size": 64,
+      "launches_per_call": 3,
+      "block_nums": [
+        20
+      ],
+      "task_duration_us": [
+        2752.4149999999995,
+        2761.015
+      ],
+      "median_task_duration_us": 2756.7149999999997,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h8_t16384_varlen_c64/PROF_000001_20261203045901725_00583332DMNJIJMR/mindstudio_profiler_output/op_summary_20261203045911.csv"
+    },
+    {
+      "name": "h8_t16384_varlen_candidate",
+      "route": "candidate",
+      "heads": 8,
+      "tokens": 16384,
+      "varlen": true,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        20
+      ],
+      "task_duration_us": [
+        2560.851,
+        2556.811
+      ],
+      "median_task_duration_us": 2558.831,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h8_t16384_varlen_candidate/PROF_000001_20261203045918679_00584213GNRPFHBB/mindstudio_profiler_output/op_summary_20261203045926.csv"
+    },
+    {
+      "name": "h8_t131072_varlen_c64",
+      "route": "c64",
+      "heads": 8,
+      "tokens": 131072,
+      "varlen": true,
+      "chunk_size": 64,
+      "launches_per_call": 3,
+      "block_nums": [
+        20
+      ],
+      "task_duration_us": [
+        21842.956000000002,
+        21848.977
+      ],
+      "median_task_duration_us": 21845.966500000002,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h8_t131072_varlen_c64/PROF_000001_20261203045933899_00584959BDMMRHQN/mindstudio_profiler_output/op_summary_20261203045958.csv"
+    },
+    {
+      "name": "h8_t131072_varlen_candidate",
+      "route": "candidate",
+      "heads": 8,
+      "tokens": 131072,
+      "varlen": true,
+      "chunk_size": 32,
+      "launches_per_call": 1,
+      "block_nums": [
+        20
+      ],
+      "task_duration_us": [
+        20279.846,
+        20302.286
+      ],
+      "median_task_duration_us": 20291.066,
+      "csv": "/home/wys/codex-kda-c32-a3-single-opt/quartet-verify/s4-batch/msprof-all8/h8_t131072_varlen_candidate/PROF_000001_20261203050005914_00585967OEHDHMPB/mindstudio_profiler_output/op_summary_20261203050028.csv"
+    }
+  ],
+  "comparisons": [],
+  "target_speedup": 1.8,
+  "warmup": 1,
+  "repeat": 2
+}

@@ -194,11 +194,18 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
     const char *pcEnv = std::getenv("KDA_A3_C32_PC_EXPERIMENT");
     const bool pcExperiment = arch22 && pcEnv != nullptr &&
                               std::strcmp(pcEnv, "1") == 0;
+    const char *quartetEnv = std::getenv("KDA_A3_C32_H4_QUARTET");
+    const bool quartet = pcExperiment && quartetEnv != nullptr &&
+                         std::strcmp(quartetEnv, "1") == 0 &&
+                         isVarlen && nSeq == 1 && candidateSegments &&
+                         headNum == 4 && hvNum == 4 &&
+                         (seqLen == 16384 || seqLen == 131072) &&
+                         !hasInitialState && !outputFinalState;
     const char *ownerEnv = std::getenv("KDA_A3_C32_PC_CHUNK_OWNER");
-    const bool chunkOwner = pcExperiment && ownerEnv != nullptr &&
-                            std::strcmp(ownerEnv, "1") == 0;
+    const bool chunkOwner = quartet || (pcExperiment && ownerEnv != nullptr &&
+                            std::strcmp(ownerEnv, "1") == 0);
     const char *prefetchEnv = std::getenv("KDA_A3_C32_PC_FACTOR_PREFETCH");
-    const bool factorPrefetch = chunkOwner && prefetchEnv != nullptr &&
+    const bool factorPrefetch = chunkOwner && !quartet && prefetchEnv != nullptr &&
                                 std::strcmp(prefetchEnv, "1") == 0;
     // The three independent fixed segments share resident P/C pairs. H4
     // uses eight pairs and H8 ten; no waiting block is scheduled in a later
@@ -206,7 +213,8 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
     const bool balancedPc = pcExperiment && isVarlen && nSeq == 3 &&
                             candidateSegments;
     const uint64_t pcPairs = balancedPc ? (headNum == 4 ? 8 : 10) : headNum;
-    const uint64_t blockNum = pcExperiment ? 2 * pcPairs : taskCount;
+    const uint64_t blockNum = quartet ? 4 * headNum :
+                              (pcExperiment ? 2 * pcPairs : taskCount);
     if (pcExperiment &&
         (blockNum > platform.GetCoreNumAic() ||
          2 * blockNum > platform.GetCoreNumAiv())) {
@@ -224,7 +232,8 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
         // Without this prefix, the last task's second record exceeds the
         // allocation even though each record offset is locally in range.
         // P/C: four 180 KiB records and four 1 KiB metadata slots per
-        // resident pair. Only task-done still uses a 32 B IB flag;
+        // resident pair; the H4 quartet shares one ring across two pairs.
+        // Only task-done still uses a 32 B IB flag;
         // factor/solve ready and FREE each have four 128 B epochs per AIV.
         // Keep the old factor/solve IB regions reserved for isolated A/B and
         // allow 127 B to align the flag base. DAV2201 bypass scalar stores
@@ -259,7 +268,8 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
     tiling.set_gateFlags(gateFlags | (pcExperiment ? 4U : 0U) |
                          (balancedPc ? 8U : 0U) |
                          (chunkOwner ? 16U : 0U) |
-                         (factorPrefetch ? 64U : 0U));
+                         (factorPrefetch ? 64U : 0U) |
+                         (quartet ? 128U : 0U));
     tiling.set_cuData(cuData);
     if (isVarlen && !arch22) {
         tiling.set_nChunks(0);

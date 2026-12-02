@@ -11,6 +11,7 @@ constexpr AscendC::FixpipeConfig YNzOutput{AscendC::CO2Layout::NZ, false};
 // Y is rounded BF16 directly into its resident NZ L1 region on DAV_2201.
 // No GM Y relay or separate launch is involved. The L0C tile is a short
 // result slot and must not alias S8a's retained E bank.
+template <uint32_t Columns = ValueDim>
 __aicore__ inline void ComputeY32(
     AscendC::LocalTensor<bfloat16_t> mL1,
     AscendC::LocalTensor<bfloat16_t> cL1,
@@ -33,19 +34,19 @@ __aicore__ inline void ComputeY32(
     AscendC::LoadData2dTransposeParams right{};
     right.repeatTimes=1;
     right.srcStride=1;
-    for (uint32_t colBand=0;colBand<ValueDim/16;++colBand)
+    for (uint32_t colBand=0;colBand<Columns/16;++colBand)
         for (uint32_t kBand=0;kBand<Chunk/16;++kBand)
             AscendC::LoadDataWithTranspose(
-                l0b[kBand*ValueDim*16+colBand*16*16],
+                l0b[kBand*Columns*16+colBand*16*16],
                 cL1[colBand*Chunk*16+kBand*16*16],right);
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::MmadParams mm{};
-    mm.m=Chunk;mm.n=ValueDim;mm.k=Chunk;mm.cmatrixInitVal=true;
+    mm.m=Chunk;mm.n=Columns;mm.k=Chunk;mm.cmatrixInitVal=true;
     AscendC::Mmad(shortL0c,l0a,l0b,mm);
     AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
     AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
-    for (uint32_t colBand=0;colBand<ValueDim/16;++colBand) {
+    for (uint32_t colBand=0;colBand<Columns/16;++colBand) {
         for (uint32_t rowBand=0;rowBand<Chunk/16;++rowBand) {
             auto store=AscendC::FixpipeParamsV220(16,16,16,Chunk,false);
             store.quantPre=QuantMode_t::F322BF16;

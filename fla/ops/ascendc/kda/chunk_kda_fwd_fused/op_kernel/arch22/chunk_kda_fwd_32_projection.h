@@ -9,6 +9,7 @@ constexpr AscendC::FixpipeConfig ProjectNdOutput{AscendC::CO2Layout::ROW_MAJOR, 
 
 // Input ND matrices are loaded into their own NZ regions of L1. The caller
 // keeps them live until every Cube consumer has finished reading L0A/B.
+template <uint32_t Columns = KeyDim>
 __aicore__ inline void LoadProjectFactor32(
     AscendC::LocalTensor<bfloat16_t> dst,
     AscendC::GlobalTensor<bfloat16_t> src)
@@ -16,13 +17,14 @@ __aicore__ inline void LoadProjectFactor32(
     AscendC::Nd2NzParams copy{};
     copy.ndNum = 1;
     copy.nValue = Chunk;
-    copy.dValue = KeyDim;
-    copy.srcDValue = KeyDim;
+    copy.dValue = Columns;
+    copy.srcDValue = Columns;
     copy.dstNzNStride = 1;
     copy.dstNzC0Stride = Chunk;
     AscendC::DataCopy(dst, src, copy);
 }
 
+template <uint32_t Columns = ValueDim>
 __aicore__ inline void LoadProjectState128(
     AscendC::LocalTensor<bfloat16_t> dst,
     AscendC::GlobalTensor<bfloat16_t> src)
@@ -30,8 +32,8 @@ __aicore__ inline void LoadProjectState128(
     AscendC::Nd2NzParams copy{};
     copy.ndNum = 1;
     copy.nValue = KeyDim;
-    copy.dValue = ValueDim;
-    copy.srcDValue = ValueDim;
+    copy.dValue = Columns;
+    copy.srcDValue = Columns;
     copy.dstNzNStride = 1;
     copy.dstNzC0Stride = KeyDim;
     AscendC::DataCopy(dst, src, copy);
@@ -64,7 +66,7 @@ __aicore__ inline void LoadProjectRight128x16(
 // S3 projects Kplus@H to FP32 D in GM. S8a projects Qplus@H into a
 // dedicated 16 KiB L0C bank and leaves it there until S8b. Both issue one
 // full 32x128 MMAD; KeepL0C determines whether Fixpipe runs.
-template <bool KeepL0C>
+template <bool KeepL0C, uint32_t Columns = ValueDim>
 __aicore__ inline void ProjectState32(
     AscendC::LocalTensor<bfloat16_t> leftL1,
     AscendC::LocalTensor<bfloat16_t> stateL1,
@@ -87,15 +89,15 @@ __aicore__ inline void ProjectState32(
     AscendC::LoadData2dTransposeParams right{};
     right.repeatTimes=1;
     right.srcStride=1;
-    for(uint32_t colBand=0;colBand<ValueDim/16;++colBand)
+    for(uint32_t colBand=0;colBand<Columns/16;++colBand)
         for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
             AscendC::LoadDataWithTranspose(
-                l0b[kBand*ValueDim*16+colBand*16*16],
+                l0b[kBand*Columns*16+colBand*16*16],
                 stateL1[colBand*KeyDim*16+kBand*16*16],right);
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::MmadParams mm{};
-    mm.m=Chunk;mm.n=ValueDim;mm.k=KeyDim;mm.cmatrixInitVal=true;
+    mm.m=Chunk;mm.n=Columns;mm.k=KeyDim;mm.cmatrixInitVal=true;
     AscendC::Mmad(l0c,l0a,l0b,mm);
     AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
@@ -104,7 +106,7 @@ __aicore__ inline void ProjectState32(
         AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
         // FixpipeParamsV220 takes N, M, source M stride, destination D.
         auto store=AscendC::FixpipeParamsV220(
-            ValueDim,Chunk,Chunk,ValueDim,false);
+            Columns,Chunk,Chunk,Columns,false);
         store.quantPre=QuantMode_t::NoQuant;
         AscendC::Fixpipe<float,float,ProjectNdOutput>(dOut,l0c,store);
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
@@ -117,6 +119,7 @@ __aicore__ inline void ProjectState32(
 // and Y is 32x128 BF16 in L1 NZ. The MMAD must accumulate into E; the final
 // Fixpipe writes BF16 at the caller's actual row stride (128 for head-major,
 // H*128 for BSND). It adds no output adaptation launch.
+template <uint32_t Columns = ValueDim>
 __aicore__ inline void AccumulateOutput32(
     AscendC::LocalTensor<bfloat16_t> aL1,
     AscendC::LocalTensor<bfloat16_t> yL1,
@@ -138,20 +141,20 @@ __aicore__ inline void AccumulateOutput32(
     AscendC::LoadData2dTransposeParams right{};
     right.repeatTimes=1;
     right.srcStride=1;
-    for(uint32_t colBand=0;colBand<ValueDim/16;++colBand)
+    for(uint32_t colBand=0;colBand<Columns/16;++colBand)
         for(uint32_t kBand=0;kBand<Chunk/16;++kBand)
             AscendC::LoadDataWithTranspose(
-                l0b[kBand*ValueDim*16+colBand*16*16],
+                l0b[kBand*Columns*16+colBand*16*16],
                 yL1[colBand*Chunk*16+kBand*16*16],right);
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::MmadParams mm{};
-    mm.m=Chunk;mm.n=ValueDim;mm.k=Chunk;mm.cmatrixInitVal=false;
+    mm.m=Chunk;mm.n=Columns;mm.k=Chunk;mm.cmatrixInitVal=false;
     AscendC::Mmad(eL0c,l0a,l0b,mm);
     AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
     AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
     auto store=AscendC::FixpipeParamsV220(
-        ValueDim,Chunk,Chunk,outputRowStride,false);
+        Columns,Chunk,Chunk,outputRowStride,false);
     store.quantPre=QuantMode_t::F322BF16;
     AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(output,eL0c,store);
     AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
