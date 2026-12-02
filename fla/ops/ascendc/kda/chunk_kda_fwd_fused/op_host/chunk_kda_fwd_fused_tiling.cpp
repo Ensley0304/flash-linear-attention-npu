@@ -218,16 +218,16 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
         // Without this prefix, the last task's second record exceeds the
         // allocation even though each record offset is locally in range.
         // P/C: four 180 KiB records and four 1 KiB metadata slots per
-        // resident pair. The solve ready and done IB flags stay at 32 B;
-        // factor ready and FREE each have four 128 B epoch segments per AIV.
-        // Keep the old factor IB region reserved for the isolated A/B and
+        // resident pair. Only task-done still uses a 32 B IB flag;
+        // factor/solve ready and FREE each have four 128 B epochs per AIV.
+        // Keep the old factor/solve IB regions reserved for isolated A/B and
         // allow 127 B to align the flag base. DAV2201 bypass scalar stores
         // only work in each 128 B segment's first 32 B.
         context->GetWorkspaceSizes(1)[0] = arch22
             ? platform.GetLibApiWorkSpaceSize() +
                   (pcExperiment
                     ? pcPairs * 4 * (180 + 1) * 1024 + 128 +
-                          ((2 * 4 + 1) * 32 + 8 * 128) * blockNum * 2
+                          ((2 * 4 + 1) * 32 + 12 * 128) * blockNum * 2
                     : taskCount * 2 * 180 * 1024)
             : 0;
     }
