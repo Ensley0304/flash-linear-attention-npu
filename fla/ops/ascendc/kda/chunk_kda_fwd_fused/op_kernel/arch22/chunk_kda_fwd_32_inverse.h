@@ -8,8 +8,9 @@ namespace KdaForward::Arch22::Chunk32 {
 // S2 candidate for one AIV. The caller supplies a full 32x32 FP32 matrix
 // initialized to I and a column-major matrix containing -L (strict lower
 // triangle; diagonal and upper entries are ignored). Scratch is one 32x8
-// table of all 31 broadcast columns plus one 32-element row copy. All four tensors must be
-// physically disjoint and remain live until the caller drains PIPE_V.
+// table of all 31 broadcast columns. Each update reads row k directly from
+// inverse and writes only rows greater than k, so the source and destination
+// ranges are disjoint. The caller retains the unused row-copy slot for now.
 //
 // This uses the DAV_2201 Vector API pattern already used by Arch22 Prepare's
 // LeafInverse32. The caller still owns score packing, beta mask, BF16 cast,
@@ -23,12 +24,10 @@ __aicore__ inline void InvertUnitLower32(
     for (uint32_t k = 0; k + 1 < Chunk; ++k) {
         // All 31 columns were broadcast before the dependency chain. This
         // avoids a Brcb and a Vector barrier for each inverse step.
-        AscendC::Adds(rowCopy, inverse[k * Chunk], 0.0F, Chunk);
-        AscendC::PipeBarrier<PIPE_V>();
         const uint32_t first = k + 1;
         const uint32_t remaining = Chunk - first;
         AscendC::BinaryRepeatParams update{1, 1, 0, 4, 0, 1};
-        AscendC::MulAddDst(inverse[first * Chunk], rowCopy,
+        AscendC::MulAddDst(inverse[first * Chunk], inverse[k * Chunk],
                              coefficients[k * Chunk * 8 + first * 8], Chunk, remaining, update);
         AscendC::PipeBarrier<PIPE_V>();
     }

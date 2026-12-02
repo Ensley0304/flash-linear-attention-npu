@@ -25,6 +25,8 @@ def main() -> None:
     parser.add_argument("--paths", choices=("both", "dense", "varlen"), default="both")
     parser.add_argument("--include-stable", action="store_true",
                         help="profile C64, default RunFixed C32, and opt-in P/C C32")
+    parser.add_argument("--routes", nargs="+", choices=("c64", "stable", "candidate"),
+                        help="profile only these routes; useful for a separate fixed wheel")
     parser.add_argument("--target-speedup", type=float, default=1.8)
     parser.add_argument("--device-card", type=int,
                         help="npu-smi card ID for exclusive-chip checks")
@@ -52,8 +54,10 @@ def main() -> None:
     for varlen in ([False, True] if args.paths == "both" else [args.paths == "varlen"]):
         for heads in args.heads:
             for tokens in args.tokens:
-                variants = ((64, "c64"), (32, "stable"), (32, "candidate")) \
-                    if args.include_stable else ((64, "c64"), (32, "c32"))
+                variants = (tuple((64 if route == "c64" else 32, route)
+                                  for route in args.routes) if args.routes else
+                            ((64, "c64"), (32, "stable"), (32, "candidate"))
+                            if args.include_stable else ((64, "c64"), (32, "c32")))
                 for chunk, route in variants:
                     name = f"h{heads}_t{tokens}_{'varlen' if varlen else 'dense'}_{route}"
                     case_dir = args.output / name
@@ -67,7 +71,7 @@ def main() -> None:
                     check_device_idle(f"before {name}")
                     print("profiling", name, flush=True)
                     env = os.environ.copy()
-                    if args.include_stable and chunk == 32:
+                    if (args.include_stable or args.routes) and chunk == 32:
                         env["KDA_A3_C32_PC_EXPERIMENT"] = "1" if route == "candidate" else "0"
                     with (args.output / f"{name}.log").open("w", encoding="utf-8") as log:
                         subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT,
@@ -122,7 +126,7 @@ def main() -> None:
     for row in rows:
         key = (row["heads"], row["tokens"], row["varlen"])
         pairs.setdefault(key, {})[row["route"]] = row["median_task_duration_us"]
-    if args.include_stable:
+    if args.include_stable or args.routes:
         comparisons = [{"heads": h, "tokens": t, "varlen": v,
                         "candidate_over_c64": timings["candidate"] / timings["c64"],
                         "stable_over_c64": timings["stable"] / timings["c64"],

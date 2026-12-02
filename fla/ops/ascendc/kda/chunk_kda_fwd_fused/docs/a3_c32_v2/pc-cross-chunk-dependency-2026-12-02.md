@@ -50,3 +50,9 @@ producer AIC 的 `VecReady1(j)` 只用于旧调度中等待 S2 后才进入 S1(j
 四个 GM record 仍按 slot 独立，`FREE(nextSlot)` 必须在该 lane 预取前消费一次；consumer 只在当前 chunk+1 完成后返还上一 slot，不因 producer 无 state 而提前放行。跨三段 task 的 done/initial state 协议不变，不预取下一 task。需要先完成全八项 Python FP64/单 launch，再同机同输入 C64、固定稳定 C32、第二版 P/C 各两次以上 Task Duration；若 flag 复用触发等待错误或输出差异，本实验不得提升默认路由。
 
 第二版的八项 A2 私有 DEV 路由实测已完成：精度和单 launch 通过，性能仍未追平 C64，H8 三段变长仍回退。源哈希、wheel、逐项数值与 CSV 路径见 [pc-fullscore-a2-measurement-2026-12-02.md](pc-fullscore-a2-measurement-2026-12-02.md)。
+
+## 第三轮单变量：S2 pivot 直接读
+
+从独立单组路线 `04c82b44` 只取 `chunk_kda_fwd_32_inverse.h` 的核心变更：`InvertUnitLower32` 不再每步复制 pivot 行到 `rowCopy`，而让 `MulAddDst` 直接读 `inverse[k*32 : (k+1)*32]`。目的地址从 `inverse[(k+1)*32]` 开始，源行与所有本步写行物理不重叠；本步后的 `PipeBarrier<PIPE_V>()` 继续保证下一轮 pivot 行的真实 RAW 依赖。调用方在预先广播系数后的屏障、Score GM→UB、M/A 写回和 solve IB 顺序均不变。P/C owner 是 `lane==bank`，相邻 chunk 由不同物理 AIV 执行，各自持有独立 180 KiB UB；直接读只访问本 lane 的 `inverse`，不会跨 owner 共享地址。旧 `rowCopy` 参数和原 scratch 地址暂保留，避免把 UB 布局重排叠加进本轮。按同一八项先 FP64 精度，再完整三方 msprof，不能把单组 5–6% 收益直接外推给 P/C。
+
+八项 A2 私有 DEV 路由已经完成，精度逐项不变、单 kernel/launch 成立；P/C 的 pivot 净收益仅约 `-0.6%` 至 `3.9%`，八项仍全慢于 C64。固定稳定 wheel 与新 wheel 的单组+pivot 路由已分开测量，完整口径和原始数据见 [pc-direct-pivot-a2-measurement-2026-12-03.md](pc-direct-pivot-a2-measurement-2026-12-03.md)。
