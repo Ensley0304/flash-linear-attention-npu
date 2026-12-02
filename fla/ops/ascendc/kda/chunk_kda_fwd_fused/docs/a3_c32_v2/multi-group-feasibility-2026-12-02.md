@@ -132,3 +132,11 @@ Per-slot flag wheel SHA256 `8fb3a5daf3ff94acea203ecf98320fc09d7b9cada08067009d0b
 最终同步版 wheel SHA256 `9d9c001d0b8572d5def07d26e68adf68308afa46ea3ef3edccbaebe8d77d2a63`、OPP 最前层 `d48dce8ce71c48b3b5f9d2935325d0f0` 已完成最小真实 NPU 门禁：card5 上 H4/T16K 与 H8/T16K 三段 Python checkpoint 对 FP64 已核对基线逐位相同，所有 `(seq,head)` 分区 RMSE 0，非有限值 0；H8 路由为 20 MIX group。原始日志为 `checkpoint-pc-balanced-boundary-h4t16-varlen-card5.log` 与 `checkpoint-pc-balanced-boundary-h8t16-varlen-card5.log`。长链 128K、定长四项、八项单 launch/msprof 和无并发性能均未验证；这两项正确性不能推断整轮通过或加速达标。card5 已释放给其它工作窗口，后续测量前须重新确认物理卡与宿主负载。
 
 同 wheel 后续在 card5 补齐了 H4/H8×T131072 三段变长和四项定长 Python，八项全部与固定 checkpoint 逐位相同、非有限0；四个变长 case 每个 `(seq,head)` RMSE 均0。日志为 `checkpoint-pc-balanced-boundary-h4t128-varlen-card5.log`、`checkpoint-pc-balanced-boundary-h8t128-varlen-card5.log` 和 `checkpoint-pc-balanced-boundary-dense-card5.log`。此前“长链/定长未验证”已被本段更新；**实际 launch 数、三方同机完整性能和是否达到 1×/1.8× 仍未验证**。这些 Python 检查在另一窗口 card4 上做 msprof 时使用 card5，仅作精度证据，不作为性能数据。
+
+### 设备编号勘误与重新核实的精度证据
+
+`npu-smi info -m` 表明每个 `NPU ID` 是双 Chip 卡号，`ASCEND_RT_VISIBLE_DEVICES` 用 `Chip Phy-ID`：卡2 为物理4/5、卡3 为6/7、卡4 为8/9、卡5 为10/11、卡6 为12/13。因此上述日志名中 `card5` 实际设置 `visible=5`，即**卡2 Chip1**；早期 `visible=6` 是卡3 Chip0，不能把 `npu-smi -i 6` 的卡6 fuzz 进程认作同一设备。旧轮性能对“与该 fuzz 并发”的归因撤回；由于其它时段的占用未按物理 ID 核实且有 profiler 异常，这些旧轮仍是非验收观测。日志名保留作为原始证据，不按误称重命名。
+
+同一最终同步版 wheel 在重新核实为空闲的**卡4 Chip0、物理8**（`ASCEND_RT_VISIBLE_DEVICES=8`）用一个 Python 进程重跑了八项，`checkpoint-pc-balanced-boundary-all8-physical8.log` 中八项均与固定 FP64 已核对基线逐位相同，非有限0，`compare_rc=0`。这是目前最完整、设备映射无歧义的八项精度证据；仍需在物理设备上用 `msprof op_summary` 确认单 launch 和候选/固定稳定/C64 三方完整耗时。另一窗口使用物理10 测性能，本窗口在其采样期未做同机性能测量。
+
+为下一轮三方验收，`tests/profile_chunk_kda_fwd_c32_a3_v2.py --include-stable --target-speedup 1.8` 已支持同一设备、同一随机种子每 case 依次采 C64 V2、默认稳定 C32、实验 P/C C32；逐次检查 C64 三条 kernel、两条 C32 路线各一条以及稳定/候选的实际 `Block Num`。输出每次 Task Duration 样本、median、原始 CSV 路径及 C32/C64、候选/稳定比值。当前只是脚本静态/语法检查通过，尚未得到本候选的 profiling CSV；性能结论仍空缺。

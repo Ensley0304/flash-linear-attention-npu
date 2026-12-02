@@ -7,6 +7,7 @@ Each msprof subprocess uses the same benchmark seed and reports every task.
 import argparse
 import csv
 import json
+import os
 import statistics
 import subprocess
 import sys
@@ -22,17 +23,22 @@ def main() -> None:
     parser.add_argument("--tokens", type=int, nargs="*", choices=(16384, 131072),
                         default=[16384, 131072])
     parser.add_argument("--paths", choices=("both", "dense", "varlen"), default="both")
+    parser.add_argument("--include-stable", action="store_true",
+                        help="profile C64, default RunFixed C32, and opt-in P/C C32")
+    parser.add_argument("--target-speedup", type=float, default=1.8)
     args = parser.parse_args()
-    if args.warmup < 0 or args.repeat < 1:
-        parser.error("warmup must be nonnegative and repeat positive")
+    if args.warmup < 0 or args.repeat < 1 or args.target_speedup <= 0:
+        parser.error("warmup must be nonnegative; repeat and target-speedup positive")
     args.output.mkdir(parents=True, exist_ok=True)
     bench = Path(__file__).with_name("bench_chunk_kda_fwd_c32_a3_v2.py")
     rows = []
     for varlen in ([False, True] if args.paths == "both" else [args.paths == "varlen"]):
         for heads in args.heads:
             for tokens in args.tokens:
-                for chunk in (64, 32):
-                    name = f"h{heads}_t{tokens}_{'varlen' if varlen else 'dense'}_c{chunk}"
+                variants = ((64, "c64"), (32, "stable"), (32, "candidate")) \
+                    if args.include_stable else ((64, "c64"), (32, "c32"))
+                for chunk, route in variants:
+                    name = f"h{heads}_t{tokens}_{'varlen' if varlen else 'dense'}_{route}"
                     case_dir = args.output / name
                     cmd = ["msprof", f"--output={case_dir}", "--task-time=l0",
                            "--ai-core=off", sys.executable, str(bench),
@@ -42,8 +48,12 @@ def main() -> None:
                     if varlen:
                         cmd.append("--varlen")
                     print("profiling", name, flush=True)
+                    env = os.environ.copy()
+                    if args.include_stable and chunk == 32:
+                        env["KDA_A3_C32_PC_EXPERIMENT"] = "1" if route == "candidate" else "0"
                     with (args.output / f"{name}.log").open("w", encoding="utf-8") as log:
-                        subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT)
+                        subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT,
+                                       env=env)
                     csv_files = list(case_dir.glob("PROF_*/mindstudio_profiler_output/op_summary_*.csv"))
                     if len(csv_files) != 1:
                         raise RuntimeError(f"{name}: expected one op_summary, found {csv_files}")
@@ -56,6 +66,17 @@ def main() -> None:
                     expected_count = (args.warmup + args.repeat) * tasks_per_call
                     if len(tasks) != expected_count:
                         raise RuntimeError(f"{name}: {len(tasks)} tasks, expected {expected_count}")
+                    if chunk == 32:
+                        pc_route = route == "candidate" or (
+                            route == "c32" and
+                            env.get("KDA_A3_C32_PC_EXPERIMENT") == "1")
+                        expected_blocks = (16 if heads == 4 else 20) if \
+                            pc_route and varlen else (2 * heads if pc_route
+                            else (3 if varlen else 1) * heads)
+                        block_nums = {int(row["Block Num"]) for row in tasks}
+                        if block_nums != {expected_blocks}:
+                            raise RuntimeError(f"{name}: blockNum={block_nums}, "
+                                               f"expected {expected_blocks}")
                     if chunk == 64:
                         required = ("ChunkKdaFwdPrepare", "ChunkFwdH", "ChunkKdaFwdFinalize")
                         for i in range(0, len(tasks), 3):
@@ -65,9 +86,11 @@ def main() -> None:
                     calls = [sum(float(row["Task Duration(us)"])
                                  for row in tasks[i:i + tasks_per_call])
                              for i in range(0, len(tasks), tasks_per_call)]
-                    report = {"name": name, "heads": heads, "tokens": tokens,
+                    report = {"name": name, "route": route,
+                              "heads": heads, "tokens": tokens,
                               "varlen": varlen, "chunk_size": chunk,
                               "launches_per_call": tasks_per_call,
+                              "block_nums": sorted({int(row["Block Num"]) for row in tasks}),
                               "task_duration_us": calls[args.warmup:],
                               "median_task_duration_us": statistics.median(calls[args.warmup:]),
                               "csv": str(csv_files[0])}
@@ -76,13 +99,28 @@ def main() -> None:
     pairs = {}
     for row in rows:
         key = (row["heads"], row["tokens"], row["varlen"])
-        pairs.setdefault(key, {})[row["chunk_size"]] = row["median_task_duration_us"]
-    comparisons = [{"heads": h, "tokens": t, "varlen": v,
-                    "c32_over_c64": timings[32] / timings[64],
-                    "target_met": timings[32] <= 0.5 * timings[64]}
-                   for (h, t, v), timings in pairs.items() if 32 in timings and 64 in timings]
+        pairs.setdefault(key, {})[row["route"]] = row["median_task_duration_us"]
+    if args.include_stable:
+        comparisons = [{"heads": h, "tokens": t, "varlen": v,
+                        "candidate_over_c64": timings["candidate"] / timings["c64"],
+                        "stable_over_c64": timings["stable"] / timings["c64"],
+                        "candidate_over_stable": timings["candidate"] / timings["stable"],
+                        "target_met": timings["candidate"] <=
+                                      timings["c64"] / args.target_speedup}
+                       for (h, t, v), timings in pairs.items()
+                       if {"candidate", "stable", "c64"} <= timings.keys()]
+    else:
+        comparisons = [{"heads": h, "tokens": t, "varlen": v,
+                        "c32_over_c64": timings["c32"] / timings["c64"],
+                        "target_met": timings["c32"] <=
+                                      timings["c64"] / args.target_speedup}
+                       for (h, t, v), timings in pairs.items()
+                       if {"c32", "c64"} <= timings.keys()]
     (args.output / "summary.json").write_text(
-        json.dumps({"cases": rows, "comparisons": comparisons}, indent=2), encoding="utf-8")
+        json.dumps({"cases": rows, "comparisons": comparisons,
+                    "target_speedup": args.target_speedup,
+                    "warmup": args.warmup, "repeat": args.repeat}, indent=2),
+        encoding="utf-8")
     print(json.dumps({"comparisons": comparisons}, sort_keys=True), flush=True)
 
 
