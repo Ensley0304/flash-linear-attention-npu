@@ -119,6 +119,7 @@ __aicore__ inline void RunProducerConsumer(
     const uint32_t sequences=static_cast<uint32_t>(td->taskCount)/heads;
     const bool balancedVarlen=(td->gateFlags&8U)!=0;
     const bool chunkOwner=(td->gateFlags&16U)!=0;
+    const bool factorPrefetch=(td->gateFlags&64U)!=0;
     const uint32_t pairCount=static_cast<uint32_t>(td->blockNum)/2;
 #if defined(__DAV_C220_VEC__)
     const uint32_t index=AscendC::GetBlockIdx();
@@ -365,9 +366,11 @@ __aicore__ inline void RunProducerConsumer(
                 GM_ADDR previous=recordBase+
                     (chunk==0 ? slot : (chunk-1)%PcSlots)*RecordBytes+State;
                 state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(previous));
-                LoadProjectFactor32(nz[QplusL1/2+pb],p[QplusP/2]);
-                LoadProjectFactor32(nz[KplusL1/2+pb],p[KplusP/2]);
-                LoadProjectFactor32(nz[KresL1/2+pb],p[KresP/2]);
+                if(!factorPrefetch || chunk==0) {
+                    LoadProjectFactor32(nz[QplusL1/2+pb],p[QplusP/2]);
+                    LoadProjectFactor32(nz[KplusL1/2+pb],p[KplusP/2]);
+                    LoadProjectFactor32(nz[KresL1/2+pb],p[KresP/2]);
+                }
                 LoadProjectState128(nz[StateL1/2+sb],state);
                 ProjectState32<false>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
                                       aa,bb,cc[Short0L0C/4],d);
@@ -414,6 +417,24 @@ __aicore__ inline void RunProducerConsumer(
                 if(stateTraceSample<4) stateTraceT1=AscendC::GetSystemCycle();
 #endif
                 AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,2));
+                if(factorPrefetch && chunk+1<chunks) {
+                    const uint32_t nextChunk=chunk+1;
+                    const uint32_t nextSlot=nextChunk%PcSlots;
+                    const uint32_t nextBank=nextChunk&1U;
+                    const uint32_t nextPb=nextBank*(PFieldBytes/2);
+                    const uint32_t producerIndex=4*pair+nextBank;
+                    const uint32_t producerAivCount=
+                        static_cast<uint32_t>(td->blockNum)*2;
+                    PcWaitEpoch(PcFactorEpochPtr(flagBase,producerAivCount,
+                        nextSlot,producerIndex),
+                        factorEpochBase+nextChunk/PcSlots+1);
+                    AscendC::GlobalTensor<bfloat16_t> nextP;
+                    nextP.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
+                        recordBase+nextSlot*RecordBytes));
+                    LoadProjectFactor32(nz[QplusL1/2+nextPb],nextP[QplusP/2]);
+                    LoadProjectFactor32(nz[KplusL1/2+nextPb],nextP[KplusP/2]);
+                    LoadProjectFactor32(nz[KresL1/2+nextPb],nextP[KresP/2]);
+                }
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT2=AscendC::GetSystemCycle();
 #endif
