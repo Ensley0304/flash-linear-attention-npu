@@ -92,12 +92,8 @@ __aicore__ inline void RunFixed(
         AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(chunk,0));
     }
 
-    AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(chunk,1));
-    AscendC::Nd2NzParams small{};
-    small.ndNum=1;small.nValue=Chunk;small.dValue=Chunk;
-    small.srcDValue=Chunk;small.dstNzNStride=1;small.dstNzC0Stride=Chunk;
-    AscendC::DataCopy(nz[ML1/2+mb],ma,small);
-    AscendC::DataCopy(nz[AL1/2+mb],ma[(Chunk*Chunk)],small);
+    // S3/S8a use only S0 factors and the previous state. Run them while the
+    // owner AIV solves S2; M/A are first needed by S5/S8b below.
     LoadProjectFactor32(nz[QplusL1/2+pb],p[QplusP/2]);
     LoadProjectFactor32(nz[KplusL1/2+pb],p[KplusP/2]);
     LoadProjectFactor32(nz[KresL1/2+pb],p[KresP/2]);
@@ -106,6 +102,12 @@ __aicore__ inline void RunFixed(
                           cc[Short0L0C/4],d);
     ProjectState32<true>(nz[QplusL1/2+pb],nz[StateL1/2+sb],aa,bb,
                          cc[E0L0C/4+eb],d);
+    AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(chunk,1));
+    AscendC::Nd2NzParams small{};
+    small.ndNum=1;small.nValue=Chunk;small.dValue=Chunk;
+    small.srcDValue=Chunk;small.dstNzNStride=1;small.dstNzC0Stride=Chunk;
+    AscendC::DataCopy(nz[ML1/2+mb],ma,small);
+    AscendC::DataCopy(nz[AL1/2+mb],ma[(Chunk*Chunk)],small);
     AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(chunk,1));
 
     AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(chunk,2));

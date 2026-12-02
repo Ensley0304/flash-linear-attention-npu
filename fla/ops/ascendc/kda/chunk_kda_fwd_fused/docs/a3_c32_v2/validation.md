@@ -111,6 +111,8 @@ S7 Broadcast 实验 wheel SHA256 `76253321cb342ddbed210429338379ca4675847aa60a19
 
 ### 下一轮流水依赖审查（尚未修改生产调度）
 
+后续已把 S3/S8a 提前与 S2 重叠，并在 Ascend910_9362 上完成八项 Python FP64 诊断、八项同机完整调用 msprof 和 PipeUtilization 采样；完整数值、单 launch 证据、稳态周期和 A5 源码对照见[结构瓶颈分析](structural-bottleneck-2026-12-02.md)。下述文字保留改动前的依赖审查记录。
+
 当前 AIC 在 `VecReady(j,1)` 后才加载 M/A 并做 S3、S8a；从源码输入看，S3/S8a 只用 S0 的 Kplus/Qplus 与旧 state，S2 的 M/A 是 S5/S8b 的输入。这是可消除的 S2→S3 人工依赖。S3 的 D 全部 Fixpipe 写出后才可通知 AIV S4；现有 `CubeReady(j,1)` 在 S8a 后发出，进一步推迟 S4。若移动通知，需保持 AIC 对 E 的 L0C 驻留与 M/A、state 的 L1 生命周期，并逐项验证 `VecReady/CubeReady` 计数。以上是代码依赖推断，尚无该改动的编译、精度或收益证据。
 
 当前 `CubeReady(j,2)` 在 S8b 全部输出 Fixpipe 后才通知 AIV。`ComputeDelta32` 已等待完整 128×128 Delta 的 Fixpipe 与 `PIPE_ALL`，故 S7 的数学输入此时已就绪；S8b 只使用保留的 E、A、Y，可与 S7 更新整份 state 重叠。提前通知仍要核对 AIV 先执行 S0(j+1) 的顺序：预取可能使 AIV 到达 Delta 等待点过晚，不能仅凭移动 flag 认为已产生重叠。两代 metadata 和 GM record 也不等于 L0A/L0B 双槽；当前 AIC 只有 8 KiB L0A 与 32 KiB L0B 单槽，S1 每个 score tile 以及 S8a/S8b 多个 tile 都有保守 `PIPE_ALL`。A5 现行实现把连续 group 的 stage 交错展开并显式管理复用事件，没有 group barrier；Arch22 不能直接复制其 RegBase 排布。上述优化须先对完整调用采分段/pipe 证据，再一次只改一个调度变量并重新跑八项 ATK 与 msprof。
