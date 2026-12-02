@@ -62,8 +62,8 @@ __aicore__ inline void LoadProjectRight128x16(
 }
 
 // S3 projects Kplus@H to FP32 D in GM. S8a projects Qplus@H into a
-// dedicated 16 KiB L0C bank and leaves it there until S8b. The two paths
-// use identical MMAD geometry; KeepL0C determines whether Fixpipe runs.
+// dedicated 16 KiB L0C bank and leaves it there until S8b. Both issue one
+// full 32x128 MMAD; KeepL0C determines whether Fixpipe runs.
 template <bool KeepL0C>
 __aicore__ inline void ProjectState32(
     AscendC::LocalTensor<bfloat16_t> leftL1,
@@ -75,81 +75,45 @@ __aicore__ inline void ProjectState32(
 {
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
+    // Both S3 and S8a issue one full-size MMAD. E stays in the same NZ
+    // ordering as S8b's full-size accumulation.
+    AscendC::LoadData2DParams left{};
+    left.repeatTimes=1;
+    for(uint32_t rowBand=0;rowBand<Chunk/16;++rowBand)
+        for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
+            AscendC::LoadData(
+                l0a[rowBand*KeyDim*16+kBand*16*16],
+                leftL1[kBand*Chunk*16+rowBand*16*16],left);
+    AscendC::LoadData2dTransposeParams right{};
+    right.repeatTimes=1;
+    right.srcStride=1;
+    for(uint32_t colBand=0;colBand<ValueDim/16;++colBand)
+        for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
+            AscendC::LoadDataWithTranspose(
+                l0b[kBand*ValueDim*16+colBand*16*16],
+                stateL1[colBand*KeyDim*16+kBand*16*16],right);
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::MmadParams mm{};
+    mm.m=Chunk;mm.n=ValueDim;mm.k=KeyDim;mm.cmatrixInitVal=true;
+    AscendC::Mmad(l0c,l0a,l0b,mm);
+    AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
     if constexpr (!KeepL0C) {
-        // S3 alone can use a full 32x128 result; S8a keeps the original
-        // tile geometry until S8b's retained-E accumulation is retimed.
-        AscendC::LoadData2DParams left{};
-        left.repeatTimes=1;
-        for(uint32_t rowBand=0;rowBand<Chunk/16;++rowBand)
-            for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
-                AscendC::LoadData(
-                    l0a[rowBand*KeyDim*16+kBand*16*16],
-                    leftL1[kBand*Chunk*16+rowBand*16*16],left);
-        AscendC::LoadData2dTransposeParams right{};
-        right.repeatTimes=1;
-        right.srcStride=1;
-        for(uint32_t colBand=0;colBand<ValueDim/16;++colBand)
-            for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
-                AscendC::LoadDataWithTranspose(
-                    l0b[kBand*ValueDim*16+colBand*16*16],
-                    stateL1[colBand*KeyDim*16+kBand*16*16],right);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
-        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
-        AscendC::MmadParams mm{};
-        mm.m=Chunk;mm.n=ValueDim;mm.k=KeyDim;mm.cmatrixInitVal=true;
-        AscendC::Mmad(l0c,l0a,l0b,mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
-        AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
         AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
         AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
-        // DAV_2201 full-width Fixpipe into GM is not safe for this M=32
-        // result shape; use the full MMAD's NZ L0C tiles individually.
-        for(uint32_t colBand=0;colBand<ValueDim/16;++colBand)
-            for(uint32_t rowBand=0;rowBand<Chunk/16;++rowBand) {
-                auto store=AscendC::FixpipeParamsV220(
-                    16,16,16,ValueDim,false);
-                store.quantPre=QuantMode_t::NoQuant;
-                AscendC::Fixpipe<float,float,ProjectNdOutput>(
-                    dOut[rowBand*16*ValueDim+colBand*16],
-                    l0c[colBand*Chunk*16+rowBand*16*16],store);
-            }
+        // FixpipeParamsV220 takes N, M, source M stride, destination D.
+        auto store=AscendC::FixpipeParamsV220(
+            ValueDim,Chunk,Chunk,ValueDim,false);
+        store.quantPre=QuantMode_t::NoQuant;
+        AscendC::Fixpipe<float,float,ProjectNdOutput>(dOut,l0c,store);
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
         AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
-        AscendC::PipeBarrier<PIPE_ALL>();
-        return;
     }
-    for (uint32_t rowBand = 0; rowBand < 2; ++rowBand) {
-        for (uint32_t colBand = 0; colBand < ValueDim / 16; ++colBand) {
-            LoadProjectLeft16x128(l0a, leftL1, rowBand);
-            LoadProjectRight128x16(l0b, stateL1, colBand);
-            AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
-            AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
-            auto tile = l0c[(rowBand * (ValueDim / 16) + colBand) * 16 * 16];
-            AscendC::MmadParams mm{};
-            mm.m = 16;
-            mm.n = 16;
-            mm.k = KeyDim;
-            mm.cmatrixInitVal = true;
-            AscendC::Mmad(tile, l0a, l0b, mm);
-            AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
-            AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
-            if constexpr (!KeepL0C) {
-                AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
-                AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
-                auto store = AscendC::FixpipeParamsV220(16,16,16,ValueDim,false);
-                store.quantPre = QuantMode_t::NoQuant;
-                AscendC::Fixpipe<float,float,ProjectNdOutput>(
-                    dOut[rowBand * 16 * ValueDim + colBand * 16],tile,store);
-                AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
-                AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
-            }
-            // Validate a narrower fence schedule before overlap/retiming.
-            AscendC::PipeBarrier<PIPE_ALL>();
-        }
-    }
+    AscendC::PipeBarrier<PIPE_ALL>();
 }
 
-// S8b consumes the E tiles left by ProjectState32<true>. A is 32x32 BF16
+// S8b consumes the full NZ E left by ProjectState32<true>. A is 32x32 BF16
 // and Y is 32x128 BF16 in L1 NZ. The MMAD must accumulate into E; the final
 // Fixpipe writes BF16 at the caller's actual row stride (128 for head-major,
 // H*128 for BSND). It adds no output adaptation launch.
@@ -164,38 +128,35 @@ __aicore__ inline void AccumulateOutput32(
 {
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
-    for (uint32_t rowBand = 0; rowBand < 2; ++rowBand) {
-        for (uint32_t colBand = 0; colBand < ValueDim / 16; ++colBand) {
-            AscendC::LoadData2DParams left{};
-            left.repeatTimes = Chunk / 16;
-            left.srcStride = Chunk / 16;
-            AscendC::LoadData(l0a, aL1[rowBand * 16 * 16], left);
-            AscendC::LoadData2dTransposeParams right{};
-            right.repeatTimes = Chunk / 16;
-            right.srcStride = 1;
-            AscendC::LoadDataWithTranspose(l0b, yL1[colBand * Chunk * 16], right);
-            AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
-            AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
-            auto tile = eL0c[(rowBand * (ValueDim / 16) + colBand) * 16 * 16];
-            AscendC::MmadParams mm{};
-            mm.m = 16;
-            mm.n = 16;
-            mm.k = Chunk;
-            mm.cmatrixInitVal = false;
-            AscendC::Mmad(tile,l0a,l0b,mm);
-            AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
-            AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
-            AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
-            AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
-            auto store = AscendC::FixpipeParamsV220(16,16,16,outputRowStride,false);
-            store.quantPre = QuantMode_t::F322BF16;
-            AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(
-                output[rowBand * 16 * outputRowStride + colBand * 16],tile,store);
-            AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
-            AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
-            AscendC::PipeBarrier<PIPE_ALL>();
-        }
-    }
+    AscendC::LoadData2DParams left{};
+    left.repeatTimes=1;
+    for(uint32_t rowBand=0;rowBand<Chunk/16;++rowBand)
+        for(uint32_t kBand=0;kBand<Chunk/16;++kBand)
+            AscendC::LoadData(
+                l0a[rowBand*Chunk*16+kBand*16*16],
+                aL1[kBand*Chunk*16+rowBand*16*16],left);
+    AscendC::LoadData2dTransposeParams right{};
+    right.repeatTimes=1;
+    right.srcStride=1;
+    for(uint32_t colBand=0;colBand<ValueDim/16;++colBand)
+        for(uint32_t kBand=0;kBand<Chunk/16;++kBand)
+            AscendC::LoadDataWithTranspose(
+                l0b[kBand*ValueDim*16+colBand*16*16],
+                yL1[colBand*Chunk*16+kBand*16*16],right);
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::MmadParams mm{};
+    mm.m=Chunk;mm.n=ValueDim;mm.k=Chunk;mm.cmatrixInitVal=false;
+    AscendC::Mmad(eL0c,l0a,l0b,mm);
+    AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
+    auto store=AscendC::FixpipeParamsV220(
+        ValueDim,Chunk,Chunk,outputRowStride,false);
+    store.quantPre=QuantMode_t::F322BF16;
+    AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(output,eL0c,store);
+    AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
+    AscendC::PipeBarrier<PIPE_ALL>();
 }
 
 } // namespace KdaForward::Arch22::Chunk32

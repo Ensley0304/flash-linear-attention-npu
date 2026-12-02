@@ -22,3 +22,24 @@ H4/T16K dense 的 `msprof --aic-metrics=PipeUtilization` 两次采样 Task Durat
 目标 CANN 安装头文件 `include/ascendc/basic_api/interface/kernel_struct_fixpipe.h` 明确 `FixpipeParamsV220(nSize, mSize, srcStride, dstStride, reluEn)`；仓内 Arch22 Finalize 的完整输出也按 `N=128, M=validRows` 调用。此前 S3 一次完整 ND Fixpipe 的隔离探针出现相邻 head 写入与后续 E/output 破坏，必须用正确参数顺序、L0C NZ 排布和容量重新定位，不应永久认定只能 16×16 写回。该根因尚未经重跑证明。
 
 A5 当前源码 `arch35/chunk_kda_fwd_fused/chunk_kda_fwd_32_common.h` 定义一组四个 C32 chunk（128 token）；`chunk_kda_fwd_32_vec.h` 与 `chunk_kda_fwd_32_matmul.h` 的 `RunPipelineStages` 将不同 iter 的准备、score、逆、state/output 和写回交错，`pipelineStages=2` 有首尾排空，`SyncCV` 分别管理 ready/release。组与组连续推进，无 group barrier。Arch22 当前仅将 S0(j+1)、S1(j+1) 适度提前，多数 Cube/Vector 阶段仍逐 chunk 串行。A5 排布为调度参考，不能直接复制其 RegBase API 或把 A5 测量代替 A3。
+
+## 整块投影实验：Fixpipe 不再是唯一主瓶颈
+
+当前结构候选 wheel SHA256 为 `f11728cf88142bf4075e4aabceb9b0c57c567927a601af108d8286dc13da6bf6`。S3、S8a 和 S8b 改为完整 32×128 MMAD，S3/S8b 分别一次完整 Fixpipe；E 保留 NZ L0C，S8b 在 E 原位累加并按 BSND 实际行距直写。每 chunk AIC 源码发起量约从 41 MMAD / 55 Fixpipe / 41 `PIPE_ALL` 降为 11 / 25 / 11。此前完整 Fixpipe 探针误将 host `.o` 交给 ACL runner，不是有效的 device binary；本次从 `.o` 提取 `.aicore_binary` 后，完整 S3、S8a/S8b 及组合探针均通过，未出现相邻 head 写入。完整融合 wheel 的定长、三段变长八项 Python 输出与先前 FP64 对照过的 wheel `77e07380...` 对相同种子逐位一致、无非有限值；这不是新增 ATK 判定。比较脚本为 `tests/check_chunk_kda_fwd_c32_a3_checkpoint.py`，原始报告见 `/data/codex-kda-c32-a3-v2/checkpoint_outputs/compare_f11728cf.json` 和本地 `outputs/chunk-kda-c32-design/checkpoint-full-projection-compare.json`。
+
+在同一 Ascend910_9362 物理 die6 上，`msprof --task-time=l0 --ai-core=off` 预热一次、采样两次，C32 每次一条融合任务，C64 每次三条 Prepare/FwdH/Finalize。定长/变长的输入、head、总 token 数保持一致，变长为 `[0,T/8,3T/8,T]`。
+
+|路径|H|T|C32/C64 (µs)|比值|
+|---|---:|---:|---:|---:|
+|dense|4|16384|6937.0/2479.8|2.797|
+|dense|4|131072|56864.7/20096.6|2.830|
+|dense|8|16384|7079.3/3131.1|2.261|
+|dense|8|131072|56706.0/24411.8|2.323|
+|varlen|4|16384|4320.4/2059.2|2.098|
+|varlen|4|131072|35234.2/17122.8|2.058|
+|varlen|8|16384|5272.3/2858.4|1.844|
+|varlen|8|131072|42337.5/22482.6|1.883|
+
+八项均未达到 ≤0.5。原始摘要在服务器 `/data/codex-kda-c32-a3-v2/msprof_full_projection_die6_all/summary.json` 和本地 `outputs/chunk-kda-c32-design/msprof-full-projection-die6-summary.json`。初次在物理 die1 的 profiling 没采到 `device_1/data`，因此没有 `op_summary`，不得将该次运行当作性能数据；改用空闲 die6 后采集正常。
+
+H4/T16K dense 的 die6 pipe 采样中，AIC Fixpipe 约 1.40–1.44 ms（原版约 3.8 ms），MAC 约 0.38 ms；AIV Vector 约 3.13 ms、Scalar 约 2.47–2.50 ms，几乎未变。它们是各单元忙碌时间，不能相加。当前同机 C64 半数门槛为 1.24 ms，仅 AIV Vector 工作就约为门槛的 2.5 倍。因此继续减 AIC tile 数即使完全隐藏 Cube 等待，也不足以达到目标。下一项需要量化 AIV 的 S0/S2/S4/S7 分段耗时与等待，优先评估将 S0(j+1) 从 S7(j) 关键链移开、两 AIV 在同一 chunk 上分工，以及 A5 式跨 iter 事件驱动流水；不能未经计时把局部通知提前当作数倍收益。原始 pipe CSV 为服务器 `/data/codex-kda-c32-a3-v2/pipe_full_projection_die6/PROF_*/mindstudio_profiler_output/op_summary_*.csv` 和本地 `outputs/chunk-kda-c32-design/pipe-full-projection-die6-op-summary.csv`。
