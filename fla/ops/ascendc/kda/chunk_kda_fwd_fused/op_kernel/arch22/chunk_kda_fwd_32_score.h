@@ -9,10 +9,9 @@ constexpr AscendC::FixpipeConfig ScoreNdOutput{AscendC::CO2Layout::ROW_MAJOR, fa
 
 // S1 consumes the three centered BF16 factors produced by S0. The operands
 // are 32x128 ND matrices in GM. Each output is a 32x32 FP32 ND matrix in GM.
-// Only the two diagonal 16x16 tiles and the lower-left tile are computed.
-// S2 must ignore the unwritten upper-right tile and the upper half of each
-// diagonal tile. Avoiding the upper-right MMAD is required for gate=-5: its
-// real-valued exponent can exceed the FP32 accumulation range.
+// The 32x32 probe computes the whole matrix in one MMAD per score. S2 must
+// zero the strict upper triangle before reading or gathering it. For gate=-5
+// that unused region can overflow FP32; lower entries remain independent.
 __aicore__ inline void LoadScoreFactor32(
     AscendC::LocalTensor<bfloat16_t> dst,
     AscendC::GlobalTensor<bfloat16_t> src)
@@ -71,40 +70,40 @@ __aicore__ inline void ComputeScoreTriangular32(
 {
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
+    // The upper triangle is masked by S2 before any scalar or vector read.
+    // For extreme negative gates its unused values may overflow FP32; each
+    // output MAC is independent, so the finite lower triangle is unchanged.
+    // One 32x32 MMAD per score removes four tiny MMAD/Fixpipe pairs and
+    // repeatedly loading the same K blocks into L0A/B.
+    AscendC::LoadData2DParams right{};
+    right.repeatTimes = 1;
+    right.srcStride = 1;
+    for (uint32_t kBlock = 0; kBlock < KeyDim / 16; ++kBlock)
+        for (uint32_t colBand = 0; colBand < Chunk / 16; ++colBand)
+            AscendC::LoadData(
+                l0b[kBlock * Chunk * 16 + colBand * 16 * 16],
+                l1KScoreMinus[kBlock * Chunk * 16 + colBand * 16 * 16], right);
     for (uint32_t scoreKind = 0; scoreKind < 2; ++scoreKind) {
-        for (uint32_t rowBand = 0; rowBand < 2; ++rowBand) {
-            for (uint32_t colBand = 0; colBand <= rowBand; ++colBand) {
-                LoadScoreRight16(l0b, l1KScoreMinus, colBand);
-                if (scoreKind == 0) {
-                    LoadScoreLeft16(l0a, l1KScorePlus, rowBand);
-                } else {
-                    LoadScoreLeft16(l0a, l1QScore, rowBand);
-                }
-                AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
-                AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
-                AscendC::MmadParams mm{};
-                mm.m = 16;
-                mm.n = 16;
-                mm.k = KeyDim;
-                mm.cmatrixInitVal = true;
-                AscendC::Mmad(l0c, l0a, l0b, mm);
-                AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
-                AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
-                AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
-                AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
-                auto store = AscendC::FixpipeParamsV220(16, 16, 16, Chunk, false);
-                store.quantPre = QuantMode_t::NoQuant;
-                uint32_t offset = scoreKind * Chunk * Chunk +
-                    rowBand * 16 * Chunk + colBand * 16;
-                AscendC::Fixpipe<float, float, ScoreNdOutput>(score[offset], l0c, store);
-                AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
-                AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
-                // The target probe observed stale operands without this full
-                // fence when the next tile reused L0A/B/C. Replace it only
-                // after validating a narrower event schedule on A3.
-                AscendC::PipeBarrier<PIPE_ALL>();
-            }
-        }
+        auto left = scoreKind == 0 ? l1KScorePlus : l1QScore;
+        for (uint32_t rowBand = 0; rowBand < Chunk / 16; ++rowBand)
+            LoadScoreLeft16(l0a[rowBand * KeyDim * 16], left, rowBand);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
+        AscendC::MmadParams mm{};
+        mm.m = Chunk;
+        mm.n = Chunk;
+        mm.k = KeyDim;
+        mm.cmatrixInitVal = true;
+        AscendC::Mmad(l0c, l0a, l0b, mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
+        auto store = AscendC::FixpipeParamsV220(Chunk, Chunk, Chunk, Chunk, false);
+        store.quantPre = QuantMode_t::NoQuant;
+        AscendC::Fixpipe<float, float, ScoreNdOutput>(
+            score[scoreKind * Chunk * Chunk], l0c, store);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
+        AscendC::PipeBarrier<PIPE_ALL>();
     }
 }
 
