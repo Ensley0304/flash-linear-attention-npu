@@ -120,7 +120,9 @@ __aicore__ inline void RunProducerConsumer(
     const bool balancedVarlen=(td->gateFlags&8U)!=0;
     const bool chunkOwner=(td->gateFlags&16U)!=0;
     const bool factorPrefetch=(td->gateFlags&64U)!=0;
-    const uint32_t pairCount=static_cast<uint32_t>(td->blockNum)/2;
+    const bool twoProducer=(td->gateFlags&128U)!=0;
+    const uint32_t groupsPerPair=twoProducer ? 3U : 2U;
+    const uint32_t pairCount=static_cast<uint32_t>(td->blockNum)/groupsPerPair;
 #if defined(__DAV_C220_VEC__)
     const uint32_t index=AscendC::GetBlockIdx();
     const uint32_t group=index/2;
@@ -128,7 +130,9 @@ __aicore__ inline void RunProducerConsumer(
 #else
     const uint32_t group=AscendC::GetBlockIdx();
 #endif
-    const uint32_t pair=group/2,role=group&1;
+    const uint32_t pair=group/groupsPerPair,role=group%groupsPerPair;
+    const bool producer=role<groupsPerPair-1;
+    const bool consumer=!producer;
     GM_ADDR recordBase=workspace+pair*PcHeadBytes;
     GM_ADDR metadataBase=recordBase+PcSlots*RecordBytes;
     const uint64_t flagStart=reinterpret_cast<uint64_t>(
@@ -189,14 +193,19 @@ __aicore__ inline void RunProducerConsumer(
         AscendC::DataCopy(doneFlags[index*8],zero,8);
         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
         AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-        if(role==1) {
-            for(uint32_t slot=0;slot<PcSlots;++slot)
+        if(consumer) {
+            for(uint32_t slot=0;slot<PcSlots;++slot) {
+                const uint32_t producerIndex=twoProducer
+                    ? 6*pair+2*(slot&1U)+lane : index-2;
                 AscendC::WriteGmBypassDCache<int32_t>(
-                    PcFreeEpochPtr(flagBase,aivCount,slot,index-2),0);
+                    PcFreeEpochPtr(flagBase,aivCount,slot,producerIndex),0);
+            }
             AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
         } else {
             for(uint32_t slot=0;slot<PcSlots;++slot) {
-                if(!chunkOwner || (slot&1U)==lane) {
+                if(twoProducer && (slot&1U)!=role) continue;
+                const uint32_t localBank=twoProducer ? ((slot/2)&1U) : (slot&1U);
+                if(!chunkOwner || localBank==lane) {
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcFactorEpochPtr(flagBase,aivCount,slot,index),0);
                     if(chunkOwner)
@@ -260,14 +269,20 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::DataCopy(syncFlags[(flagSlot*aivCount+index)*8],zero,8);
             AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
             AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-            if(role==1) {
-                for(uint32_t freeSlot=0;freeSlot<PcSlots;++freeSlot)
+            if(consumer) {
+                for(uint32_t freeSlot=0;freeSlot<PcSlots;++freeSlot) {
+                    const uint32_t producerIndex=twoProducer
+                        ? 6*pair+2*(freeSlot&1U)+lane : index-2;
                     AscendC::WriteGmBypassDCache<int32_t>(
-                        PcFreeEpochPtr(flagBase,aivCount,freeSlot,index-2),0);
+                        PcFreeEpochPtr(flagBase,aivCount,freeSlot,producerIndex),0);
+                }
                 AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
             } else {
                 for(uint32_t factorSlot=0;factorSlot<PcSlots;++factorSlot) {
-                    if(!chunkOwner || (factorSlot&1U)==lane) {
+                    if(twoProducer && (factorSlot&1U)!=role) continue;
+                    const uint32_t localBank=twoProducer
+                        ? ((factorSlot/2)&1U) : (factorSlot&1U);
+                    if(!chunkOwner || localBank==lane) {
                         AscendC::WriteGmBypassDCache<int32_t>(
                             PcFactorEpochPtr(flagBase,aivCount,factorSlot,index),0);
                         if(chunkOwner)
@@ -279,7 +294,7 @@ __aicore__ inline void RunProducerConsumer(
                 }
                 AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
             }
-        } else if(role==0 && step>0) {
+        } else if(producer && step>0) {
             // The consumer's final S7 has released the pair's record ring.
             AscendC::IBWait<false>(doneFlags,syncUb,index,0);
         }
@@ -287,7 +302,7 @@ __aicore__ inline void RunProducerConsumer(
         if(!balancedVarlen)
             AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)
-        if(role==1) {
+        if(consumer) {
             const uint32_t task=seq*heads+head;
             initialGm.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
                 initialState+task*KeyDim*ValueDim*sizeof(float)));
@@ -313,7 +328,10 @@ __aicore__ inline void RunProducerConsumer(
         }
 #endif
         for(uint32_t chunk=0;chunk<chunks;++chunk) {
-            const uint32_t slot=chunk%PcSlots,bank=chunk&1;
+            if(twoProducer && producer && (chunk&1U)!=role) continue;
+            const uint32_t slot=chunk%PcSlots;
+            const uint32_t bank=twoProducer && producer
+                ? ((chunk/2)&1U) : (chunk&1U);
 #if defined(KDA_PC_STATE_TRACE)
             const uint32_t stateTraceSample=PcStateTraceSample(chunk);
             int64_t stateTraceT0=0,stateTraceT1=0,stateTraceT2=0,
@@ -333,7 +351,7 @@ __aicore__ inline void RunProducerConsumer(
             delta.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(rec+Delta));
             uint32_t pb=bank*(PFieldBytes/2),mb=bank*KiB,
                      cb=bank*(8*KiB/2),sb=bank*(32*KiB/2),eb=bank*(16*KiB/4);
-            if(role==0) {
+            if(producer) {
 #if defined(KDA_PC_TRACE)
                 int64_t cubeAt=AscendC::GetSystemCycle();
 #endif
@@ -422,7 +440,9 @@ __aicore__ inline void RunProducerConsumer(
                     const uint32_t nextSlot=nextChunk%PcSlots;
                     const uint32_t nextBank=nextChunk&1U;
                     const uint32_t nextPb=nextBank*(PFieldBytes/2);
-                    const uint32_t producerIndex=4*pair+nextBank;
+                    const uint32_t producerIndex=twoProducer
+                        ? 6*pair+2*(nextChunk&1U)+((nextChunk/2)&1U)
+                        : 4*pair+nextBank;
                     const uint32_t producerAivCount=
                         static_cast<uint32_t>(td->blockNum)*2;
                     PcWaitEpoch(PcFactorEpochPtr(flagBase,producerAivCount,
@@ -478,8 +498,10 @@ __aicore__ inline void RunProducerConsumer(
             delta.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(rec+Delta));
             metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
                 metadataBase+slot*PcMetadataBytes));
-            const uint32_t peer=index+(role==0 ? 2 : -int32_t(2));
-            if(role==0) {
+            const uint32_t peer=consumer && twoProducer
+                ? 6*pair+2*(chunk&1U)+lane
+                : index+(producer ? 2 : -int32_t(2));
+            if(producer) {
 #if defined(KDA_PC_TRACE)
                 int64_t traceAt=AscendC::GetSystemCycle();
 #endif
@@ -492,18 +514,21 @@ __aicore__ inline void RunProducerConsumer(
                     // chunk j. Its peer publishes a no-op local score flag
                     // and prepares the whole next chunk concurrently.
                     const bool owner=lane==bank;
-                    if(chunk==0 && !owner)
+                    const bool firstOwned=chunk==(twoProducer ? role : 0U);
+                    if(firstOwned && !owner)
                         AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(
                             VecReadyFlag(flagOrdinal,0));
-                    if(chunk==0 && owner)
+                    if(firstOwned && owner)
                         PcPrepareOwnedFactors(ub,qGm,kGm,gGm,bGm,aGm,dtGm,
                             p,metadata,flagBase,aivCount,index,slot,
-                            firstToken,head,heads,bank,
+                            firstToken+chunk*Chunk,head,heads,bank,
                             factorEpochBase+1,VecReadyFlag(flagOrdinal,0),
                             scaleBits.value,lowerBits.value);
-                    if(owner && chunk+1<chunks) {
+                    const uint32_t producerStride=twoProducer ? 2U : 1U;
+                    if(owner && chunk+producerStride<chunks) {
                         const uint32_t nextOrdinal=balancedVarlen
-                            ? flagChunkBase+chunk+1 : chunk+1;
+                            ? flagChunkBase+chunk+producerStride
+                            : chunk+producerStride;
                         AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(
                             VecReadyFlag(nextOrdinal,0));
                     }
@@ -511,10 +536,11 @@ __aicore__ inline void RunProducerConsumer(
                     tracePrepare+=AscendC::GetSystemCycle()-traceAt;
                     traceAt=AscendC::GetSystemCycle();
 #endif
-                    if(!owner && chunk+1<chunks) {
-                        const uint32_t nextChunk=chunk+1;
+                    if(!owner && chunk+producerStride<chunks) {
+                        const uint32_t nextChunk=chunk+producerStride;
                         const uint32_t nextSlot=nextChunk%PcSlots;
-                        const uint32_t nextBank=nextChunk&1U;
+                        const uint32_t nextBank=twoProducer
+                            ? ((nextChunk/2)&1U) : (nextChunk&1U);
                         if(nextChunk>=PcSlots) {
 #if defined(KDA_PC_TRACE)
                             const int64_t waitAt=AscendC::GetSystemCycle();
@@ -586,21 +612,23 @@ __aicore__ inline void RunProducerConsumer(
 #endif
                 // The next gate prefix is independent of the current score
                 // and solve. Use the other metadata bank while S1 runs.
-                if(chunk+1<chunks)
+                const uint32_t producerStride=twoProducer ? 2U : 1U;
+                if(chunk+producerStride<chunks)
                     PrepareGatePrefix32(ub,gGm,bGm,aGm,dtGm,
-                        firstToken+(chunk+1)*Chunk,head,heads,
+                        firstToken+(chunk+producerStride)*Chunk,head,heads,
                         bank^1,lowerBits.value);
-                const bool prefetchNext=chunk+1<chunks;
+                const bool prefetchNext=chunk+producerStride<chunks;
                 if(prefetchNext) {
-                    const uint32_t nextSlot=(chunk+1)%PcSlots;
+                    const uint32_t nextChunk=chunk+producerStride;
+                    const uint32_t nextSlot=nextChunk%PcSlots;
                     const uint32_t nextBank=bank^1;
-                    if(chunk+1>=PcSlots) {
+                    if(nextChunk>=PcSlots) {
 #if defined(KDA_PC_TRACE)
                         const int64_t waitAt=AscendC::GetSystemCycle();
 #endif
                         PcWaitEpoch(
                             PcFreeEpochPtr(flagBase,aivCount,nextSlot,index),
-                            freeEpochBase+(chunk+1)/PcSlots);
+                            freeEpochBase+nextChunk/PcSlots);
 #if defined(KDA_PC_TRACE)
                         traceFree+=AscendC::GetSystemCycle()-waitAt;
 #endif
@@ -613,9 +641,9 @@ __aicore__ inline void RunProducerConsumer(
                     // The other lane does likewise; AIC may run S1(j+1)
                     // while this lane subsequently waits for and solves j.
                     const uint32_t nextOrdinal=balancedVarlen
-                        ? flagChunkBase+chunk+1 : chunk+1;
+                        ? flagChunkBase+nextChunk : nextChunk;
                     PrepareFactors32<true,true>(ub,qGm,kGm,gGm,bGm,aGm,dtGm,p,
-                        firstToken+(chunk+1)*Chunk,head,heads,lane,nextBank,
+                        firstToken+nextChunk*Chunk,head,heads,lane,nextBank,
                         scaleBits.value,lowerBits.value,VecReadyFlag(nextOrdinal,0));
                     auto nextBetas=ub.GetWithOffset<float>(Chunk,
                         MetadataUb+nextBank*2*KiB);
@@ -629,7 +657,7 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcFactorEpochPtr(flagBase,aivCount,nextSlot,index),
-                        int32_t(factorEpochBase+(chunk+1)/PcSlots+1));
+                        int32_t(factorEpochBase+nextChunk/PcSlots+1));
                     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
                 }
 #if defined(KDA_PC_TRACE)
@@ -716,9 +744,12 @@ __aicore__ inline void RunProducerConsumer(
                 traceCorrect+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
 #endif
-                if(lane==bank)
-                    PcWaitEpoch(PcSolveEpochPtr(flagBase,aivCount,slot,peer),
+                if(lane==bank) {
+                    const uint32_t solveOwner=twoProducer
+                        ? 6*pair+2*(chunk&1U)+((chunk/2)&1U) : peer;
+                    PcWaitEpoch(PcSolveEpochPtr(flagBase,aivCount,slot,solveOwner),
                         solveEpochBase+chunk/PcSlots+1);
+                }
 #if defined(KDA_PC_TRACE)
                 traceSolveWait+=AscendC::GetSystemCycle()-traceAt;
 #endif
@@ -737,8 +768,10 @@ __aicore__ inline void RunProducerConsumer(
                 // while Cube computes S5-S8b(j), rather than after S7(j).
                 if(chunk>=1 && chunk-1+PcSlots<chunks) {
                     const uint32_t released=chunk-1;
+                    const uint32_t releasedPeer=twoProducer
+                        ? 6*pair+2*(released&1U)+lane : peer;
                     AscendC::WriteGmBypassDCache<int32_t>(
-                        PcFreeEpochPtr(flagBase,aivCount,released%PcSlots,peer),
+                        PcFreeEpochPtr(flagBase,aivCount,released%PcSlots,releasedPeer),
                         int32_t(freeEpochBase+released/PcSlots+1));
                     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
                 }

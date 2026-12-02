@@ -92,6 +92,17 @@ def main() -> None:
                                 "mismatch_count": int((actual != baseline).sum()),
                                 "max_abs": float(diff.abs().max()),
                                 "rmse": float(diff.square().mean().sqrt())})
+                    if row["mismatch_count"]:
+                        first = torch.nonzero(actual != baseline, as_tuple=False)[0]
+                        row["first_mismatch_index"] = [int(x) for x in first]
+                        row["first_mismatch_chunk"] = int(first[1]) // 32
+                        if os.environ.get("KDA_C32_TRACE_PHASE") == "1":
+                            row["first_eight_chunk_rmse"] = [
+                                [float(diff[0, c * 32:(c + 1) * 32, h]
+                                       .square().mean().sqrt())
+                                 for h in range(heads)]
+                                for c in range(min(tokens // 32, 8))
+                            ]
                     if varlen and os.environ.get("KDA_C32_TRACE_PHASE") == "1":
                         edges = row["cu_seqlens"]
                         row["per_task_rmse"] = [

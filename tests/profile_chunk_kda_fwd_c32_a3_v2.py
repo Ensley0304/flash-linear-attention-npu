@@ -6,11 +6,14 @@ Each msprof subprocess uses the same benchmark seed and reports every task.
 
 import argparse
 import csv
+from datetime import datetime, timezone
 import json
 import os
+import re
 import statistics
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 
@@ -38,19 +41,54 @@ def main() -> None:
     if (args.device_card is None) != (args.device_chip is None):
         parser.error("device-card and device-chip must be supplied together")
 
-    def check_device_idle(stage: str) -> None:
+    args.output.mkdir(parents=True, exist_ok=True)
+    occupancy_log = args.output / "device_occupancy.jsonl"
+
+    def check_device_idle(stage: str, own_pgid: int | None = None) -> None:
         if args.device_card is None:
             return
-        probe = subprocess.run(
-            ["npu-smi", "info", "-t", "proc-mem", "-i", str(args.device_card),
-             "-c", str(args.device_chip)], capture_output=True, text=True, check=True)
-        if "Process id:" in probe.stdout:
-            raise RuntimeError(f"{stage}: target chip has another NPU process; "
-                               "discard this profile and choose an idle chip")
+        # A departing msprof child may retain the device briefly. Only wait
+        # for PIDs proven to share this invocation's process group; an
+        # external or unidentifiable PID invalidates the affected row.
+        for attempt in range(5):
+            probe = subprocess.run(
+                ["npu-smi", "info", "-t", "proc-mem", "-i", str(args.device_card),
+                 "-c", str(args.device_chip)], capture_output=True, text=True,
+                check=True)
+            pids = [int(pid) for pid in re.findall(r"Process id:\s*(\d+)",
+                                                   probe.stdout)]
+            if not pids:
+                with occupancy_log.open("a", encoding="utf-8") as handle:
+                    handle.write(json.dumps({
+                        "time_utc": datetime.now(timezone.utc).isoformat(),
+                        "stage": stage, "attempt": attempt,
+                        "status": "idle", "processes": []}) + "\n")
+                return
+            observed = []
+            for pid in pids:
+                try:
+                    pgid = os.getpgid(pid)
+                    command = Path(f"/proc/{pid}/comm").read_text().strip()
+                except (OSError, ProcessLookupError):
+                    pgid, command = None, "unknown"
+                observed.append({"pid": pid, "command": command,
+                                 "same_profile_group": pgid == own_pgid
+                                 if own_pgid is not None else False})
+            with occupancy_log.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps({"time_utc": datetime.now(timezone.utc).isoformat(),
+                                         "stage": stage, "attempt": attempt,
+                                         "processes": observed}) + "\n")
+            if not all(item["same_profile_group"] for item in observed):
+                raise RuntimeError(f"{stage}: external or unknown NPU PID(s) "
+                                   f"{pids}; discard this row")
+            if attempt < 4:
+                time.sleep(1)
+        raise RuntimeError(f"{stage}: this profiler's process group still "
+                           "occupies the chip; discard this row")
 
-    args.output.mkdir(parents=True, exist_ok=True)
     bench = Path(__file__).with_name("bench_chunk_kda_fwd_c32_a3_v2.py")
     rows = []
+    previous_pgid = None
     for varlen in ([False, True] if args.paths == "both" else [args.paths == "varlen"]):
         for heads in args.heads:
             for tokens in args.tokens:
@@ -68,15 +106,20 @@ def main() -> None:
                            "--repeat", str(args.repeat)]
                     if varlen:
                         cmd.append("--varlen")
-                    check_device_idle(f"before {name}")
+                    check_device_idle(f"before {name}", previous_pgid)
                     print("profiling", name, flush=True)
                     env = os.environ.copy()
                     if (args.include_stable or args.routes) and chunk == 32:
                         env["KDA_A3_C32_PC_EXPERIMENT"] = "1" if route == "candidate" else "0"
                     with (args.output / f"{name}.log").open("w", encoding="utf-8") as log:
-                        subprocess.run(cmd, check=True, stdout=log, stderr=subprocess.STDOUT,
-                                       env=env)
-                    check_device_idle(f"after {name}")
+                        process = subprocess.Popen(
+                            cmd, stdout=log, stderr=subprocess.STDOUT, env=env,
+                            start_new_session=True)
+                        returncode = process.wait()
+                        if returncode:
+                            raise subprocess.CalledProcessError(returncode, cmd)
+                    previous_pgid = process.pid
+                    check_device_idle(f"after {name}", previous_pgid)
                     csv_files = list(case_dir.glob("PROF_*/mindstudio_profiler_output/op_summary_*.csv"))
                     if len(csv_files) != 1:
                         raise RuntimeError(f"{name}: expected one op_summary, found {csv_files}")
@@ -93,8 +136,11 @@ def main() -> None:
                         pc_route = route == "candidate" or (
                             route == "c32" and
                             env.get("KDA_A3_C32_PC_EXPERIMENT") == "1")
+                        two_producer = (pc_route and not varlen and heads == 4 and
+                                        env.get("KDA_A3_C32_PC_TWO_PRODUCERS") == "1")
                         expected_blocks = (16 if heads == 4 else 20) if \
-                            pc_route and varlen else (2 * heads if pc_route
+                            pc_route and varlen else (3 * heads if two_producer
+                            else 2 * heads if pc_route
                             else (3 if varlen else 1) * heads)
                         block_nums = {int(row["Block Num"]) for row in tasks}
                         if block_nums != {expected_blocks}:
