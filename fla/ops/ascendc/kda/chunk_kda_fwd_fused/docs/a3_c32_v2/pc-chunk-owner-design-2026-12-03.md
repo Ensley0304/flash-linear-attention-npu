@@ -30,3 +30,11 @@
 | 三段变长 | 8 | 131072 | 21754.47 | 21427.60 | 21145.10 | 1.029 | 0.987 |
 
 该 owner 排布在定长长序列省约5–6%，变长收益约0–2.5%，H4/T16K 变长有约0.6%波动/退化。八项均未达到 `C64/C32≥1.8`，故保持实验开关，不提升为默认。原始 CSV 与逐次样本在私有服务器 `msprof-chunkowner-a2-card5-dense/`、`msprof-chunkowner-a2-card4-varlen/`，本地摘要 `outputs/chunk-kda-c32-design/chunkowner-{dense,varlen}-summary.json`。下一步应以新排布的 P/C service 与消费者递推关键链定位限制；仅省一份 gate/prefix 不能消除整体约2倍差距。
+
+## 同排布诊断：两端都限制稳态
+
+另用私有 `KDA_PC_TRACE` 包（wheel SHA256 `03d0e0bf1414d344874a722ac1ece71b007821f6018448504c41f1dcc629a3aa`）运行 H4/T128K 定长与 H8/T128K 三段变长；这是**覆盖前六行输出的诊断包**，不能作为精度或生产耗时。两项均读回全部 AIC/AIV magic、pair 与 task，无记录碰撞。源码和 binary staging 的 `pc.h` 均显式恢复生产版 SHA256 `4fc23f8b7c0c947372e80fb814d13dc1fac9a395ac4a75fbb8692be69e44039b`，诊断 wheel 留在隔离 venv。原始日志本地 `outputs/chunk-kda-c32-design/chunkowner-trace-h4t128-dense.log`、`chunkowner-trace-h8t128-varlen.log`；服务器私有目录保留同名文件。
+
+H4 定长每 pair 稳态约 `279–281 tick/chunk`；H8 变长按最慢 pair 约 `299 tick/chunk`，全局加权约 `293 tick/chunk`。H4 producer 每 AIV 的 `lookahead` 约 `205–206` tick（含另计的 FREE 等待 `27` tick），隔 chunk S2 摊到每 chunk `62` tick；producer AIC 纯 S1 约 `46` tick、等 score 因子约 `232` tick。H8 对应 `lookahead≈219`、FREE 等待 `37`、S2 均摊 `62`、S1 `47`、等因子 `246`。这说明仅移走 producer 侧同步仍无法把其服务时间降至目标，但该插桩未拆开 score 与 projection 两半，也不能把等待全当作可节省时间。
+
+Consumer H4 AIC 每 chunk 的 S3 `53.5`、S8a `17.0`、S5–S8b `77.0` tick；另有等 M/A `53.5`、等 state `76.0`。H8 变长对应 `54.0/17.0/77.9`，等 M/A `56.2`、等 state `85.5`。三段计算调用之和约 `148 tick`，已接近 H8/T128K 定长按本机 C64/1.8 换算的约 `160 tick/chunk` 预算，也高于 H4/T128K 约 `130 tick/chunk` 预算；这只是插桩版段耗时之和，**不能**称为生产下界，因为各段内还含搬运/等待且生产与插桩频率可能不同。Consumer AIV 的 D/Delta 等待均约 `100 tick`，S4 约 `35–36`，S7 更新约 `16–21`，仍受 AIC 和 producer 的相互依赖约束。故单纯增加 producer（H4 2P:1C）无法保证达到1.8×，需要同时减少 consumer 递推链或提高其重叠；H8 当前 16 group 若增至每 head 2P:1C 共24 group，又超过20 AIC常驻容量。
