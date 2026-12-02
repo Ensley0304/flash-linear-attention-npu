@@ -1,5 +1,8 @@
 // Copyright (c) 2026. SPDX-License-Identifier: BSD-3-Clause
 #pragma once
+#if defined(KDA_PC_TRACE_SAFE) && !defined(KDA_PC_TRACE)
+#define KDA_PC_TRACE 1
+#endif
 // Experimental fixed producer/consumer MIX pair per head. The production
 // single-group RunFixed remains the default until all eight gates pass.
 #include "chunk_kda_fwd_32.h"
@@ -120,7 +123,7 @@ __aicore__ inline void RunProducerConsumer(
     const bool balancedVarlen=(td->gateFlags&8U)!=0;
     const bool chunkOwner=(td->gateFlags&16U)!=0;
     const bool quartet=(td->gateFlags&128U)!=0;
-    const bool factorPrefetch=(td->gateFlags&64U)!=0 && !quartet;
+    const bool factorPrefetch=(td->gateFlags&64U)!=0;
     const uint32_t pairCount=static_cast<uint32_t>(td->blockNum)/2;
 #if defined(__DAV_C220_VEC__)
     const uint32_t index=AscendC::GetBlockIdx();
@@ -460,7 +463,11 @@ __aicore__ inline void RunProducerConsumer(
                     const uint32_t nextSlot=nextChunk%PcSlots;
                     const uint32_t nextBank=nextChunk&1U;
                     const uint32_t nextPb=nextBank*(PFieldBytes/2);
-                    const uint32_t producerIndex=4*pair+nextBank;
+                    // Quartet producer groups alternate on chunk parity;
+                    // each group's AIV owner alternates every two chunks.
+                    const uint32_t producerIndex=quartet
+                        ? 8*head+4*(nextChunk&1U)+((nextChunk/2)&1U)
+                        : 4*pair+nextBank;
                     const uint32_t producerAivCount=
                         static_cast<uint32_t>(td->blockNum)*2;
                     PcWaitEpoch(PcFactorEpochPtr(flagBase,producerAivCount,
@@ -919,9 +926,19 @@ __aicore__ inline void RunProducerConsumer(
 #endif
         }
 #if defined(KDA_PC_TRACE) && defined(__DAV_C220_CUBE__)
-        AscendC::GlobalTensor<int64_t> cubeTrace;
-        cubeTrace.SetGlobalBuffer(reinterpret_cast<__gm__ int64_t *>(output));
+        const bool traceEnabled=
+#if defined(KDA_PC_TRACE_SAFE)
+            quartet && td->outputFinalState;
+        const uint64_t cubeRow=0;
+        GM_ADDR cubeTraceBase=finalState+uint64_t(group*3)*256;
+#else
+            true;
         const uint64_t cubeRow=((uint64_t(firstToken+4+role)*heads+head)*ValueDim)/4;
+        GM_ADDR cubeTraceBase=output;
+#endif
+        if(traceEnabled) {
+        AscendC::GlobalTensor<int64_t> cubeTrace;
+        cubeTrace.SetGlobalBuffer(reinterpret_cast<__gm__ int64_t *>(cubeTraceBase));
         cubeTrace.SetValue(cubeRow+0,0x50435443);
         cubeTrace.SetValue(cubeRow+1,AscendC::GetSystemCycle()-cubeTraceStart);
         cubeTrace.SetValue(cubeRow+2,static_cast<int64_t>(chunks));
@@ -935,14 +952,25 @@ __aicore__ inline void RunProducerConsumer(
         cubeTrace.SetValue(cubeRow+10,static_cast<int64_t>(seq));
         cubeTrace.SetValue(cubeRow+11,static_cast<int64_t>(pair));
         cubeTrace.SetValue(cubeRow+12,cubeS8b);
+#if defined(KDA_PC_TRACE_SAFE)
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
+        }
 #endif
 #if defined(KDA_PC_TRACE) && defined(__DAV_C220_VEC__)
-        // Diagnostic-only: each physical AIV writes one distinct output row
-        // after this task's normal output has retired. Never use this build
-        // for output accuracy or production timing.
-        AscendC::GlobalTensor<int64_t> trace;
-        trace.SetGlobalBuffer(reinterpret_cast<__gm__ int64_t *>(output));
+        const bool traceEnabled=
+#if defined(KDA_PC_TRACE_SAFE)
+            quartet && td->outputFinalState;
+        const uint64_t row=0;
+        GM_ADDR vecTraceBase=finalState+uint64_t(group*3+1+lane)*256;
+#else
+            true;
         const uint64_t row=((uint64_t(firstToken+2*role+lane)*heads+head)*ValueDim)/4;
+        GM_ADDR vecTraceBase=output;
+#endif
+        if(traceEnabled) {
+        AscendC::GlobalTensor<int64_t> trace;
+        trace.SetGlobalBuffer(reinterpret_cast<__gm__ int64_t *>(vecTraceBase));
         trace.SetValue(row+0,0x50435452);
         trace.SetValue(row+1,AscendC::GetSystemCycle()-traceStart);
         trace.SetValue(row+2,static_cast<int64_t>(chunks));
@@ -965,6 +993,10 @@ __aicore__ inline void RunProducerConsumer(
         trace.SetValue(row+19,traceS7Notify);
         trace.SetValue(row+20,traceS7StatePublish);
         trace.SetValue(row+21,traceS7FreePublish);
+#if defined(KDA_PC_TRACE_SAFE)
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
+        }
 #endif
         flagChunkBase+=chunks;
         // The accepted fixed segments all have a multiple of four chunks.

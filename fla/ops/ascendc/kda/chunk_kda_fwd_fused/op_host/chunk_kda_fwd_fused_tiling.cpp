@@ -195,17 +195,24 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
     const bool pcExperiment = arch22 && pcEnv != nullptr &&
                               std::strcmp(pcEnv, "1") == 0;
     const char *quartetEnv = std::getenv("KDA_A3_C32_H4_QUARTET");
+#if defined(KDA_PC_TRACE_SAFE)
+    // Private diagnostic build: the optional final_state allocation carries
+    // trace records. The normal attention output keeps its exact layout.
+    const bool traceOutput = outputFinalState;
+#else
+    const bool traceOutput = false;
+#endif
     const bool quartet = pcExperiment && quartetEnv != nullptr &&
                          std::strcmp(quartetEnv, "1") == 0 &&
                          isVarlen && nSeq == 1 && candidateSegments &&
                          headNum == 4 && hvNum == 4 &&
                          (seqLen == 16384 || seqLen == 131072) &&
-                         !hasInitialState && !outputFinalState;
+                         !hasInitialState && (!outputFinalState || traceOutput);
     const char *ownerEnv = std::getenv("KDA_A3_C32_PC_CHUNK_OWNER");
     const bool chunkOwner = quartet || (pcExperiment && ownerEnv != nullptr &&
                             std::strcmp(ownerEnv, "1") == 0);
     const char *prefetchEnv = std::getenv("KDA_A3_C32_PC_FACTOR_PREFETCH");
-    const bool factorPrefetch = chunkOwner && !quartet && prefetchEnv != nullptr &&
+    const bool factorPrefetch = chunkOwner && prefetchEnv != nullptr &&
                                 std::strcmp(prefetchEnv, "1") == 0;
     // The three independent fixed segments share resident P/C pairs. H4
     // uses eight pairs and H8 ten; no waiting block is scheduled in a later

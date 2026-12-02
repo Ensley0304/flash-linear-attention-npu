@@ -28,8 +28,10 @@ def main() -> None:
     parser.add_argument("--paths", choices=("both", "dense", "varlen"), default="both")
     parser.add_argument("--include-stable", action="store_true",
                         help="profile C64, default RunFixed C32, and opt-in P/C C32")
-    parser.add_argument("--routes", nargs="+", choices=("c64", "stable", "candidate"),
+    parser.add_argument("--routes", nargs="+", choices=("c64", "stable", "pc_before", "candidate"),
                         help="profile only these routes; useful for a separate fixed wheel")
+    parser.add_argument("--pc-before-python", type=Path,
+                        help="independent verified wheel interpreter for H4 dense A/B")
     parser.add_argument("--target-speedup", type=float, default=1.8)
     parser.add_argument("--device-card", type=int,
                         help="npu-smi card ID for exclusive-chip checks")
@@ -40,6 +42,8 @@ def main() -> None:
         parser.error("warmup must be nonnegative; repeat and target-speedup positive")
     if (args.device_card is None) != (args.device_chip is None):
         parser.error("device-card and device-chip must be supplied together")
+    if args.routes and "pc_before" in args.routes and args.pc_before_python is None:
+        parser.error("pc_before route requires --pc-before-python")
 
     args.output.mkdir(parents=True, exist_ok=True)
     occupancy_log = args.output / "device_occupancy.jsonl"
@@ -97,10 +101,14 @@ def main() -> None:
                             ((64, "c64"), (32, "stable"), (32, "candidate"))
                             if args.include_stable else ((64, "c64"), (32, "c32")))
                 for chunk, route in variants:
+                    if route == "pc_before" and (varlen or heads != 4):
+                        continue  # The isolated V64 change touches only H4 dense.
                     name = f"h{heads}_t{tokens}_{'varlen' if varlen else 'dense'}_{route}"
                     case_dir = args.output / name
+                    interpreter = (str(args.pc_before_python) if route == "pc_before"
+                                   else sys.executable)
                     cmd = ["msprof", f"--output={case_dir}", "--task-time=l0",
-                           "--ai-core=off", sys.executable, str(bench),
+                           "--ai-core=off", interpreter, str(bench),
                            "--heads", str(heads), "--tokens", str(tokens),
                            "--chunk-size", str(chunk), "--warmup", str(args.warmup),
                            "--repeat", str(args.repeat)]
@@ -110,7 +118,8 @@ def main() -> None:
                     print("profiling", name, flush=True)
                     env = os.environ.copy()
                     if (args.include_stable or args.routes) and chunk == 32:
-                        env["KDA_A3_C32_PC_EXPERIMENT"] = "1" if route == "candidate" else "0"
+                        env["KDA_A3_C32_PC_EXPERIMENT"] = "1" if route in (
+                            "candidate", "pc_before") else "0"
                     with (args.output / f"{name}.log").open("w", encoding="utf-8") as log:
                         process = subprocess.Popen(
                             cmd, stdout=log, stderr=subprocess.STDOUT, env=env,
@@ -133,7 +142,7 @@ def main() -> None:
                     if len(tasks) != expected_count:
                         raise RuntimeError(f"{name}: {len(tasks)} tasks, expected {expected_count}")
                     if chunk == 32:
-                        pc_route = route == "candidate" or (
+                        pc_route = route in ("candidate", "pc_before") or (
                             route == "c32" and
                             env.get("KDA_A3_C32_PC_EXPERIMENT") == "1")
                         two_producer = (pc_route and not varlen and heads == 4 and
@@ -180,6 +189,9 @@ def main() -> None:
                         "candidate_over_c64": timings["candidate"] / timings["c64"],
                         "stable_over_c64": timings["stable"] / timings["c64"],
                         "candidate_over_stable": timings["candidate"] / timings["stable"],
+                        "candidate_over_pc_before":
+                            timings["candidate"] / timings["pc_before"]
+                            if "pc_before" in timings else None,
                         "target_met": timings["candidate"] <=
                                       timings["c64"] / args.target_speedup}
                        for (h, t, v), timings in pairs.items()
