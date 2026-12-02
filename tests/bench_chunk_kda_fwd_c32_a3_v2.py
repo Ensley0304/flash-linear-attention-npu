@@ -24,6 +24,8 @@ def main() -> None:
     parser.add_argument("--warmup", type=int, default=2)
     parser.add_argument("--repeat", type=int, default=3)
     parser.add_argument("--device", type=int, default=0)
+    parser.add_argument("--varlen", action="store_true",
+                        help="packed BSND with cu=[0,T/8,3T/8,T]")
     args = parser.parse_args()
     if args.warmup < 0 or args.repeat < 1:
         parser.error("warmup must be nonnegative and repeat must be positive")
@@ -38,12 +40,13 @@ def main() -> None:
     beta = (torch.randn((1, args.tokens, args.heads), dtype=torch.float32) * 0.35 + 1.5).npu()
     a_log = (torch.randn((args.heads,), dtype=torch.float32) * 0.12).npu()
     dt_bias = (torch.randn((args.heads * 128,), dtype=torch.float32) * 1.65 - 3).npu()
+    cu = [0, args.tokens // 8, 3 * args.tokens // 8, args.tokens] if args.varlen else None
 
     def forward():
         return chunk_kda_fwd(
             q, k, v, g, beta, 1 / math.sqrt(128), args.chunk_size,
             layout="BSND", initial_state=None, output_final_state=False,
-            cu_seqlens=None, chunk_indices=None, safe_gate=True,
+            cu_seqlens=cu, chunk_indices=None, safe_gate=True,
             lower_bound=-5.0, use_gate_in_kernel=True, A_log=a_log,
             dt_bias=dt_bias, disable_recompute=False,
             return_intermediate_states=False, state_v_first=False,
@@ -66,6 +69,7 @@ def main() -> None:
         "soc": torch.npu.get_device_name(args.device),
         "heads": args.heads, "tokens": args.tokens,
         "chunk_size": args.chunk_size, "warmup": args.warmup,
+        "cu_seqlens": cu,
         "repeat": args.repeat, "wall_ms": times_ms,
         "output_shape": list(result[0].shape),
     }, sort_keys=True))

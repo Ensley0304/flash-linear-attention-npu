@@ -129,6 +129,24 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
     }
     const uint64_t stateHeads = isVarlen ? nSeq * hvNum : hvNum;
     const uint64_t taskCount = stateHeads;
+    const auto platform = platform_ascendc::PlatformAscendC(context->GetPlatformInfo());
+    const bool arch22 = platform.GetCurNpuArch() == NpuArch::DAV_2201;
+    const bool candidateSegments =
+        (nSeq == 1 && cuData[0] == 0 && cuData[1] == seqLen) ||
+        (nSeq == 3 && cuData[0] == 0 && cuData[1] == seqLen / 8 &&
+         cuData[2] == 3 * seqLen / 8 && cuData[3] == seqLen);
+    if (arch22 &&
+        (!isVarlen || headMajorVarlen || !candidateSegments ||
+         (headNum != 4 && headNum != 8) ||
+         hvNum != headNum || hvReal != hvNum || seqLen % 32 != 0 ||
+         context->GetInputDesc(INPUT_G_IDX)->GetDataType() != ge::DT_FLOAT ||
+         context->GetInputDesc(INPUT_BETA_IDX)->GetDataType() != ge::DT_FLOAT)) {
+        OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(), "A3 C32 fixed candidate",
+                                  "unsupported shape/layout/dtype",
+                                  "B1 token-major, H=HV=aLogH in {4,8}, T multiple of 32, "
+                                  "cu=[0,T] or [0,T/8,3T/8,T], FP32 g/beta");
+        return ge::GRAPH_FAILED;
+    }
 
     const bool hasInitialState = context->GetOptionalInputDesc(INPUT_INITIAL_STATE_IDX) != nullptr;
     if (hasInitialState) {
@@ -174,11 +192,18 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
     const uint64_t blockNum = taskCount;
     context->SetBlockDim(static_cast<uint32_t>(blockNum));
     if (context->GetWorkspaceSizes(1) != nullptr) {
-        context->GetWorkspaceSizes(1)[0] = 0;
+        // The generated Arch22 kernel advances the workspace pointer by
+        // GetLibApiWorkSpaceSize() before exposing it to GM_ADDR workspace.
+        // Without this prefix, the last task's second record exceeds the
+        // allocation even though each record offset is locally in range.
+        context->GetWorkspaceSizes(1)[0] = arch22
+            ? platform.GetLibApiWorkSpaceSize() + taskCount * 2 * 180 * 1024
+            : 0;
     }
 
     ChunkKdaFwdFusedTilingData tiling;
-    tiling.set_nChunks((seqLen + KDA_FD32_CHUNK_TOKENS - 1) / KDA_FD32_CHUNK_TOKENS);
+    tiling.set_nChunks(arch22 ? seqLen / 32 :
+        (seqLen + KDA_FD32_CHUNK_TOKENS - 1) / KDA_FD32_CHUNK_TOKENS);
     tiling.set_scaleBf16(Fp32BitsToBf16Pattern(scale));
     tiling.set_gateScaleBits(Fp32Bits(lowerBound));
     tiling.set_headNum(headNum);
@@ -196,7 +221,7 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
                                (context->GetInputDesc(INPUT_BETA_IDX)->GetDataType() == ge::DT_FLOAT ? 2 : 0);
     tiling.set_gateFlags(gateFlags);
     tiling.set_cuData(cuData);
-    if (isVarlen) {
+    if (isVarlen && !arch22) {
         tiling.set_nChunks(0);
     }
     tiling.SaveToBuffer(context->GetRawTilingData()->GetData(),

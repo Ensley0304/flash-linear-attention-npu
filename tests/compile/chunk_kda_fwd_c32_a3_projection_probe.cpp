@@ -13,8 +13,8 @@ extern "C" __global__ __cube__ void chunk_kda_fwd_c32_projection_probe(
     AscendC::TBuf<AscendC::TPosition::B2> l0b;
     AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1, 104 * 1024);
-    pipe.InitBuffer(l0a, 4 * 1024);
-    pipe.InitBuffer(l0b, 4 * 1024);
+    pipe.InitBuffer(l0a, 8 * 1024);
+    pipe.InitBuffer(l0b, 32 * 1024);
     pipe.InitBuffer(l0c, 32 * 1024);
     AscendC::GlobalTensor<bfloat16_t> qGm,kGm,hGm,aGm,yGm,outGm;
     AscendC::GlobalTensor<float> dGm;

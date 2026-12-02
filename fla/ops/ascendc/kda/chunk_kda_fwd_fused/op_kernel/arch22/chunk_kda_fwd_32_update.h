@@ -1,0 +1,68 @@
+// Copyright (c) 2026. SPDX-License-Identifier: BSD-3-Clause
+#pragma once
+
+#include "kernel_operator.h"
+#include "chunk_kda_fwd_32_layout.h"
+
+namespace KdaForward::Arch22::Chunk32 {
+
+// S4, one AIV's 16 consecutive tokens. Beta remains FP32 through the
+// correction, and Ccorr is rounded to BF16 only at the GM/L1 handoff.
+// Inputs/output and scratch must occupy disjoint UB addresses.
+__aicore__ inline void CorrectValues16(
+    AscendC::LocalTensor<bfloat16_t> values,
+    AscendC::LocalTensor<float> d,
+    AscendC::LocalTensor<float> beta,
+    AscendC::LocalTensor<float> work,
+    AscendC::LocalTensor<bfloat16_t> corrected)
+{
+    constexpr uint32_t count = (Chunk / 2) * ValueDim;
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::Cast(work, values, AscendC::RoundMode::CAST_NONE, count);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Sub(work, work, d, count);
+    AscendC::PipeBarrier<PIPE_V>();
+    for (uint32_t row = 0; row < Chunk / 2; ++row) {
+        const float weight = beta.GetValue(row);
+        AscendC::Muls(work[row * ValueDim], work[row * ValueDim],
+                      weight, ValueDim);
+    }
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(corrected, work, AscendC::RoundMode::CAST_RINT, count);
+    AscendC::PipeBarrier<PIPE_V>();
+}
+
+// S7, one AIV's 64 consecutive key channels. oldState/newState are BF16
+// 64x128 double-buffer slots. Delta is kept FP32 until the final state cast.
+// The caller performs the complete Delta handoff before this call and only
+// publishes newState after its V->MTE3 transfer has retired.
+__aicore__ inline void UpdateState64(
+    AscendC::LocalTensor<bfloat16_t> oldState,
+    AscendC::LocalTensor<float> delta,
+    AscendC::LocalTensor<float> gamma,
+    AscendC::LocalTensor<float> work,
+    AscendC::LocalTensor<bfloat16_t> newState)
+{
+    constexpr uint32_t rows = KeyDim / 2;
+    constexpr uint32_t count = rows * ValueDim;
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::Cast(work, oldState, AscendC::RoundMode::CAST_NONE, count);
+    for (uint32_t row = 0; row < rows; ++row) {
+        const float weight = gamma.GetValue(row);
+        AscendC::Muls(work[row * ValueDim], work[row * ValueDim],
+                      weight, ValueDim);
+    }
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Add(work,work,delta,count);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(newState, work, AscendC::RoundMode::CAST_RINT, count);
+    AscendC::PipeBarrier<PIPE_V>();
+}
+
+} // namespace KdaForward::Arch22::Chunk32

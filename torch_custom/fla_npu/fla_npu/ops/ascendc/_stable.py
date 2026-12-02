@@ -1456,15 +1456,34 @@ def npu_chunk_kda_fwd(q, k, v, g, beta, scale, chunk_size=64, *,
             "npu_chunk_kda_fwd: allow_neg_eigval=True requires "
             "use_beta_sigmoid_in_kernel=True.")
     if int(chunk_size) == 32:
-        # chunk32 单 kernel 只在 Ascend950 编译;Python 层提前给出可读报错,
-        # 避免 A2/A3 上路由到无实现的 TilingKey 32。
+        # A3 的固定 BSND C32 候选与 Ascend950 走各自的单 launch kernel。
         npu_ns = getattr(torch, "npu", None)
         get_device_name = getattr(npu_ns, "get_device_name", None) if npu_ns is not None else None
         device_name = str(get_device_name(q.device)) if get_device_name is not None else ""
-        if "Ascend950" not in device_name:
+        is_a3_c32 = device_name.startswith("Ascend910_93")
+        if "Ascend950" not in device_name and not is_a3_c32:
             raise RuntimeError(
-                "npu_chunk_kda_fwd: chunk_size=32 (fused kernel) requires Ascend950, "
+                "npu_chunk_kda_fwd: chunk_size=32 (fused kernel) requires "
+                "Ascend910_93 fixed candidate or Ascend950, "
                 f"but got device '{device_name or 'unknown'}'.")
+        representative_cu = (cu_seqlens is None or
+                             list(cu_seqlens) ==
+                             [0, int(q.shape[1]) // 8,
+                              3 * int(q.shape[1]) // 8, int(q.shape[1])])
+        if is_a3_c32 and (
+                layout != "BSND" or q.ndim != 4 or q.shape[0] != 1
+                or q.shape[1] not in (16384, 131072)
+                or q.shape[2] not in (4, 8)
+                or int(v.shape[2]) != int(q.shape[2])
+                or not representative_cu
+                or g.dtype != torch.float32 or beta.dtype != torch.float32
+                or dt_bias is None
+                or (state_v_first and (initial_state is not None or output_final_state))):
+            raise RuntimeError(
+                "npu_chunk_kda_fwd: Ascend910_93 C32 candidate currently "
+                "requires B1 BSND, H=HV in {4,8}, T in {16384,131072}, "
+                "FP32 g/beta, dt_bias, cu absent or [0,T/8,3T/8,T], "
+                "and K-first state.")
         if not bool(safe_gate):
             raise RuntimeError(
                 "npu_chunk_kda_fwd: chunk_size=32 currently requires safe_gate=True.")

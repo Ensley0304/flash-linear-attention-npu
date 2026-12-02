@@ -1,0 +1,118 @@
+// Copyright (c) 2026. SPDX-License-Identifier: BSD-3-Clause
+#pragma once
+
+#include "kernel_operator.h"
+#include "chunk_kda_fwd_32_layout.h"
+#include "chunk_kda_fwd_32_norm.h"
+#include "chunk_kda_fwd_32_gate.h"
+#include "chunk_kda_fwd_32_factors.h"
+
+namespace KdaForward::Arch22::Chunk32 {
+
+// One of the two AIV lanes of S0. Input q/k/g is BSND, beta is [T,H],
+// aLog is [H], and dtBias is [H,128]. Both lanes intentionally read all 32
+// gate rows so each has a complete prefix and gamma; Q/K rows are split 16/16.
+// Output P consists of six 32x128 BF16 ND matrices in a shared GM record.
+// AIV0/1 write disjoint 16-row halves, then the caller signals AIC only after
+// the final MTE3 transfer has retired. This stage consumes no state.
+__aicore__ inline void PrepareFactors32(
+    AscendC::TBuf<AscendC::TPosition::VECCALC> &ub,
+    AscendC::GlobalTensor<bfloat16_t> q,
+    AscendC::GlobalTensor<bfloat16_t> k,
+    AscendC::GlobalTensor<float> g,
+    AscendC::GlobalTensor<float> betaInput,
+    AscendC::GlobalTensor<float> aLogInput,
+    AscendC::GlobalTensor<float> dtBiasInput,
+    AscendC::GlobalTensor<bfloat16_t> record,
+    uint32_t token, uint32_t head, uint32_t heads,
+    uint32_t lane, uint32_t bank, float scale, float lowerBound)
+{
+    constexpr uint32_t W = WorkUb;
+    auto gate = ub.GetWithOffset<float>(Chunk * KeyDim, W);
+    auto gateScratch = ub.GetWithOffset<float>(Chunk * KeyDim, W + 16 * KiB);
+    auto qNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 32 * KiB);
+    auto kNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 40 * KiB);
+    ScoreFactors16 factors{
+        ub.GetWithOffset<bfloat16_t>(2048, W + 48 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 52 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 56 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 60 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 64 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 68 * KiB),
+    };
+    auto exponent = ub.GetWithOffset<float>(2048, W + 72 * KiB);
+    auto product = ub.GetWithOffset<float>(2048, W + 80 * KiB);
+    auto raw = ub.GetWithOffset<bfloat16_t>(2048, W + 88 * KiB);
+    auto squares = ub.GetWithOffset<float>(2048, W + 92 * KiB);
+    auto rstd = ub.GetWithOffset<float>(64, W + 100 * KiB);
+    auto ones = ub.GetWithOffset<float>(64, W + 100 * KiB + 256);
+    auto blocks = ub.GetWithOffset<float>(128, W + 100 * KiB + 512);
+    auto dtBias = ub.GetWithOffset<float>(KeyDim, W + 101 * KiB);
+    auto aLog = ub.GetWithOffset<float>(8, W + 101 * KiB + 512);
+    auto betaScratch = ub.GetWithOffset<float>(Chunk, W + 101 * KiB + 544);
+    auto betaRaw = ub.GetWithOffset<float>(Chunk * 8, W + 102 * KiB);
+    const uint32_t metaOffset = MetadataUb + bank * 2 * KiB;
+    auto beta = ub.GetWithOffset<float>(Chunk, metaOffset);
+    auto gamma = ub.GetWithOffset<float>(KeyDim, metaOffset + 128);
+    auto last = ub.GetWithOffset<float>(KeyDim, metaOffset + 640);
+    auto anchor = ub.GetWithOffset<float>(KeyDim, metaOffset + 1152);
+
+    // Fixed candidate H is 4 or 8. One aligned token-major transfer replaces
+    // 32 scalar GM reads; the two AIV lanes locally gather the same 32 beta.
+    AscendC::DataCopy(betaRaw, betaInput[uint64_t(token) * heads],Chunk * heads);
+    // Each BSND row is 128 FP32 values (16 x 32 B). Hardware strided MTE2
+    // replaces 32 scalar-issued row copies without changing FP32 gate data.
+    AscendC::DataCopyParams gateRows{
+        static_cast<uint16_t>(Chunk),16,
+        static_cast<uint16_t>((heads-1)*16),0};
+    AscendC::DataCopy(gate,g[(uint64_t(token)*heads+head)*KeyDim],gateRows);
+    AscendC::DataCopy(dtBias, dtBiasInput[head * KeyDim], KeyDim);
+    aLog.SetValue(0, aLogInput.GetValue(head));
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+    for (uint32_t row = 0; row < Chunk; ++row)
+        beta.SetValue(row,betaRaw.GetValue(row * heads + head));
+    AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+    ActivateSafeGatePrefix32(gate, dtBias, aLog, gateScratch,
+                             lowerBound, true);
+    BuildGateMetadata32(last, anchor, gamma, gate);
+    ActivateBeta32(beta, betaScratch);
+
+    // A BF16 head row is 8 x 32 B; retain 16 consecutive token rows in UB.
+    AscendC::DataCopyParams qkRows{
+        static_cast<uint16_t>(Chunk/2),8,
+        static_cast<uint16_t>((heads-1)*8),0};
+    uint64_t qkOffset=(uint64_t(token+lane*16)*heads+head)*KeyDim;
+    AscendC::DataCopy(raw,q[qkOffset],qkRows);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    NormalizeQkRows16(qNorm, raw, squares, rstd, ones, blocks, 1.0e-6F);
+    // The next GM->UB transfer reuses raw. PIPE_V alone does not prevent
+    // MTE2 from overwriting Q before the last vector read has retired.
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(0);
+    AscendC::DataCopy(raw,k[qkOffset],qkRows);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    NormalizeQkRows16(kNorm, raw, squares, rstd, ones, blocks, 1.0e-6F);
+
+    BuildCenteredScoreFactors16(
+        qNorm, kNorm, gate[lane * 16 * KeyDim], last, anchor,
+        factors, exponent, product, scale);
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+    constexpr uint32_t half = PHalfBytes / sizeof(bfloat16_t);
+    AscendC::DataCopy(record[(QscoreP / 2) + lane * half], factors.qScore, half);
+    AscendC::DataCopy(record[(KscorePlusP / 2) + lane * half], factors.kScorePlus, half);
+    AscendC::DataCopy(record[(KscoreMinusP / 2) + lane * half], factors.kScoreMinus, half);
+    AscendC::DataCopy(record[(QplusP / 2) + lane * half], factors.qPlus, half);
+    AscendC::DataCopy(record[(KplusP / 2) + lane * half], factors.kPlus, half);
+    AscendC::DataCopy(record[(KresP / 2) + lane * half], factors.kResidual, half);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+}
+
+} // namespace KdaForward::Arch22::Chunk32

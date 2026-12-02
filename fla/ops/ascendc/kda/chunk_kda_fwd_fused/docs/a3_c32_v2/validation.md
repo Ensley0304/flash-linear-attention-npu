@@ -2,7 +2,110 @@
 
 > **验收范围**：以[四个固定性能case](performance-cases.md)为准，不再使用历史1K范围。
 
-状态：Arch22 的 S0、S1、S2 局部代码和 S1→S2 单次 MIX 测试 launch 已在 Ascend910_9362 上隔离验证；完整 S0—S8b 融合 kernel、C32 wheel 路由、四个整算子精度与候选性能仍未完成。对应方案见design.md，唯一接口事实见api.md。
+状态：完整 S0—S8b 已接入 Arch22 MIX kernel，修复 workspace 后八条固定路径在 A3 同输入诊断与 FP64 方程对照均输出有限值；正式 ATK 阈值未判定，性能目标八项均未达标。对应方案见design.md，唯一接口事实见api.md。
+
+2026-12-01 当前开发版使用 Ascend910_9362、CANN 9.3.0.P009、隔离 venv `/data/codex-kda-c32-a3-v2/venv`。首个完整 wheel SHA256 `04773e4a0df3a6d3e8312c17bedd29f79e9f4c702a0c33d2e7149685a5d87b30`，包含 raw `a_log` 核内 Exp、AIV task 索引和代表性变长路由；该版本的性能数字仅用于定位，不作为合格候选。更早的旧轮次经 msprof 确认为一次调用包含 `ExpAiCore_Exp` 与 `ChunkKdaFwdFused` 两个任务，违反单 launch。去掉 L0 Exp 后的诊断 wheel SHA256 `4af0cf4d08aaff9ee0ce2b0e5c5627ca15feca0871b646108c2e511966e92495` 已由 msprof 在 H4/T16K dense 测得 3 次调用恰好 3 条 `ChunkKdaFwdFused` 任务、没有额外 Exp/转置/输出任务，单次 Task Duration 为 32657.628、32177.197、32522.870 us。该 wheel 为失败的 chunk 末尾确认诊断，不能用于精度或性能验收；变长与其余三组的 launch 数尚未核对。
+
+同输入 C32/C64 诊断采用固定随机种子 20261201、B1/K=V128、FP32 g/beta、BF16 q/k/v、H/T 四组合；三段变长固定 `cu=[0,T/8,3T/8,T]`，段长为 T/8、T/4、5T/8。C64 仅用于同机性能和数值诊断，正式精度仍以仓库 `mixed_tolerance_bm` FP64 CPU golden 为准。当前已跑出的结果如下，时间为少量 warmup/repeat 的 Python 完整调用中位数，尚非最终 msprof 验收：
+
+|路径|H|T|C32/C64 诊断|完整调用 C32/C64|首错|
+|---|---:|---:|---|---|---|
+|dense|4|16384|C32 有 1,019,904 个非有限值|31.85/2.59 ms|首个 NaN token 14368，约 chunk 449|
+|dense|8|16384|归一化 RMSE 0.00662，无非有限值|32.18/3.25 ms|未做 FP64 判定|
+|varlen|4|16384|归一化 RMSE 0.00649，无非有限值|20.14/2.22 ms|未做 FP64 判定|
+|varlen|8|16384|归一化 RMSE 0.00661，无非有限值|24.23/3.56 ms|未做 FP64 判定|
+|dense|4|131072|C32 从 token 14368 开始有非有限值|255.69/70.26 ms|未过精度|
+|dense|8|131072|无法计时|—|C64 同步成功后，C32 报 AIV 507015/GM 地址异常|
+|varlen|4|131072|C32 有限，C64 有 94 个非有限值|160.07/64.12 ms|需要 FP64 golden 区分|
+|varlen|8|131072|无法计时|—|C32 报 AIV 507015/GM 地址异常|
+
+这些数字不能证明八项路径任何一项通过正式精度阈值，也远未达到每项 ≤50% 的性能目标。补充隔离实验：S7 下一代 state 清零后 H4/T16K 在相同 chunk 448/449 仍突发 NaN，排除 state 跨 chunk 反馈为首错；V 缩小 100 倍、固定 gate 后首错位置不变；全零 Q/K/V 可跑完并输出全零。chunk 末尾新增 flag7 确认使变长路径触发 AIV 507015，已撤回。H8/T128K 即使全零 Q/K/V 也触发 AIV 507015。token-major 输入与输出按 chunk 重设 GM 基址的轮次仍在 H4/T16K dense 的 chunk 449 出现 NaN，且 H8/T128K 全零仍报 507015；地址累计假设不成立，该试验已撤回。C32 作为本进程首个前向调用时，H4/T16K varlen 也报 AIV 507015；旧表中有限的 varlen 结果需重新做冷启动核验。借鉴 A5 `SyncCV` 的跨核 flag 每 15 次轮换，wheel SHA256 `40684f83da34a1a5b8a24b0d31683525293117869cde137acbd3d10031813d3c` 编译通过，但三个故障仍分别复现，不能作为修复证据。
+
+对该 wheel 的 AIV ELF 反汇编发现生成代码在原始 workspace 指针上加 `0x10000`，然后才按 task 加 `2×180 KiB`；Host 原来只申请 `taskCount×2×180 KiB`，末尾至少少 64 KiB。把 `platform.GetLibApiWorkSpaceSize()` 纳入 Arch22 workspace 申请后，wheel SHA256 `97c19149aa428338dc92b98a7d657767431b876ce5d561c305c36298db844e3b` 在同一 Ascend910_9362/CANN 环境消除了上述 NaN 与 507015 的复现。H4/T16K varlen 的 C32 首调用也通过；一次并发测试在进程 `torch.npu.set_device` 阶段发生 507033 设备子进程启动超时，顺序重跑通过，不能归因于 kernel。
+
+修复版八条路径使用种子 20261201，C32/C64 同输入比较与 `_reference_impl` FP64 CPU 方程对照；后者不是 ATK 的 `mixed_tolerance_bm` 阈值判定。远端隔离 venv 未安装 AscendTest/CT，不能宣称正式精度通过。下表的耗时为 `msprof --task-time=l0 --ai-core=off` 预热 1 次、采样 2 次后各调用 Task Duration 之和的中位数，单次 C32 恰好 1 条 `ChunkKdaFwdFused`，C64 恰好 3 条 Prepare/FwdH/Finalize；原始 CSV 和 JSON 位于 `/data/codex-kda-c32-a3-v2/msprof_ws_matrix_all/`。
+
+|路径|H|T|FP64 归一化 RMSE|C32/C64 msprof (us)|C32/C64|launch C32/C64|
+|---|---:|---:|---:|---:|---:|---:|
+|dense|4|16384|0.0041359|31537.569/2430.381|12.98|1/3|
+|dense|4|131072|0.0042283|254963.075/20019.140|12.74|1/3|
+|dense|8|16384|0.0042090|31989.321/3080.559|10.38|1/3|
+|dense|8|131072|0.0041404|256352.868/24403.602|10.50|1/3|
+|varlen|4|16384|0.0041355|19874.233/2075.828|9.57|1/3|
+|varlen|4|131072|0.0042282|159204.080/17014.991|9.36|1/3|
+|varlen|8|16384|0.0042085|23772.506/2867.073|8.29|1/3|
+|varlen|8|131072|0.0041404|190749.569/22670.907|8.41|1/3|
+
+上述每项 FP64 对照的 C32 与 CPU 输出均无非有限值。H4/T16K dense 的 PipeUtilization 样本单次约 32 ms，AIV Scalar 约 7.0 ms、AIC Fixpipe 约 9.1 ms，表明串行 S2 标量打包与 Fixpipe 消费值得优先优化；这不是完整逐 stage 归因。S2 列 Gather 候选结果列于下段，未计入本表。
+
+S2 列 Gather 候选 wheel SHA256 `3f4d3d8ac1e351eb5d1a76247ac1622cdc45926e168f6f32710c5f6aa7484a81` 已编译并在同一 H4/T16K dense 输入与 FP64 方程对照下维持原输出误差：归一化 RMSE `0.0041359`、最大绝对误差 `3.19015e-5`，无非有限值。`msprof --aic-metrics=PipeUtilization` 的两次候选 Task Duration 为 `23471.391/23365.973 us`，相对 workspace 修复版同模式约 `32038 us` 降约 27%；AIV Scalar 从约 `7004` 降至约 `2421—2525 us`，AIC Fixpipe 仍约 `8966—8985 us`。H8/T128K varlen 同输入 C32/C64 诊断无非有限值、归一化 RMSE `0.006488`，Python 调用时间 `141.60/134.13 ms`；正式四 case 两路径 FP64 与 msprof 复测待做。`output_final_state=True` 的 H4/T16K dense 诊断中 C32 final state 有限、最大幅度 `0.080566`，C64 为 `0.080450`；尚未量化 state 元素误差或正式阈值。下一步试验 Delta 的完整 128×128 MMAD/Fixpipe，一次仅改变该矩阵 stage。
+
+2026-12-02 S6 完整 128×128 MMAD 初版虽然使 H4/T16K dense 完整调用降至约 15.7 ms，但输出相对 C64 归一化 RMSE 达 0.623，因此该版不能使用。独立 S6 直调以单位基向量发现 L0B 的两个 K/16 分块被解释为相邻 N 分块：原本只应有 Delta(0,0)=32，实测 Delta(0,0)=16、Delta(0,16)=16。改为按 `[K/16,N/16,16,16]` 将 Y 的分块交错装入 L0B 后，基向量输出仅 Delta(0,0)=32；一般 BF16 输入的 128×128 输出与 CPU 点积最大绝对误差 `2.32831e-10`，无未写元素。完整融合 wheel 的重新编译与八路径精度、性能复测仍在进行，独立探针不能替代它们。
+
+修正 S6 的完整融合 wheel SHA256 `ca7ea114071afb7c653ac73ddff05d46ccf498ce571542a504f68282ec722791` 已在 Ascend910_9362 安装。H4/T16K dense 直接对 `_reference_impl` FP64 方程的归一化 RMSE `0.004135899`，最大绝对误差 `3.19015e-5`，与已通过的 S2 候选一致。仓内 ATK 26.9.24 环境没有注册 `mixed_tolerance_bm`；本算子 executor 复用仓内 `solve_tri` 已有的兼容映射到 `SingleBenchmarkAccuracyCompare`，未修改 case 的 `standard` 或其数值阈值。以 `gen_a3_c32_fixed_accuracy.py` 生成八项、相同种子 `20261201`、变长 `cu_seqlens=[0,T/8,3T/8,T]`，ATK CPU 标杆报告 `Total Task: 8, success 8, failed 0`、`acc_pass_result:Pass`；报告 `/data/codex-kda-c32-a3-v2/atk_fixed_output/atk_output/atk_fixed_accuracy_2026-12-01-23-59-23-055523/report/atk_fixed_accuracy_reports_2026-12-01-23-59-24.xlsx` 每项 `cpu_cpu_golden_精度通过=True`、`运行结果=SUCCESS`。本证据只覆盖上述八项输入和输出 `attn_out`，不代表额外 shape、final state 或性能达标。
+
+S5 全块 32×128 MMAD 的开发期直调在 A3 上发现 `Fixpipe` 一次写完整 L1 NZ 只覆盖部分 tile；改为从完整 L0C 按 16×16 tile 写入驻留 Y 后，独立 S5→S8b 探针最大绝对误差 `6.10352e-5`，无需预先清零 Y。该改动尚未编入上述 wheel，完整融合精度和速度仍待验证。
+
+S5 全块 MMAD 候选 wheel SHA256 `5d7fa6db2d1440c470d58606412f982e20f52cce6957ad5045627892b1cc3d0d` 已在同一设备安装。H4/T16K dense 完整融合输出的 FP64 诊断归一化 RMSE `0.004135899`、最大绝对误差 `3.19015e-5`，与 S6 候选一致；相同输入的完整调用 msprof 中位数 C32 `14440.172 us`、C64 `2453.772 us`，比值 `5.885`，仍未达标。该 wheel 的八项固定 ATK CPU 标杆再次 `8/8` 通过、`acc_pass_result:Pass`；日志 `/data/codex-kda-c32-a3-v2/atk_y_full_all8.log`。S5 只带来 H4/T16K dense 约 6% 改善，下一步验证 S0 对 BSND 行的单次 strided MTE2，以减少每 chunk 的逐行 DataCopy 发射。
+
+S0 的 gate FP32 行改为 `DataCopyParams{32,16,(H-1)*16,0}`，Q/K BF16 半片行改为 `{16,8,(H-1)*8,0}`，stride 单位为 32B 块；H4/8 地址均对齐。更新后的单次 MIX 全 chunk 探针在 A3 上运行通过：`max_d=9.31323e-10`、`max_corr=0.000244141`、`max_delta=2.26868e-5`、`max_state=3.05176e-5`、`max_out=4.57764e-5`、`max_final=3.05176e-5`，`bad=0, spill=0`。这只验证该局部多 chunk 探针，不替代 8 项融合 ATK 和 msprof；对应 wheel 正在构建。
+
+S0 strided MTE2 融合 wheel SHA256 `f189a724a32f5e7805982833643989949a3ea4db4188a91cdb2e9ade9ce560f4` 已在同一 A3 安装，八项固定 ATK CPU 标杆再次 `8/8` 通过、`acc_pass_result:Pass`，日志 `/data/codex-kda-c32-a3-v2/atk_s0_stride_all8.log`。H4/T16K dense 完整调用 C32/C64 为 `14593.698/2449.362 us`（`5.958×`）；H8/T16K dense 为 `14664.787/3116.048 us`（`4.706×`），每次调用仍分别 1/3 条 kernel。与上一版的短 case 性能相近；本改动尚未证明有稳定收益。下一候选在同一融合 kernel 中将 S0(j+1) 提前到 S4(j) 之后，使其可与 Cube S5/S6/S8b(j) 重叠；仍保持 S0(j+2) 等 S7(j) 释放旧 metadata，不增加 launch。
+
+一代 S0 预取 wheel SHA256 `078068a699f4939b83975cb40dbc03765b1b5a68e588a47c13872ae81940058c` 已在 Ascend910_9362 安装。H4/T16K dense 的完整 C32/C64 为 `12642.2175/2449.091 us`（`5.162×`）；H8/T128K varlen `[0,16384,49152,131072]` 为 `74295.976/23098.3385 us`（`3.217×`），各自仍为 1/3 条 kernel。两项 FP64 方程对照均无非有限值：H4/T16K dense 归一化 RMSE `0.004135899`，H8/T128K varlen `0.004140382`，最大绝对误差分别 `3.19015e-5`、`5.40479e-5`。全八项 ATK 与 msprof 尚在继续，不能从这两项推断其余六项通过或达标。此预取在每轮 S4(j) 交接后读取 S0(j+1) 至相反的 metadata/GM bank，与 Cube S5/S6/S8b(j) 重叠；仍在等待 S7(j) 结束后才可能开始 S0(j+2)。
+
+该 S0 预取 wheel 随后完成八项固定 ATK CPU 标杆，`Total Task: 8, success 8, failed 0`、`acc_pass_result:Pass`，日志 `/data/codex-kda-c32-a3-v2/atk_prefetch_all8.log`。完整八项 msprof 正在采集；接下来试验 Cube 在 S8b(j) 的 Fixpipe 完成后提前执行不依赖 state 的 S1(j+1)，使它与 AIV 的 S7(j) 重叠。下一轮 S3(j+1) 仍必须等待整份 state 的 GM→L1 交接，不允许部分 state 更新或额外 launch。
+
+该 wheel 的完整八项 `msprof --task-time=l0 --ai-core=off` 矩阵已完成，预热 1 次、采样 2 次，每次 C32 1 条/C64 3 条 kernel，原始 CSV 与 JSON `/data/codex-kda-c32-a3-v2/msprof_prefetch_all/`。这些是开发期样本，八项都未达到 ≤0.5 目标。
+
+|路径|H|T|C32/C64 (us)|C32/C64 比值|
+|---|---:|---:|---:|---:|
+|dense|4|16384|12551.10/2467.86|5.09|
+|dense|4|131072|100085.94/20138.19|4.97|
+|dense|8|16384|12675.27/3135.38|4.04|
+|dense|8|131072|101605.61/24688.00|4.12|
+|varlen|4|16384|7826.26/2104.29|3.72|
+|varlen|4|131072|62730.22/17135.70|3.66|
+|varlen|8|16384|9340.05/2918.41|3.20|
+|varlen|8|131072|75498.48/23139.66|3.26|
+
+S1(j+1) 与 S7(j) 重叠候选 wheel SHA256 `8d819f7ee31c0b43eb4f2f91b80b5d3baa318b079092bc0d1df4780761a9fd8c` 已在同一 A3 安装。Cube 在 S8b(j) 的最终 Fixpipe 结束后，以另一代 P/score record 计算 S1(j+1)，再等待整份 state 发布才进入 S3(j+1)；未增加 kernel launch。H4/T16K dense 与 H8/T128K 三段 varlen 的 FP64 诊断分别保持归一化 RMSE `0.004135899`/`0.004140382`，无非有限值；msprof 完整 C32/C64 分别 `10632.427/2481.690 us`（`4.284×`）与 `63732.347/23139.377 us`（`2.754×`），均仍未达目标。全八项 ATK 与 msprof 尚未完成，不能从这两项推断其余六项。
+
+S1 提前版的八项固定 ATK CPU 标杆随后 `8/8` 通过、`acc_pass_result:Pass`，日志 `/data/codex-kda-c32-a3-v2/atk_s1_all8.log`。其八项完整 msprof 仍在顺序采集，暂不宣称剩余六项性能结果。下一候选把 S3 的 Kplus×state 全块 MMAD/Fixpipe 输出 D，保留 S8a 的 E 分 tile 驻留与原 S8b 消费次序；目标 CCEC 已编译，独立 A3 直调尚未运行，不能并入精度证据。
+
+S1 提前版完整八项 `msprof --task-time=l0 --ai-core=off` 矩阵已完成，预热 1 次、采样 2 次，每次 C32 1 条/C64 3 条 kernel，原始 CSV 和 JSON `/data/codex-kda-c32-a3-v2/msprof_s1_all/`。八项仍全部超过 C64 的耗时，未达到 ≤0.5 目标。
+
+|路径|H|T|C32/C64 (us)|C32/C64 比值|
+|---|---:|---:|---:|---:|
+|dense|4|16384|10717.85/2443.25|4.39|
+|dense|4|131072|87116.24/20135.39|4.33|
+|dense|8|16384|10787.70/3146.35|3.43|
+|dense|8|131072|87025.47/24795.43|3.51|
+|varlen|4|16384|6773.83/2103.23|3.22|
+|varlen|4|131072|53208.40/17307.07|3.07|
+|varlen|8|16384|8091.24/2903.15|2.79|
+|varlen|8|131072|64389.41/23173.95|2.78|
+
+S3 全块 32×128 MMAD 的独立 A3 探针发现对该形状一次完整 ND Fixpipe 虽可得到正确 D 值，却使随后 S8a/S8b 探针产生 3072 个未正确写出的值和 2048 个邻近 head 区域写入；保守地改为从全块 L0C 按 16×16 tile 做 Fixpipe 后，D 最大绝对误差 `7.27596e-11`、最终 O `1.90613e-6`，`bad=0, spilled=0`。这只验证独立探针，32 KiB L0B 的融合资源、八项精度和性能仍待编译实测。
+
+S3 全块 MMAD/分 tile Fixpipe wheel SHA256 `59a045f344f26e25dbd79fb36734b0986440b7cd3e47efa0a467e298f2ce4810` 已在 A3 安装。H4/T16K dense 与 H8/T128K 三段 varlen 的完整融合 FP64 误差分别维持归一化 RMSE `0.004135899`/`0.004140382`，无非有限值；同输入 msprof C32/C64 分别 `9982.511/2459.811 us`（`4.058×`）与 `60012.752/23131.669 us`（`2.594×`），每次 C32 1 条/C64 3 条 kernel。八项 ATK 正在进行，不从两项推断全部通过。S7 Broadcast 候选已按仓内 Arch22 GDN 相同 API 在目标 CCEC 编译，独立设备直调尚未进行。
+
+该 S3 wheel 随后完成八项固定 ATK CPU 标杆，`Total Task: 8, success 8, failed 0`、`acc_pass_result:Pass`，日志 `/data/codex-kda-c32-a3-v2/atk_project_d_all8.log`。S7 候选以 `Broadcast<float,2,1>` 将 64 个 gamma 复制为 64×128 FP32，再对完整 8192 元素做 Mul/Add，使用第二个 Work UB 槽的 32 KiB 广播矩阵和 4 KiB 临时区；独立 A3 直调与原 S4/S7 参考比较通过：Ccorr 最大绝对误差 `1.22048e-4`、BF16 state `6.09513e-5`、无非有限值。该 S7 变更的完整融合 wheel 正在构建，尚未通过八项门禁。
+
+修正 S6 的 wheel 在相同 Ascend910_9362 上用 `msprof --task-time=l0 --ai-core=off` 测得以下完整调用数据，预热 1 次、采样 2 次、逐调用 Task Duration 中位数。原始 `op_summary_*.csv` 和 `/data/codex-kda-c32-a3-v2/msprof_delta_layout_all/summary.json` 保存了每项实际 kernel 集合；八项 C32 均恰好 1 条 `ChunkKdaFwdFused`，同输入 C64 V2 均恰好 3 条 Prepare/FwdH/Finalize。八项性能目标全未达成。
+
+|路径|H|T|C32/C64 (us)|C32/C64 比值|≤0.5 目标|
+|---|---:|---:|---:|---:|---|
+|dense|4|16384|15341.63/2443.30|6.28|失败|
+|dense|4|131072|122617.97/19901.45|6.16|失败|
+|dense|8|16384|15252.58/3099.71|4.92|失败|
+|dense|8|131072|123869.89/24359.03|5.09|失败|
+|varlen|4|16384|9563.74/2076.30|4.61|失败|
+|varlen|4|131072|76369.70/16815.58|4.54|失败|
+|varlen|8|16384|11457.58/2895.43|3.96|失败|
+|varlen|8|131072|92281.20/22760.82|4.05|失败|
+
+同一 S6 wheel 的 H4/T16K dense `msprof --aic-metrics=PipeUtilization` 样本 Task Duration 约 `15.16 ms`：AIC MAC `1.66 ms`、MTE1 `1.24 ms`、Fixpipe `3.90 ms`，AIV Vector `3.58 ms`、Scalar `2.46 ms`，Cube utilization `19.877%`。各单元时间可能相互重叠，不能相加当作总耗时；低利用率与大量阶段等待提示后续须测 A5 式跨 chunk 流水，单纯加大某一 MMAD 不足以证明性能目标可达。
 
 本分支增量状态见[implementation-status.md](implementation-status.md)。本机使用 Python 3.12 标准库执行
 `python -m unittest tests/test_chunk_kda_fwd_c32_a3_inverse_math.py -v`，2 个 CPU 数学用例通过；仅检查单 owner 前代的代数结果，不是 A3 指令或整算子精度证据。
@@ -17,22 +120,24 @@
 
 S3/S8a/S8b 的隔离 Cube 探针在同一 A3 上按 BF16 输入的 CPU 点积参考通过：`D=Kplus@H` 最大绝对误差 `7.27596e-11`；`E=Qplus@H` 留在 L0C，`A@Y` 原位累加并经 BF16 Fixpipe 直接写 512 元素行距的输出，最大绝对误差 `1.90613e-06`，相邻 head 区域无写入。初版按 S1 的右操作数布局直接加载 state/Y 数值错误；对 K×V 和 C×V 原始 ND 右操作数改用 16×16 分形转置后通过。该探针只验证这些 Cube 子步骤和 H4 BSND stride，不覆盖 H8、递推 state、两代缓存、完整精度或生产单 launch。
 
-同一服务器从分支快照 `d7fba0ca` 构建 `ascend910_93` wheel 成功，安装到 `/data/codex-kda-c32-a3-v2/venv`；`fla_npu.__file__` 指向该 venv。Python 为 3.12，torch/torch_npu 均为 2.10.0，导入时提示 torch_npu 低于推荐的 2.10.0.post2；本次 C64 前向调用实际成功，但此环境警告需保留在精度验收记录中。Arch22 局部头文件尚未接入生产 fused entry，不将这次 wheel 构建算作完整 C32 构建。
+S4/S7 隔离 Vector 探针在同一 A3 上通过：FP32 beta 校正后的 BF16 值最大绝对误差 `1.22048e-4`，FP32 gamma/Delta 更新后 BF16 state 最大绝对误差 `6.09513e-5`。S5 隔离 Cube 探针将 Y 直接 Fixpipe 到 L1 NZ、随后在同一测试 launch 通过 S8b 读取，最终 BF16 输出相对 BF16 输入的 CPU 点积最大绝对误差 `6.10352e-5`。S6 隔离 Cube 探针计算 `Kres^T@Y` 的完整 128×128 FP32 Delta，16384 元素全部写出，最大绝对误差 `2.32831e-10`。这些测试均不证明完整流水的 AIC/AIV 同步或四个长序列 case 精度。
+
+最初从 `d7fba0ca` 构建的 wheel 只用于 C64 基线，Arch22 局部头文件当时尚未接入生产 fused entry。后续上文所列 SHA256 的 wheel 已接入完整 C32。Python 为 3.12，torch/torch_npu 均为 2.10.0，导入时提示 torch_npu 低于推荐的 2.10.0.post2；保留此环境警告在精度验收记录中。
 
 ## 已有证据
 
 - A5参考代码快照：gdn-cp-main b517e2cd。
 - 历史V1静态生成器：outputs/c32-review-pipeline/build.py；其检查结果不覆盖V2。V2现有检查仅覆盖check_v2.py的静态容量与地址区间。
 - 修订后容量算术：L1 200KiB、每AIV UB180KiB 候选；这些不是编译后的真实峰值。S1/S2 隔离探针只分配其局部资源，未证明完整布局可用。
-- 无完整 C32 算子的目标设备运行日志、sanitizer、精度或 msprof 证据；局部及 S1→S2 MIX 探针不替代这些门禁。
+- 完整 C32 已在 Ascend910_9362、CANN 9.3.0.P009 上完成固定八项 ATK CPU 标杆：S3 wheel SHA256 `59a045f344f26e25dbd79fb36734b0986440b7cd3e47efa0a467e298f2ce4810` 的日志 `/data/codex-kda-c32-a3-v2/atk_project_d_all8.log` 记录 `8/8` 和 `acc_pass_result:Pass`。先前长序列非有限值和 AIV 507015 在补足 LibApi workspace 后未复现。上一 S1 wheel 有完整八项单 launch msprof，当前 S3 wheel 仅有 H4/T16K dense 与 H8/T128K varlen 两项 msprof；其余六项性能、sanitizer 和更广泛回归仍待测。局部探针不替代融合验收。
 
 ## 测试矩阵与门禁
 
 当前迭代精度门禁只采用 B1、N={4,8}、S={16384,131072} 的四个组合，K=V128；这四个 case 达到既定标杆和数值阈值后直接进入性能优化。非 2 幂长度及 31/32/33、127/128/129 附近边界留待支持域与回归验证，不阻塞这四个 case 的迭代，但不放宽四个 case 的阈值。
 
-逐stage保存Qplus/Kplus/Kminus/Kres、B/Araw、M/A、D/Ccorr/Y、Delta、state、E/Z/O，和唯一CPU标杆比较；重点检查门控强衰减、零输入、极小范数、极端beta、非零initial_state、长序列累积及非有限值。
+ATK 固定精度采用仓内 `mixed_tolerance_bm` 规则，当前隔离环境通过与仓内 `solve_tri` 相同的 `SingleBenchmarkAccuracyCompare` 兼容映射执行该规则；不修改用例阈值。逐stage保存Qplus/Kplus/Kminus/Kres、B/Araw、M/A、D/Ccorr/Y、Delta、state、E/Z/O，和唯一CPU标杆比较；重点检查门控强衰减、零输入、极小范数、极端beta、非零initial_state、长序列累积及非有限值。
 
-S2先验证完整逆矩阵、owner奇偶轮换和单生产者通知，S7验证FP32更新与BF16落盘的确切舍入位置。不得仅看最终O而漏掉state漂移。正式阈值引用产品既有precision policy；当前未取得，不能自行给出一个宽松阈值并判通过。
+S2先验证完整逆矩阵、owner奇偶轮换和单生产者通知，S7验证FP32更新与BF16落盘的确切舍入位置。不得仅看最终O而漏掉state漂移。固定八项已经按仓内 ATK 规则判定；更多特性仍须用同一规则验证。
 
 同步测试覆盖两个bank多次回绕、跨group、首chunk无state、尾chunk、AIV速度不一致、输出写回反压。metadata beta/gamma不覆盖、L0C E不被短结果或Delta覆盖、GM字段不会被下一代提前重写为必检项。
 

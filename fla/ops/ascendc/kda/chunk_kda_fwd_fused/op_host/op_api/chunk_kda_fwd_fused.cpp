@@ -12,6 +12,7 @@
 #include "opdev/make_op_executor.h"
 #include "opdev/op_dfx.h"
 #include "opdev/op_log.h"
+#include "opdev/platform.h"
 
 // l0op::Exp 在 CANN libopapi.so 有导出符号，仓库 vendor 头未含 exp.h。
 namespace l0op {
@@ -33,8 +34,12 @@ const aclTensor *KdaChunkForwardFused(
     L0_DFX(KdaChunkForwardFused, q, k, v, g, beta, aLog, dtBias, initialState,
            scale, lowerBound, o, finalState);
 
-    const aclTensor *aLogExp = l0op::Exp(aLog, executor);
-    if (aLogExp == nullptr) {
+    // Arch22 activates a_log inside S0; an L0 Exp would be a second launch
+    // and would double exponentiate the gate factor. Preserve Arch35's
+    // existing pre-exp input contract.
+    const bool arch22 = op::GetCurrentPlatformInfo().GetCurNpuArch() == NpuArch::DAV_2201;
+    const aclTensor *aLogInput = arch22 ? aLog : l0op::Exp(aLog, executor);
+    if (aLogInput == nullptr) {
         OP_LOGE_WITHOUT_REPORT(ACLNN_ERR_INNER_NULLPTR, "l0op::Exp on aLog failed.");
         return nullptr;
     }
@@ -52,7 +57,7 @@ const aclTensor *KdaChunkForwardFused(
 
     auto ret = ADD_TO_LAUNCHER_LIST_AICORE(
         ChunkKdaFwdFused,
-        OP_INPUT(q, k, v, g, beta, aLogExp, dtBias, initialState, actualCuSeqlens),
+        OP_INPUT(q, k, v, g, beta, aLogInput, dtBias, initialState, actualCuSeqlens),
         OP_OUTPUT(o, finalState),
         OP_ATTR(layout, scale, static_cast<float>(lowerBound)));
     if (ret != ACLNN_SUCCESS) {

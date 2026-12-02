@@ -75,6 +75,49 @@ __aicore__ inline void ProjectState32(
 {
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
+    if constexpr (!KeepL0C) {
+        // S3 alone can use a full 32x128 result; S8a keeps the original
+        // tile geometry until S8b's retained-E accumulation is retimed.
+        AscendC::LoadData2DParams left{};
+        left.repeatTimes=1;
+        for(uint32_t rowBand=0;rowBand<Chunk/16;++rowBand)
+            for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
+                AscendC::LoadData(
+                    l0a[rowBand*KeyDim*16+kBand*16*16],
+                    leftL1[kBand*Chunk*16+rowBand*16*16],left);
+        AscendC::LoadData2dTransposeParams right{};
+        right.repeatTimes=1;
+        right.srcStride=1;
+        for(uint32_t colBand=0;colBand<ValueDim/16;++colBand)
+            for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
+                AscendC::LoadDataWithTranspose(
+                    l0b[kBand*ValueDim*16+colBand*16*16],
+                    stateL1[colBand*KeyDim*16+kBand*16*16],right);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
+        AscendC::MmadParams mm{};
+        mm.m=Chunk;mm.n=ValueDim;mm.k=KeyDim;mm.cmatrixInitVal=true;
+        AscendC::Mmad(l0c,l0a,l0b,mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
+        // DAV_2201 full-width Fixpipe into GM is not safe for this M=32
+        // result shape; use the full MMAD's NZ L0C tiles individually.
+        for(uint32_t colBand=0;colBand<ValueDim/16;++colBand)
+            for(uint32_t rowBand=0;rowBand<Chunk/16;++rowBand) {
+                auto store=AscendC::FixpipeParamsV220(
+                    16,16,16,ValueDim,false);
+                store.quantPre=QuantMode_t::NoQuant;
+                AscendC::Fixpipe<float,float,ProjectNdOutput>(
+                    dOut[rowBand*16*ValueDim+colBand*16],
+                    l0c[colBand*Chunk*16+rowBand*16*16],store);
+            }
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
+        AscendC::PipeBarrier<PIPE_ALL>();
+        return;
+    }
     for (uint32_t rowBand = 0; rowBand < 2; ++rowBand) {
         for (uint32_t colBand = 0; colBand < ValueDim / 16; ++colBand) {
             LoadProjectLeft16x128(l0a, leftL1, rowBand);

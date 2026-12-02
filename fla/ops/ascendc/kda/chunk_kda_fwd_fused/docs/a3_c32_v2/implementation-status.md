@@ -12,13 +12,17 @@
 - `op_kernel/arch22/chunk_kda_fwd_32_score.h`：S1 的三张居中因子 GM→L1、两张三角 score 的 16×16 Cube MMAD 与 FP32 Fixpipe。上右 tile 不计算，S2 不得读取。当前复用 L0 后需保守的 `PIPE_ALL` 屏障；隔离 A3 测试在强 gate 下通过，仍未与完整流水的资源与同步合并。
 - `op_kernel/arch22/chunk_kda_fwd_32_solve.h`：S2 单 owner 在本次执行内构造单位阵、完整下三角 mask/`-L` 并调用前代，最后输出 BF16 M/A。输入上三角不读取；标量初始化的设备直调已通过，性能与长期递推精度未测。
 - `op_kernel/arch22/chunk_kda_fwd_32_projection.h`：S3 的 Kplus@state、S8a 的 Qplus@state 驻留 L0C、S8b 的 A@Y 原位累加与最终 BF16 Fixpipe。目标 A3 隔离测试已验证 K×V 右操作数需分形转置，BSND 512 元素行距直写未覆盖相邻 head；仍未接入完整流水及 H8 实际行距。
+- `op_kernel/arch22/chunk_kda_fwd_32_update.h`：S4 的半片 FP32 beta 校正、S7 的 64 行 FP32 gamma/Delta 更新和 BF16 state 落盘；A3 隔离探针通过，完整 Delta 同步与双 buffer 生命周期仍待集成。
+- `op_kernel/arch22/chunk_kda_fwd_32_y.h`：S5 在 A3 以 Fixpipe 把 BF16 Y 从 L0C 写入驻留 L1 NZ，隔离测试随后以 S8b 消费该 L1 Y 并通过。
+- `op_kernel/arch22/chunk_kda_fwd_32_delta.h`：S6 在 Cube 计算完整 128×128 FP32 Delta 到 GM；A3 隔离测试 16384 元素均写出并通过。生产路径必须等全部 Fixpipe 完成才允许 S7 读取。
 - `tests/compile/chunk_kda_fwd_c32_a3_{score,solve,score_solve_mix}_probe.cpp` 及对应 ACL runner：`__cube__`、`__vector__` 和一次 MIX launch 的隔离校验；MIX 只覆盖 S1→S2，不代表生产完整 C32 只有一次 launch。
 - `tests/compile/chunk_kda_fwd_c32_a3_projection_probe.cpp` 及 ACL runner：隔离验证 S3/S8a/S8b 的 Cube 数值、L0C 累加和输出 stride；它不是额外的生产 kernel。
+- `tests/compile/chunk_kda_fwd_c32_a3_{update,y,delta}_probe.cpp` 及 ACL runner：隔离验证 S4/S7、S5 L1 驻留和 S6 整 Delta；它们只在开发期分别运行，不是生产热路径的分阶段 launch。
 - `tests/compile/chunk_kda_fwd_c32_a3_{inverse,factors,norm,gate}_probe.cpp` 及对应 ACL runner：仅用于目标 CCEC 与局部数值验证的 Vector 探针；各自单独启动测试，不是生产 C32 的 stage kernel。生产路径必须为一次 AIC/AIV 融合 launch。
 - `tests/test_chunk_kda_fwd_c32_a3_inverse_math.py`：标准库 Gauss-Jordan 逆矩阵与残差比较，验证上述前代的数学顺序。
 - `tests/test_chunk_kda_fwd_c32_a3_gate_math.py`：检查强衰减边界和居中按通道 score 因子的因式分解。
 
-这些头文件尚未包含到 `chunk_kda_fwd_fused.cpp`，A3 host 也继续明确拒绝 C32。它们不是可运行热路径，不能据此声称完整 C32 构建、精度、同步或性能通过。
+`arch22/chunk_kda_fwd_32.h` 现已把 S0—S8b 接入一个 MIX kernel，A3 op 注册、tiling、aclnn 和 Python 固定候选路由已经接通。当前固定候选使用单 task/head、两条 AIV 与一条 AIC、两代 GM record，原 C64 V2 和 CP 路径保留。固定四种 H/T 组合的定长和三段变长均已通过现有 ATK CPU 精度标杆；同机完整调用的性能仍未达目标，不能替换 C64 默认路径。
 
 ## 主线重新核对后的实现门禁
 
@@ -32,4 +36,4 @@
 
 ## 下一闭环
 
-下一步把 S0 原始输入与因子、已验证的 S1/S2 交接和 S3—S8b 纳入同一个 Arch22 MIX kernel，再处理 A3 op 注册、host 路由、完整调用精度和 msprof launch 计数。四个固定 H/T case 的精度通过后直接进入性能优化；额外 shape 回归不阻塞这轮迭代。完整路线保留现有 C64 V2 三段式及 CP 调用。四个 H/T case 的 C32 2×目标仍未实测。
+workspace 申请增加 `GetLibApiWorkSpaceSize()` 后，早期长序列 NaN、AIV 507015 和变长冷启动异常均未复现，详见 [validation.md](validation.md)。S2 列 Gather、S6 完整 128×128 MMAD、S5 全块 MMAD 与 L1 NZ 分 tile Fixpipe、S0 strided MTE2 和一代预取、S1(j+1) 与 S7(j) 重叠、S3 全块 MMAD 与分 tile Fixpipe 已逐次进入同一个 MIX kernel，逐版完成构建和目标设备验证。最新完整验收 checkpoint 是 S3 wheel SHA256 `59a045f344f26e25dbd79fb36734b0986440b7cd3e47efa0a467e298f2ce4810`：固定八项 ATK `8/8` 通过；H4/T16K dense 完整调用 C32/C64 `9982.511/2459.811 us`（`4.058×`），H8/T128K varlen `60012.752/23131.669 us`（`2.594×`），均为 C32 一条/C64 三条 kernel。该 wheel 的另外六项完整性能尚未采集；上一 S1 wheel 的八项性能见 validation.md。S7 Broadcast 优化已通过独立 A3 直调，完整融合 wheel 正在远端构建，尚非验收版本。性能瓶颈仍需用完整调用 profiling 和 A5 现行 group4 排布指导优化，不能以局部探针收益或 ATK 精度通过宣称 2× 达标。

@@ -620,7 +620,8 @@ aclnnStatus RunChunkKdaFwd32FusedVarlen(ChunkKdaFwdParams &params, aclOpExecutor
         }
     }
     // beta 仅 token-major 需要转置为头连续 [HV,T]；NTD 和 BNSD 输入已是该布局。
-    if (!bnsdVarlen && std::strcmp(params.layout, "NTD") != 0) {
+    if (GetCurrentPlatformInfo().GetCurNpuArch() != NpuArch::DAV_2201 &&
+        !bnsdVarlen && std::strcmp(params.layout, "NTD") != 0) {
         betaTok = Transpose(betaTok, {1, 0}, executor);
         if (!(betaTok != nullptr)) {
             OP_LOGE_WITHOUT_REPORT(OP_NAME, "%s: betaTok != nullptr failed", __func__);
@@ -649,7 +650,8 @@ aclnnStatus RunChunkKdaFwd32FusedVarlen(ChunkKdaFwdParams &params, aclOpExecutor
             OP_LOGE_WITHOUT_REPORT(OP_NAME, "%s: finalStateTmp != nullptr failed", __func__);
             return ACLNN_ERR_INNER_NULLPTR;
         }
-        if (initialStateHead != nullptr) {
+        if (initialStateHead != nullptr &&
+            GetCurrentPlatformInfo().GetCurNpuArch() != NpuArch::DAV_2201) {
             // 核内 istate 直通实测不稳定(见 kernel WriteEmptyFinalState 注释);
             // ViewCopy 的 dst 不能是 workspace 张量,故预填直接落在调用方输出上
             auto pre = l0op::ViewCopy(params.initialStateOptional, params.finalStateOut, executor);
@@ -680,12 +682,11 @@ aclnnStatus RunChunkKdaFwd32FusedVarlen(ChunkKdaFwdParams &params, aclOpExecutor
 
 aclnnStatus RunChunkKdaFwd32Fused(ChunkKdaFwdParams &params, aclOpExecutor *executor)
 {
-    // chunk32 单 kernel 只在 Ascend950(DAV_3510) 编译(op_kernel 由
-    // __NPU_ARCH__ == 3510 门控);其它 SoC 若只按 chunkSize==32 路由,会在无实现
-    // 的情况下成功返回但输出未初始化,必须在 host 侧明确拒绝。
-    if (GetCurrentPlatformInfo().GetCurNpuArch() != NpuArch::DAV_3510) {
+    const auto arch = GetCurrentPlatformInfo().GetCurNpuArch();
+    const bool arch22 = arch == NpuArch::DAV_2201;
+    if (!arch22 && arch != NpuArch::DAV_3510) {
         OP_LOGE_FOR_INVALID_VALUE("aclnnChunkKdaFwd", "chunkSize", "32",
-                                  "chunkSize=32 requires Ascend950 (DAV_3510)");
+                                  "chunkSize=32 requires DAV_2201 fixed candidate or DAV_3510");
         return ACLNN_ERR_PARAM_INVALID;
     }
     // chunk32 kernel 的 epsilon 由 tiling 固定写入 1e-6(ChunkKdaFwdFused 的
@@ -696,6 +697,30 @@ aclnnStatus RunChunkKdaFwd32Fused(ChunkKdaFwdParams &params, aclOpExecutor *exec
     if (!std::isfinite(epsilonFp32) || epsilonFp32 != KDA32_FIXED_EPSILON) {
         OP_LOGE_FOR_INVALID_VALUE("aclnnChunkKdaFwd", "epsilon", std::to_string(params.epsilon), "exactly 1e-6 for chunkSize=32");
         return ACLNN_ERR_PARAM_INVALID;
+    }
+    if (arch22) {
+        KdaFwdLayout layout = KdaFwdLayout::BSND;
+        KdaShapeInfo fixed;
+        const aclnnStatus checked = CheckChunkKdaFwd32Params(params, layout, fixed);
+        if (checked != ACLNN_SUCCESS) return checked;
+        const auto cu = params.cuSeqlensOptional;
+        const bool representativeCu = cu == nullptr ||
+            (cu->Size() == 4 && (*cu)[0] == 0 &&
+             (*cu)[1] == fixed.seqlen / 8 &&
+             (*cu)[2] == 3 * fixed.seqlen / 8 &&
+             (*cu)[3] == fixed.seqlen);
+        if (!representativeCu || layout != KdaFwdLayout::BSND ||
+            fixed.batch != 1 || (fixed.hNum != 4 && fixed.hNum != 8) ||
+            fixed.hvNum != fixed.hNum || fixed.kDim != 128 || fixed.vDim != 128 ||
+            (fixed.seqlen != 16384 && fixed.seqlen != 131072) ||
+            params.g->GetDataType() != DataType::DT_FLOAT ||
+            params.beta->GetDataType() != DataType::DT_FLOAT) {
+            OP_LOGE_FOR_INVALID_VALUE("aclnnChunkKdaFwd", "A3 C32 candidate",
+                                      "unsupported shape/layout/dtype",
+                                      "B1 BSND, H=4/8, K=V=128, T=16384/131072, "
+                                      "cu absent or [0,T/8,3T/8,T], FP32 g/beta");
+            return ACLNN_ERR_PARAM_INVALID;
+        }
     }
     if (params.cuSeqlensOptional == nullptr) {
         return RunChunkKdaFwd32FusedDense(params, executor);
