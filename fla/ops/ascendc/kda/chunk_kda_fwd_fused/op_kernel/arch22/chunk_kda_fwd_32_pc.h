@@ -109,6 +109,20 @@ __aicore__ inline void RunProducerConsumer(
         const uint32_t firstToken=static_cast<uint32_t>(td->cuData[seq]);
         const uint32_t endToken=static_cast<uint32_t>(td->cuData[seq+1]);
         const uint32_t chunks=(endToken-firstToken)/Chunk;
+#if defined(KDA_PC_TRACE) && defined(__DAV_C220_CUBE__)
+        const int64_t cubeTraceStart=AscendC::GetSystemCycle();
+        int64_t cubeWaitFactors=0,cubeScore=0,cubeS3=0,cubeS8a=0,
+                cubeWaitMA=0,cubeS5ToS8b=0,cubeWaitState=0,cubeS8b=0;
+#endif
+#if defined(KDA_PC_TRACE) && defined(__DAV_C220_VEC__)
+        const int64_t traceStart=AscendC::GetSystemCycle();
+        int64_t tracePrepare=0,traceLookahead=0,traceFree=0,
+                traceScoreWait=0,traceSolve=0,traceFactorWait=0,
+                traceDWait=0,traceCorrect=0,traceSolveWait=0,
+                traceDeltaWait=0,traceUpdate=0,traceS7DeltaEnqueue=0,
+                traceS7Compute=0,traceS7Store=0,traceS7Notify=0,
+                traceS7StatePublish=0,traceS7FreePublish=0;
+#endif
 #if defined(__DAV_C220_VEC__)
         // Each ring slot owns factor/metadata READY, M/A READY, and FREE
         // 32 B target flags per AIV.
@@ -171,7 +185,14 @@ __aicore__ inline void RunProducerConsumer(
             uint32_t pb=bank*(PFieldBytes/2),mb=bank*KiB,
                      cb=bank*(8*KiB/2),sb=bank*(32*KiB/2),eb=bank*(16*KiB/4);
             if(role==0) {
+#if defined(KDA_PC_TRACE)
+                int64_t cubeAt=AscendC::GetSystemCycle();
+#endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,0));
+#if defined(KDA_PC_TRACE)
+                cubeWaitFactors+=AscendC::GetSystemCycle()-cubeAt;
+                cubeAt=AscendC::GetSystemCycle();
+#endif
                 LoadScoreFactor32(nz[QscoreL1/2+pb],p[QscoreP/2]);
                 LoadScoreFactor32(nz[KscorePlusL1/2+pb],p[KscorePlusP/2]);
                 LoadScoreFactor32(nz[KscoreMinusL1/2+pb],p[KscoreMinusP/2]);
@@ -179,10 +200,20 @@ __aicore__ inline void RunProducerConsumer(
                     nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],
                     nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
                 AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,0));
+#if defined(KDA_PC_TRACE)
+                cubeScore+=AscendC::GetSystemCycle()-cubeAt;
+#endif
                 // Score(j) is retired by Fixpipe. Its GM slot remains owned
                 // until FREE, so S1(j+1) does not depend on S2(j).
             } else {
+#if defined(KDA_PC_TRACE)
+                int64_t cubeAt=AscendC::GetSystemCycle();
+#endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,0));
+#if defined(KDA_PC_TRACE)
+                cubeWaitFactors+=AscendC::GetSystemCycle()-cubeAt;
+                cubeAt=AscendC::GetSystemCycle();
+#endif
                 GM_ADDR previous=recordBase+
                     (chunk==0 ? slot : (chunk-1)%PcSlots)*RecordBytes+State;
                 state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(previous));
@@ -193,11 +224,23 @@ __aicore__ inline void RunProducerConsumer(
                 ProjectState32<false>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
                                       aa,bb,cc[Short0L0C/4],d);
                 AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,1));
+#if defined(KDA_PC_TRACE)
+                cubeS3+=AscendC::GetSystemCycle()-cubeAt;
+                cubeAt=AscendC::GetSystemCycle();
+#endif
                 ProjectState32<true>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
                                      aa,bb,cc[E0L0C/4+eb],d);
+#if defined(KDA_PC_TRACE)
+                cubeS8a+=AscendC::GetSystemCycle()-cubeAt;
+                cubeAt=AscendC::GetSystemCycle();
+#endif
                 // The producer's solve runs concurrently with S3/S8a/S4;
                 // only the M/A load and its later consumers wait for it.
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,1));
+#if defined(KDA_PC_TRACE)
+                cubeWaitMA+=AscendC::GetSystemCycle()-cubeAt;
+                cubeAt=AscendC::GetSystemCycle();
+#endif
                 AscendC::Nd2NzParams small{};
                 small.ndNum=1;small.nValue=Chunk;small.dValue=Chunk;
                 small.srcDValue=Chunk;small.dstNzNStride=1;
@@ -209,12 +252,23 @@ __aicore__ inline void RunProducerConsumer(
                            aa,bb,cc[Short0L0C/4]);
                 ComputeDelta32(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
                                cc[DeltaL0C/4],delta);
+#if defined(KDA_PC_TRACE)
+                const int64_t outputAt=AscendC::GetSystemCycle();
+#endif
                 AccumulateOutput32(nz[AL1/2+mb],nz[YL1/2+cb],aa,bb,
                     cc[E0L0C/4+eb],
                     out[((firstToken+chunk*Chunk)*heads+head)*ValueDim],
                     heads*ValueDim);
                 AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,2));
+#if defined(KDA_PC_TRACE)
+                cubeS8b+=AscendC::GetSystemCycle()-outputAt;
+                cubeS5ToS8b+=AscendC::GetSystemCycle()-cubeAt;
+                cubeAt=AscendC::GetSystemCycle();
+#endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(StateReadyFlag(flagOrdinal));
+#if defined(KDA_PC_TRACE)
+                cubeWaitState+=AscendC::GetSystemCycle()-cubeAt;
+#endif
             }
 #elif defined(__DAV_C220_VEC__)
             p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(rec));
@@ -235,12 +289,22 @@ __aicore__ inline void RunProducerConsumer(
             freeFlags.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(
                 flagBase+(2*PcSlots+slot)*aivCount*32));
             if(role==0) {
+#if defined(KDA_PC_TRACE)
+                int64_t traceAt=AscendC::GetSystemCycle();
+#endif
                 // Both lanes prepared their own 16 rows of chunk j in the
                 // preceding iteration and consumed this slot's FREE credit.
                 const bool prefetched=chunk>0;
                 if(!prefetched) {
-                    if(chunk>=PcSlots)
+                    if(chunk>=PcSlots) {
+#if defined(KDA_PC_TRACE)
+                        const int64_t waitAt=AscendC::GetSystemCycle();
+#endif
                         AscendC::IBWait<false>(freeFlags,syncUb,index,0);
+#if defined(KDA_PC_TRACE)
+                        traceFree+=AscendC::GetSystemCycle()-waitAt;
+#endif
+                    }
                     if(chunk==0)
                         PrepareFactors32<false,true>(ub,qGm,kGm,gGm,bGm,aGm,dtGm,p,
                             firstToken,head,heads,lane,bank,
@@ -261,6 +325,10 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::IBSet<false>(factorFlags,syncUb,peer,0);
                 }
+#if defined(KDA_PC_TRACE)
+                tracePrepare+=AscendC::GetSystemCycle()-traceAt;
+                traceAt=AscendC::GetSystemCycle();
+#endif
                 // The next gate prefix is independent of the current score
                 // and solve. Use the other metadata bank while S1 runs.
                 if(chunk+1<chunks)
@@ -276,8 +344,15 @@ __aicore__ inline void RunProducerConsumer(
                         flagBase+nextSlot*aivCount*32));
                     nextFreeFlags.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(
                         flagBase+(2*PcSlots+nextSlot)*aivCount*32));
-                    if(chunk+1>=PcSlots)
+                    if(chunk+1>=PcSlots) {
+#if defined(KDA_PC_TRACE)
+                        const int64_t waitAt=AscendC::GetSystemCycle();
+#endif
                         AscendC::IBWait<false>(nextFreeFlags,syncUb,index,0);
+#if defined(KDA_PC_TRACE)
+                        traceFree+=AscendC::GetSystemCycle()-waitAt;
+#endif
+                    }
                     GM_ADDR nextRec=recordBase+nextSlot*RecordBytes;
                     p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(nextRec));
                     metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
@@ -302,7 +377,15 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::IBSet<false>(nextFactorFlags,syncUb,peer,0);
                 }
+#if defined(KDA_PC_TRACE)
+                traceLookahead+=AscendC::GetSystemCycle()-traceAt;
+                traceAt=AscendC::GetSystemCycle();
+#endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,0));
+#if defined(KDA_PC_TRACE)
+                traceScoreWait+=AscendC::GetSystemCycle()-traceAt;
+                traceAt=AscendC::GetSystemCycle();
+#endif
                 if(lane==bank) {
                     constexpr uint32_t W=WorkUb;
                     auto scores=ub.GetWithOffset<float>(2048,W);
@@ -327,8 +410,17 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::IBSet<false>(solveFlags,syncUb,peer,0);
                 }
+#if defined(KDA_PC_TRACE)
+                traceSolve+=AscendC::GetSystemCycle()-traceAt;
+#endif
             } else {
+#if defined(KDA_PC_TRACE)
+                int64_t traceAt=AscendC::GetSystemCycle();
+#endif
                 AscendC::IBWait<false>(factorFlags,syncUb,index,0);
+#if defined(KDA_PC_TRACE)
+                traceFactorWait+=AscendC::GetSystemCycle()-traceAt;
+#endif
                 auto betas=ub.GetWithOffset<float>(Chunk,MetadataUb+bank*2*KiB);
                 auto gamma=ub.GetWithOffset<float>(KeyDim,MetadataUb+bank*2*KiB+128);
                 AscendC::DataCopy(betas[lane*16],metadata[lane*16],16);
@@ -336,7 +428,14 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
                 AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,0));
+#if defined(KDA_PC_TRACE)
+                traceAt=AscendC::GetSystemCycle();
+#endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,1));
+#if defined(KDA_PC_TRACE)
+                traceDWait+=AscendC::GetSystemCycle()-traceAt;
+                traceAt=AscendC::GetSystemCycle();
+#endif
                 constexpr uint32_t W=WorkUb;
                 auto values=ub.GetWithOffset<bfloat16_t>(2048,VUb);
                 auto dLocal=ub.GetWithOffset<float>(2048,W);
@@ -353,24 +452,51 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::DataCopy(corr[lane*2048],cOut,2048);
                 AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+#if defined(KDA_PC_TRACE)
+                traceCorrect+=AscendC::GetSystemCycle()-traceAt;
+                traceAt=AscendC::GetSystemCycle();
+#endif
                 if(lane==bank)
                     AscendC::IBWait<false>(solveFlags,syncUb,index,0);
+#if defined(KDA_PC_TRACE)
+                traceSolveWait+=AscendC::GetSystemCycle()-traceAt;
+#endif
                 // Ccorr and M/A are both ready. Preserve the local flag
                 // counter order: VecReady0 then VecReady1 on both lanes.
                 AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,1));
+#if defined(KDA_PC_TRACE)
+                traceAt=AscendC::GetSystemCycle();
+#endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,2));
+#if defined(KDA_PC_TRACE)
+                traceDeltaWait+=AscendC::GetSystemCycle()-traceAt;
+                const int64_t updateAt=AscendC::GetSystemCycle();
+                traceAt=AscendC::GetSystemCycle();
+#endif
                 auto currentState=ub.GetWithOffset<bfloat16_t>(8192,StateUb+bank*16*KiB);
                 auto nextState=ub.GetWithOffset<bfloat16_t>(8192,StateUb+(bank^1)*16*KiB);
                 auto d64=ub.GetWithOffset<float>(8192,W);
                 auto work7=ub.GetWithOffset<float>(8192,W+32*KiB);
                 auto rowScale7=ub.GetWithOffset<float>(512,W+64*KiB);
                 AscendC::DataCopy(d64,delta[lane*8192],8192);
+#if defined(KDA_PC_TRACE)
+                traceS7DeltaEnqueue+=AscendC::GetSystemCycle()-traceAt;
+                traceAt=AscendC::GetSystemCycle();
+#endif
                 UpdateState64(currentState,d64,gamma[lane*64],work7,rowScale7,nextState);
+#if defined(KDA_PC_TRACE)
+                traceS7Compute+=AscendC::GetSystemCycle()-traceAt;
+                traceAt=AscendC::GetSystemCycle();
+#endif
                 AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
                 AscendC::DataCopy(state[lane*8192],nextState,8192);
                 AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
+#if defined(KDA_PC_TRACE)
+                traceS7Store+=AscendC::GetSystemCycle()-traceAt;
+                traceAt=AscendC::GetSystemCycle();
+#endif
                 if(td->outputFinalState && chunk+1==chunks) {
                     AscendC::Cast(work7,nextState,AscendC::RoundMode::CAST_NONE,8192);
                     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
@@ -379,7 +505,14 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
                 }
+#if defined(KDA_PC_TRACE)
+                const int64_t statePublishAt=AscendC::GetSystemCycle();
+#endif
                 AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(StateReadyFlag(flagOrdinal));
+#if defined(KDA_PC_TRACE)
+                traceS7StatePublish+=AscendC::GetSystemCycle()-statePublishAt;
+                const int64_t freePublishAt=AscendC::GetSystemCycle();
+#endif
                 if(chunk>=1 && chunk-1+PcSlots<chunks) {
                     AscendC::GlobalTensor<int32_t> previousFree;
                     const uint32_t previousSlot=(chunk-1)%PcSlots;
@@ -387,9 +520,62 @@ __aicore__ inline void RunProducerConsumer(
                         flagBase+(2*PcSlots+previousSlot)*aivCount*32));
                     AscendC::IBSet<false>(previousFree,syncUb,peer,0);
                 }
+#if defined(KDA_PC_TRACE)
+                traceS7FreePublish+=AscendC::GetSystemCycle()-freePublishAt;
+                traceS7Notify+=AscendC::GetSystemCycle()-traceAt;
+                traceUpdate+=AscendC::GetSystemCycle()-updateAt;
+#endif
             }
 #endif
         }
+#if defined(KDA_PC_TRACE) && defined(__DAV_C220_CUBE__)
+        AscendC::GlobalTensor<int64_t> cubeTrace;
+        cubeTrace.SetGlobalBuffer(reinterpret_cast<__gm__ int64_t *>(output));
+        const uint64_t cubeRow=((uint64_t(firstToken+4+role)*heads+head)*ValueDim)/4;
+        cubeTrace.SetValue(cubeRow+0,0x50435443);
+        cubeTrace.SetValue(cubeRow+1,AscendC::GetSystemCycle()-cubeTraceStart);
+        cubeTrace.SetValue(cubeRow+2,static_cast<int64_t>(chunks));
+        cubeTrace.SetValue(cubeRow+3,cubeWaitFactors);
+        cubeTrace.SetValue(cubeRow+4,cubeScore);
+        cubeTrace.SetValue(cubeRow+5,cubeS3);
+        cubeTrace.SetValue(cubeRow+6,cubeS8a);
+        cubeTrace.SetValue(cubeRow+7,cubeWaitMA);
+        cubeTrace.SetValue(cubeRow+8,cubeS5ToS8b);
+        cubeTrace.SetValue(cubeRow+9,cubeWaitState);
+        cubeTrace.SetValue(cubeRow+10,static_cast<int64_t>(seq));
+        cubeTrace.SetValue(cubeRow+11,static_cast<int64_t>(pair));
+        cubeTrace.SetValue(cubeRow+12,cubeS8b);
+#endif
+#if defined(KDA_PC_TRACE) && defined(__DAV_C220_VEC__)
+        // Diagnostic-only: each physical AIV writes one distinct output row
+        // after this task's normal output has retired. Never use this build
+        // for output accuracy or production timing.
+        AscendC::GlobalTensor<int64_t> trace;
+        trace.SetGlobalBuffer(reinterpret_cast<__gm__ int64_t *>(output));
+        const uint64_t row=((uint64_t(firstToken+2*role+lane)*heads+head)*ValueDim)/4;
+        trace.SetValue(row+0,0x50435452);
+        trace.SetValue(row+1,AscendC::GetSystemCycle()-traceStart);
+        trace.SetValue(row+2,static_cast<int64_t>(chunks));
+        trace.SetValue(row+3,tracePrepare);
+        trace.SetValue(row+4,traceLookahead);
+        trace.SetValue(row+5,traceFree);
+        trace.SetValue(row+6,traceScoreWait);
+        trace.SetValue(row+7,traceSolve);
+        trace.SetValue(row+8,traceFactorWait);
+        trace.SetValue(row+9,traceDWait);
+        trace.SetValue(row+10,traceCorrect);
+        trace.SetValue(row+11,traceSolveWait);
+        trace.SetValue(row+12,traceDeltaWait);
+        trace.SetValue(row+13,traceUpdate);
+        trace.SetValue(row+14,static_cast<int64_t>(seq));
+        trace.SetValue(row+15,static_cast<int64_t>(pair));
+        trace.SetValue(row+16,traceS7DeltaEnqueue);
+        trace.SetValue(row+17,traceS7Compute);
+        trace.SetValue(row+18,traceS7Store);
+        trace.SetValue(row+19,traceS7Notify);
+        trace.SetValue(row+20,traceS7StatePublish);
+        trace.SetValue(row+21,traceS7FreePublish);
+#endif
         flagChunkBase+=chunks;
 #if defined(__DAV_C220_CUBE__)
         if(balancedVarlen && role==1 && step+1<pairTasks) {
