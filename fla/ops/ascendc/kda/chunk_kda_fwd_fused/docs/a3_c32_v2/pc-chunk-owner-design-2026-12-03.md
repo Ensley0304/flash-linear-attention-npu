@@ -38,3 +38,19 @@
 H4 定长每 pair 稳态约 `279–281 tick/chunk`；H8 变长按最慢 pair 约 `299 tick/chunk`，全局加权约 `293 tick/chunk`。H4 producer 每 AIV 的 `lookahead` 约 `205–206` tick（含另计的 FREE 等待 `27` tick），隔 chunk S2 摊到每 chunk `62` tick；producer AIC 纯 S1 约 `46` tick、等 score 因子约 `232` tick。H8 对应 `lookahead≈219`、FREE 等待 `37`、S2 均摊 `62`、S1 `47`、等因子 `246`。这说明仅移走 producer 侧同步仍无法把其服务时间降至目标，但该插桩未拆开 score 与 projection 两半，也不能把等待全当作可节省时间。
 
 Consumer H4 AIC 每 chunk 的 S3 `53.5`、S8a `17.0`、S5–S8b `77.0` tick；另有等 M/A `53.5`、等 state `76.0`。H8 变长对应 `54.0/17.0/77.9`，等 M/A `56.2`、等 state `85.5`。三段计算调用之和约 `148 tick`，已接近 H8/T128K 定长按本机 C64/1.8 换算的约 `160 tick/chunk` 预算，也高于 H4/T128K 约 `130 tick/chunk` 预算；这只是插桩版段耗时之和，**不能**称为生产下界，因为各段内还含搬运/等待且生产与插桩频率可能不同。Consumer AIV 的 D/Delta 等待均约 `100 tick`，S4 约 `35–36`，S7 更新约 `16–21`，仍受 AIC 和 producer 的相互依赖约束。故单纯增加 producer（H4 2P:1C）无法保证达到1.8×，需要同时减少 consumer 递推链或提高其重叠；H8 当前 16 group 若增至每 head 2P:1C 共24 group，又超过20 AIC常驻容量。
+
+上面的旧诊断输出损坏原因**已知**：`KDA_PC_TRACE` 在每个 task 正常输出完成后，故意用前六个输出 token 行承载计数，不是已观察到生产版越界或精度错误。但它无法同时证明同一次被插桩运行的完整输出正确，且每 chunk 都读取时钟；因此 `279/293 tick` 与分段比例只当方向性观测，不当新排布真实关键路径或 2P 决策的硬下界。
+
+### 独立 GM 尾区稀疏诊断
+
+为核对 StateReady，又编译了私有 `KDA_PC_STATE_TRACE`：只在每个 task 的 chunk `128/512/1024/2048`（存在时）采样，不写原输出的任何逻辑元素，不增加 kernel/launch，也不占用新的组内 flag。私有 stable wrapper 为输出底层 storage 每 `(seq,head)` 多分配 `1536 B`，仍给 ACL 描述符与调用者 `T` 行逻辑视图；trace 从逻辑输出 `T×H×V×2 B` 后开始，每 task 四样本×每样本 AIC/两 AIV 各128 B，且实际追加的整行数向上取整。`tests/diag_chunk_kda_pc_state_tail.py` 校验每个已写 record 的 magic、task、head、lane、chunk 和 tail 容量。此 wrapper 仅存在 A2 私有诊断 wheel，公开接口/生产 wheel 不含扩容。纯诊断 wheel SHA256 `f1552493...` 在 H4/T128K 定长、H8/T128K 三段变长与生产 wheel `f975e2b6...` 对同 seed `20261201` 输出均**逐位相等**，两个 case `mismatch_count=0`，非有限值为零。原始日志本地 `outputs/chunk-kda-c32-design/chunkowner-state-tail-{h4t128-dense,h8t128-varlen}.log`，远端同名。
+
+| 稀疏样本，中位 tick | H4 定长，16样本 | H8 三段，56样本 |
+| --- | ---: | ---: |
+| AIC `StateReady` 等待 | 78 | 86 |
+| AIV 等 `Delta` 完整通知 | 104 | 109 |
+| AIV `UpdateState64`（含其内部 MTE2/V 等待） | 14 | 18 |
+| AIV state `DataCopy` 发起到 `MTE3_V` 返回 | 0–1 | 0–1 |
+| AIV `CrossCoreSetFlag<PIPE_MTE3>` 调用 | 0–1 | 0–1 |
+
+调用立即返回不能证明 state GM 写完成，`CrossCoreSetFlag` 在目标 CANN 9.2.0 展开为 `ffts_cross_core_sync(pipe,...)`，而 AIC 等待为 `wait_flag_dev(flagId)`。作为定位 A/B，在**同样四个稀疏点**于 state `DataCopy` 后复用已有 `MTE3_S` ID0 明确等写回完成，再发布原 StateReady；无额外 event ID，不改变其他 chunk。这个诊断 wheel SHA256 `5d42293f...` 在同两项与生产轮逐位相等。H4 的 AIV store 段中位从 `0–1` 变 `35 tick`、AIC 等待仍 `77`；H8 从 `0–1` 变 `38 tick`、AIC 等待仍 `86`。单独 `PipeBarrier<PIPE_MTE3>` A/B 未使 store 段或 AIC 等待变化。证据说明每 lane 的 16 KiB state GM 写回约35–38 tick 在原协议下被异步排到通知后，定向完成等待只移动这段时间，**没有**缩短递推等待；剩余部分还含两个 AIV 的完成汇合、硬件组内 flag 可见性及各管线排队，尚不能各自量化。跨 AIC/AIV 的绝对 `GetSystemCycle` 差未证全核时钟同相，不用来推断固定 flag 延迟。原始 drain 日志本地 `outputs/chunk-kda-c32-design/chunkowner-state-eventdrain-tail-{h4t128-dense,h8t128-varlen}.log`；阶段性结论是不要把 StateReady 等待当作可直接删除的同步开销，继续寻找 state 传输与 consumer S3/S5 的重叠或降低实际搬运量。

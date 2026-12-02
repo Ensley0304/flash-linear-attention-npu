@@ -12,6 +12,20 @@ constexpr uint32_t PcHeadBytes=PcSlots*(RecordBytes+PcMetadataBytes);
 // segment. One consumer lane writes each epoch, and its producer lane only
 // reads it; keep every epoch in a distinct aligned segment.
 constexpr uint32_t PcFreeEpochStride=128;
+#if defined(KDA_PC_STATE_TRACE)
+// Private diagnostic only: its wrapper allocates an extra, inaccessible-to-
+// the-public-output tail of 1536 bytes per (sequence, head). Four sparse
+// samples each contain an AIC record and two AIV records of 128 bytes.
+constexpr uint32_t PcStateTraceTaskBytes=1536;
+__aicore__ inline uint32_t PcStateTraceSample(uint32_t chunk)
+{
+    if(chunk==128) return 0;
+    if(chunk==512) return 1;
+    if(chunk==1024) return 2;
+    if(chunk==2048) return 3;
+    return 4;
+}
+#endif
 
 __aicore__ inline __gm__ int32_t *PcFreeEpochPtr(
     GM_ADDR flagBase,uint32_t aivCount,uint32_t slot,uint32_t producerIndex)
@@ -299,6 +313,12 @@ __aicore__ inline void RunProducerConsumer(
 #endif
         for(uint32_t chunk=0;chunk<chunks;++chunk) {
             const uint32_t slot=chunk%PcSlots,bank=chunk&1;
+#if defined(KDA_PC_STATE_TRACE)
+            const uint32_t stateTraceSample=PcStateTraceSample(chunk);
+            int64_t stateTraceT0=0,stateTraceT1=0,stateTraceT2=0,
+                    stateTraceT3=0,stateTraceT4=0,stateTraceT5=0,
+                    stateTraceT6=0;
+#endif
             // Without a whole-grid barrier between independent pair tasks,
             // keep CrossCore flag generations monotonic across their chunks.
             const uint32_t flagOrdinal=balancedVarlen ? flagChunkBase+chunk : chunk;
@@ -380,6 +400,9 @@ __aicore__ inline void RunProducerConsumer(
                            aa,bb,cc[Short0L0C/4]);
                 ComputeDelta32(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
                                cc[DeltaL0C/4],delta);
+#if defined(KDA_PC_STATE_TRACE)
+                if(stateTraceSample<4) stateTraceT0=AscendC::GetSystemCycle();
+#endif
 #if defined(KDA_PC_TRACE)
                 const int64_t outputAt=AscendC::GetSystemCycle();
 #endif
@@ -387,13 +410,39 @@ __aicore__ inline void RunProducerConsumer(
                     cc[E0L0C/4+eb],
                     out[((firstToken+chunk*Chunk)*heads+head)*ValueDim],
                     heads*ValueDim);
+#if defined(KDA_PC_STATE_TRACE)
+                if(stateTraceSample<4) stateTraceT1=AscendC::GetSystemCycle();
+#endif
                 AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,2));
+#if defined(KDA_PC_STATE_TRACE)
+                if(stateTraceSample<4) stateTraceT2=AscendC::GetSystemCycle();
+#endif
 #if defined(KDA_PC_TRACE)
                 cubeS8b+=AscendC::GetSystemCycle()-outputAt;
                 cubeS5ToS8b+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();
 #endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(StateReadyFlag(flagOrdinal));
+#if defined(KDA_PC_STATE_TRACE)
+                if(stateTraceSample<4) {
+                    stateTraceT3=AscendC::GetSystemCycle();
+                    const uint64_t logicalBytes=uint64_t(td->seqLen)*heads*ValueDim*2;
+                    const uint64_t traceOffset=
+                        uint64_t(seq*heads+head)*PcStateTraceTaskBytes+
+                        uint64_t(stateTraceSample)*384;
+                    AscendC::GlobalTensor<int64_t> stateTrace;
+                    stateTrace.SetGlobalBuffer(reinterpret_cast<__gm__ int64_t *>(
+                        output+logicalBytes+traceOffset));
+                    stateTrace.SetValue(0,0x50435341);
+                    stateTrace.SetValue(1,int64_t(chunk));
+                    stateTrace.SetValue(2,stateTraceT0);
+                    stateTrace.SetValue(3,stateTraceT1);
+                    stateTrace.SetValue(4,stateTraceT2);
+                    stateTrace.SetValue(5,stateTraceT3);
+                    stateTrace.SetValue(6,int64_t(seq));
+                    stateTrace.SetValue(7,int64_t(head));
+                }
+#endif
 #if defined(KDA_PC_TRACE)
                 cubeWaitState+=AscendC::GetSystemCycle()-cubeAt;
 #endif
@@ -676,7 +725,13 @@ __aicore__ inline void RunProducerConsumer(
                 traceS7FreePublish+=AscendC::GetSystemCycle()-freePublishAt;
                 traceAt=AscendC::GetSystemCycle();
 #endif
+#if defined(KDA_PC_STATE_TRACE)
+                if(stateTraceSample<4) stateTraceT0=AscendC::GetSystemCycle();
+#endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,2));
+#if defined(KDA_PC_STATE_TRACE)
+                if(stateTraceSample<4) stateTraceT1=AscendC::GetSystemCycle();
+#endif
 #if defined(KDA_PC_TRACE)
                 traceDeltaWait+=AscendC::GetSystemCycle()-traceAt;
                 const int64_t updateAt=AscendC::GetSystemCycle();
@@ -688,11 +743,17 @@ __aicore__ inline void RunProducerConsumer(
                 auto work7=ub.GetWithOffset<float>(8192,W+32*KiB);
                 auto rowScale7=ub.GetWithOffset<float>(512,W+64*KiB);
                 AscendC::DataCopy(d64,delta[lane*8192],8192);
+#if defined(KDA_PC_STATE_TRACE)
+                if(stateTraceSample<4) stateTraceT2=AscendC::GetSystemCycle();
+#endif
 #if defined(KDA_PC_TRACE)
                 traceS7DeltaEnqueue+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
 #endif
                 UpdateState64(currentState,d64,gamma[lane*64],work7,rowScale7,nextState);
+#if defined(KDA_PC_STATE_TRACE)
+                if(stateTraceSample<4) stateTraceT3=AscendC::GetSystemCycle();
+#endif
 #if defined(KDA_PC_TRACE)
                 traceS7Compute+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
@@ -702,6 +763,18 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::DataCopy(state[lane*8192],nextState,8192);
                 AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
+#if defined(KDA_PC_STATE_TRACE_DRAIN)
+                // Diagnostic A/B at sparse samples only: wait for the state
+                // GM store on the existing MTE3_S event ID 0. The production
+                // path and event quota remain unchanged.
+                if(stateTraceSample<4) {
+                    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+                }
+#endif
+#if defined(KDA_PC_STATE_TRACE)
+                if(stateTraceSample<4) stateTraceT4=AscendC::GetSystemCycle();
+#endif
 #if defined(KDA_PC_TRACE)
                 traceS7Store+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
@@ -717,7 +790,34 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                 const int64_t statePublishAt=AscendC::GetSystemCycle();
 #endif
+#if defined(KDA_PC_STATE_TRACE)
+                if(stateTraceSample<4) stateTraceT5=AscendC::GetSystemCycle();
+#endif
                 AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(StateReadyFlag(flagOrdinal));
+#if defined(KDA_PC_STATE_TRACE)
+                if(stateTraceSample<4) {
+                    stateTraceT6=AscendC::GetSystemCycle();
+                    const uint64_t logicalBytes=uint64_t(td->seqLen)*heads*ValueDim*2;
+                    const uint64_t traceOffset=
+                        uint64_t(seq*heads+head)*PcStateTraceTaskBytes+
+                        uint64_t(stateTraceSample)*384+uint64_t(1+lane)*128;
+                    AscendC::GlobalTensor<int64_t> stateTrace;
+                    stateTrace.SetGlobalBuffer(reinterpret_cast<__gm__ int64_t *>(
+                        output+logicalBytes+traceOffset));
+                    stateTrace.SetValue(0,0x50435356);
+                    stateTrace.SetValue(1,int64_t(chunk));
+                    stateTrace.SetValue(2,stateTraceT0);
+                    stateTrace.SetValue(3,stateTraceT1);
+                    stateTrace.SetValue(4,stateTraceT2);
+                    stateTrace.SetValue(5,stateTraceT3);
+                    stateTrace.SetValue(6,stateTraceT4);
+                    stateTrace.SetValue(7,stateTraceT5);
+                    stateTrace.SetValue(8,stateTraceT6);
+                    stateTrace.SetValue(9,int64_t(seq));
+                    stateTrace.SetValue(10,int64_t(head));
+                    stateTrace.SetValue(11,int64_t(lane));
+                }
+#endif
 #if defined(KDA_PC_TRACE)
                 traceS7StatePublish+=AscendC::GetSystemCycle()-statePublishAt;
                 traceS7Notify+=AscendC::GetSystemCycle()-traceAt;
