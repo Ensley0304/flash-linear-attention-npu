@@ -194,6 +194,9 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
     const char *pcEnv = std::getenv("KDA_A3_C32_PC_EXPERIMENT");
     const bool pcExperiment = arch22 && pcEnv != nullptr &&
                               std::strcmp(pcEnv, "1") == 0;
+    const char *ownerEnv = std::getenv("KDA_A3_C32_PC_CHUNK_OWNER");
+    const bool chunkOwner = pcExperiment && ownerEnv != nullptr &&
+                            std::strcmp(ownerEnv, "1") == 0;
     // The three independent fixed segments share resident P/C pairs. H4
     // uses eight pairs and H8 ten; no waiting block is scheduled in a later
     // physical wave on the 20-AIC target die.
@@ -251,7 +254,8 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
     const uint64_t gateFlags = (context->GetInputDesc(INPUT_G_IDX)->GetDataType() == ge::DT_FLOAT ? 1 : 0) |
                                (context->GetInputDesc(INPUT_BETA_IDX)->GetDataType() == ge::DT_FLOAT ? 2 : 0);
     tiling.set_gateFlags(gateFlags | (pcExperiment ? 4U : 0U) |
-                         (balancedPc ? 8U : 0U));
+                         (balancedPc ? 8U : 0U) |
+                         (chunkOwner ? 16U : 0U));
     tiling.set_cuData(cuData);
     if (isVarlen && !arch22) {
         tiling.set_nChunks(0);
