@@ -21,7 +21,16 @@ __aicore__ inline __gm__ int32_t *PcFreeEpochPtr(
     return reinterpret_cast<__gm__ int32_t *>(flagBase+offset);
 }
 
-__aicore__ inline void PcWaitFreeEpoch(__gm__ int32_t *epoch,uint32_t expected)
+__aicore__ inline __gm__ int32_t *PcFactorEpochPtr(
+    GM_ADDR flagBase,uint32_t aivCount,uint32_t slot,uint32_t producerIndex)
+{
+    const uint64_t factorBase=2*PcSlots*aivCount*32ULL+
+        uint64_t(PcSlots)*aivCount*PcFreeEpochStride+aivCount*32ULL;
+    return reinterpret_cast<__gm__ int32_t *>(flagBase+factorBase+
+        (uint64_t(slot)*aivCount+producerIndex)*PcFreeEpochStride);
+}
+
+__aicore__ inline void PcWaitEpoch(__gm__ int32_t *epoch,uint32_t expected)
 {
     while(AscendC::ReadGmBypassDCache<int32_t>(epoch)<int32_t(expected)) {
         // The producer has useful lookahead work before reaching this wait.
@@ -115,12 +124,17 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::WriteGmBypassDCache<int32_t>(
                     PcFreeEpochPtr(flagBase,aivCount,slot,index-2),0);
             AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        } else {
+            for(uint32_t slot=0;slot<PcSlots;++slot)
+                AscendC::WriteGmBypassDCache<int32_t>(
+                    PcFactorEpochPtr(flagBase,aivCount,slot,index),0);
+            AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
         }
     }
 #endif
     if(balancedVarlen)
         AscendC::SyncAll<false>();
-    uint32_t flagChunkBase=0,freeEpochBase=0;
+    uint32_t flagChunkBase=0,freeEpochBase=0,factorEpochBase=0;
     for(uint32_t step=0;step<pairTasks;++step) {
         uint32_t seq=step,head=pair;
         if(balancedVarlen) {
@@ -155,9 +169,8 @@ __aicore__ inline void RunProducerConsumer(
                 traceS7StatePublish=0,traceS7FreePublish=0;
 #endif
 #if defined(__DAV_C220_VEC__)
-        // Each ring slot owns factor/metadata READY and M/A READY as 32 B
-        // IB flags per AIV, plus an independently aligned FREE epoch per
-        // producer AIV lane.
+        // Each ring slot owns aligned factor-ready and FREE epochs per AIV;
+        // M/A ready and task-done still use 32 B IB flags.
         // The 4-slot queue can actually lead by four generations only when
         // distinct ready flags can hold four unconsumed notifications.
         if(!balancedVarlen) {
@@ -172,6 +185,11 @@ __aicore__ inline void RunProducerConsumer(
                 for(uint32_t freeSlot=0;freeSlot<PcSlots;++freeSlot)
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcFreeEpochPtr(flagBase,aivCount,freeSlot,index-2),0);
+                AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+            } else {
+                for(uint32_t factorSlot=0;factorSlot<PcSlots;++factorSlot)
+                    AscendC::WriteGmBypassDCache<int32_t>(
+                        PcFactorEpochPtr(flagBase,aivCount,factorSlot,index),0);
                 AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
             }
         } else if(role==0 && step>0) {
@@ -319,9 +337,7 @@ __aicore__ inline void RunProducerConsumer(
             metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
                 metadataBase+slot*PcMetadataBytes));
             const uint32_t peer=index+(role==0 ? 2 : -int32_t(2));
-            AscendC::GlobalTensor<int32_t> factorFlags,solveFlags;
-            factorFlags.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(
-                flagBase+slot*aivCount*32));
+            AscendC::GlobalTensor<int32_t> solveFlags;
             solveFlags.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(
                 flagBase+(PcSlots+slot)*aivCount*32));
             if(role==0) {
@@ -336,7 +352,7 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                         const int64_t waitAt=AscendC::GetSystemCycle();
 #endif
-                        PcWaitFreeEpoch(
+                        PcWaitEpoch(
                             PcFreeEpochPtr(flagBase,aivCount,slot,index),
                             freeEpochBase+chunk/PcSlots);
 #if defined(KDA_PC_TRACE)
@@ -361,7 +377,10 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::DataCopy(metadata[32+lane*64],gamma[lane*64],64);
                     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-                    AscendC::IBSet<false>(factorFlags,syncUb,peer,0);
+                    AscendC::WriteGmBypassDCache<int32_t>(
+                        PcFactorEpochPtr(flagBase,aivCount,slot,index),
+                        int32_t(factorEpochBase+chunk/PcSlots+1));
+                    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
                 }
 #if defined(KDA_PC_TRACE)
                 tracePrepare+=AscendC::GetSystemCycle()-traceAt;
@@ -377,14 +396,11 @@ __aicore__ inline void RunProducerConsumer(
                 if(prefetchNext) {
                     const uint32_t nextSlot=(chunk+1)%PcSlots;
                     const uint32_t nextBank=bank^1;
-                    AscendC::GlobalTensor<int32_t> nextFactorFlags;
-                    nextFactorFlags.SetGlobalBuffer(reinterpret_cast<__gm__ int32_t *>(
-                        flagBase+nextSlot*aivCount*32));
                     if(chunk+1>=PcSlots) {
 #if defined(KDA_PC_TRACE)
                         const int64_t waitAt=AscendC::GetSystemCycle();
 #endif
-                        PcWaitFreeEpoch(
+                        PcWaitEpoch(
                             PcFreeEpochPtr(flagBase,aivCount,nextSlot,index),
                             freeEpochBase+(chunk+1)/PcSlots);
 #if defined(KDA_PC_TRACE)
@@ -413,7 +429,10 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::DataCopy(metadata[32+lane*64],nextGamma[lane*64],64);
                     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-                    AscendC::IBSet<false>(nextFactorFlags,syncUb,peer,0);
+                    AscendC::WriteGmBypassDCache<int32_t>(
+                        PcFactorEpochPtr(flagBase,aivCount,nextSlot,index),
+                        int32_t(factorEpochBase+(chunk+1)/PcSlots+1));
+                    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
                 }
 #if defined(KDA_PC_TRACE)
                 traceLookahead+=AscendC::GetSystemCycle()-traceAt;
@@ -455,7 +474,8 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                 int64_t traceAt=AscendC::GetSystemCycle();
 #endif
-                AscendC::IBWait<false>(factorFlags,syncUb,index,0);
+                PcWaitEpoch(PcFactorEpochPtr(flagBase,aivCount,slot,peer),
+                    factorEpochBase+chunk/PcSlots+1);
 #if defined(KDA_PC_TRACE)
                 traceFactorWait+=AscendC::GetSystemCycle()-traceAt;
 #endif
@@ -626,6 +646,7 @@ __aicore__ inline void RunProducerConsumer(
         // Each task publishes chunks/PcSlots-1 credits per slot; keeping
         // this base monotonic prevents old epochs crossing task boundaries.
         freeEpochBase+=chunks/PcSlots-1;
+        factorEpochBase+=chunks/PcSlots;
 #if defined(__DAV_C220_CUBE__)
         if(balancedVarlen && role==1 && step+1<pairTasks) {
             // The last StateReady wait has retired; AIC no longer references
