@@ -9,44 +9,21 @@
 
 namespace KdaForward::Arch22::Chunk32 {
 
-// One of the two AIV lanes of S0. Input q/k/g is BSND, beta is [T,H],
-// aLog is [H], and dtBias is [H,128]. Both lanes intentionally read all 32
-// gate rows so each has a complete prefix and gamma; Q/K rows are split 16/16.
-// Output P consists of six 32x128 BF16 ND matrices in a shared GM record.
-// AIV0/1 write disjoint 16-row halves, then the caller signals AIC only after
-// the final MTE3 transfer has retired. This stage consumes no state.
-__aicore__ inline void PrepareFactors32(
+// The complete prefix for the next chunk is independent of the current
+// score, solve, state and D. Keep it above the 68 KiB Work slot used by
+// S2/S4/S7 so it survives those stages without a GM round trip.
+__aicore__ inline void PrepareGatePrefix32(
     AscendC::TBuf<AscendC::TPosition::VECCALC> &ub,
-    AscendC::GlobalTensor<bfloat16_t> q,
-    AscendC::GlobalTensor<bfloat16_t> k,
     AscendC::GlobalTensor<float> g,
     AscendC::GlobalTensor<float> betaInput,
     AscendC::GlobalTensor<float> aLogInput,
     AscendC::GlobalTensor<float> dtBiasInput,
-    AscendC::GlobalTensor<bfloat16_t> record,
     uint32_t token, uint32_t head, uint32_t heads,
-    uint32_t lane, uint32_t bank, float scale, float lowerBound)
+    uint32_t bank, float lowerBound)
 {
     constexpr uint32_t W = WorkUb;
-    auto gate = ub.GetWithOffset<float>(Chunk * KeyDim, W);
+    auto gate = ub.GetWithOffset<float>(Chunk * KeyDim, W + 116 * KiB);
     auto gateScratch = ub.GetWithOffset<float>(Chunk * KeyDim, W + 16 * KiB);
-    auto qNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 32 * KiB);
-    auto kNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 40 * KiB);
-    ScoreFactors16 factors{
-        ub.GetWithOffset<bfloat16_t>(2048, W + 48 * KiB),
-        ub.GetWithOffset<bfloat16_t>(2048, W + 52 * KiB),
-        ub.GetWithOffset<bfloat16_t>(2048, W + 56 * KiB),
-        ub.GetWithOffset<bfloat16_t>(2048, W + 60 * KiB),
-        ub.GetWithOffset<bfloat16_t>(2048, W + 64 * KiB),
-        ub.GetWithOffset<bfloat16_t>(2048, W + 68 * KiB),
-    };
-    auto exponent = ub.GetWithOffset<float>(2048, W + 72 * KiB);
-    auto product = ub.GetWithOffset<float>(2048, W + 80 * KiB);
-    auto raw = ub.GetWithOffset<bfloat16_t>(2048, W + 88 * KiB);
-    auto squares = ub.GetWithOffset<float>(2048, W + 92 * KiB);
-    auto rstd = ub.GetWithOffset<float>(64, W + 100 * KiB);
-    auto ones = ub.GetWithOffset<float>(64, W + 100 * KiB + 256);
-    auto blocks = ub.GetWithOffset<float>(128, W + 100 * KiB + 512);
     auto dtBias = ub.GetWithOffset<float>(KeyDim, W + 101 * KiB);
     auto aLog = ub.GetWithOffset<float>(8, W + 101 * KiB + 512);
     auto betaScratch = ub.GetWithOffset<float>(Chunk, W + 101 * KiB + 544);
@@ -56,12 +33,7 @@ __aicore__ inline void PrepareFactors32(
     auto gamma = ub.GetWithOffset<float>(KeyDim, metaOffset + 128);
     auto last = ub.GetWithOffset<float>(KeyDim, metaOffset + 640);
     auto anchor = ub.GetWithOffset<float>(KeyDim, metaOffset + 1152);
-
-    // Fixed candidate H is 4 or 8. One aligned token-major transfer replaces
-    // 32 scalar GM reads; the two AIV lanes locally gather the same 32 beta.
     AscendC::DataCopy(betaRaw, betaInput[uint64_t(token) * heads],Chunk * heads);
-    // Each BSND row is 128 FP32 values (16 x 32 B). Hardware strided MTE2
-    // replaces 32 scalar-issued row copies without changing FP32 gate data.
     AscendC::DataCopyParams gateRows{
         static_cast<uint16_t>(Chunk),16,
         static_cast<uint16_t>((heads-1)*16),0};
@@ -80,6 +52,53 @@ __aicore__ inline void PrepareFactors32(
                              lowerBound, true);
     BuildGateMetadata32(last, anchor, gamma, gate);
     ActivateBeta32(beta, betaScratch);
+}
+
+// One of the two AIV lanes of S0. Input q/k/g is BSND, beta is [T,H],
+// aLog is [H], and dtBias is [H,128]. Both lanes intentionally read all 32
+// gate rows so each has a complete prefix and gamma; Q/K rows are split 16/16.
+// Output P consists of six 32x128 BF16 ND matrices in a shared GM record.
+// AIV0/1 write disjoint 16-row halves, then the caller signals AIC only after
+// the final MTE3 transfer has retired. This stage consumes no state.
+template <bool GatePrepared = false>
+__aicore__ inline void PrepareFactors32(
+    AscendC::TBuf<AscendC::TPosition::VECCALC> &ub,
+    AscendC::GlobalTensor<bfloat16_t> q,
+    AscendC::GlobalTensor<bfloat16_t> k,
+    AscendC::GlobalTensor<float> g,
+    AscendC::GlobalTensor<float> betaInput,
+    AscendC::GlobalTensor<float> aLogInput,
+    AscendC::GlobalTensor<float> dtBiasInput,
+    AscendC::GlobalTensor<bfloat16_t> record,
+    uint32_t token, uint32_t head, uint32_t heads,
+    uint32_t lane, uint32_t bank, float scale, float lowerBound)
+{
+    constexpr uint32_t W = WorkUb;
+    auto gate = ub.GetWithOffset<float>(Chunk * KeyDim, W + 116 * KiB);
+    auto qNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 32 * KiB);
+    auto kNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 40 * KiB);
+    ScoreFactors16 factors{
+        ub.GetWithOffset<bfloat16_t>(2048, W + 48 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 52 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 56 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 60 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 64 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 68 * KiB),
+    };
+    auto exponent = ub.GetWithOffset<float>(2048, W + 72 * KiB);
+    auto product = ub.GetWithOffset<float>(2048, W + 80 * KiB);
+    auto raw = ub.GetWithOffset<bfloat16_t>(2048, W + 88 * KiB);
+    auto squares = ub.GetWithOffset<float>(2048, W + 92 * KiB);
+    auto rstd = ub.GetWithOffset<float>(64, W + 100 * KiB);
+    auto ones = ub.GetWithOffset<float>(64, W + 100 * KiB + 256);
+    auto blocks = ub.GetWithOffset<float>(128, W + 100 * KiB + 512);
+    const uint32_t metaOffset = MetadataUb + bank * 2 * KiB;
+    auto last = ub.GetWithOffset<float>(KeyDim, metaOffset + 640);
+    auto anchor = ub.GetWithOffset<float>(KeyDim, metaOffset + 1152);
+    if constexpr (!GatePrepared) {
+        PrepareGatePrefix32(ub,g,betaInput,aLogInput,dtBiasInput,
+                            token,head,heads,bank,lowerBound);
+    }
 
     // A BF16 head row is 8 x 32 B; retain 16 consecutive token rows in UB.
     AscendC::DataCopyParams qkRows{

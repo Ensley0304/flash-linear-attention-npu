@@ -208,6 +208,14 @@ __aicore__ inline void RunFixed(
     delta.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(rec+Delta));
     auto currentState=ub.GetWithOffset<bfloat16_t>(8192,StateUb+bank*16*KiB);
     auto nextState=ub.GetWithOffset<bfloat16_t>(8192,StateUb+(bank^1)*16*KiB);
+    // The prior S7 has released this metadata bank. Do the next chunk's
+    // gate/prefix work while Cube produces the current score. Its prefix
+    // lives above the Work slot touched by S2/S4 until factors are emitted.
+    if(chunk+1<chunks) {
+        PrepareGatePrefix32(ub,gGm,bGm,aGm,dtGm,
+                            firstToken+(chunk+1)*Chunk,head,heads,
+                            bank^1,lowerBits.value);
+    }
     AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(chunk,0));
     if(lane==bank) {
         constexpr uint32_t W=WorkUb;
@@ -259,7 +267,7 @@ __aicore__ inline void RunFixed(
         uint32_t nextBank=bank^1;
         p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
             record+nextBank*RecordBytes));
-        PrepareFactors32(ub,qGm,kGm,gGm,bGm,aGm,dtGm,p,
+        PrepareFactors32<true>(ub,qGm,kGm,gGm,bGm,aGm,dtGm,p,
                          firstToken+(chunk+1)*Chunk,head,heads,lane,nextBank,
                          scaleBits.value,lowerBits.value);
         AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(chunk+1,0));
