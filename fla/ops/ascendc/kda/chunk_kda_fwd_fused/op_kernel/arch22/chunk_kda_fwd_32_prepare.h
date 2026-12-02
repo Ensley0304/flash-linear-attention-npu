@@ -60,7 +60,8 @@ __aicore__ inline void PrepareGatePrefix32(
 // Output P consists of six 32x128 BF16 ND matrices in a shared GM record.
 // AIV0/1 write disjoint 16-row halves, then the caller signals AIC only after
 // the final MTE3 transfer has retired. This stage consumes no state.
-template <bool GatePrepared = false, bool PublishScoreEarly = false>
+template <bool GatePrepared = false, bool PublishScoreEarly = false,
+          bool SignalScoreReady = true>
 __aicore__ inline void PrepareFactors32(
     AscendC::TBuf<AscendC::TPosition::VECCALC> &ub,
     AscendC::GlobalTensor<bfloat16_t> q,
@@ -130,7 +131,8 @@ __aicore__ inline void PrepareFactors32(
         AscendC::DataCopy(record[(KscoreMinusP / 2) + lane * half], factors.kScoreMinus, half);
         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
         AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-        AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(scoreReadyFlag);
+        if constexpr (SignalScoreReady)
+            AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(scoreReadyFlag);
         BuildProjectionOperandsAfterScore16(qNorm, kNorm,
             gate[lane * 16 * KeyDim], last, factors, exponent, product, scale);
         AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);

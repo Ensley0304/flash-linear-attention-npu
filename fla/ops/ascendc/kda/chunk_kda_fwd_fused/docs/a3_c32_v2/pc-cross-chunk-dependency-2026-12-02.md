@@ -4,6 +4,8 @@
 
 已完成六项的候选/C64 耗时比按 H4/T16K、H4/T128K、H8/T16K、H8/T128K 定长、H4/T16K、H4/T128K 变长顺序为 `1.498/1.527/1.230/1.243/1.098/1.104`；距 `1/1.8` 目标还需约 `2.70/2.75/2.21/2.24/1.98/1.99×` 候选自身加速。这是**整算子**缺口，不能用一次局部通知或半块预取的理论上限承诺达到。原始 CSV 在服务器 `msprof-pc-balanced-threeway-physical8-all8-guarded/` 和 `msprof-pc-balanced-threeway-physical8-h4t128varlen-retry/`，每 case C64 三 kernel、两条 C32 各一 kernel，预热1/采样2；前一目录在 H4/T128K 变长的稳定版后置设备检查遇到别人的进程并中止，该项只取后一目录的完整重测。
 
+物理12 随后完成 H8/T16K 三段变长：C64 `2911.312 us`、稳定 `3212.336 us`、P/C `3331.103 us`，P/C/C64 `1.144`，P/C/稳定 `1.037`，三方单次分别 3/1/1 kernel，原始 CSV 在 `msprof-pc-balanced-threeway-physical12-h8t16varlen/`。这是第七个完整 case，P/C 在此项反而比稳定版慢。H8/T128K 三段变长仍未得到完整三方数据；它在 profiler 预检时遇到其他进程，未产生可用样本。
+
 ## 当前每 chunk 的生产与消费
 
 | 对象 | 写者 | 最后消费者 | 当前同步 |
@@ -24,3 +26,7 @@ Producer AIV UB 当前各 180 KiB：`StateUb[0,32 KiB)`、`VUb[32,40 KiB)` 在 p
 当前 producer AIC 在 S1(j) 后等 `VecReady1(j)`，producer 两条 AIV 在 S2(j) 结束后才共同进入 S0(j+1)。单独删 AIC wait 不会产生 S1/S2 重叠，因为 score 因子仍未齐。先针对 producer 做有界跨 chunk 流水：非 owner 在本 chunk 的 score/projection 及 metadata DMA 完成后，使用另一 metadata bank 准备下一 chunk 的自身 16 行；owner 继续 S2(j)，结束后补齐下一 chunk 的另一半。producer AIC 在 S1(j) 的 L0C/Fixpipe 最后消费者退休、下一 slot 有 credit 且两条 score-ready 到齐后，可执行 S1(j+1)；当前 Score(j) 保留在不同 ring slot，直到 S2(j) 完成 GM 读取。这一步预期只隐藏一部分 S0，不应宣称已实现 S1(j+1)∥S2(j)；若 producer service trace 显示收益不足，再评估非 owner 预备下一 chunk 全 32 行 **score-only**、owner S2(j) 同时执行的方案。后者必须单独设计 projection 因子的后续完成位置和 Q/K 归一化结果的驻留/重算代价，不能在现有 180 KiB UB 上口头假定有完整第二代。
 
 实施前需诊断记录 producer 每 chunk 的 S0、S1、S2、`FREE` 等待与 consumer 的 factor/solve 等待及 S3–S8b service；诊断插桩若覆盖输出，只用于相对占比，不作为精度或性能验收。同步改动必须逐 lane 证明 `VecReady0/1` 与 `CubeReady0` 的轮次、slot 信用、异步 GM 最后读写和变长 task 边界。先 Python 八项输出与固定 checkpoint 对照，再以同机同输入 C64/稳定/P-C 完整 Task Duration 和 1/3/1 launch 数验收；任何受全卡并发影响的 profile 重测该 case 三方。
+
+### 第一版实现边界
+
+实验源码已让当前非 owner AIV 在 `CubeReady0(j)` 等待前，将 S0(j+1) 的自身 16 行写入下一 ring slot，并消耗该 lane 对应的 FREE credit；下一 chunk 成为 owner 时跳过重复 S0 和 credit wait。它保留原 `BuildScoreOperandsFirst16`/`BuildProjectionOperandsAfterScore16` 数值顺序，临时禁止在预取函数内部发布 `VecReady0(j+1)`，先等 `CubeReady0(j)`、发布 `VecReady1(j)`，再发布 `VecReady0(j+1)`；两次信号可能复用同一物理 flag，因此顺序不能颠倒。`factor IBSet` 在下一 slot 的 metadata 与全部六因子 DMA 完成后发布，跨 task 不预取。此候选只重叠一半 S0 和 owner S2，**不实现完整 S1(j+1)∥S2(j)**。私有 A2 910B3/CANN 9.2.0 仅 fused kernel 编译目标通过；未安装 A2 wheel、未运行 NPU 或精度/性能，且公开 `ascend910b` 注册未进入开发分支。A3 完整构建与八项门禁仍待执行。
