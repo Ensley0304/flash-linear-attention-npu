@@ -112,3 +112,14 @@ FP32 后两轮对应私有 wheel SHA256
 `wu-fp32-nz-skip-first.pt`、`wu-fp32-nz-event-skip-first.pt`、
 编译和 Python 日志均留在上述目录。隔离实验分支保留源码；
 主路线不启用这条不正确的 opt-in。
+
+进一步用与上述同一 seed、同一量化输入的仓内 `_reference_impl`
+仅计算首个 32-token chunk，直接比较了保存的 BF16 U 绕过 L0C
+结果，而非只和 a16 输出比较。a16 首块相对 FP64 的归一化
+RMSE 为 `0.00393648`；直接 U 为 `0.07260068`，约为前者
+`18.44` 倍。这个诊断说明当前 βV 预制和提前 BF16 舍入本身也
+显著偏离原数值路径；即使修复 L0C 搬运，**当前 BF16 U 公式/舍入
+顺序仍不能作为精度已通过的候选**。该判断只针对首块和当前
+BF16 U 实现，不把它外推为所有可能的 FP32 W/U 重排都失败。
+复现脚本保留在
+`outputs/chunk-kda-c32-design/pc-wu-firstchunk-fp64.py`。
