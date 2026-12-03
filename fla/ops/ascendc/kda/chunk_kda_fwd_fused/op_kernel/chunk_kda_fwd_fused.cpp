@@ -31,6 +31,10 @@ extern "C" __global__ __aicore__ void chunk_kda_fwd_fused(
             KdaForward::Arch22::Chunk32::RunProducerConsumer<false>(
                 q,k,v,g,beta,a_log,dt_bias,initial_state,workspace,attn_out,
                 final_state,tiling);
+        } else if ((td->gateFlags&4096U)!=0) {
+            KdaForward::Arch22::Chunk32::RunProducerConsumer<true,true>(
+                q,k,v,g,beta,a_log,dt_bias,initial_state,workspace,attn_out,
+                final_state,tiling);
         } else {
             KdaForward::Arch22::Chunk32::RunProducerConsumer<true>(
                 q,k,v,g,beta,a_log,dt_bias,initial_state,workspace,attn_out,

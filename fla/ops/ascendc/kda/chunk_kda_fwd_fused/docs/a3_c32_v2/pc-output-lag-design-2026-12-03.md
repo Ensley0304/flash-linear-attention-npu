@@ -27,6 +27,11 @@ S3/S8a(j) 用当前 L0A/B，S8b(j-1) 后重载前代 A/Y 到相同 L0A/B，
 后进行；四槽 GM record 的 FREE 与 state ready 原协议不变。
 V128 非 quartet 的 Ccorr/Y L1 当前仅以 4 KiB 交错，不能直接用于
 跨代保留 8 KiB Y；本候选不进入那六项。
+第一次编译时 `lagOutput` 为循环内运行时布尔值，虽六项未进入延后输出，
+其完整耗时出现约 0.5–3% 波动/退化。第二版改为
+`RunProducerConsumer<FastConsumer,LagOutput>` 的编译期实例，只有
+H4 定长 quartet 的专用实例执行延后输出；其余六项循环体在编译时
+消除该分支。第二版必须重新核对产物、八项精度和完整耗时。
 
 同版有效阶段诊断的 S8b 为约 15.95 tick、consumer 整轮约
 227.6 tick，故即使把全部输出时长藏进 S4/M-A 等待，理想局部
