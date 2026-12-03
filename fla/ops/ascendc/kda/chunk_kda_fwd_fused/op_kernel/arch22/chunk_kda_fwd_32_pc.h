@@ -766,7 +766,8 @@ __aicore__ inline void RunProducerConsumer(
                 auto dLocal=ub.GetWithOffset<float>(correctionElems,W);
                 auto work4=ub.GetWithOffset<float>(correctionElems,W+8*KiB);
                 auto cOut=ub.GetWithOffset<bfloat16_t>(correctionElems,W+16*KiB);
-                auto rowScale4=ub.GetWithOffset<float>(128,W+12*KiB);
+                auto rowScale4=ub.GetWithOffset<float>(128,
+                    W+(quartet ? 12U : 20U)*KiB);
                 AscendC::DataCopy(dLocal,d[lane*correctionElems],correctionElems);
                 for(uint32_t row=0;row<16;++row) {
                     uint64_t source=(uint64_t(firstToken+chunk*Chunk+lane*16+row)*heads+head)*ValueDim+
@@ -777,7 +778,8 @@ __aicore__ inline void RunProducerConsumer(
                     CorrectValues16Batch64(values,dLocal,betas[lane*16],
                                            work4,rowScale4,cOut);
                 else
-                    CorrectValues16(values,dLocal,betas[lane*16],work4,cOut);
+                    CorrectValues16Batch128(values,dLocal,betas[lane*16],
+                                            work4,rowScale4,cOut);
                 AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
                 AscendC::DataCopy(corr[lane*correctionElems],cOut,correctionElems);

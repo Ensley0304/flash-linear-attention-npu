@@ -64,6 +64,35 @@ __aicore__ inline void CorrectValues16Batch64(
     AscendC::PipeBarrier<PIPE_V>();
 }
 
+// Full V128 consumer: one beta broadcast, then two disjoint 64-column
+// strided multiplies. The FP32 correction and BF16 handoff are unchanged.
+__aicore__ inline void CorrectValues16Batch128(
+    AscendC::LocalTensor<bfloat16_t> values,
+    AscendC::LocalTensor<float> d,
+    AscendC::LocalTensor<float> beta,
+    AscendC::LocalTensor<float> work,
+    AscendC::LocalTensor<float> rowScale,
+    AscendC::LocalTensor<bfloat16_t> corrected)
+{
+    constexpr uint32_t count = (Chunk / 2) * ValueDim;
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::Cast(work, values, AscendC::RoundMode::CAST_NONE, count);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Sub(work, work, d, count);
+    AscendC::Brcb(rowScale, beta, (Chunk / 2) / 8, {1, 8});
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(work, work, rowScale, 64, Chunk / 2,
+                 {1, 1, 0, 16, 16, 1});
+    AscendC::Mul(work[64], work[64], rowScale, 64, Chunk / 2,
+                 {1, 1, 0, 16, 16, 1});
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(corrected, work, AscendC::RoundMode::CAST_RINT, count);
+    AscendC::PipeBarrier<PIPE_V>();
+}
+
 // S7, one AIV's 64 consecutive key channels. oldState/newState are BF16
 // 64x128 double-buffer slots. Delta is kept FP32 until the final state cast.
 // The caller performs the complete Delta handoff before this call and only
