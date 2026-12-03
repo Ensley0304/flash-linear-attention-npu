@@ -111,6 +111,7 @@ __aicore__ inline void PcPrepareOwnedFactors(
 }
 #endif
 
+template <bool FastConsumer>
 __aicore__ inline void RunProducerConsumer(
     GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR aLog,
     GM_ADDR dtBias,GM_ADDR initialState,GM_ADDR workspace,GM_ADDR output,
@@ -427,13 +428,13 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::DataCopy(nz[AL1/2+mb],ma[Chunk*Chunk],small);
                 if(quartet) {
                     LoadProjectFactor32<64>(nz[CcorrL1/2+cb],corr);
-                    ComputeY32<64>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
+                    ComputeY32<64,FastConsumer>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
                                    nz[YL1/2+cb],aa,bb,cc[Short0L0C/4]);
                     ComputeDelta32<64>(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
                                        cc[DeltaL0C/4],delta);
                 } else {
                     LoadProjectFactor32(nz[CcorrL1/2+cb],corr);
-                    ComputeY32(nz[ML1/2+mb],nz[CcorrL1/2+cb],
+                    ComputeY32<ValueDim,FastConsumer>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
                                nz[YL1/2+cb],aa,bb,cc[Short0L0C/4]);
                     ComputeDelta32(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
                                    cc[DeltaL0C/4],delta);
@@ -755,10 +756,9 @@ __aicore__ inline void RunProducerConsumer(
                 const uint32_t valueColumns=quartet ? 64U : ValueDim;
                 const uint32_t correctionElems=16*valueColumns;
                 auto values=ub.GetWithOffset<bfloat16_t>(correctionElems,VUb);
-                const bool prefetchV=!(balancedVarlen && heads==8);
                 // V is independent of D. Start its strided GM->UB reads
                 // while AIC finishes S3, before waiting for complete D.
-                if(prefetchV) {
+                if constexpr (FastConsumer) {
                     for(uint32_t row=0;row<16;++row) {
                         uint64_t source=(uint64_t(firstToken+chunk*Chunk+lane*16+row)*heads+head)*ValueDim+
                                         (quartet ? valuePart*64 : 0U);
@@ -779,7 +779,7 @@ __aicore__ inline void RunProducerConsumer(
                 auto rowScale4=ub.GetWithOffset<float>(128,
                     W+(quartet ? 12U : 20U)*KiB);
                 AscendC::DataCopy(dLocal,d[lane*correctionElems],correctionElems);
-                if(!prefetchV) {
+                if constexpr (!FastConsumer) {
                     for(uint32_t row=0;row<16;++row) {
                         uint64_t source=(uint64_t(firstToken+chunk*Chunk+lane*16+row)*heads+head)*ValueDim+
                                         (quartet ? valuePart*64 : 0U);

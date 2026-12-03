@@ -11,7 +11,7 @@ constexpr AscendC::FixpipeConfig YNzOutput{AscendC::CO2Layout::NZ, false};
 // Y is rounded BF16 directly into its resident NZ L1 region on DAV_2201.
 // No GM Y relay or separate launch is involved. The L0C tile is a short
 // result slot and must not alias S8a's retained E bank.
-template <uint32_t Columns = ValueDim>
+template <uint32_t Columns = ValueDim, bool ColumnBandFixpipe = false>
 __aicore__ inline void ComputeY32(
     AscendC::LocalTensor<bfloat16_t> mL1,
     AscendC::LocalTensor<bfloat16_t> cL1,
@@ -46,13 +46,24 @@ __aicore__ inline void ComputeY32(
     AscendC::Mmad(shortL0c,l0a,l0b,mm);
     AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
     AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
-    for (uint32_t colBand=0;colBand<Columns/16;++colBand) {
-        for (uint32_t rowBand=0;rowBand<Chunk/16;++rowBand) {
-            auto store=AscendC::FixpipeParamsV220(16,16,16,Chunk,false);
+    if constexpr (ColumnBandFixpipe) {
+        for (uint32_t colBand=0;colBand<Columns/16;++colBand) {
+            // One 32x16 NZ column band includes both 16-row fractals.
+            auto store=AscendC::FixpipeParamsV220(16,Chunk,Chunk,Chunk,false);
             store.quantPre=QuantMode_t::F322BF16;
-            uint32_t off=colBand*Chunk*16+rowBand*16*16;
+            const uint32_t off=colBand*Chunk*16;
             AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(
                 yL1[off],shortL0c[off],store);
+        }
+    } else {
+        for (uint32_t colBand=0;colBand<Columns/16;++colBand) {
+            for (uint32_t rowBand=0;rowBand<Chunk/16;++rowBand) {
+                auto store=AscendC::FixpipeParamsV220(16,16,16,Chunk,false);
+                store.quantPre=QuantMode_t::F322BF16;
+                uint32_t off=colBand*Chunk*16+rowBand*16*16;
+                AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(
+                    yL1[off],shortL0c[off],store);
+            }
         }
     }
     AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);

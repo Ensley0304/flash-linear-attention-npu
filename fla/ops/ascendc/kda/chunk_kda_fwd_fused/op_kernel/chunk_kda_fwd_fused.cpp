@@ -27,9 +27,15 @@ extern "C" __global__ __aicore__ void chunk_kda_fwd_fused(
     const auto *td=reinterpret_cast<const __gm__
         KdaForward::Arch22::Chunk32::FusedTilingData *>(tiling);
     if((td->gateFlags&4U)!=0) {
-        KdaForward::Arch22::Chunk32::RunProducerConsumer(
-            q,k,v,g,beta,a_log,dt_bias,initial_state,workspace,attn_out,
-            final_state,tiling);
+        if ((td->gateFlags&8U)!=0 && td->headNum==8) {
+            KdaForward::Arch22::Chunk32::RunProducerConsumer<false>(
+                q,k,v,g,beta,a_log,dt_bias,initial_state,workspace,attn_out,
+                final_state,tiling);
+        } else {
+            KdaForward::Arch22::Chunk32::RunProducerConsumer<true>(
+                q,k,v,g,beta,a_log,dt_bias,initial_state,workspace,attn_out,
+                final_state,tiling);
+        }
     } else {
         KdaForward::Arch22::Chunk32::RunFixed(
             q,k,v,g,beta,a_log,dt_bias,initial_state,workspace,attn_out,
