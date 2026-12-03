@@ -751,6 +751,20 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
                 AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,0));
+                constexpr uint32_t W=WorkUb;
+                const uint32_t valueColumns=quartet ? 64U : ValueDim;
+                const uint32_t correctionElems=16*valueColumns;
+                auto values=ub.GetWithOffset<bfloat16_t>(correctionElems,VUb);
+                const bool prefetchV=!(balancedVarlen && heads==8);
+                // V is independent of D. Start its strided GM->UB reads
+                // while AIC finishes S3, before waiting for complete D.
+                if(prefetchV) {
+                    for(uint32_t row=0;row<16;++row) {
+                        uint64_t source=(uint64_t(firstToken+chunk*Chunk+lane*16+row)*heads+head)*ValueDim+
+                                        (quartet ? valuePart*64 : 0U);
+                        AscendC::DataCopy(values[row*valueColumns],vGm[source],valueColumns);
+                    }
+                }
 #if defined(KDA_PC_TRACE)
                 traceAt=AscendC::GetSystemCycle();
 #endif
@@ -759,20 +773,18 @@ __aicore__ inline void RunProducerConsumer(
                 traceDWait+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
 #endif
-                constexpr uint32_t W=WorkUb;
-                const uint32_t valueColumns=quartet ? 64U : ValueDim;
-                const uint32_t correctionElems=16*valueColumns;
-                auto values=ub.GetWithOffset<bfloat16_t>(correctionElems,VUb);
                 auto dLocal=ub.GetWithOffset<float>(correctionElems,W);
                 auto work4=ub.GetWithOffset<float>(correctionElems,W+8*KiB);
                 auto cOut=ub.GetWithOffset<bfloat16_t>(correctionElems,W+16*KiB);
                 auto rowScale4=ub.GetWithOffset<float>(128,
                     W+(quartet ? 12U : 20U)*KiB);
                 AscendC::DataCopy(dLocal,d[lane*correctionElems],correctionElems);
-                for(uint32_t row=0;row<16;++row) {
-                    uint64_t source=(uint64_t(firstToken+chunk*Chunk+lane*16+row)*heads+head)*ValueDim+
-                                    (quartet ? valuePart*64 : 0U);
-                    AscendC::DataCopy(values[row*valueColumns],vGm[source],valueColumns);
+                if(!prefetchV) {
+                    for(uint32_t row=0;row<16;++row) {
+                        uint64_t source=(uint64_t(firstToken+chunk*Chunk+lane*16+row)*heads+head)*ValueDim+
+                                        (quartet ? valuePart*64 : 0U);
+                        AscendC::DataCopy(values[row*valueColumns],vGm[source],valueColumns);
+                    }
                 }
                 if(quartet)
                     CorrectValues16Batch64(values,dLocal,betas[lane*16],
