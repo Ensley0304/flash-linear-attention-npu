@@ -1,0 +1,30 @@
+# P/C consumer S4 pre-scale V before D experiment
+
+Base `a16c8d70` is the eight-case verified, single-launch P/C route. This experiment changes only the consumer AIV's S4 FP32 operation order on the six fast routes. The current result is `BF16(β × (float(V) − D))`; the candidate forms `β × float(V)` while the AIC is still producing complete D, then computes `BF16(βV − βD)` after D arrives. The final BF16 Ccorr handoff and all subsequent S5/S6/S7/S8 stages, GM fields, flags, cube work, launch count and fallback routes remain the same. H8 three-segment (`FastConsumer=false`) and `RunFixed` keep their existing S4 implementation.
+
+The rearrangement is equal over real arithmetic, but FP32 operations round in a different order. It may change BF16 results at boundaries. It cannot inherit the existing bitwise checkpoint criterion; all eight cases must be checked directly against the same Python/FP64 equation and unchanged tolerance. Other six-case comparisons with the previous wheel are useful for localization only. No data-dependent specialization or extra kernel is allowed.
+
+The existing `VUb` contains 16×Columns BF16 V and the existing `WorkUb` regions are disjoint: `dLocal` at `[W,W+8)` KiB, `work4` at `[W+8,W+16)`, `cOut` at `[W+16,W+20)`, and the row beta broadcast at `[W+12,... )` for V64 or `[W+20,... )` for V128. V is immutable. The pre-D stage waits for its own V MTE2 read and uses only `work4` and row beta broadcast; the later D MTE2 read writes only `dLocal`. Neither async transfer aliases the precomputed FP32 βV. The existing `CubeReady1` wait remains the gate for any D read, and `VecReady1` remains after Ccorr MTE3 completion. Current S4 has one beta multiplication after D; the candidate has one before D and one after, so total Vector work increases. The only possible gain is hiding the V cast/beta multiply inside the existing D wait. The previous safe H4 diagnostic had roughly 61 ticks D wait and 23 ticks whole S4; those are indicative elapsed regions, not a production lower bound. If added Vector work or score/state scheduling contention outweighs overlap, reject.
+
+Validation sequence: compile a private A2 DAV2201 wheel and verify embedded fused object hashes; run direct FP64 on H4/T16K first, then all H4/8×T16K/128K dense and `cu=[0,T/8,3T/8,T]`; verify single fused launch and unchanged RunFixed smoke. Only if all eight satisfy the original threshold, profile complete calls on the same physical device versus exact `a16c8d70` and C64 V2. The route is not promoted unless its eight-case outcome is understood.
+
+## Completed A2 experiment; not promoted
+
+The private A2 Ascend910B3/CANN 9.2.0 candidate wheel is SHA256 `29aaf6c7bccf763e8c55c7075d29e5ea2f58f6a6d03665dd45dd43b8d7c74ec2`; installed fused objects are `2492cf0bdc9369a6555686c88c66f5cb57a355c839a118cc716b53a79d1352fe` and `849c0e651352786033d7d51bbdf68a51008e6bc285163645e5b7a1eaa40ae3e3`. The source and staged `pc.h` hash both `0d86f017...`, and `update.h` both `cd080f49...`. The baseline private wheel remains the exact `a16c8d70` artifact SHA256 `cdf3cc49558523f5e036d1cf17fc960fb440b39684c81fa30d6f9f950b735738`, with installed fused objects `f3fa7834...` and `04d7033b...`. Both wheel/OPP environments are separate and no public A2 guard was widened.
+
+The direct Python FP64 script, seed `20261201`, completed all eight cases. Normalized RMSE in the table order below was `0.004135936/0.004228421/0.004208906/0.004140410` for dense and `0.004135522/0.004228317/0.004208493/0.004140381` for three-segment varlen. Every actual and reference nonfinite count was zero. The numerical results remain in the previously verified FP64 error band, but differ in the last digits from the original FP32 operation order; checkpoint bitwise equality is inapplicable. The raw direct reference log is `outputs/chunk-kda-c32-design/pc-s4-prescale-fp64-all8.log`.
+
+Same A2 physical card 2, same seed and inputs per case, `msprof --task-time=l0 --ai-core=off`, warmup 2 and five timed calls. The candidate and C64 were measured together; the unchanged a16 wheel was then measured on the same card. Every one of 48 before/after device occupancy checks was idle. Each C32 call was one fused task; each C64 call was Prepare, FwdH, Finalize, three tasks. Medians below are complete-call Task Duration sums in microseconds.
+
+| Path | H | T | S4 candidate | a16 unchanged | C64 V2 | Candidate/a16 | C64/candidate |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Dense | 4 | 16384 | 2153.66 | 2162.56 | 2212.00 | 0.9959 | 1.0271 |
+| Dense | 4 | 131072 | 17023.00 | 17094.94 | 18984.94 | 0.9958 | 1.1153 |
+| Dense | 8 | 16384 | 2692.04 | 2714.20 | 2905.22 | 0.9918 | 1.0792 |
+| Dense | 8 | 131072 | 21420.02 | 21496.40 | 23147.64 | 0.9964 | 1.0807 |
+| Varlen | 4 | 16384 | 1677.32 | 1685.22 | 1877.98 | 0.9953 | 1.1196 |
+| Varlen | 4 | 131072 | 13235.82 | 13278.46 | 16188.80 | 0.9968 | 1.2231 |
+| Varlen | 8 | 16384 | 2383.74 | 2436.08 | 2704.42 | 0.9785 | 1.1345 |
+| Varlen | 8 | 131072 | 19133.16 | 19503.84 | 21887.66 | 0.9810 | 1.1440 |
+
+The six modified routes differ from a16 by only 0.3–0.8% in this paired round. The two H8 varlen routes **do not execute the new S4 helper**, yet differ by about 2% between the candidate and a16 wheel in this round; prior a16 measurements on the same card were close to the current candidate. Thus the observed difference cannot be assigned entirely to the S4 arithmetic reorder. No case approaches the required 1.8x relative to C64. Do not promote the altered numerical path for this marginal, unisolated effect. The two kernel source changes were restored after saving `outputs/chunk-kda-c32-design/pc-s4-prescale-not-promoted.patch` (SHA256 `0421deef...`). Full profiler directories, CSVs, occupancy logs and JSON are in `pc-s4-prescale-msprof-raw.tgz`; separate summary JSONs are `pc-s4-prescale-card2-summary.json` and `pc-s4-a16-card2-summary.json` in the same output directory. The private wheel remains reproducible for later investigation, but the active implementation returns to a16.
