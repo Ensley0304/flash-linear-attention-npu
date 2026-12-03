@@ -50,6 +50,15 @@ MTE3 后面。稀疏 `MTE3_S` 表明写回是约 20 tick 的实际工作。加 d
 等待，也不能把其余约 29 tick 简单归为通知；两 lane 到达及后续
 consumer AIC 的自身工作会改变等待的重叠。
 
+直接跳过 Delta GM 交接的 API 路线也已核实：目标 A2 CANN 9.2.0
+和 A3 CANN 9.3.0.P009 的 DAV2201
+`asc/impl/basic_api/dav_c220/kernel_operator_fixpipe_v2_impl.h`
+均将 `FixpipeL0C2UBImpl` 标为不支持。`FixpipeL0C2L1Impl` 的
+目的位置是 AIC L1，且类型检查只支持 FP32→INT8/UINT8/FP16/BF16，
+不支持 S7 所需的 FP32→FP32；AIV 也不能把 AIC 私有 L1 当作
+共享 UB 读取。当前 `Delta` 保持 FP32 精度并交给 AIV 更新 state 的
+前提下，不得照搬 A5 的 L0C→UB 用法声称可以免除 GM 往返。
+
 ## S6→S8b L0 设计审查
 
 当前 `pc.h` 的 L0A 仅 8 KiB、L0B 32 KiB，S3/S8a/S5/S6/S8b
