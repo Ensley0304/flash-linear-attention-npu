@@ -208,6 +208,9 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
                          headNum == 4 && hvNum == 4 &&
                          (seqLen == 16384 || seqLen == 131072) &&
                          !hasInitialState && (!outputFinalState || traceOutput);
+    const char *lagOutputEnv = std::getenv("KDA_A3_C32_PC_OUTPUT_LAG");
+    const bool lagOutput = quartet && lagOutputEnv != nullptr &&
+                           std::strcmp(lagOutputEnv, "1") == 0;
     const char *ownerEnv = std::getenv("KDA_A3_C32_PC_CHUNK_OWNER");
     const bool chunkOwner = quartet || (pcExperiment && ownerEnv != nullptr &&
                             std::strcmp(ownerEnv, "1") == 0);
@@ -276,7 +279,8 @@ ge::graphStatus Tiling4ChunkKdaFwdFused(gert::TilingContext *context)
                          (balancedPc ? 8U : 0U) |
                          (chunkOwner ? 16U : 0U) |
                          (factorPrefetch ? 64U : 0U) |
-                         (quartet ? 128U : 0U));
+                         (quartet ? 128U : 0U) |
+                         (lagOutput ? 4096U : 0U));
     tiling.set_cuData(cuData);
     if (isVarlen && !arch22) {
         tiling.set_nChunks(0);

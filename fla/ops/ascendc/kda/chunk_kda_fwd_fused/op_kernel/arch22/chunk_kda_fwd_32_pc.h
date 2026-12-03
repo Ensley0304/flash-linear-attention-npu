@@ -125,6 +125,7 @@ __aicore__ inline void RunProducerConsumer(
     const bool chunkOwner=(td->gateFlags&16U)!=0;
     const bool quartet=(td->gateFlags&128U)!=0;
     const bool factorPrefetch=(td->gateFlags&64U)!=0;
+    const bool lagOutput=quartet && (td->gateFlags&4096U)!=0;
     const uint32_t pairCount=static_cast<uint32_t>(td->blockNum)/2;
 #if defined(__DAV_C220_VEC__)
     const uint32_t index=AscendC::GetBlockIdx();
@@ -409,6 +410,20 @@ __aicore__ inline void RunProducerConsumer(
                 else
                     ProjectState32<true>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
                                          aa,bb,cc[E0L0C/4+eb],d);
+                // The previous output uses the other E/A/Y bank. S3/S8a(j)
+                // have already consumed oldState(j), and S5(j) has not yet
+                // overwritten the previous Y bank. Complete O(j-1) while
+                // the two AIV lanes and producer finish Ccorr/M-A(j).
+                if(lagOutput && chunk>0) {
+                    const uint32_t prevBank=bank^1U;
+                    const uint32_t prevMb=prevBank*KiB;
+                    const uint32_t prevCb=prevBank*4*KiB;
+                    const uint32_t prevEb=prevBank*(16*KiB/4);
+                    AccumulateOutput32<64>(nz[AL1/2+prevMb],
+                        nz[YL1/2+prevCb],aa,bb,cc[E0L0C/4+prevEb],
+                        out[((firstToken+(chunk-1)*Chunk)*heads+head)*ValueDim+
+                            valuePart*64],heads*ValueDim);
+                }
 #if defined(KDA_PC_TRACE)
                 cubeS8a+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();
@@ -445,20 +460,27 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                 const int64_t outputAt=AscendC::GetSystemCycle();
 #endif
-                if(quartet)
-                    AccumulateOutput32<64>(nz[AL1/2+mb],nz[YL1/2+cb],aa,bb,
-                        cc[E0L0C/4+eb],
-                        out[((firstToken+chunk*Chunk)*heads+head)*ValueDim+
-                            valuePart*64],heads*ValueDim);
-                else
-                    AccumulateOutput32(nz[AL1/2+mb],nz[YL1/2+cb],aa,bb,
-                        cc[E0L0C/4+eb],
-                        out[((firstToken+chunk*Chunk)*heads+head)*ValueDim],
-                        heads*ValueDim);
+                if(lagOutput)
+                    AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(
+                        CubeReadyFlag(flagOrdinal,2));
+                if(!lagOutput || chunk+1==chunks) {
+                    if(quartet)
+                        AccumulateOutput32<64>(nz[AL1/2+mb],nz[YL1/2+cb],aa,bb,
+                            cc[E0L0C/4+eb],
+                            out[((firstToken+chunk*Chunk)*heads+head)*ValueDim+
+                                valuePart*64],heads*ValueDim);
+                    else
+                        AccumulateOutput32(nz[AL1/2+mb],nz[YL1/2+cb],aa,bb,
+                            cc[E0L0C/4+eb],
+                            out[((firstToken+chunk*Chunk)*heads+head)*ValueDim],
+                            heads*ValueDim);
+                }
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT1=AscendC::GetSystemCycle();
 #endif
-                AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,2));
+                if(!lagOutput)
+                    AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(
+                        CubeReadyFlag(flagOrdinal,2));
                 if(factorPrefetch && chunk+1<chunks) {
                     const uint32_t nextChunk=chunk+1;
                     const uint32_t nextSlot=nextChunk%PcSlots;
