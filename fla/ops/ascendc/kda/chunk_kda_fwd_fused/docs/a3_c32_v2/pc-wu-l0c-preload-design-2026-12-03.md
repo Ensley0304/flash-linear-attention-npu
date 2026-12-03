@@ -79,3 +79,36 @@ S3 已被替换而不再读旧 Kplus。consumer 以 `Nd2Nz` 将 U 的
 两项 H4 dense 直接 FP64，再八项路由核查与单 launch，最后同卡
 `a16c8d70`/C64 V2 完整调用 A/B。若 H4 两项精度失败或未加速，
 撤回 opt-in kernel，保留上述 API 事实与失败证据。
+
+## 2026-12-03 A2 实机诊断与结论
+
+隔离编译和测试目录：`/home/chenlinxin/wys/codex-kda-c32-a2-verify-20261202/pc-wu-l0c-20261203`。
+目标为 Ascend910B3/CANN 9.2.0，物理设备 2；仅在私有 venv 启用
+`KDA_A2_C32_DEV=1` 直通 Arch22 路由，没有修改公共默认门禁。
+H4/T16384 dense 的完整调用能返回，但原 Python/FP64 精度不通过，
+因此没有做性能结论，也没有把它提升为默认路径。
+
+对同一输入，单独跳过首块 L0C 预装与 W@S，直接用 producer 生成的
+BF16 U，首块与已验 a16 路径的 RMSE 为 `3.77e-5`、相关系数
+`0.99868`。保留 L0C 预装、仅跳过首块 W@S 时，首块 RMSE 升为
+`4.83e-3`。所以这次的首要错误在 U 的 L0C 预装链，不能归咎于
+W@S 的数值重排。
+
+目标 CANN 的 `kernel_operator_data_copy_impl.h:401–419` 列出的
+L1→L0C 类型包含 FP32→FP32，却不包含 BF16→FP32；前一轮
+BF16 U→FP32 L0C 的调用与搬运字节数均错误。改用 FP32 U NZ、
+FP32 GM→L1→L0C 后，仍然在跳过 W@S 的首块得到 `9.60e-3`
+RMSE；额外加入 MTE1→FIX 完成事件后为 `2.48e-2`。这排除了
+“只缺一条事件就能修复”的简单解释，但**尚未证明** FP32 GM NZ
+与 L0C 16×16 NZ 的实际排布等价，也未排除 producer FP32
+Fixpipe 输出布局错误。诊断版本输出并非生产正确性或性能证据。
+
+FP32 后两轮对应私有 wheel SHA256
+`ceaff4628d1c93081a61bec0a0d488a119b6cf901b1e4f77910ac42f88aa4621`
+和手工替换的 OPP `.o` SHA256
+`8bc3b4ee9032c536a3c9294b6e20943dad897fc8996a1e6abe4a1e61644b03d2`、
+`c1617d2aa833965ff572f96a521831a54275e73dddb09e7953beef63cb1e69ca`。
+原始 `baseline.pt`、`wu-bypass-first.pt`、`wu-skip-mmad-first.pt`、
+`wu-fp32-nz-skip-first.pt`、`wu-fp32-nz-event-skip-first.pt`、
+编译和 Python 日志均留在上述目录。隔离实验分支保留源码；
+主路线不启用这条不正确的 opt-in。
