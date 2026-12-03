@@ -50,6 +50,18 @@ MTE3 后面。稀疏 `MTE3_S` 表明写回是约 20 tick 的实际工作。加 d
 等待，也不能把其余约 29 tick 简单归为通知；两 lane 到达及后续
 consumer AIC 的自身工作会改变等待的重叠。
 
+为避免把另一轮 stage 计时混作本轮因果值，第三个隔离 wheel
+`5d90e2ad...` 只把 AIV 记录的两个闲置字段改为 D flag 等待起止，
+其余数学、同步与 no-drain 版本一致。它同样逐位匹配 a16 checkpoint。
+从四个采样 chunk 的稳态记录看，AIV 在 V 预取后等 D 的本地中位数
+为 **61 tick**，D 到达后至 Ccorr `MTE3_S` 完成为 **20 tick**，随后
+owner 等 solve epoch 为 **5 tick**；AIC 的 `VecReady1` 等待仍为
+**47 tick**。D 等待发生在 AIC 等旧 state、做 S3 的期间，不能
+把 AIV 的 61 tick 再加到 AIC 的 47 tick 上。`VecReady1` 还需两条
+AIV 均完成 S4，且 producer owner 的 epoch 先发布；本地持续时间
+证明了 S4 有实质工作，无法用当前未校准的跨核绝对时间判定 AIC
+47 tick 中精确多少来自慢 lane 的 S4、多少来自通知或到达时序。
+
 直接跳过 Delta GM 交接的 API 路线也已核实：目标 A2 CANN 9.2.0
 和 A3 CANN 9.3.0.P009 的 DAV2201
 `asc/impl/basic_api/dav_c220/kernel_operator_fixpipe_v2_impl.h`
