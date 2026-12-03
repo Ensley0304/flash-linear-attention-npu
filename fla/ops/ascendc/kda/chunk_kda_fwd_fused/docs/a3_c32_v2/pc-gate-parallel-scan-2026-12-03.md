@@ -53,7 +53,7 @@ host tiling 库为 `022fc0e5...`；均与八项精度所用的手工安装产物
 候选每次一条 fused kernel，C64 每次 Prepare+FwdH+Finalize 三条。
 原始 `op_summary_*.csv`、占用日志及脚本留在服务器私有目录
 `/home/chenlinxin/wys/codex-kda-c32-a2-verify-20261202/pc-gate-scan-20261203/`；
-本地摘要为
+工作区 `flan` 根目录下的本地摘要为
 `outputs/chunk-kda-c32-design/pc-gate-scan-a2-card2-candidate-c64-summary.json`
 与 `pc-gate-scan-a2-card2-a16-summary.json`。
 
