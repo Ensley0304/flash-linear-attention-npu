@@ -35,3 +35,18 @@ long traces are again output/state bytewise. Completion observations are upper
 bounds with fences, ordinary B AIC fields are mixed issue intervals.
 
 2026-12-04 BF16/Early closure: see bf16-bridge-results-2026-12-04.md. Original mixed output rule extracted and passed all8; auxiliary FP32 state fails already in original and is reported separately. Four private cases retained after reverse confirmation; others exactold fallback. Delta/core gain is not fusion gain. Next authorized work is safe supply diagnosis and boundedH8dense12P8C; no doublehead or public router change.
+
+2026-12-04 bounded pool closure: see prepare-pool-results-2026-12-04.md.
+H8 dense12P8C FULL improves17–18% over matched legacy DGL; reverse confirms.
+Eight selected complete calls on one A3 physical11 yield C64/C32 1.0682–1.2338,
+not1.8. New H8 pools direct-FP64 output mixed pass, output/state bytewise;
+six unchanged exact fallback precision receipts reused, all current outputs
+checked again. Ten poison/record-wrap cases pass. New private selector changes
+only two H8 dense cases. Production source/object recompile byte-identical;
+120 C64 manifest files unchanged. No new H-only improvement or full-pool
+instruction track claimed. Supply v2 trace is baseline/fence-perturbed,
+producer even-owner samples only. Single-context collection bypasses observed
+sporadic pre-kernel TSD device-init stalls without changing system services.
+No task remains running. Next evidence should locate P12's remaining supply
+vs consumer wait before score-first or another structural variable; do not
+derive it from the old P8 local elapsed totals.

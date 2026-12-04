@@ -6,6 +6,7 @@
 #include "chunk_kda_fwd_32_norm.h"
 #include "chunk_kda_fwd_32_gate.h"
 #include "chunk_kda_fwd_32_factors.h"
+#include "chunk_kda_fwd_32_supply_trace.h"
 
 namespace KdaForward::Arch22::Chunk32 {
 
@@ -73,7 +74,11 @@ __aicore__ inline void PrepareFactors32(
     AscendC::GlobalTensor<bfloat16_t> record,
     uint32_t token, uint32_t head, uint32_t heads,
     uint32_t lane, uint32_t bank, float scale, float lowerBound,
-    uint32_t scoreReadyFlag = 0)
+    uint32_t scoreReadyFlag = 0
+#if defined(KDA_SUPPLY_TRACE)
+    , SupplyTrace *supply = nullptr
+#endif
+    )
 {
     constexpr uint32_t W = WorkUb;
     auto gate = ub.GetWithOffset<float>(Chunk * KeyDim, W + 116 * KiB);
@@ -102,6 +107,9 @@ __aicore__ inline void PrepareFactors32(
                             token,head,heads,bank,lowerBound);
     }
 
+#if defined(KDA_SUPPLY_TRACE)
+    if(supply)supply->Mark(lane==0?10:16);
+#endif
     // A BF16 head row is 8 x 32 B; retain 16 consecutive token rows in UB.
     AscendC::DataCopyParams qkRows{
         static_cast<uint16_t>(Chunk/2),8,
@@ -120,8 +128,14 @@ __aicore__ inline void PrepareFactors32(
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
     NormalizeQkRows16(kNorm, raw, squares, rstd, ones, blocks, 1.0e-6F);
 
+#if defined(KDA_SUPPLY_TRACE)
+    if(supply)supply->VectorDone(lane==0?11:17);
+#endif
     constexpr uint32_t half = PHalfBytes / sizeof(bfloat16_t);
     if constexpr (PublishScoreEarly) {
+#if defined(KDA_SUPPLY_TRACE)
+        if(supply)supply->Mark(lane==0?12:18);
+#endif
         BuildScoreOperandsFirst16(qNorm, kNorm,
             gate[lane * 16 * KeyDim], anchor, factors, exponent, product, scale);
         AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
@@ -131,8 +145,14 @@ __aicore__ inline void PrepareFactors32(
         AscendC::DataCopy(record[(KscoreMinusP / 2) + lane * half], factors.kScoreMinus, half);
         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
         AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+#if defined(KDA_SUPPLY_TRACE)
+        if(supply)supply->Mark(lane==0?13:19);
+#endif
         if constexpr (SignalScoreReady)
             AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(scoreReadyFlag);
+#if defined(KDA_SUPPLY_TRACE)
+        if(supply)supply->Mark(lane==0?14:20);
+#endif
         BuildProjectionOperandsAfterScore16(qNorm, kNorm,
             gate[lane * 16 * KeyDim], last, factors, exponent, product, scale);
         AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
@@ -142,6 +162,9 @@ __aicore__ inline void PrepareFactors32(
         AscendC::DataCopy(record[(KresP / 2) + lane * half], factors.kResidual, half);
         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
         AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+#if defined(KDA_SUPPLY_TRACE)
+        if(supply)supply->Mark(lane==0?15:21);
+#endif
     } else {
         BuildCenteredScoreFactors16(
             qNorm, kNorm, gate[lane * 16 * KeyDim], last, anchor,

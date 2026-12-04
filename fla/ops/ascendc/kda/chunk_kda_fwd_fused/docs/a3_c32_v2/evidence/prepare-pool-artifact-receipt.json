@@ -1,0 +1,28 @@
+{
+  "local_root": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\prepare-pool-20261204",
+  "remote_root": "/data/codex-kda-c32-supply-20261204",
+  "evidence_archive": "pool-evidence-v3.tar.gz",
+  "evidence_sha256": "0b8a0160e0b7270d2b398d1fa0f172a2bc60ffebae2e33598ffdb9b91311dc2b",
+  "source_archive": "pool-source-v3.tar",
+  "source_sha256": "21ce8ccb62495238327ac3d62b90cedc264b52689f195238974d1f6a9050aed6",
+  "measured_source_sha256": "04e97b56530d106018c7acf1fb7b36e19baa75df0e7f2f2e3e1991537a82da72",
+  "production_source_bytewise_equal": false,
+  "production_source_files": 22,
+  "compiler": "bisheng -xcce -std=c++17 -O2 --cce-aicore-arch=dav-c220 --cce-aicore-only",
+  "formal_device": "Ascend910_9362 A3, physical11=NPU5 Chip1",
+  "cann": "/usr/local/Ascend/cann-9.3.0.P009",
+  "pid_guard": "no foreign/unknown PID in all formal measurements",
+  "running_jobs": 0,
+  "local_verifier": "python tests/report_chunk_kda_c32_pool.py <evidence> --source-root <repo> --output <report.json>",
+  "limitations": [
+    "formal six fallback FP64 receipts reused identical object/input; two pool target receipts new",
+    "auxiliary exported FP32 state mixed gate fails original and candidate; model export disabled",
+    "no full-pool instruction simulator track or new H-only speed claim",
+    "eight full speed ratios below1.8"
+  ],
+  "production_source_equal_after_lf": true,
+  "production_raw_differences": [
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_supply_trace.h"
+  ],
+  "lf_recompiled_object_bytewise_equal": true
+}

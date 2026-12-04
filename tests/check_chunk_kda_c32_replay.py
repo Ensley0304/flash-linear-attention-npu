@@ -15,6 +15,9 @@ from pathlib import Path
 
 import torch
 import torch_npu  # noqa
+if os.getenv('KDA_HARNESS_STACK'):
+    import faulthandler
+    faulthandler.dump_traceback_later(60,repeat=True)
 
 
 def main():
@@ -39,6 +42,11 @@ def main():
     p.add_argument('--bridge-directory',type=Path)
     p.add_argument('--bridge-core',action='store_true')
     p.add_argument('--bridge-trace',action='store_true')
+    p.add_argument('--supply-trace',action='store_true',help='second independent tail: producer phase completion observations')
+    p.add_argument('--pool-directory',type=Path,help='private H8 dense P8/P12 pool controls, both20 resident MIX')
+    p.add_argument('--pool-reverse',action='store_true')
+    p.add_argument('--pool-poison-check',action='store_true',help='correctness only: poison output/state/ring before each pool launch')
+    p.add_argument('--selected-full',help='time one already-validated private FULL entry; correctness checks remain')
     p.add_argument('--bridge-production',type=Path)
     p.add_argument('--bridge-configs',nargs='+',default=['d','g','dg'])
     p.add_argument('--mixed-case-file',type=Path)
@@ -49,10 +57,15 @@ def main():
                    help='single selected target launch, no output reads or precision work')
     p.add_argument('--sync-base',action='store_true',help='requires explicit-sync 14-argument private objects')
     a = p.parse_args()
+    assert not a.pool_directory or (a.heads==8 and not a.varlen and not a.quartet and a.sync_base and a.bridge_directory and 'dgl' in a.bridge_configs)
+    assert not a.supply_trace or (a.bridge_trace and a.slot_directory)
     assert not (a.core_bulk_directory and a.full_bulk_directory)
     assert a.tokens % 32 == 0
     assert not (a.quartet and (a.initial or a.varlen))
     torch.npu.set_device(0)
+    if a.pool_directory:
+        assert torch.npu.get_device_name(0)=='Ascend910_9362','this isolated20-resident build was validated only for this20-AIC SoC'
+    if os.getenv('KDA_REPLAY_PROGRESS'):print('INIT device ready',flush=True)
     torch.manual_seed(20261201)
     t, h = a.tokens, a.heads
     cu = [0, t//8, 3*t//8, t] if a.varlen else [0, t]
@@ -100,6 +113,7 @@ def main():
     argv=(c.c_void_p*len(pointers))(*pointers)
     stream=torch.npu.current_stream().npu_stream
     functions={}
+    if os.getenv('KDA_REPLAY_PROGRESS'):print('INIT inputs ready',flush=True)
     loaded_objects={}
     handles=[]
     modes=['full','capture','ho','h','prepare']+(['baseline'] if a.trace_directory else [])
@@ -112,6 +126,7 @@ def main():
         assert a.slot_directory and a.full_bulk_directory and not a.trace_directory
         modes += [f'bridge_{config}_{mode}' for config in a.bridge_configs for mode in ('full','ho','h')]
         if a.bridge_production:modes += [f'bridge_{config}_production' for config in a.bridge_configs]
+    if a.pool_directory:modes+=['pool8','pool12']
     for mode in modes:
         binary,fn=c.c_void_p(),c.c_void_p()
         binary_mode='full' if mode=='baseline' else mode
@@ -126,21 +141,31 @@ def main():
         if mode.startswith('slot_'): binary_path=a.slot_directory/(mode[5:]+'.o')
         if mode.startswith('bridge_'):
             binary_path=(a.bridge_production/config/'full.o' if target=='production' else a.bridge_directory/config/(target+'.o'))
-        loaded_objects[mode]=dict(path=str(binary_path),sha256=hashlib.sha256(binary_path.read_bytes()).hexdigest(),entry='chunk_kda_c32_replay_'+binary_mode)
+        entry='chunk_kda_c32_replay_'+binary_mode
+        if mode.startswith('pool'):
+            binary_path=a.pool_directory/(mode+'.o');entry='chunk_kda_c32_'+mode
+        loaded_objects[mode]=dict(path=str(binary_path),sha256=hashlib.sha256(binary_path.read_bytes()).hexdigest(),entry=entry)
         e=lib.replay_load(str(binary_path).encode(),
-            ('chunk_kda_c32_replay_'+binary_mode).encode(),c.byref(binary),c.byref(fn))
+            entry.encode(),c.byref(binary),c.byref(fn))
         if e: raise RuntimeError(('load',mode,e))
         functions[mode]=fn
         handles.append(binary)
     def run(mode):
         if os.getenv('KDA_REPLAY_PROGRESS'): print('START',mode,flush=True)
+        if a.supply_trace:
+            factors[factor_bytes:].zero_() # No stale producer rows in replay modes.
         torch.npu.synchronize()
         start=time.perf_counter_ns()
-        e=launch(functions[mode],blocks,stream,argv)
+        if a.pool_directory:argv[11]=pool_tiling.data_ptr() if mode.startswith('pool') else current_tiling.data_ptr()
+        e=launch(functions[mode],20 if mode.startswith('pool') else blocks,stream,argv)
         if e: raise RuntimeError(('launch',mode,e))
         torch.npu.synchronize()
         if os.getenv('KDA_REPLAY_PROGRESS'): print('DONE',mode,flush=True)
         return (time.perf_counter_ns()-start)/1000
+    current_tiling=tiling
+    if a.pool_directory:
+        pool_words=words.copy();pool_words[10]=20
+        pool_tiling=torch.tensor(pool_words,dtype=torch.uint64).view(torch.uint8).npu()
     def state_snapshot():
         # final_state is populated by V128 baseline. Quartet has no final
         # export: read its final ring state after completion, outside timing.
@@ -163,12 +188,17 @@ def main():
     state=state_snapshot()
     trace_files={}
     slot_trace_files={}
+    supply_trace_files={}
     def snapshot_trace(mode):
         if a.bridge_trace and not mode.startswith(('slot_','bridge_')):return
         if trace_enabled:
             trace_path=a.result.with_suffix('.'+mode+'.trace.bin')
             trace_path.write_bytes(bytes(factors[factor_bytes:factor_bytes+standard_trace_bytes].cpu().tolist()))
             trace_files[mode]=str(trace_path)
+            if a.supply_trace:
+                supply_path=a.result.with_suffix('.'+mode+'.supply.trace.bin')
+                supply_path.write_bytes(bytes(factors[factor_bytes+standard_trace_bytes:factor_bytes+2*standard_trace_bytes].cpu().tolist()))
+                supply_trace_files[mode]=str(supply_path)
             if mode.startswith('slot_') and not a.bridge_trace:
                 slot_path=a.result.with_suffix('.'+mode+'.slots.trace.bin')
                 slot_path.write_bytes(bytes(factors[factor_bytes+standard_trace_bytes:].cpu().tolist()))
@@ -234,9 +264,36 @@ def main():
                 bridge_bytewise[config]='BF16-D output/state bytewise to d-only'
     # Precision above exports final state; measured calls follow the original
     # attention-only C64 scope. No recurrent state update is removed.
+    if a.pool_directory:
+        suffix_begin=max(0,t//32-4)
+        trusted_suffix=factors[suffix_begin*h*29*1024:factor_bytes].cpu()
+        producer_suffix=None
+        for mode in ('pool8','pool12'):
+            if a.pool_poison_check:
+                out.fill_(float('nan'));final.fill_(float('nan'));workspace.fill_(0xa5)
+            run(mode)
+            assert torch.equal(out.cpu(),bridge_outputs['dgl']),(mode,'output')
+            assert torch.equal(state_snapshot(),bridge_states['dgl']),(mode,'state')
+            ring=workspace.cpu();observed=[]
+            for chunk in range(suffix_begin,t//32):
+                for head in range(h):
+                    base=head*4*181*1024
+                    rec=base+(chunk%4)*180*1024
+                    meta=base+4*180*1024+(chunk%4)*1024
+                    ref=((chunk-suffix_begin)*h+head)*29*1024
+                    assert torch.equal(ring[rec+24*1024:rec+52*1024],trusted_suffix[ref:ref+28*1024]),(mode,head,chunk,'Q/Kres/M/A')
+                    assert torch.equal(ring[meta:meta+640],trusted_suffix[ref+28*1024:ref+28*1024+640]),(mode,head,chunk,'beta/gamma')
+                    observed += [ring[rec:rec+52*1024],ring[rec+60*1024:rec+68*1024],ring[meta:meta+640]]
+            current=torch.cat(observed)
+            if producer_suffix is not None:assert torch.equal(current,producer_suffix),'pool score/factor suffix mismatch'
+            producer_suffix=current
     words[6]=int(a.timing_final_state)
     timing_tiling=torch.tensor(words,dtype=torch.uint64).view(torch.uint8).npu()
     argv[11]=timing_tiling.data_ptr()
+    current_tiling=timing_tiling
+    if a.pool_directory:
+        pool_words=words.copy();pool_words[10]=20
+        pool_tiling=torch.tensor(pool_words,dtype=torch.uint64).view(torch.uint8).npu()
     samples={}
     measured_modes=(['h','bulk_h','h'] if a.core_bulk_directory else
         ['full','bulk_full','full','ho','bulk_ho','h','bulk_h'] if a.full_bulk_directory else
@@ -253,6 +310,13 @@ def main():
     if a.confirm_slots:
         assert a.slot_directory and a.full_bulk_directory and not a.trace_directory
         measured_modes=['slot_full','full','slot_full']
+    if a.pool_directory:measured_modes=['full','bridge_dgl_full','pool8','pool12','pool8','bridge_dgl_full','full']
+    if a.pool_reverse:
+        assert a.pool_directory
+        measured_modes=['pool12','full','pool8','bridge_dgl_full','pool8','full','pool12']
+    if a.selected_full:
+        assert a.selected_full in functions and (a.selected_full=='full' or a.selected_full.endswith('_full') or a.selected_full=='pool12')
+        measured_modes=[a.selected_full]
     for mode in measured_modes:
         for _ in range(2): run(mode)
         key=mode if mode not in samples else mode+'_again'
@@ -261,7 +325,10 @@ def main():
             assert torch.equal(out.cpu(),bridge_outputs[mode.split('_')[1]]),(mode,'timed output mismatch')
         if mode in ('full','ho','baseline','bulk_full','bulk_ho','slot_full','slot_ho'):
             assert torch.equal(out.cpu(),reference), (mode,'timed-scope output mismatch')
+        if mode.startswith('pool'):
+            assert torch.equal(out.cpu(),bridge_outputs['dgl']),(mode,'timed-scope output mismatch')
     result=dict(tokens=t,heads=h,cu=cu,quartet=a.quartet,initial=a.initial,weak_gate_stress=a.weak_gate_stress,loaded_objects=loaded_objects,
+                physical_device_selector=os.getenv('ASCEND_RT_VISIBLE_DEVICES'),device_name=torch.npu.get_device_name(0),
                 blocks=blocks,mix=2*blocks,workspace_bytes=workspace_bytes,
                 immutable_alloc_bytes=factors.numel(),captured_payload_bytes=t//32*h*(28*1024+640),
                 capture_full_wall_us=capture_wall,wall_us=samples,
@@ -279,6 +346,7 @@ def main():
     if trace_enabled:
         result['trace_files']=trace_files
         result['slot_trace_files']=slot_trace_files
+        result['supply_trace_files']=supply_trace_files
         result['trace_layout_version']=2
         if a.slot_directory:result['slot_trace_observation_version']=2
         result['timing_status']='instrumented diagnostic wall only'
@@ -286,6 +354,10 @@ def main():
         result['bridge_bytewise']=bridge_bytewise
         result['bridge_configs']=a.bridge_configs
         result['bridge_trace_matches_production']=bool(a.bridge_production)
+    if a.pool_directory:
+        result['pool_output_state_bytewise']=True;result['pool_blocks']=20
+        result['pool_prepared_suffix_bytewise']=True;result['pool_suffix_chunks']=t//32-suffix_begin
+        result['pool_poison_check']=a.pool_poison_check
     if a.c64:
         from fla_npu.ops.ascendc import chunk_kda_fwd
         def baseline():
@@ -342,6 +414,8 @@ def main():
                 result['bridge_precision'][config]=dict(output=metrics(co,expected[0]),state=metrics(cs,expected[1]),
                     mixed_output=compare(co,expected[0],'attn_out'),
                     mixed_state_auxiliary=compare(cs.float().reshape(expected[1].shape),expected[1],'final_state_auxiliary'))
+            if a.pool_directory:
+                result['pool_precision']={mode:dict(equal_to_dgl=True,**result['bridge_precision']['dgl']) for mode in ('pool8','pool12')}
             result['precision_status']='original mixed_tolerance_bm comparator; state extra diagnostic; no ATK runner'
 
     a.result.write_text(json.dumps(result,indent=2))
