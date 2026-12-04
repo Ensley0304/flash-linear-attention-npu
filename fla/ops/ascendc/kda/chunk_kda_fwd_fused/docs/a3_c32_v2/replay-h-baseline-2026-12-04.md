@@ -122,3 +122,34 @@ counts/occupancy for every accepted session, and collect output-verified sparse
 local-clock stage traces. A sparse-trace source draft was saved locally outside
 the repository (`outputs/c32-replay-sparse-pending.h`); it is not compiled or
 accepted and is excluded from the retained kernel. No trace timing is claimed.
+
+## Recovery attempt, December 4, 10:13–10:16 Asia/Shanghai
+
+Three bounded public-key SSH attempts (`BatchMode=yes`, `ConnectTimeout=10`)
+to the same authorized A3 `root@199.211.3.2` failed at TCP port22 with
+`Connection timed out`. No authenticated command ran, so current identity,
+device occupancy, remote task status and last three records remain unknown.
+No remote build/test was launched in this recovery attempt. No performance or
+precision result is added and step one remains incomplete.
+
+Prepared `tests/compile/collect_c32_replay_evidence.sh` for the next successful
+connection. It only records identity/process/occupancy, checks current private
+objects against the build-time hashes, and packages existing JSON/log/CSV,
+objects/shim and source-v3.tar. It performs no rebuild or NPU execution. Download
+`recovery-evidence.tar` plus its SHA256 first; a hash-check failure is preserved
+in the package and must invalidate affected binaries rather than being ignored.
+Only then decide which rows need supplementation. The collector has not run.
+
+Local preserved archive `outputs/c32-replay-source.tar` SHA256 is
+`44FE7988C4CD766C829A4E03510370339E9AD31F298DC87F4E564EEDC02E0BC2`;
+the pending trace header SHA256 is
+`9DF532BBB2DE2FF3992C30D622B6DF11FC39B056A341EA647B64EAE853CB423E`.
+These are local hashes; remote source-v3/object equality is still unverified.
+The exact-name summary now also requires FULL/HO/H/Prepare to share the same
+Device_id, Block Num and Mix Block Num. Python syntax and git whitespace checks
+passed locally; no new raw data was available to execute that added check.
+
+Resume order: collect/verify existing files → audit all eight paired rows and
+nonfinite/FP64 records → rerun only missing/invalid records and corrected quartet
+state diagnostics → compile/test sparse trace → explain the slowest consumer.
+No second-step state migration or other optimization was started.
