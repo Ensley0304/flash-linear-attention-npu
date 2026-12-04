@@ -18,6 +18,7 @@ FIELDS={8:'D_mmad_issue',9:'Kres_load_issue',10:'E_load_issue',11:'E_mmad_issue'
 for name in sys.argv[1:]:
     path=Path(name);meta=json.loads(path.read_text());modes={}
     heads=meta['heads'];blocks=meta['blocks'];seqs=len(meta['cu'])-1
+    sample_chunks=(8,9,10,11) if meta.get('fixed8_trace_schema')==1 else (8,128,512,2048)
     for mode,filename in meta['slot_trace_files'].items():
         blob=(path.parent/Path(filename).name).read_bytes()
         assert len(blob)==seqs*heads*blocks*3*5*1024
@@ -28,7 +29,7 @@ for name in sys.argv[1:]:
             sample=ordinal%5;coord=ordinal//5;lane=coord%3;coord//=3
             group=coord%blocks;coord//=blocks;head=coord%heads;seq=coord//heads
             assert lane==0 and group%2==1 and (seq,head,group)==(v[1],v[2],v[4])
-            assert v[3]==(8,128,512,2048)[sample] and v[5]==v[3]%2 and v[63]==1
+            assert v[3]==sample_chunks[sample] and v[5]==v[3]%2 and v[63]==1
             key=(seq,head,group,lane,v[3]);assert key not in seen;seen.add(key)
             assert sorted(v[40:45])==[3,4,5,6,7],v[40:45]
             for ids in (v[45:50],v[50:55],v[55:60]):assert len(set(ids))==5 and max(ids)<8
@@ -45,7 +46,7 @@ for name in sys.argv[1:]:
                 prior_output_issue_ticks=[v[6],v[7]] if v[6] else None,
                 event_receipt=dict(a_and_state_free=v[40:45],input_ready=v[45:50],
                     c_free=v[50:55],result_ready=v[55:60],gm_ready=v[60],y_read=v[61],y_write=v[62])))
-        expected=sum(sum(i<(end-start)//32 for i in (8,128,512,2048))
+        expected=sum(sum(i<(end-start)//32 for i in sample_chunks)
             for start,end in zip(meta['cu'],meta['cu'][1:]))*heads*(2 if meta['quartet'] else 1)
         assert len(rows)==expected,(mode,len(rows),expected)
         modes[mode]=rows

@@ -106,7 +106,11 @@ public:
     }
 #if defined(KDA_SLOT_SPARSE_TRACE)
     __aicore__ inline void TraceStart(uint32_t seq,uint32_t head,uint32_t group,uint32_t chunk) {
+#if defined(KDA_FIXED_LAG_TRACE)
+        traceSample_=chunk>=8 && chunk<12 ? chunk-8 : 5U;
+#else
         traceSample_=chunk==8 ? 0U : chunk==128 ? 1U : chunk==512 ? 2U : chunk==2048 ? 3U : 5U;
+#endif
         if(traceSample_>=4) return;
         for(uint32_t i=0;i<64;++i) trace_[i]=0;
         traceO_=0;traceNext_=false;

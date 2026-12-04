@@ -8,7 +8,7 @@ import sys
 import torch
 import torch_npu
 torch.npu.set_device(0)
-steps=3;n=128
+steps=int(sys.argv[3]) if len(sys.argv)>3 else 3;n=128
 shapes=[(steps,32,128),(steps,32,128),(steps,128,n),(steps,32,128),
         (steps,32,32),(steps,32,n),(steps,32,32)]
 inputs=[torch.ones(shape,dtype=torch.bfloat16).npu() for shape in shapes]

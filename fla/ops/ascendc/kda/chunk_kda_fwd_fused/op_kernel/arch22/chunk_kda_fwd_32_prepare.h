@@ -151,6 +151,9 @@ __aicore__ inline void PrepareFactors32(
         if constexpr (SignalScoreReady)
             AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(scoreReadyFlag);
 #if defined(KDA_SUPPLY_TRACE)
+        if constexpr (SignalScoreReady) {if(supply)supply->Mark(30);}
+#endif
+#if defined(KDA_SUPPLY_TRACE)
         if(supply)supply->Mark(lane==0?14:20);
 #endif
         BuildProjectionOperandsAfterScore16(qNorm, kNorm,

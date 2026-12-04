@@ -17,3 +17,9 @@ extern "C" int replay_launch_sync(void *func,uint32_t blocks,void *stream,void *
     return aclrtLaunchKernelWithHostArgs(reinterpret_cast<aclrtFuncHandle>(func),
         blocks,reinterpret_cast<aclrtStream>(stream),nullptr,args,14*sizeof(void *),nullptr,0);
 }
+extern "C" int replay_cube_count(uint32_t device,int64_t *value) {
+    return aclrtGetDeviceInfo(device,ACL_DEV_ATTR_CUBE_CORE_NUM,value);
+}
+extern "C" int replay_vector_count(uint32_t device,int64_t *value) {
+    return aclrtGetDeviceInfo(device,ACL_DEV_ATTR_VECTOR_CORE_NUM,value);
+}

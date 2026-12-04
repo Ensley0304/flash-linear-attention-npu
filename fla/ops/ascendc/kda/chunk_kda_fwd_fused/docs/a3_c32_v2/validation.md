@@ -1,5 +1,13 @@
 # C32开发期验证计划与证据
 
+> 2026-12-04 当前增量为固定 P8+C8 的 V128 输出延后一代，设计和门禁见
+> [fixed-v128-lag-a5-alignment-2026-12-04.md](fixed-v128-lag-a5-alignment-2026-12-04.md)。
+> 下文为历史开发记录，不代表当前仍有这些 NaN/地址故障。当前精度使用原输入和
+> 原 `mixed_tolerance_bm` Python comparator（不跑 ATK runner）；attention 输出与
+> 额外 FP32 final-state 辅助指标分开，后者原基线也有严格 mixed 失败。
+> 当前八项1.8×目标仍未达到。本轮 raw/source/object/PID/trace 与最终表另行归档，
+> 不把组件模拟图、A2 机制或 P12 核数收益计作 A3 固定映射的完整验收。
+
 > **验收范围**：以[四个固定性能case](performance-cases.md)为准，不再使用历史1K范围。
 
 状态：完整 S0—S8b 已接入 Arch22 MIX kernel，修复 workspace 后八条固定路径在 A3 同输入诊断与 FP64 方程对照均输出有限值；正式 ATK 阈值未判定，性能目标八项均未达标。对应方案见design.md，唯一接口事实见api.md。

@@ -7,7 +7,11 @@ struct ReplayTrace {
     uint32_t ticks[32]{};
     uint32_t sample;
     __aicore__ inline ReplayTrace(uint32_t chunk) : sample(
+#if defined(KDA_FIXED_LAG_TRACE)
+        chunk>=8 && chunk<12 ? chunk-8 : 5U) {}
+#else
         chunk==8 ? 0U : chunk==128 ? 1U : chunk==512 ? 2U : chunk==2048 ? 3U : 5U) {}
+#endif
     __aicore__ inline void Mark(uint32_t field) {
         if(sample<5) ticks[4+field]=uint32_t(AscendC::GetSystemCycle());
     }

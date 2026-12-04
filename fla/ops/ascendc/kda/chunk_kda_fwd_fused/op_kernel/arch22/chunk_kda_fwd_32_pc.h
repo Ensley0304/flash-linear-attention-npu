@@ -515,7 +515,7 @@ __aicore__ inline void RunProducerConsumer(
                 }
                 }
 #if defined(KDA_SLOT_SPARSE_TRACE)
-                if constexpr (SlotPipeline) stages.TraceObserveD();
+                if constexpr (SlotPipeline && !LagOutput) stages.TraceObserveD();
 #endif
                 REPLAY_MARK(5);
                 // The previous output uses the other E/A/Y bank. S3/S8a(j)
@@ -527,16 +527,29 @@ __aicore__ inline void RunProducerConsumer(
                     const uint32_t prevMb=prevBank*KiB;
                     const uint32_t prevCb=prevBank*4*KiB;
                     const uint32_t prevEb=prevBank*(16*KiB/4);
-                    if constexpr (SlotPipeline)
-                        stages.IssueOutput<64>(nz[AL1/2+prevMb],
+                    if constexpr (SlotPipeline) {
+                    if(quartet) stages.IssueOutput<64>(nz[AL1/2+prevMb],
                             out[((firstToken+(chunk-1)*Chunk)*heads+head)*ValueDim+
                                 valuePart*64],heads*ValueDim,prevBank,chunk-1);
-                    else AccumulateOutput32<64>(nz[AL1/2+prevMb],
+                    else stages.IssueOutput<ValueDim>(nz[AL1/2+prevMb],
+                            out[((firstToken+(chunk-1)*Chunk)*heads+head)*ValueDim],
+                            heads*ValueDim,prevBank,chunk-1);
+                    } else {
+                    if(quartet) AccumulateOutput32<64>(nz[AL1/2+prevMb],
                         nz[YL1/2+prevCb],aa,bb,cc[E0L0C/4+prevEb],
                         out[((firstToken+(chunk-1)*Chunk)*heads+head)*ValueDim+
                             valuePart*64],heads*ValueDim);
+                    else AccumulateOutput32<ValueDim>(nz[AL1/2+prevMb],
+                        nz[YL1/2+prevCb],aa,bb,cc[E0L0C/4+prevEb],
+                        out[((firstToken+(chunk-1)*Chunk)*heads+head)*ValueDim],heads*ValueDim);
+                    }
                 }
                 REPLAY_MARK(6);
+#if defined(KDA_SLOT_SPARSE_TRACE)
+                // Lag trace must not fence D/E before the independent O(c-1)
+                // has been issued. Observation is an upper bound, not busy.
+                if constexpr (SlotPipeline && LagOutput) stages.TraceObserveD();
+#endif
 #if defined(KDA_PC_TRACE)
                 cubeS8a+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();

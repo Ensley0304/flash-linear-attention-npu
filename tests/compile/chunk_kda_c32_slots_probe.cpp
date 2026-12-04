@@ -19,6 +19,9 @@
 #ifndef SLOT_PROBE_SERIAL
 #define SLOT_PROBE_SERIAL false
 #endif
+#ifndef SLOT_PROBE_OUTPUT_LAG
+#define SLOT_PROBE_OUTPUT_LAG false
+#endif
 using namespace KdaForward::Arch22::Chunk32;
 extern "C" __global__ __aicore__ void ENTRY(GM_ADDR kp,GM_ADDR qp,GM_ADDR st,
     GM_ADDR kr,GM_ADDR m,GM_ADDR corr,GM_ADDR a,GM_ADDR dout,GM_ADDR deltaout,
@@ -68,12 +71,17 @@ extern "C" __global__ __aicore__ void ENTRY(GM_ADDR kp,GM_ADDR qp,GM_ADDR st,
         slots.PreloadKres(nz[KresL1/2+pb]);
         slots.IssueE<N>(nz[QplusL1/2+pb],bank);
         if constexpr (SLOT_PROBE_SERIAL) AscendC::PipeBarrier<PIPE_ALL>();
+        if(SLOT_PROBE_OUTPUT_LAG && j>0) {
+            const uint32_t previous=bank^1U;
+            slots.IssueOutput<N>(nz[AL1/2+previous*1024],go[(j-1)*32*N],N,previous,j-1);
+        }
         slots.LoadY<N>(nz[ML1/2+mb],nz[CcorrL1/2+cb]);
         slots.IssueY<N,PROBE_COLUMN_BAND>(nz[YL1/2+cb]);
         if constexpr (SLOT_PROBE_SERIAL) AscendC::PipeBarrier<PIPE_ALL>();
         slots.IssueDelta<N>(nz[YL1/2+cb],gdelta[j*128*N],bank);
         if constexpr (SLOT_PROBE_SERIAL) AscendC::PipeBarrier<PIPE_ALL>();
-        slots.IssueOutput<N>(nz[AL1/2+mb],go[j*32*N],N,bank);
+        if(!SLOT_PROBE_OUTPUT_LAG || j+1==steps)
+            slots.IssueOutput<N>(nz[AL1/2+mb],go[j*32*N],N,bank,j);
     }
     slots.EndTask();slots.Release();
 #endif
