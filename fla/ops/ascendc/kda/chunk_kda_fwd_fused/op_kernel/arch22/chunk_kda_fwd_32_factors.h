@@ -3,6 +3,9 @@
 
 #include "kernel_operator.h"
 #include "chunk_kda_fwd_32_layout.h"
+#ifndef KDA_C32_FACTOR_SUB_BATCH
+#define KDA_C32_FACTOR_SUB_BATCH false
+#endif
 
 namespace KdaForward::Arch22::Chunk32 {
 // S0's factor construction for one AIV's 16 consecutive rows. q and k have
@@ -18,6 +21,30 @@ struct ScoreFactors16 {
     AscendC::LocalTensor<bfloat16_t> kPlus;
     AscendC::LocalTensor<bfloat16_t> kResidual;
 };
+
+template<bool Reverse> __aicore__ inline void RowVectorSub16(
+    const AscendC::LocalTensor<float> dst,
+    const AscendC::LocalTensor<float> matrix,
+    const AscendC::LocalTensor<float> vector)
+{
+    if constexpr (KDA_C32_FACTOR_SUB_BATCH) {
+        AscendC::BinaryRepeatParams p{1,1,1,16,
+            static_cast<uint8_t>(Reverse ? 0 : 16),
+            static_cast<uint8_t>(Reverse ? 16 : 0)};
+        if constexpr (Reverse) {
+            AscendC::Sub(dst,vector,matrix,64,16,p);
+            AscendC::Sub(dst[64],vector[64],matrix[64],64,16,p);
+        } else {
+            AscendC::Sub(dst,matrix,vector,64,16,p);
+            AscendC::Sub(dst[64],matrix[64],vector[64],64,16,p);
+        }
+    } else {
+        for(uint32_t row=0;row<16;++row) {
+            if constexpr (Reverse) AscendC::Sub(dst[row*KeyDim],vector,matrix[row*KeyDim],KeyDim);
+            else AscendC::Sub(dst[row*KeyDim],matrix[row*KeyDim],vector,KeyDim);
+        }
+    }
+}
 
 // The two FP32 scratch tensors each contain 16x128 elements. Every call to
 // Exp sees an exponent in [-80,80] when gate increments are in [-5,0] and
@@ -35,9 +62,7 @@ __aicore__ inline void BuildCenteredScoreFactors16(
 {
     constexpr uint32_t rows = Chunk / 2;
     constexpr uint32_t elems = rows * KeyDim;
-    for (uint32_t row = 0; row < rows; ++row) {
-        AscendC::Sub(exponent[row * KeyDim], prefix[row * KeyDim], anchor, KeyDim);
-    }
+    RowVectorSub16<false>(exponent,prefix,anchor);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Exp(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -70,9 +95,7 @@ __aicore__ inline void BuildCenteredScoreFactors16(
     AscendC::Cast(out.kPlus, product, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::PipeBarrier<PIPE_V>();
 
-    for (uint32_t row = 0; row < rows; ++row) {
-        AscendC::Sub(exponent[row * KeyDim], anchor, prefix[row * KeyDim], KeyDim);
-    }
+    RowVectorSub16<true>(exponent,prefix,anchor);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Exp(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -81,9 +104,7 @@ __aicore__ inline void BuildCenteredScoreFactors16(
     AscendC::Cast(out.kScoreMinus, product, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::PipeBarrier<PIPE_V>();
 
-    for (uint32_t row = 0; row < rows; ++row) {
-        AscendC::Sub(exponent[row * KeyDim], lastPrefix, prefix[row * KeyDim], KeyDim);
-    }
+    RowVectorSub16<true>(exponent,prefix,lastPrefix);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Exp(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -106,8 +127,7 @@ __aicore__ inline void BuildScoreOperandsFirst16(
     float scale)
 {
     constexpr uint32_t elems = (Chunk / 2) * KeyDim;
-    for (uint32_t row = 0; row < Chunk / 2; ++row)
-        AscendC::Sub(exponent[row * KeyDim], prefix[row * KeyDim], anchor, KeyDim);
+    RowVectorSub16<false>(exponent,prefix,anchor);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Exp(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -121,8 +141,7 @@ __aicore__ inline void BuildScoreOperandsFirst16(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Cast(out.kScorePlus, product, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::PipeBarrier<PIPE_V>();
-    for (uint32_t row = 0; row < Chunk / 2; ++row)
-        AscendC::Sub(exponent[row * KeyDim], anchor, prefix[row * KeyDim], KeyDim);
+    RowVectorSub16<true>(exponent,prefix,anchor);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Exp(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -157,8 +176,7 @@ __aicore__ inline void BuildProjectionOperandsAfterScore16(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Cast(out.kPlus, product, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::PipeBarrier<PIPE_V>();
-    for (uint32_t row = 0; row < Chunk / 2; ++row)
-        AscendC::Sub(exponent[row * KeyDim], lastPrefix, prefix[row * KeyDim], KeyDim);
+    RowVectorSub16<true>(exponent,prefix,lastPrefix);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Exp(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
