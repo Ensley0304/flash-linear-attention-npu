@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "5dc6b9ad460cc8fa1b4263b1f349123370f2a6e3aa42e3af9ee99ade46d229c5",
+  "source_sha256": "de8c7a5a1d6582f65001a4eca73f019121036303749a4e16f9a90adb45633374",
+  "files": 1181,
+  "bytes": 4588825,
+  "root": "/data/codex-kda-c32-bridge-20261204",
+  "source_dg_v2_sha256": "440227770a73cbe652f19e587aef41cd29c0c0a3eba42432e949dae45ab9846a",
+  "sim_early_sha256": "b9ab1d6ddb4194f675bf843400fac5d3d9a3ca4fa9f6b92275380eacdc40de46",
+  "sim_late_sha256": "2ecc39fbb523d99be7348a8e7269073f7b4c095e2cab7940bae925bc96411768"
+}

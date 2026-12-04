@@ -25,6 +25,7 @@ def main():
     p.add_argument('--varlen', action='store_true')
     p.add_argument('--quartet', action='store_true')
     p.add_argument('--initial', action='store_true')
+    p.add_argument('--weak-gate-stress',action='store_true',help='extra stress only: dt_bias offset -6; fixed eight cases never use it')
     p.add_argument('--repeat', type=int, default=5)
     p.add_argument('--result', type=Path, required=True)
     p.add_argument('--fp64-reference-dir', type=Path)
@@ -41,6 +42,8 @@ def main():
     p.add_argument('--bridge-production',type=Path)
     p.add_argument('--bridge-configs',nargs='+',default=['d','g','dg'])
     p.add_argument('--mixed-case-file',type=Path)
+    p.add_argument('--confirm-bridge')
+    p.add_argument('--confirm-reference',choices=['old','slot'],default='slot')
     p.add_argument('--confirm-slots',action='store_true',help='same-input slot FULL/original/slot FULL confirmation')
     p.add_argument('--simulator-target',choices=['slot_h','slot_full'],
                    help='single selected target launch, no output reads or precision work')
@@ -63,6 +66,7 @@ def main():
     beta=rand((1,t,h),.35,1.5)
     alog=rand((h,),.12)
     dt=rand((h*128,),1.65,-3.)
+    if a.weak_gate_stress:dt=dt-6.
     initial=rand((ns,h,128,128),.005)
     out=torch.empty(shape,dtype=torch.bfloat16,device='npu')
     final=torch.empty((ns,h,128,128),dtype=torch.float32,device='npu')
@@ -221,6 +225,10 @@ def main():
             if config=='g':
                 assert torch.equal(candidate_output,reference) and torch.equal(candidate_state,state),'EarlyGamma changes rounding'
                 bridge_bytewise[config]='same dtype original output/state bytewise'
+            if config in ('gl','dgl'):
+                partner='l' if config=='gl' else 'dl'
+                assert torch.equal(candidate_output,bridge_outputs[partner]) and torch.equal(candidate_state,bridge_states[partner]),(config,'EarlyGamma rounding')
+                bridge_bytewise[config]='output/state bytewise to '+partner
             if config=='dg' and 'd' in bridge_outputs:
                 assert torch.equal(candidate_output,bridge_outputs['d']) and torch.equal(candidate_state,bridge_states['d']),'EarlyGamma changes BF16-D rounding'
                 bridge_bytewise[config]='BF16-D output/state bytewise to d-only'
@@ -240,6 +248,8 @@ def main():
         target='h' if a.bridge_core else 'full'
         measured_modes=['slot_'+target]+[f'bridge_{c}_{target}' for c in a.bridge_configs]+['slot_'+target]
         if target=='full':measured_modes += ['full']
+    if a.confirm_bridge:
+        measured_modes=[f'bridge_{a.confirm_bridge}_full','slot_full' if a.confirm_reference=='slot' else 'full',f'bridge_{a.confirm_bridge}_full']
     if a.confirm_slots:
         assert a.slot_directory and a.full_bulk_directory and not a.trace_directory
         measured_modes=['slot_full','full','slot_full']
@@ -251,7 +261,7 @@ def main():
             assert torch.equal(out.cpu(),bridge_outputs[mode.split('_')[1]]),(mode,'timed output mismatch')
         if mode in ('full','ho','baseline','bulk_full','bulk_ho','slot_full','slot_ho'):
             assert torch.equal(out.cpu(),reference), (mode,'timed-scope output mismatch')
-    result=dict(tokens=t,heads=h,cu=cu,quartet=a.quartet,initial=a.initial,loaded_objects=loaded_objects,
+    result=dict(tokens=t,heads=h,cu=cu,quartet=a.quartet,initial=a.initial,weak_gate_stress=a.weak_gate_stress,loaded_objects=loaded_objects,
                 blocks=blocks,mix=2*blocks,workspace_bytes=workspace_bytes,
                 immutable_alloc_bytes=factors.numel(),captured_payload_bytes=t//32*h*(28*1024+640),
                 capture_full_wall_us=capture_wall,wall_us=samples,

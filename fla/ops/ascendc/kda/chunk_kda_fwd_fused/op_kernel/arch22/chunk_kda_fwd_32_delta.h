@@ -11,14 +11,14 @@ constexpr AscendC::FixpipeConfig DeltaNdOutput{AscendC::CO2Layout::ROW_MAJOR, fa
 // S6: Delta[128,128] = Kres[32,128]^T @ Y[32,128]. Both BF16 inputs
 // remain NZ in L1. The complete 64 KiB FP32 Delta occupies one L0C slot;
 // the caller must wait for every Fixpipe before releasing Delta to S7.
-template <uint32_t Columns = ValueDim, bool BulkCopy = false>
+template <uint32_t Columns = ValueDim, bool BulkCopy = false, typename DeltaType = float>
 __aicore__ inline void ComputeDelta32(
     AscendC::LocalTensor<bfloat16_t> kresL1,
     AscendC::LocalTensor<bfloat16_t> yL1,
     AscendC::LocalTensor<bfloat16_t> l0a,
     AscendC::LocalTensor<bfloat16_t> l0b,
     AscendC::LocalTensor<float> deltaL0c,
-    AscendC::GlobalTensor<float> deltaGm)
+    AscendC::GlobalTensor<DeltaType> deltaGm)
 {
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
@@ -52,8 +52,8 @@ __aicore__ inline void ComputeDelta32(
     // The 128x64 value slice needs N=64 and M=128; the full 128x128 path
     // previously hid this interchange because both dimensions were equal.
     auto store=AscendC::FixpipeParamsV220(Columns,KeyDim,KeyDim,Columns,false);
-    store.quantPre=QuantMode_t::NoQuant;
-    AscendC::Fixpipe<float,float,DeltaNdOutput>(deltaGm,deltaL0c,store);
+    store.quantPre=sizeof(DeltaType)==2 ? QuantMode_t::F322BF16 : QuantMode_t::NoQuant;
+    AscendC::Fixpipe<DeltaType,float,DeltaNdOutput>(deltaGm,deltaL0c,store);
     AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
     AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
     AscendC::PipeBarrier<PIPE_ALL>();

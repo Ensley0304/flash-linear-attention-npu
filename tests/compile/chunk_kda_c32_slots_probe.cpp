@@ -4,6 +4,9 @@
 #ifndef ENTRY
 #define ENTRY slots_probe
 #endif
+#ifndef PROBE_DELTA_BF16
+#define PROBE_DELTA_BF16 false
+#endif
 #ifndef PROBE_D_BF16
 #define PROBE_D_BF16 false
 #endif
@@ -36,7 +39,8 @@ extern "C" __global__ __aicore__ void ENTRY(GM_ADDR kp,GM_ADDR qp,GM_ADDR st,
     slots.BeginTask();
     const uint32_t steps=*reinterpret_cast<__gm__ uint64_t *>(tiling);
     AscendC::GlobalTensor<bfloat16_t> gkp,gqp,gst,gkr,gm,gc,ga,go;
-    AscendC::GlobalTensor<float> gdelta;
+    using ProbeDeltaType=typename std::conditional<PROBE_DELTA_BF16,bfloat16_t,float>::type;
+    AscendC::GlobalTensor<ProbeDeltaType> gdelta;
     using ProbeDType=typename std::conditional<PROBE_D_BF16,bfloat16_t,float>::type;
     AscendC::GlobalTensor<ProbeDType> gd;
     gkp.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(kp));
@@ -47,7 +51,7 @@ extern "C" __global__ __aicore__ void ENTRY(GM_ADDR kp,GM_ADDR qp,GM_ADDR st,
     gc.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(corr));
     ga.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(a));
     gd.SetGlobalBuffer(reinterpret_cast<__gm__ ProbeDType *>(dout));
-    gdelta.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(deltaout));
+    gdelta.SetGlobalBuffer(reinterpret_cast<__gm__ ProbeDeltaType *>(deltaout));
     go.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(oout));
     for(uint32_t j=0;j<steps;++j) {
         const uint32_t bank=j&1U,pb=bank*4096,cb=bank*4096,mb=bank*1024,sb=bank*16384;

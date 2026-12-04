@@ -33,3 +33,5 @@ route is changed. Trace observation version2 moves D M_S wait after E issue and
 excludes the GM dump from standard state-observation span; representative short/
 long traces are again output/state bytewise. Completion observations are upper
 bounds with fences, ordinary B AIC fields are mixed issue intervals.
+
+2026-12-04 BF16/Early closure: see bf16-bridge-results-2026-12-04.md. Original mixed output rule extracted and passed all8; auxiliary FP32 state fails already in original and is reported separately. Four private cases retained after reverse confirmation; others exactold fallback. Delta/core gain is not fusion gain. Next authorized work is safe supply diagnosis and boundedH8dense12P8C; no doublehead or public router change.

@@ -10,6 +10,7 @@ p=argparse.ArgumentParser();p.add_argument('--directory',type=Path,required=True
 p.add_argument('--shim',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
 p.add_argument('--steps',type=int,default=9)
 p.add_argument('--d-bf16',action='store_true')
+p.add_argument('--delta-bf16',action='store_true')
 p.add_argument('--timing-repeat',type=int,default=0);a=p.parse_args()
 torch.set_num_threads(1)
 torch.npu.set_device(0);torch.manual_seed(97)
@@ -40,6 +41,7 @@ for n in (64,128):
             if a.d_bf16:expected_d=expected_d.to(torch.bfloat16)
             y=(cpu[4]@cpu[5]).to(torch.bfloat16).float()
             expected_delta=cpu[3].transpose(1,2)@y
+            if a.delta_bf16:expected_delta=expected_delta.to(torch.bfloat16)
             expected_o=(cpu[1]@cpu[2]+cpu[6]@y).to(torch.bfloat16)
             inputs=[x.npu() for x in (kp,qp,state,kr,m,corr,amat)]
             tiling=torch.tensor([a.steps],dtype=torch.uint64).view(torch.uint8).npu()
@@ -52,7 +54,7 @@ for n in (64,128):
                     c.byref(binary),c.byref(fn))==0
                 handles.append(binary)
                 d=torch.full((a.steps,32,n),-333.,dtype=torch.bfloat16 if a.d_bf16 else torch.float32,device='npu')
-                delta=torch.full((a.steps,128,n),-333.,device='npu')
+                delta=torch.full((a.steps,128,n),-333.,dtype=torch.bfloat16 if a.delta_bf16 else torch.float32,device='npu')
                 out=torch.full((a.steps,32,n),-333.,dtype=torch.bfloat16,device='npu')
                 receipt=torch.zeros(32,dtype=torch.int32,device='npu')
                 ptrs=[x.data_ptr() for x in inputs]+[d.data_ptr(),delta.data_ptr(),out.data_ptr(),

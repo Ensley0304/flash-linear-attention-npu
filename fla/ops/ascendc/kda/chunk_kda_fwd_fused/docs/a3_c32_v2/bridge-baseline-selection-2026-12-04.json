@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "case": "h4-t16384-dense",
+      "strategy": "gl",
+      "object_sha256": "fb0dfcb12150d1f50094a92e8863422f282a2e73147b275fc582399968f51f0f",
+      "reason": "reproduced gain; short H4 varlen small/overlapping ranges noted"
+    },
+    {
+      "case": "h4-t16384-varlen",
+      "strategy": "g",
+      "object_sha256": "22af538bdcda029e9bddd34978e99fcd3333f9bc0d3ba20734d1fe456f1faea7",
+      "reason": "reproduced gain; short H4 varlen small/overlapping ranges noted"
+    },
+    {
+      "case": "h4-t131072-dense",
+      "strategy": "dgl",
+      "object_sha256": "6b92cbe90647294d59ea6e16cc8c0fc2ffc41b09ba9af92fc0a72d2c528784a8",
+      "reason": "reproduced gain; short H4 varlen small/overlapping ranges noted"
+    },
+    {
+      "case": "h4-t131072-varlen",
+      "strategy": "old",
+      "object_sha256": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+      "reason": "only small/noisy gains; preserve prior exact fallback"
+    },
+    {
+      "case": "h8-t16384-dense",
+      "strategy": "old",
+      "object_sha256": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+      "reason": "only small/noisy gains; preserve prior exact fallback"
+    },
+    {
+      "case": "h8-t16384-varlen",
+      "strategy": "l",
+      "object_sha256": "2981a646c2df944eb7123c02786ffa99141daff7700fda84b25e6c32c8f4db50",
+      "reason": "reproduced gain; short H4 varlen small/overlapping ranges noted"
+    },
+    {
+      "case": "h8-t131072-dense",
+      "strategy": "old",
+      "object_sha256": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+      "reason": "only small/noisy gains; preserve prior exact fallback"
+    },
+    {
+      "case": "h8-t131072-varlen",
+      "strategy": "old",
+      "object_sha256": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+      "reason": "only small/noisy gains; preserve prior exact fallback"
+    }
+  ],
+  "public_default_changed": false,
+  "goal_1p8_achieved": false
+}

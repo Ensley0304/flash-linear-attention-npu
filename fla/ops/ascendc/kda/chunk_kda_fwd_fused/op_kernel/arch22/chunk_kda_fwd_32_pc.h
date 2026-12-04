@@ -121,7 +121,7 @@ __aicore__ inline void PcPrepareOwnedFactors(
 constexpr uint32_t PcReplayBytes=29*KiB;
 template <bool FastConsumer, bool LagOutput = false, uint32_t ReplayMode = 0,
           bool BulkCopy = false, bool SlotPipeline = false,
-          bool DBf16 = false, bool EarlyGamma = false>
+          bool DBf16 = false, bool EarlyGamma = false, bool DeltaBf16 = false>
 __aicore__ inline void RunProducerConsumer(
     GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR aLog,
     GM_ADDR dtBias,GM_ADDR initialState,GM_ADDR workspace,GM_ADDR output,
@@ -169,7 +169,8 @@ __aicore__ inline void RunProducerConsumer(
     ConsumerL0Slots stages;
     if constexpr (SlotPipeline) {if(role==1) stages.Init(aa,bb,cc);}
     AscendC::GlobalTensor<bfloat16_t> p,ma,corr,state,out;
-    AscendC::GlobalTensor<float> score,delta;
+    AscendC::GlobalTensor<float> score;
+    AscendC::GlobalTensor<typename PcBridgeType<DeltaBf16>::Type> delta;
     AscendC::GlobalTensor<typename PcBridgeType<DBf16>::Type> d;
     out.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(output));
 #elif defined(__DAV_C220_VEC__)
@@ -180,7 +181,8 @@ __aicore__ inline void RunProducerConsumer(
     if constexpr (EarlyGamma) {if(role==1) scaledTraceEvent=pipe.AllocEventID<AscendC::HardEvent::V_S>();}
 #endif
     AscendC::GlobalTensor<bfloat16_t> qGm,kGm,vGm,p,ma,corr,state;
-    AscendC::GlobalTensor<float> gGm,bGm,aGm,dtGm,initialGm,score,delta,finalGm,metadata;
+    AscendC::GlobalTensor<float> gGm,bGm,aGm,dtGm,initialGm,score,finalGm,metadata;
+    AscendC::GlobalTensor<typename PcBridgeType<DeltaBf16>::Type> delta;
     AscendC::GlobalTensor<typename PcBridgeType<DBf16>::Type> d;
     qGm.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(q));
     kGm.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(k));
@@ -389,7 +391,7 @@ __aicore__ inline void RunProducerConsumer(
             score.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(rec+Score));
             d.SetGlobalBuffer(reinterpret_cast<__gm__ typename PcBridgeType<DBf16>::Type *>(
                 rec+D+(quartet ? valuePart*8*KiB : 0U)));
-            delta.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
+            delta.SetGlobalBuffer(reinterpret_cast<__gm__ typename PcBridgeType<DeltaBf16>::Type *>(
                 rec+Delta+(quartet ? valuePart*32*KiB : 0U)));
             uint32_t pb=bank*(PFieldBytes/2),mb=bank*KiB,
                      cb=bank*(8*KiB/2),sb=bank*(32*KiB/2),eb=bank*(16*KiB/4);
@@ -664,7 +666,7 @@ __aicore__ inline void RunProducerConsumer(
             score.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(rec+Score));
             d.SetGlobalBuffer(reinterpret_cast<__gm__ typename PcBridgeType<DBf16>::Type *>(
                 rec+D+(quartet ? valuePart*8*KiB : 0U)));
-            delta.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
+            delta.SetGlobalBuffer(reinterpret_cast<__gm__ typename PcBridgeType<DeltaBf16>::Type *>(
                 rec+Delta+(quartet ? valuePart*32*KiB : 0U)));
             metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
                 Replay ? immutable+28*KiB : metadataBase+slot*PcMetadataBytes));
@@ -1041,7 +1043,14 @@ __aicore__ inline void RunProducerConsumer(
                 auto d64=ub.GetWithOffset<float>(stateElems,W);
                 auto work7=ub.GetWithOffset<float>(stateElems,W+32*KiB);
                 auto rowScale7=ub.GetWithOffset<float>(512,W+64*KiB);
-                AscendC::DataCopy(d64,delta[lane*stateElems],stateElems);
+                if constexpr (DeltaBf16) {
+                    auto deltaInput=ub.GetWithOffset<bfloat16_t>(stateElems,W+WorkSlotBytes);
+                    AscendC::DataCopy(deltaInput,delta[lane*stateElems],stateElems);
+                    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+                    AscendC::Cast(d64,deltaInput,AscendC::RoundMode::CAST_NONE,stateElems);
+                    AscendC::PipeBarrier<PIPE_V>();
+                } else AscendC::DataCopy(d64,delta[lane*stateElems],stateElems);
                 REPLAY_MARK(9);
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT2=AscendC::GetSystemCycle();

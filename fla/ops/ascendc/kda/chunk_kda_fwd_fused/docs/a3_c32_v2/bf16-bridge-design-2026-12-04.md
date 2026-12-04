@@ -67,3 +67,22 @@ Sparse independent GM completion observations distinguish issue from real comple
 subtraction, elapsed is not busy. Do not repeat token16 D split, doublehead, W/U or barrier sweeps.
 
 Results and retained/reverted cases will be in a separate results document; this is not a pass claim.
+
+## Phase3 independent checkpoint after phase1/2 evidence
+
+65bca37b preserves D/EarlyGamma. Three longH cases pass original output mixed rule;
+EarlyGamma is bytewise and core medians improve3.7–5.8%, D+Early4.1–6.5% vsfixedB.
+This evidence permits the separate DeltaBF16 experiment; no fusion speedup is inferred.
+
+Delta storage adds a default-false independent template flag. Original reserved GM bytes
+and quartet valuePart32KiB reservations are unchanged; BF16 effective128x128=32KiB,
+V64each128x64=16KiB. AIVlane64K-row slice uses typed lane*64*Columns element offset.
+BF16 staging W+[68,84)KiB is disjoint from FP32 destination W+[0,32), scaledState
+W+[32,64), rowScaleW+[64,66), metadata and persistent state. D staging is dead byS4
+MTE3 completion before this reuse. MTE2_V precedes separate Cast to d64; Vector RAW
+barrier then original Add. No in-place expansion; C-slot remainsFP32 andFIX last-read unchanged.
+
+Configurations l/gl/dl/dgl independently test Delta only, Delta+Early, D+Delta,
+and bothBF16+Early. gl==l anddgl==dl must bebytewise, plus originalmodel mixed gate.
+Extra long legalnonzero/weak-decay stress is separately labeled (--weak-gate-stress),
+never replacing or changing fixed8 inputs/seeds. Formal timing keeps original inputs.

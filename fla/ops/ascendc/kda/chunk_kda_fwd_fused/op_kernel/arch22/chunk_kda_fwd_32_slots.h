@@ -250,8 +250,8 @@ public:
         Set<AscendC::HardEvent::FIX_MTE1>(yRead_);Wait<AscendC::HardEvent::FIX_MTE1>(yRead_);
         Set<AscendC::HardEvent::FIX_MTE2>(yWrite_);Wait<AscendC::HardEvent::FIX_MTE2>(yWrite_);
     }
-    template<uint32_t N> __aicore__ inline void IssueDelta(
-        AscendC::LocalTensor<bfloat16_t> y,AscendC::GlobalTensor<float> out,uint32_t bank) {
+    template<uint32_t N,typename DeltaType=float> __aicore__ inline void IssueDelta(
+        AscendC::LocalTensor<bfloat16_t> y,AscendC::GlobalTensor<DeltaType> out,uint32_t bank) {
 #if defined(KDA_SLOT_SPARSE_TRACE)
         if(traceSample_<4) {Mark(34);Wait<AscendC::HardEvent::FIX_S>(traceFix_[1]);Mark(21);}
 #endif
@@ -268,11 +268,11 @@ public:
 #endif
         ReleaseA(AK);ResultReady(CDelta);
         auto store=AscendC::FixpipeParamsV220(N,KeyDim,KeyDim,N,false);
-        store.quantPre=QuantMode_t::NoQuant;
+        store.quantPre=sizeof(DeltaType)==2 ? QuantMode_t::F322BF16 : QuantMode_t::NoQuant;
 #if defined(KDA_SLOT_SPARSE_TRACE)
         Mark(15);
 #endif
-        AscendC::Fixpipe<float,float,DeltaNdOutput>(out,c_[DeltaL0C/4],store);
+        AscendC::Fixpipe<DeltaType,float,DeltaNdOutput>(out,c_[DeltaL0C/4],store);
         ReleaseC(CDelta);
 #if defined(KDA_SLOT_SPARSE_TRACE)
         if(traceSample_<4) Set<AscendC::HardEvent::FIX_S>(traceFix_[2]);
