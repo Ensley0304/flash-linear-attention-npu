@@ -1,0 +1,168 @@
+"""Private ACL replay harness. Capture is untimed; every launch resets state.
+
+No public wrapper/tiling is changed. Task Duration is collected with msprof.
+Wall samples include stream synchronization and must be reported separately.
+"""
+import argparse
+import ctypes as c
+import json
+import os
+import struct
+import sys
+import time
+from pathlib import Path
+
+import torch
+import torch_npu  # noqa
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--directory', type=Path, required=True)
+    p.add_argument('--tokens', type=int, default=288)
+    p.add_argument('--heads', type=int, default=4)
+    p.add_argument('--varlen', action='store_true')
+    p.add_argument('--quartet', action='store_true')
+    p.add_argument('--initial', action='store_true')
+    p.add_argument('--repeat', type=int, default=5)
+    p.add_argument('--result', type=Path, required=True)
+    p.add_argument('--fp64-reference-dir', type=Path)
+    p.add_argument('--c64', action='store_true')
+    a = p.parse_args()
+    assert a.tokens % 32 == 0
+    assert not (a.quartet and (a.initial or a.varlen))
+    torch.npu.set_device(0)
+    torch.manual_seed(20261201)
+    t, h = a.tokens, a.heads
+    cu = [0, t//8, 3*t//8, t] if a.varlen else [0, t]
+    assert all(x % 32 == 0 for x in cu)
+    ns = len(cu)-1
+    shape = (1,t,h,128)
+    def rand(shape, scale=1., bias=0., dtype=torch.float32):
+        return (torch.randn(shape)*scale+bias).to(dtype).npu()
+    q,k,v = [rand(shape,.05,dtype=torch.bfloat16) for _ in range(3)]
+    g=rand(shape,1.25)
+    beta=rand((1,t,h),.35,1.5)
+    alog=rand((h,),.12)
+    dt=rand((h*128,),1.65,-3.)
+    initial=rand((ns,h,128,128),.005)
+    out=torch.empty(shape,dtype=torch.bfloat16,device='npu')
+    final=torch.empty((ns,h,128,128),dtype=torch.float32,device='npu')
+    pairs=(8 if h==4 else 10) if a.varlen else h
+    blocks=4*h if a.quartet else 2*pairs
+    ring_count=h if a.quartet else pairs
+    workspace_bytes=pairs*4*181*1024+128+(9*32+12*128)*blocks*2
+    workspace=torch.empty(workspace_bytes,dtype=torch.uint8,device='npu')
+    factor_bytes=t//32*h*29*1024
+    factors=torch.zeros((factor_bytes,),dtype=torch.uint8,device='npu')
+    def bits(f): return struct.unpack('I',struct.pack('f',f))[0]
+    flags=3|4|16|64|(8 if a.varlen else 0)|(128|4096 if a.quartet else 0)
+    words=[t//32,bits(128**-.5)>>16,bits(-5.),h,t,int(a.initial),1,1,
+           ns*h,h,blocks,1,1,bits(1e-6),flags]
+    words+=cu+[0]*(1025-len(cu))
+    tiling=torch.tensor(words,dtype=torch.uint64).view(torch.uint8).npu()
+    lib=c.CDLL(str(a.directory/'libreplay_acl.so'))
+    lib.replay_load.argtypes=[c.c_char_p,c.c_char_p,c.POINTER(c.c_void_p),c.POINTER(c.c_void_p)]
+    lib.replay_launch.argtypes=[c.c_void_p,c.c_uint32,c.c_void_p,c.POINTER(c.c_void_p)]
+    tensors=[q,k,v,g,beta,alog,dt,initial,workspace,out,final,tiling,factors]
+    argv=(c.c_void_p*len(tensors))(*[x.data_ptr() for x in tensors])
+    stream=torch.npu.current_stream().npu_stream
+    functions={}
+    handles=[]
+    for mode in ['full','capture','ho','h','prepare']:
+        binary,fn=c.c_void_p(),c.c_void_p()
+        binary_path=a.directory/(mode+'.o')
+        e=lib.replay_load(str(binary_path).encode(),
+            ('chunk_kda_c32_replay_'+mode).encode(),c.byref(binary),c.byref(fn))
+        if e: raise RuntimeError(('load',mode,e))
+        functions[mode]=fn
+        handles.append(binary)
+    def run(mode):
+        torch.npu.synchronize()
+        start=time.perf_counter_ns()
+        e=lib.replay_launch(functions[mode],blocks,stream,argv)
+        if e: raise RuntimeError(('launch',mode,e))
+        torch.npu.synchronize()
+        return (time.perf_counter_ns()-start)/1000
+    def state_snapshot():
+        # final_state is populated by V128 baseline. Quartet has no final
+        # export: read its final ring state after completion, outside timing.
+        if not a.quartet: return final.cpu().clone()
+        ring=workspace.cpu()
+        chunks=t//32
+        result=[]
+        for head in range(h):
+            begin=head*4*181*1024+(chunks-1)%4*180*1024+148*1024
+            result.append(ring[begin:begin+32*1024].view(torch.bfloat16).clone())
+        return torch.stack(result).reshape(h,2,128,64).permute(0,2,1,3).contiguous().reshape(1,h,128,128)
+    run('full')
+    reference=out.cpu().clone()
+    state=state_snapshot()
+    capture_wall=run('capture')
+    assert torch.equal(out.cpu(),reference), 'capture changed output'
+    assert torch.equal(state_snapshot(),state), 'capture changed state'
+    factor_reference=factors.clone()
+    run('prepare')
+    assert torch.equal(factors,factor_reference), 'standalone Prepare bytes mismatch'
+    del factor_reference
+    for mode in ['ho','h']:
+        run(mode)
+        assert torch.equal(state_snapshot(),state), (mode,'state mismatch')
+        if mode=='ho': assert torch.equal(out.cpu(),reference), 'HO output mismatch'
+    samples={}
+    for mode in ['full','ho','h','prepare','full']:
+        for _ in range(2): run(mode)
+        key=mode if mode not in samples else mode+'_again'
+        samples[key]=[run(mode) for _ in range(a.repeat)]
+    result=dict(tokens=t,heads=h,cu=cu,quartet=a.quartet,initial=a.initial,
+                blocks=blocks,mix=2*blocks,workspace_bytes=workspace_bytes,
+                immutable_alloc_bytes=factors.numel(),captured_payload_bytes=t//32*h*(28*1024+640),
+                capture_full_wall_us=capture_wall,wall_us=samples,
+                bytewise_output=True,bytewise_state=True,
+                precision_status='bytewise only; direct FP64 pending',
+                prepare_only_wall_us=samples['prepare'])
+    if a.c64:
+        from fla_npu.ops.ascendc import chunk_kda_fwd
+        def baseline():
+            return chunk_kda_fwd(q,k,v,g,beta,128**-.5,64,layout='BSND',
+                initial_state=initial if a.initial else None,output_final_state=False,
+                cu_seqlens=cu if a.varlen else None,chunk_indices=None,safe_gate=True,
+                lower_bound=-5.,use_gate_in_kernel=True,A_log=alog,dt_bias=dt,
+                disable_recompute=False,return_intermediate_states=False,
+                state_v_first=False,epsilon=1e-6,use_qk_l2norm_in_kernel=True,
+                use_beta_sigmoid_in_kernel=True,allow_neg_eigval=False,use_exp2=True)
+        for _ in range(2): baseline()
+        torch.npu.synchronize()
+        values=[]
+        for _ in range(a.repeat):
+            at=time.perf_counter_ns(); baseline(); torch.npu.synchronize()
+            values.append((time.perf_counter_ns()-at)/1000)
+        result['c64_wall_us']=values
+    if a.fp64_reference_dir:
+        sys.path.insert(0,str(a.fp64_reference_dir))
+        from executor_chunk_kda_fwd import _PreparedInputs, _reference_impl
+        torch.set_num_threads(1)
+        inputs=_PreparedInputs(q=q.cpu().double(),k=k.cpu().double(),
+            v=v.cpu().double(),g=g.cpu().double(),beta=beta.cpu().double(),
+            A_log=alog.cpu().double(),dt_bias=dt.cpu().double(),
+            initial_state=initial.cpu().double() if a.initial else None,
+            cu_seqlens=cu if a.varlen else None,chunk_indices=None,seed=20261201)
+        spec=dict(layout='BSND',T=t,HV=h,K=128,chunk_size=32,scale=128**-.5,
+            safe_gate=True,lower_bound=-5.,use_gate_in_kernel=True,
+            use_qk_l2norm_in_kernel=True,use_beta_sigmoid_in_kernel=True,
+            epsilon=1e-6,output_final_state=True,disable_recompute=False,
+            return_intermediate_states=False,state_v_first=False)
+        expected=_reference_impl(inputs,spec)
+        def metrics(actual,expected):
+            actual=actual.double().reshape(expected.shape)
+            valid=torch.isfinite(actual)&torch.isfinite(expected)
+            diff=actual[valid]-expected[valid]
+            return dict(nrmse=float(diff.square().mean().sqrt()/expected[valid].square().mean().sqrt()),
+                maxabs=float(diff.abs().max()),nonfinite=int((~torch.isfinite(actual)).sum()))
+        result['fp64_output']=metrics(reference,expected[0])
+        result['fp64_state']=metrics(state,expected[1])
+        result['precision_status']='bytewise passed; FP64 diagnostic, formal threshold undefined'
+    a.result.write_text(json.dumps(result,indent=2))
+    print(json.dumps(result),flush=True)
+
+if __name__=='__main__': main()

@@ -111,12 +111,19 @@ __aicore__ inline void PcPrepareOwnedFactors(
 }
 #endif
 
-template <bool FastConsumer, bool LagOutput = false>
+// Private diagnostic modes: 0 FULL, 1 capture, 2 REPLAY_HO, 3 REPLAY_H, 4 Prepare.
+// Compact immutable records: Qplus/Kplus/Kres 24KiB, M/A 4KiB, metadata 640B.
+// The shifted tensor base preserves P-relative reads; no mutable bridges.
+constexpr uint32_t PcReplayBytes=29*KiB;
+template <bool FastConsumer, bool LagOutput = false, uint32_t ReplayMode = 0>
 __aicore__ inline void RunProducerConsumer(
     GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR aLog,
     GM_ADDR dtBias,GM_ADDR initialState,GM_ADDR workspace,GM_ADDR output,
-    GM_ADDR finalState,GM_ADDR tiling)
+    GM_ADDR finalState,GM_ADDR tiling,GM_ADDR factorStream=nullptr)
 {
+    static_assert(ReplayMode<=4);
+    constexpr bool Replay=ReplayMode==2 || ReplayMode==3;
+    constexpr bool Output=ReplayMode!=3;
     const __gm__ FusedTilingData *td=
         reinterpret_cast<const __gm__ FusedTilingData *>(tiling);
     const uint32_t heads=static_cast<uint32_t>(td->headNum);
@@ -290,7 +297,7 @@ __aicore__ inline void RunProducerConsumer(
                 }
                 AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
             }
-        } else if(role==0 && step>0) {
+        } else if(!Replay && ReplayMode!=4 && role==0 && step>0) {
             // The consumer's final S7 has released the pair's record ring.
             AscendC::IBWait<false>(doneFlags,syncUb,index,0);
         }
@@ -337,10 +344,16 @@ __aicore__ inline void RunProducerConsumer(
             // Without a whole-grid barrier between independent pair tasks,
             // keep CrossCore flag generations monotonic across their chunks.
             const uint32_t flagOrdinal=balancedVarlen ? flagChunkBase+chunk : chunk;
+            // Global token-chunk ordinal includes sequence boundaries; no ring alias.
+            GM_ADDR immutable=factorStream+
+                (uint64_t(firstToken/Chunk+chunk)*heads+head)*PcReplayBytes;
+
             GM_ADDR rec=recordBase+slot*RecordBytes;
+            if constexpr (Replay) { if(role==0) continue; }
+            if constexpr (ReplayMode==4) { if(role==1) continue; }
 #if defined(__DAV_C220_CUBE__)
-            p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(rec));
-            ma.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(rec+MA));
+            p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(Replay ? immutable-24*KiB : rec));
+            ma.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(Replay ? immutable+24*KiB : rec+MA));
             corr.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
                 rec+Ccorr+(quartet ? valuePart*4*KiB : 0U)));
             score.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(rec+Score));
@@ -385,7 +398,7 @@ __aicore__ inline void RunProducerConsumer(
                     (quartet ? valuePart*16*KiB : 0U);
                 state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(previous));
                 if(!factorPrefetch || chunk==0) {
-                    LoadProjectFactor32(nz[QplusL1/2+pb],p[QplusP/2]);
+                    if constexpr (Output) LoadProjectFactor32(nz[QplusL1/2+pb],p[QplusP/2]);
                     LoadProjectFactor32(nz[KplusL1/2+pb],p[KplusP/2]);
                     LoadProjectFactor32(nz[KresL1/2+pb],p[KresP/2]);
                 }
@@ -403,17 +416,19 @@ __aicore__ inline void RunProducerConsumer(
                 cubeS3+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();
 #endif
+                if constexpr (Output) {
                 if(quartet)
                     ProjectState32<true,64>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
                                             aa,bb,cc[E0L0C/4+eb],d);
                 else
                     ProjectState32<true>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
                                          aa,bb,cc[E0L0C/4+eb],d);
+                }
                 // The previous output uses the other E/A/Y bank. S3/S8a(j)
                 // have already consumed oldState(j), and S5(j) has not yet
                 // overwritten the previous Y bank. Complete O(j-1) while
                 // the two AIV lanes and producer finish Ccorr/M-A(j).
-                if(LagOutput && chunk>0) {
+                if(Output && LagOutput && chunk>0) {
                     const uint32_t prevBank=bank^1U;
                     const uint32_t prevMb=prevBank*KiB;
                     const uint32_t prevCb=prevBank*4*KiB;
@@ -439,7 +454,7 @@ __aicore__ inline void RunProducerConsumer(
                 small.srcDValue=Chunk;small.dstNzNStride=1;
                 small.dstNzC0Stride=Chunk;
                 AscendC::DataCopy(nz[ML1/2+mb],ma,small);
-                AscendC::DataCopy(nz[AL1/2+mb],ma[Chunk*Chunk],small);
+                if constexpr (Output) AscendC::DataCopy(nz[AL1/2+mb],ma[Chunk*Chunk],small);
                 if(quartet) {
                     LoadProjectFactor32<64>(nz[CcorrL1/2+cb],corr);
                     ComputeY32<64,FastConsumer>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
@@ -462,7 +477,7 @@ __aicore__ inline void RunProducerConsumer(
                 if constexpr (LagOutput)
                     AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(
                         CubeReadyFlag(flagOrdinal,2));
-                if(!LagOutput || chunk+1==chunks) {
+                if(Output && (!LagOutput || chunk+1==chunks)) {
                     if(quartet)
                         AccumulateOutput32<64>(nz[AL1/2+mb],nz[YL1/2+cb],aa,bb,
                             cc[E0L0C/4+eb],
@@ -492,13 +507,13 @@ __aicore__ inline void RunProducerConsumer(
                         : 4*pair+nextBank;
                     const uint32_t producerAivCount=
                         static_cast<uint32_t>(td->blockNum)*2;
-                    PcWaitEpoch(PcFactorEpochPtr(flagBase,producerAivCount,
+                    if constexpr (!Replay) PcWaitEpoch(PcFactorEpochPtr(flagBase,producerAivCount,
                         nextSlot,producerIndex),
                         factorEpochBase+nextChunk/PcSlots+1);
                     AscendC::GlobalTensor<bfloat16_t> nextP;
                     nextP.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
-                        recordBase+nextSlot*RecordBytes));
-                    LoadProjectFactor32(nz[QplusL1/2+nextPb],nextP[QplusP/2]);
+                        Replay ? factorStream+(uint64_t(firstToken/Chunk+nextChunk)*heads+head)*PcReplayBytes-24*KiB : recordBase+nextSlot*RecordBytes));
+                    if constexpr (Output) LoadProjectFactor32(nz[QplusL1/2+nextPb],nextP[QplusP/2]);
                     LoadProjectFactor32(nz[KplusL1/2+nextPb],nextP[KplusP/2]);
                     LoadProjectFactor32(nz[KresL1/2+nextPb],nextP[KresP/2]);
                 }
@@ -536,8 +551,8 @@ __aicore__ inline void RunProducerConsumer(
 #endif
             }
 #elif defined(__DAV_C220_VEC__)
-            p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(rec));
-            ma.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(rec+MA));
+            p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(Replay ? immutable-24*KiB : rec));
+            ma.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(Replay ? immutable+24*KiB : rec+MA));
             corr.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
                 rec+Ccorr+(quartet ? valuePart*4*KiB : 0U)));
             state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
@@ -548,7 +563,7 @@ __aicore__ inline void RunProducerConsumer(
             delta.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
                 rec+Delta+(quartet ? valuePart*32*KiB : 0U)));
             metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
-                metadataBase+slot*PcMetadataBytes));
+                Replay ? immutable+28*KiB : metadataBase+slot*PcMetadataBytes));
             const uint32_t peer=quartet ? 8*head+4*bank+lane :
                 index+(role==0 ? 2 : -int32_t(2));
             const uint32_t solveOwnerLane=quartet ? ((chunk/2)&1U) : bank;
@@ -596,14 +611,14 @@ __aicore__ inline void RunProducerConsumer(
                             const int64_t waitAt=AscendC::GetSystemCycle();
 #endif
                             if(quartet) {
-                                PcWaitEpoch(PcFreeEpochPtr(flagBase,aivCount,
+                                if constexpr (ReplayMode!=4) PcWaitEpoch(PcFreeEpochPtr(flagBase,aivCount,
                                     nextSlot,8*head+2+lane),
                                     freeEpochBase+nextChunk/PcSlots);
-                                PcWaitEpoch(PcFreeEpochPtr(flagBase,aivCount,
+                                if constexpr (ReplayMode!=4) PcWaitEpoch(PcFreeEpochPtr(flagBase,aivCount,
                                     nextSlot,8*head+6+lane),
                                     freeEpochBase+nextChunk/PcSlots);
                             } else {
-                                PcWaitEpoch(PcFreeEpochPtr(
+                                if constexpr (ReplayMode!=4) PcWaitEpoch(PcFreeEpochPtr(
                                     flagBase,aivCount,nextSlot,index),
                                     freeEpochBase+nextChunk/PcSlots);
                             }
@@ -637,7 +652,7 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                         const int64_t waitAt=AscendC::GetSystemCycle();
 #endif
-                        PcWaitEpoch(
+                        if constexpr (ReplayMode!=4) PcWaitEpoch(
                             PcFreeEpochPtr(flagBase,aivCount,slot,index),
                             freeEpochBase+chunk/PcSlots);
 #if defined(KDA_PC_TRACE)
@@ -683,7 +698,7 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                         const int64_t waitAt=AscendC::GetSystemCycle();
 #endif
-                        PcWaitEpoch(
+                        if constexpr (ReplayMode!=4) PcWaitEpoch(
                             PcFreeEpochPtr(flagBase,aivCount,nextSlot,index),
                             freeEpochBase+(chunk+1)/PcSlots);
 #if defined(KDA_PC_TRACE)
@@ -749,6 +764,28 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::DataCopy(ma[1024],aOut,1024);
                     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+                    if constexpr (ReplayMode==1 || ReplayMode==4) {
+                        auto bytes=ub.GetWithOffset<uint8_t>(4096,WorkUb);
+                        AscendC::GlobalTensor<uint8_t> src,dst;
+                        src.SetGlobalBuffer(reinterpret_cast<__gm__ uint8_t *>(rec));
+                        dst.SetGlobalBuffer(reinterpret_cast<__gm__ uint8_t *>(immutable));
+                        for(uint32_t at=24*KiB;at<52*KiB;at+=4096) {
+                            AscendC::DataCopy(bytes,src[at],4096);
+                            AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+                            AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+                            AscendC::DataCopy(dst[at-24*KiB],bytes,4096);
+                            AscendC::SetFlag<AscendC::HardEvent::MTE3_MTE2>(0);
+                            AscendC::WaitFlag<AscendC::HardEvent::MTE3_MTE2>(0);
+                        }
+                        src.SetGlobalBuffer(reinterpret_cast<__gm__ uint8_t *>(
+                            metadataBase+slot*PcMetadataBytes));
+                        AscendC::DataCopy(bytes,src,640);
+                        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+                        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+                        AscendC::DataCopy(dst[28*KiB],bytes,640);
+                        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+                        AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+                    }
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcSolveEpochPtr(flagBase,aivCount,slot,index),
                         int32_t(solveEpochBase+chunk/PcSlots+1));
@@ -761,7 +798,7 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                 int64_t traceAt=AscendC::GetSystemCycle();
 #endif
-                PcWaitEpoch(PcFactorEpochPtr(flagBase,aivCount,slot,peer),
+                if constexpr (!Replay) PcWaitEpoch(PcFactorEpochPtr(flagBase,aivCount,slot,peer),
                     factorEpochBase+chunk/PcSlots+1);
 #if defined(KDA_PC_TRACE)
                 traceFactorWait+=AscendC::GetSystemCycle()-traceAt;
@@ -822,7 +859,7 @@ __aicore__ inline void RunProducerConsumer(
                 traceCorrect+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
 #endif
-                if(lane==solveOwnerLane)
+                if(!Replay && lane==solveOwnerLane)
                     PcWaitEpoch(PcSolveEpochPtr(flagBase,aivCount,slot,peer),
                         solveEpochBase+chunk/PcSlots+1);
 #if defined(KDA_PC_TRACE)
@@ -841,7 +878,7 @@ __aicore__ inline void RunProducerConsumer(
                 // projections of j use that L1 copy. S4(j) has also finished
                 // its GM store before VecReady1(j), so release slot j-1 here
                 // while Cube computes S5-S8b(j), rather than after S7(j).
-                if(chunk>=1 && chunk-1+PcSlots<chunks) {
+                if(!Replay && chunk>=1 && chunk-1+PcSlots<chunks) {
                     const uint32_t released=chunk-1;
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcFreeEpochPtr(flagBase,aivCount,released%PcSlots,
@@ -1032,6 +1069,7 @@ __aicore__ inline void RunProducerConsumer(
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
 #endif
         }
+
 #endif
         flagChunkBase+=chunks;
         // The accepted fixed segments all have a multiple of four chunks.
@@ -1041,14 +1079,14 @@ __aicore__ inline void RunProducerConsumer(
         factorEpochBase+=chunks/PcSlots;
         solveEpochBase+=chunks/PcSlots;
 #if defined(__DAV_C220_CUBE__)
-        if(balancedVarlen && role==1 && step+1<pairTasks) {
+        if(!Replay && ReplayMode!=4 && balancedVarlen && role==1 && step+1<pairTasks) {
             // The last StateReady wait has retired; AIC no longer references
             // any record in this task. Flag 6 is pair-local and reserved for
             // this boundary, separate from the per-chunk flags 0..5.
             AscendC::CrossCoreSetFlag<0x2,PIPE_MTE2>(6);
         }
 #elif defined(__DAV_C220_VEC__)
-        if(balancedVarlen && role==1 && step+1<pairTasks) {
+        if(!Replay && ReplayMode!=4 && balancedVarlen && role==1 && step+1<pairTasks) {
             AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE3>(6);
             // Both AIV lanes have finished S7 and AIC has consumed the last
             // state notification. This pair's ring is now reusable.
