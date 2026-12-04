@@ -254,11 +254,22 @@ __aicore__ inline void RunProducerConsumer(
     const bool factorPrefetch=(td->gateFlags&64U)!=0;
     const uint32_t pairCount=static_cast<uint32_t>(td->blockNum)/2;
 #if defined(__DAV_C220_VEC__)
-    const uint32_t index=AscendC::GetBlockIdx();
+    const uint32_t index=AscendC::GetBlockIdx()
+#if defined(KDA_G5_SINGLE_CONSUMER_PROBE)
+        +2U
+#endif
+        ;
     const uint32_t group=index/2;
     const uint32_t lane=AscendC::GetSubBlockIdx();
 #else
-    const uint32_t group=AscendC::GetBlockIdx();
+    const uint32_t group=AscendC::GetBlockIdx()
+#if defined(KDA_G5_SINGLE_CONSUMER_PROBE)
+        +1U
+#endif
+        ;
+#endif
+#if defined(KDA_G5_SINGLE_CONSUMER_PROBE)
+    static_assert(ReplayMode==2 || ReplayMode==3,"single-consumer probe requires prepared replay");
 #endif
     const uint32_t pair=group/2,role=group&1;
     const uint32_t valuePart=quartet ? (pair&1U) : 0U;
@@ -498,6 +509,14 @@ __aicore__ inline void RunProducerConsumer(
             if(quartet && role==0 && (chunk&1U)!=(pair&1U))
                 continue;
             const uint32_t slot=chunk%PcSlots,bank=chunk&1;
+#if defined(KDA_G5_TRACE)
+            GM_ADDR g5Tail=factorStream+uint64_t(td->seqLen/Chunk)*heads*PcReplayBytes;
+#if defined(__DAV_C220_CUBE__)
+            if constexpr(SlotPipeline) {if(role==1)stages.G5Begin(seq,head,group,chunk,chunks);}
+#else
+            G5Trace g5Vector;if(role==1)g5Vector.Begin(seq,head,group,lane+1,chunk,chunks);
+#endif
+#endif
 #if defined(KDA_PC_STATE_TRACE)
             const uint32_t stateTraceSample=PcStateTraceSample(chunk);
             int64_t stateTraceT0=0,stateTraceT1=0,stateTraceT2=0,
@@ -875,7 +894,8 @@ __aicore__ inline void RunProducerConsumer(
                     if constexpr (Output) LoadProjectFactor32(nz[QplusL1/2+nextPb],nextP[QplusP/2]);
                     LoadProjectFactor32(nz[KplusL1/2+nextPb],nextP[KplusP/2]);
                     LoadProjectFactor32(nz[KresL1/2+nextPb],nextP[KresP/2]);
-                    if constexpr (SlotPipeline) stages.PreloadNextKplus(nz[KplusL1/2+nextPb]);
+                    if constexpr (SlotPipeline) stages.PreloadNextInputs<Output>(
+                        nz[KplusL1/2+nextPb],nz[QplusL1/2+nextPb],nz[KresL1/2+nextPb]);
                 }
                 REPLAY_MARK(12);
 #if defined(KDA_SLOT_SPARSE_TRACE)
@@ -889,7 +909,13 @@ __aicore__ inline void RunProducerConsumer(
                 cubeS5ToS8b+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();
 #endif
+#if defined(KDA_G5_TRACE)
+                if constexpr(SlotPipeline)stages.G5StateIssue();
+#endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(StateReadyFlag(flagOrdinal));
+#if defined(KDA_G5_TRACE)
+                if constexpr(SlotPipeline)stages.G5Finish(g5Tail,heads,uint32_t(td->blockNum));
+#endif
 #if defined(KDA_SLOT_SPARSE_TRACE)
                 if constexpr (SlotPipeline) {
                     stages.TraceObserveState();
@@ -1367,6 +1393,9 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::DataCopy(corr[lane*correctionElems],cOut,correctionElems);
                 AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+#if defined(KDA_G5_TRACE)
+                g5Vector.Mark(16); // Ccorr truly written; no additional wait.
+#endif
                 REPLAY_MARK(5);
 #if defined(KDA_PC_TRACE)
                 traceCorrect+=AscendC::GetSystemCycle()-traceAt;
@@ -1446,6 +1475,9 @@ __aicore__ inline void RunProducerConsumer(
 #endif
                 }
                 REPLAY_MARK(7);
+#if defined(KDA_G5_TRACE)
+                g5Vector.Mark(17); // Delta wait issue, not completion.
+#endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,2));
                 REPLAY_MARK(8);
 #if defined(KDA_PC_STATE_TRACE)
@@ -1560,6 +1592,15 @@ __aicore__ inline void RunProducerConsumer(
                 if(stateTraceSample<4) stateTraceT5=AscendC::GetSystemCycle();
 #endif
                 AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(StateReadyFlag(flagOrdinal));
+#if defined(KDA_G5_TRACE)
+                if(g5Vector.Active()) {
+                    // Publish the original notification first; observe its
+                    // queued real store only afterwards on the scalar pipe.
+                    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+                    g5Vector.Mark(18);g5Vector.Store(g5Tail,heads,uint32_t(td->blockNum));
+                }
+#endif
                 REPLAY_MARK(12);
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) {

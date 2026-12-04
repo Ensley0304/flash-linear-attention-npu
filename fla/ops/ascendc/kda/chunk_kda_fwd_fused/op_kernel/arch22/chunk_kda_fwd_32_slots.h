@@ -3,6 +3,13 @@
 #include "chunk_kda_fwd_32_projection.h"
 #include "chunk_kda_fwd_32_y.h"
 #include "chunk_kda_fwd_32_delta.h"
+#ifndef KDA_C32_NEXT_INPUT_POLICY
+#define KDA_C32_NEXT_INPUT_POLICY 0
+#endif
+static_assert(KDA_C32_NEXT_INPUT_POLICY>=0 && KDA_C32_NEXT_INPUT_POLICY<=2);
+#if defined(KDA_G5_TRACE)
+#include "chunk_kda_fwd_32_g5_trace.h"
+#endif
 
 namespace KdaForward::Arch22::Chunk32 {
 // Independent operand slots; no double-head scheduling or Delta double buffer.
@@ -15,6 +22,16 @@ class ConsumerL0Slots {
     AscendC::TEventID aFree_[4]{},ready_[5]{},cFree_[5]{},result_[5]{};
     AscendC::TEventID stateFree_{},gmReady_{},yRead_{},yWrite_{};
     bool cachedD_=false;
+    bool cachedE_=false,cachedK_=false;
+#if defined(KDA_G5_TRACE)
+    G5Trace g5_;bool g5Future_=false,g5Token_=false;
+    uint32_t g5Cached_[3]{0xffffffffU,0xffffffffU,0xffffffffU};
+    AscendC::TEventID g5Copy_{},g5State_{};
+    __aicore__ inline void G5Load(uint32_t slot) {
+        if(g5Future_) {g5_.Mark(49+slot);g5_.Add(46+slot);g5Cached_[slot]=g5_.Chunk()+1;}
+        else {g5_.Mark(17+slot*8);g5_.Add(22+slot*8);}
+    }
+#endif
 #if defined(KDA_SLOT_SPARSE_TRACE)
     uint32_t trace_[64]{},traceSample_=5,traceO_=0;
     bool traceNext_=false;
@@ -30,15 +47,27 @@ class ConsumerL0Slots {
         AscendC::WaitFlag<E>(static_cast<event_t>(id));
     }
     __aicore__ inline void InputReady(uint32_t slot) {
+#if defined(KDA_G5_TRACE)
+        if(slot<3) {g5_.Mark(18+slot*8);g5_.Add(56+slot);}
+#endif
         Set<AscendC::HardEvent::MTE1_M>(ready_[slot]);
     }
     __aicore__ inline void Consume(uint32_t slot) {
+#if defined(KDA_G5_TRACE)
+        if(slot<3) {g5_.Mark(19+slot*8);g5_.Add(56+slot,1U<<8);}
+#endif
         Wait<AscendC::HardEvent::MTE1_M>(ready_[slot]);
     }
     __aicore__ inline void AcquireA(uint32_t slot) {
+#if defined(KDA_G5_TRACE)
+        if(slot<3)g5_.Mark(g5Future_ ? 8+slot : 16+slot*8);
+#endif
         Wait<AscendC::HardEvent::M_MTE1>(aFree_[slot]);
     }
     __aicore__ inline void ReleaseA(uint32_t slot) {
+#if defined(KDA_G5_TRACE)
+        if(slot<3) {g5_.Mark(20+slot*8);g5_.Add(56+slot,1U<<16);}
+#endif
         Set<AscendC::HardEvent::M_MTE1>(aFree_[slot]);
     }
     __aicore__ inline void AcquireC(uint32_t slot) {
@@ -50,6 +79,13 @@ class ConsumerL0Slots {
     }
     __aicore__ inline void ReleaseC(uint32_t slot) {
         Set<AscendC::HardEvent::FIX_M>(cFree_[slot]);
+    }
+    __aicore__ inline void RetireUnusedCache(uint32_t slot,bool& cached) {
+        if(cached) {
+            // LOAD may still be in flight: retire through M, then return
+            // the free token. Do not manufacture a free before its last write.
+            InputReady(slot);Consume(slot);ReleaseA(slot);cached=false;
+        }
     }
 public:
     __aicore__ inline void Init(AscendC::LocalTensor<bfloat16_t> a,
@@ -66,6 +102,10 @@ public:
         gmReady_=p->AllocEventID<AscendC::HardEvent::MTE2_MTE1>();
         yRead_=p->AllocEventID<AscendC::HardEvent::FIX_MTE1>();
         yWrite_=p->AllocEventID<AscendC::HardEvent::FIX_MTE2>();
+#if defined(KDA_G5_TRACE)
+        g5Copy_=p->AllocEventID<AscendC::HardEvent::MTE1_MTE2>();
+        g5State_=p->AllocEventID<AscendC::HardEvent::MTE2_S>();
+#endif
 #if defined(KDA_SLOT_SPARSE_TRACE)
         for(uint32_t i=0;i<2;++i) traceM_[i]=p->AllocEventID<AscendC::HardEvent::M_S>();
         for(uint32_t i=0;i<5;++i) traceFix_[i]=p->AllocEventID<AscendC::HardEvent::FIX_S>();
@@ -75,11 +115,20 @@ public:
     }
     __aicore__ inline void BeginTask() {
         cachedD_=false;
+        cachedE_=false;cachedK_=false;
+#if defined(KDA_G5_TRACE)
+        for(uint32_t i=0;i<3;++i)g5Cached_[i]=0xffffffffU;
+#endif
         for(uint32_t i=0;i<4;++i) ReleaseA(i);
         Set<AscendC::HardEvent::M_MTE1>(stateFree_);
         for(uint32_t i=0;i<5;++i) ReleaseC(i);
     }
     __aicore__ inline void EndTask() {
+        if constexpr (KDA_C32_NEXT_INPUT_POLICY!=0) {
+            RetireUnusedCache(AD,cachedD_);
+            RetireUnusedCache(AE,cachedE_);
+            RetireUnusedCache(AK,cachedK_);
+        }
         for(uint32_t i=0;i<4;++i) AcquireA(i);
         Wait<AscendC::HardEvent::M_MTE1>(stateFree_);
         for(uint32_t i=0;i<5;++i) AcquireC(i);
@@ -97,6 +146,10 @@ public:
         p->ReleaseEventID<AscendC::HardEvent::MTE2_MTE1>(gmReady_);
         p->ReleaseEventID<AscendC::HardEvent::FIX_MTE1>(yRead_);
         p->ReleaseEventID<AscendC::HardEvent::FIX_MTE2>(yWrite_);
+#if defined(KDA_G5_TRACE)
+        p->ReleaseEventID<AscendC::HardEvent::MTE1_MTE2>(g5Copy_);
+        p->ReleaseEventID<AscendC::HardEvent::MTE2_S>(g5State_);
+#endif
 #if defined(KDA_SLOT_SPARSE_TRACE)
         for(uint32_t i=0;i<2;++i) p->ReleaseEventID<AscendC::HardEvent::M_S>(traceM_[i]);
         for(uint32_t i=0;i<5;++i) p->ReleaseEventID<AscendC::HardEvent::FIX_S>(traceFix_[i]);
@@ -104,6 +157,23 @@ public:
         p->ReleaseEventID<AscendC::HardEvent::MTE2_S>(traceScalar_);
 #endif
     }
+#if defined(KDA_G5_TRACE)
+    __aicore__ inline void G5Begin(uint32_t seq,uint32_t head,uint32_t group,uint32_t chunk,uint32_t chunks) {
+        g5_.Begin(seq,head,group,0,chunk,chunks);g5Future_=false;
+        g5_.Set(11,uint32_t(cachedD_)|(uint32_t(cachedE_)<<1)|(uint32_t(cachedK_)<<2));
+        for(uint32_t i=0;i<3;++i)g5_.Set(21+i*8,g5Cached_[i]);
+    }
+    __aicore__ inline void G5StateIssue() {g5_.Mark(40);}
+    __aicore__ inline void G5Finish(GM_ADDR tail,uint32_t heads,uint32_t blocks) {
+        if(!g5_.Active())return;
+        Set<AscendC::HardEvent::MTE2_S>(g5State_);Wait<AscendC::HardEvent::MTE2_S>(g5State_);g5_.Mark(41);
+        if(g5Token_) {Wait<AscendC::HardEvent::MTE1_MTE2>(g5Copy_);
+            Set<AscendC::HardEvent::MTE2_S>(g5State_);Wait<AscendC::HardEvent::MTE2_S>(g5State_);
+            g5Token_=false;g5_.Mark(52);}
+        g5_.Set(55,uint32_t(cachedD_)|(uint32_t(cachedE_)<<1)|(uint32_t(cachedK_)<<2));
+        g5_.Store(tail,heads,blocks);
+    }
+#endif
 #if defined(KDA_SLOT_SPARSE_TRACE)
     __aicore__ inline void TraceStart(uint32_t seq,uint32_t head,uint32_t group,uint32_t chunk) {
 #if defined(KDA_FIXED_LAG_TRACE)
@@ -166,9 +236,16 @@ public:
     template<uint32_t N> __aicore__ inline void LoadD(
         AscendC::LocalTensor<bfloat16_t> kp,AscendC::LocalTensor<bfloat16_t> state) {
         GmToL1Ready();
-        if(!cachedD_) {AcquireA(AD);BulkLeft<Chunk,KeyDim>(a_,kp);}
+        if(!cachedD_) {AcquireA(AD);
+#if defined(KDA_G5_TRACE)
+            G5Load(AD);
+#endif
+            BulkLeft<Chunk,KeyDim>(a_,kp);}
         cachedD_=false;
         Wait<AscendC::HardEvent::M_MTE1>(stateFree_);
+#if defined(KDA_G5_TRACE)
+        g5_.Mark(42);
+#endif
         BulkRight<KeyDim,N>(b_,state);
         InputReady(AD);
     }
@@ -179,6 +256,9 @@ public:
         Mark(8);if(traceSample_<4) trace_[30]=N|(Output ? 0x1000U : 0U);
 #endif
         AscendC::Mmad(c_[Short0L0C/4],a_,b_,mm);
+#if defined(KDA_G5_TRACE)
+        g5_.Mark(43);
+#endif
 #if defined(KDA_SLOT_SPARSE_TRACE)
         if(traceSample_<4) Set<AscendC::HardEvent::M_S>(traceM_[0]);
 #endif
@@ -194,11 +274,22 @@ public:
 #endif
     }
     __aicore__ inline void PreloadKres(AscendC::LocalTensor<bfloat16_t> k) {
-        AcquireA(AK);
+        if constexpr(KDA_C32_NEXT_INPUT_POLICY==2) {
+            if(!cachedK_) {AcquireA(AK);
+#if defined(KDA_G5_TRACE)
+                G5Load(AK);
+#endif
+                BulkDeltaLeft(a_[16*KiB/2],k);}
+            cachedK_=false;
+        } else {AcquireA(AK);
+#if defined(KDA_G5_TRACE)
+            G5Load(AK);
+#endif
+            BulkDeltaLeft(a_[16*KiB/2],k);}
 #if defined(KDA_SLOT_SPARSE_TRACE)
         Mark(9);
 #endif
-        BulkDeltaLeft(a_[16*KiB/2],k);InputReady(AK);
+        InputReady(AK);
 #if defined(KDA_SLOT_SPARSE_TRACE)
         if(traceSample_<4) {
             Set<AscendC::HardEvent::MTE1_MTE2>(traceCopy_);Wait<AscendC::HardEvent::MTE1_MTE2>(traceCopy_);
@@ -208,17 +299,31 @@ public:
     }
     template<uint32_t N> __aicore__ inline void IssueE(
         AscendC::LocalTensor<bfloat16_t> qp,uint32_t bank) {
-        AcquireA(AE);
+        if constexpr(KDA_C32_NEXT_INPUT_POLICY!=0) {
+            if(!cachedE_) {AcquireA(AE);
+#if defined(KDA_G5_TRACE)
+                G5Load(AE);
+#endif
+                BulkLeft<Chunk,KeyDim>(a_[8*KiB/2],qp);}
+            cachedE_=false;
+        } else {AcquireA(AE);
+#if defined(KDA_G5_TRACE)
+            G5Load(AE);
+#endif
+            BulkLeft<Chunk,KeyDim>(a_[8*KiB/2],qp);}
 #if defined(KDA_SLOT_SPARSE_TRACE)
         Mark(10);
 #endif
-        BulkLeft<Chunk,KeyDim>(a_[8*KiB/2],qp);InputReady(AE);
+        InputReady(AE);
         Consume(AE);AcquireC(CE0+bank);
         AscendC::MmadParams mm{};mm.m=Chunk;mm.n=N;mm.k=KeyDim;mm.cmatrixInitVal=true;
 #if defined(KDA_SLOT_SPARSE_TRACE)
         Mark(11);
 #endif
         AscendC::Mmad(c_[bank*16*KiB/4],a_[8*KiB/2],b_,mm);
+#if defined(KDA_G5_TRACE)
+        g5_.Mark(44);
+#endif
         ReleaseA(AE);Set<AscendC::HardEvent::M_MTE1>(stateFree_);
     }
     template<uint32_t N> __aicore__ inline void LoadY(
@@ -274,6 +379,9 @@ public:
         Mark(14);
 #endif
         AscendC::Mmad(c_[DeltaL0C/4],a_[16*KiB/2],by,mm);
+#if defined(KDA_G5_TRACE)
+        g5_.Mark(45);
+#endif
 #if defined(KDA_SLOT_SPARSE_TRACE)
         if(traceSample_<4) Set<AscendC::HardEvent::M_S>(traceM_[1]);
 #endif
@@ -317,12 +425,43 @@ public:
 #if defined(KDA_SLOT_SPARSE_TRACE)
         Mark(18);if(traceSample_<4) {traceNext_=true;trace_[29]=trace_[3]+1;}
 #endif
+#if defined(KDA_G5_TRACE)
+        G5Load(AD);
+#endif
         BulkLeft<Chunk,KeyDim>(a_,kp);cachedD_=true;
 #if defined(KDA_SLOT_SPARSE_TRACE)
         if(traceSample_<4) {
             Set<AscendC::HardEvent::MTE1_MTE2>(traceCopy_);Wait<AscendC::HardEvent::MTE1_MTE2>(traceCopy_);
             Set<AscendC::HardEvent::MTE2_S>(traceScalar_);
         }
+#endif
+    }
+    template<bool Output> __aicore__ inline void PreloadNextInputs(
+        AscendC::LocalTensor<bfloat16_t> kp,AscendC::LocalTensor<bfloat16_t> qp,
+        AscendC::LocalTensor<bfloat16_t> kr) {
+        // AD owns the existing acquire/load/fence. AE/AK have independent
+        // physical ranges and free channels; ready is deferred to real use.
+#if defined(KDA_G5_TRACE)
+        g5Future_=true;
+#endif
+        PreloadNextKplus(kp);
+        if constexpr(KDA_C32_NEXT_INPUT_POLICY!=0 && Output) {
+            AcquireA(AE);
+#if defined(KDA_G5_TRACE)
+            G5Load(AE);
+#endif
+            BulkLeft<Chunk,KeyDim>(a_[8*KiB/2],qp);cachedE_=true;
+        }
+        if constexpr(KDA_C32_NEXT_INPUT_POLICY==2) {
+            AcquireA(AK);
+#if defined(KDA_G5_TRACE)
+            G5Load(AK);
+#endif
+            BulkDeltaLeft(a_[16*KiB/2],kr);cachedK_=true;
+        }
+#if defined(KDA_G5_TRACE)
+        g5Future_=false;
+        if(g5_.Active()) {Set<AscendC::HardEvent::MTE1_MTE2>(g5Copy_);g5Token_=true;}
 #endif
     }
 };

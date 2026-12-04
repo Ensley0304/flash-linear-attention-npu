@@ -2,6 +2,21 @@
 
 This development chat reports **once**, immediately before its final reply, to the main coordination chat `01a22f4a-c1f5-7931-8172-9eadb5d2a937` (local host). Do not send a cross-chat message for every build, probe, or intermediate experiment. Continue authorized work within the turn without waiting for coordination replies.
 
+2026-12-05 G5: policy1 AD+AE and policy2 AD+AE+AK are complete, with default0,
+real current-stage ready/consume, normal and cancelled-cache task drain,
+H-only/no-prefetch and C0/C1/C2 old-route controls. See staged-inputs-design,
+results/selection/artifacts. Proposed small private gains: H4shortvar P1,
+H4longvar C1-only, H8longvar P2+slots (variable magnitude); other five exact
+G4. Both eight-case outputs/state/whole-T factors/scores are uint8 equal;
+64 short/init checks and two60-target real dual-AIV component rounds pass.
+Original mixed output passes, original strict auxiliary state still fails.
+Twelve complete18-sample integrated diagnostics verify cache generations and
+single logical LOAD/ready/consume/release; one foreign-affected trace row is
+explicitly replaced, not silently accepted. Model snapshot has three lanes
+but aborted near init; it is not a complete four-job instruction timeline.
+105 measured/recompiled objects match exactly. No G6/P12/new math/public
+change. Stop at coordinator review after own jobs complete, report once.
+
 2026-12-05 G4: complete A (score-first,16KiB private norm cache) and B
 (S2-before-projection,32KiB pending cache) are closed in score-order design,
 results,selection/artifact receipts. A five-case private selection is proposed;
