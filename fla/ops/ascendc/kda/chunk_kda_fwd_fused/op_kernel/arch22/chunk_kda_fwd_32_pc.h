@@ -6,6 +6,7 @@
 // Experimental fixed producer/consumer MIX pair per head. The production
 // single-group RunFixed remains the default until all eight gates pass.
 #include "chunk_kda_fwd_32.h"
+#include "chunk_kda_fwd_32_replay_trace.h"
 
 namespace KdaForward::Arch22::Chunk32 {
 constexpr uint32_t PcSlots=4;
@@ -248,6 +249,12 @@ __aicore__ inline void RunProducerConsumer(
         const uint32_t firstToken=static_cast<uint32_t>(td->cuData[seq]);
         const uint32_t endToken=static_cast<uint32_t>(td->cuData[seq+1]);
         const uint32_t chunks=(endToken-firstToken)/Chunk;
+#if defined(KDA_REPLAY_SPARSE_TRACE)
+        GM_ADDR replayTail=factorStream+uint64_t(td->seqLen/Chunk)*heads*PcReplayBytes;
+        ReplayTrace taskTrace(0);
+        taskTrace.sample=4;
+        taskTrace.Mark(0);
+#endif
 #if defined(KDA_PC_TRACE) && defined(__DAV_C220_CUBE__)
         const int64_t cubeTraceStart=AscendC::GetSystemCycle();
         int64_t cubeWaitFactors=0,cubeScore=0,cubeS3=0,cubeS8a=0,
@@ -351,6 +358,10 @@ __aicore__ inline void RunProducerConsumer(
             GM_ADDR rec=recordBase+slot*RecordBytes;
             if constexpr (Replay) { if(role==0) continue; }
             if constexpr (ReplayMode==4) { if(role==1) continue; }
+#if defined(KDA_REPLAY_SPARSE_TRACE)
+            ReplayTrace replayTrace(chunk);
+#endif
+            REPLAY_MARK(0);
 #if defined(__DAV_C220_CUBE__)
             p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(Replay ? immutable-24*KiB : rec));
             ma.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(Replay ? immutable+24*KiB : rec+MA));
@@ -396,12 +407,14 @@ __aicore__ inline void RunProducerConsumer(
                 GM_ADDR previous=recordBase+
                     (chunk==0 ? slot : (chunk-1)%PcSlots)*RecordBytes+State+
                     (quartet ? valuePart*16*KiB : 0U);
+                REPLAY_MARK(2);
                 state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(previous));
                 if(!factorPrefetch || chunk==0) {
                     if constexpr (Output) LoadProjectFactor32(nz[QplusL1/2+pb],p[QplusP/2]);
                     LoadProjectFactor32(nz[KplusL1/2+pb],p[KplusP/2]);
                     LoadProjectFactor32(nz[KresL1/2+pb],p[KresP/2]);
                 }
+                REPLAY_MARK(3);
                 if(quartet) {
                     LoadProjectState128<64>(nz[StateL1/2+sb],state);
                     ProjectState32<false,64>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
@@ -411,6 +424,7 @@ __aicore__ inline void RunProducerConsumer(
                     ProjectState32<false>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
                                           aa,bb,cc[Short0L0C/4],d);
                 }
+                REPLAY_MARK(4);
                 AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,1));
 #if defined(KDA_PC_TRACE)
                 cubeS3+=AscendC::GetSystemCycle()-cubeAt;
@@ -424,6 +438,7 @@ __aicore__ inline void RunProducerConsumer(
                     ProjectState32<true>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
                                          aa,bb,cc[E0L0C/4+eb],d);
                 }
+                REPLAY_MARK(5);
                 // The previous output uses the other E/A/Y bank. S3/S8a(j)
                 // have already consumed oldState(j), and S5(j) has not yet
                 // overwritten the previous Y bank. Complete O(j-1) while
@@ -438,6 +453,7 @@ __aicore__ inline void RunProducerConsumer(
                         out[((firstToken+(chunk-1)*Chunk)*heads+head)*ValueDim+
                             valuePart*64],heads*ValueDim);
                 }
+                REPLAY_MARK(6);
 #if defined(KDA_PC_TRACE)
                 cubeS8a+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();
@@ -445,6 +461,7 @@ __aicore__ inline void RunProducerConsumer(
                 // The producer's solve runs concurrently with S3/S8a/S4;
                 // only the M/A load and its later consumers wait for it.
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,1));
+                REPLAY_MARK(7);
 #if defined(KDA_PC_TRACE)
                 cubeWaitMA+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();
@@ -455,19 +472,23 @@ __aicore__ inline void RunProducerConsumer(
                 small.dstNzC0Stride=Chunk;
                 AscendC::DataCopy(nz[ML1/2+mb],ma,small);
                 if constexpr (Output) AscendC::DataCopy(nz[AL1/2+mb],ma[Chunk*Chunk],small);
+                REPLAY_MARK(8);
                 if(quartet) {
                     LoadProjectFactor32<64>(nz[CcorrL1/2+cb],corr);
                     ComputeY32<64,FastConsumer>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
                                    nz[YL1/2+cb],aa,bb,cc[Short0L0C/4]);
+                    REPLAY_MARK(9);
                     ComputeDelta32<64>(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
                                        cc[DeltaL0C/4],delta);
                 } else {
                     LoadProjectFactor32(nz[CcorrL1/2+cb],corr);
                     ComputeY32<ValueDim,FastConsumer>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
                                nz[YL1/2+cb],aa,bb,cc[Short0L0C/4]);
+                    REPLAY_MARK(9);
                     ComputeDelta32(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
                                    cc[DeltaL0C/4],delta);
                 }
+                REPLAY_MARK(10);
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT0=AscendC::GetSystemCycle();
 #endif
@@ -495,6 +516,7 @@ __aicore__ inline void RunProducerConsumer(
                 if constexpr (!LagOutput)
                     AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(
                         CubeReadyFlag(flagOrdinal,2));
+                REPLAY_MARK(11);
                 if(factorPrefetch && chunk+1<chunks) {
                     const uint32_t nextChunk=chunk+1;
                     const uint32_t nextSlot=nextChunk%PcSlots;
@@ -517,6 +539,7 @@ __aicore__ inline void RunProducerConsumer(
                     LoadProjectFactor32(nz[KplusL1/2+nextPb],nextP[KplusP/2]);
                     LoadProjectFactor32(nz[KresL1/2+nextPb],nextP[KresP/2]);
                 }
+                REPLAY_MARK(12);
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT2=AscendC::GetSystemCycle();
 #endif
@@ -526,6 +549,7 @@ __aicore__ inline void RunProducerConsumer(
                 cubeAt=AscendC::GetSystemCycle();
 #endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(StateReadyFlag(flagOrdinal));
+                REPLAY_MARK(13);
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) {
                     stateTraceT3=AscendC::GetSystemCycle();
@@ -809,6 +833,7 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::DataCopy(gamma[lane*64],metadata[32+lane*64],64);
                 AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+                REPLAY_MARK(2);
                 AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,0));
                 constexpr uint32_t W=WorkUb;
                 const uint32_t valueColumns=quartet ? 64U : ValueDim;
@@ -826,7 +851,9 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                 traceAt=AscendC::GetSystemCycle();
 #endif
+                REPLAY_MARK(3);
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,1));
+                REPLAY_MARK(4);
 #if defined(KDA_PC_TRACE)
                 traceDWait+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
@@ -855,6 +882,7 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::DataCopy(corr[lane*correctionElems],cOut,correctionElems);
                 AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+                REPLAY_MARK(5);
 #if defined(KDA_PC_TRACE)
                 traceCorrect+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
@@ -862,6 +890,7 @@ __aicore__ inline void RunProducerConsumer(
                 if(!Replay && lane==solveOwnerLane)
                     PcWaitEpoch(PcSolveEpochPtr(flagBase,aivCount,slot,peer),
                         solveEpochBase+chunk/PcSlots+1);
+                REPLAY_MARK(6);
 #if defined(KDA_PC_TRACE)
                 traceSolveWait+=AscendC::GetSystemCycle()-traceAt;
 #endif
@@ -893,7 +922,9 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT0=AscendC::GetSystemCycle();
 #endif
+                REPLAY_MARK(7);
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,2));
+                REPLAY_MARK(8);
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT1=AscendC::GetSystemCycle();
 #endif
@@ -909,6 +940,7 @@ __aicore__ inline void RunProducerConsumer(
                 auto work7=ub.GetWithOffset<float>(stateElems,W+32*KiB);
                 auto rowScale7=ub.GetWithOffset<float>(512,W+64*KiB);
                 AscendC::DataCopy(d64,delta[lane*stateElems],stateElems);
+                REPLAY_MARK(9);
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT2=AscendC::GetSystemCycle();
 #endif
@@ -922,6 +954,7 @@ __aicore__ inline void RunProducerConsumer(
                 else
                     UpdateState64(currentState,d64,gamma[lane*64],
                                   work7,rowScale7,nextState);
+                REPLAY_MARK(10);
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT3=AscendC::GetSystemCycle();
 #endif
@@ -934,6 +967,17 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::DataCopy(state[lane*stateElems],nextState,stateElems);
                 AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
+                REPLAY_MARK(11);
+#if defined(KDA_REPLAY_SPARSE_TRACE)
+                if(replayTrace.sample<4) {
+                    replayTrace.Mark(14);
+                    // MTE3_V does not make the scalar clock wait. Reuse
+                    // scalar event 0 after the S4 store has retired.
+                    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+                    replayTrace.Mark(15);
+                }
+#endif
 #if defined(KDA_PC_STATE_TRACE_DRAIN)
                 // Diagnostic A/B at sparse samples only: wait for the state
                 // GM store on the existing MTE3_S event ID 0. The production
@@ -965,6 +1009,7 @@ __aicore__ inline void RunProducerConsumer(
                 if(stateTraceSample<4) stateTraceT5=AscendC::GetSystemCycle();
 #endif
                 AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(StateReadyFlag(flagOrdinal));
+                REPLAY_MARK(12);
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) {
                     stateTraceT6=AscendC::GetSystemCycle();
@@ -996,7 +1041,26 @@ __aicore__ inline void RunProducerConsumer(
 #endif
             }
 #endif
+#if defined(KDA_REPLAY_SPARSE_TRACE)
+            replayTrace.Store(replayTail,heads,td->blockNum,seq,group,
+#if defined(__DAV_C220_VEC__)
+                1+lane,
+#else
+                0,
+#endif
+                head,chunk);
+#endif
         }
+#if defined(KDA_REPLAY_SPARSE_TRACE)
+        taskTrace.Mark(1);
+        taskTrace.Store(replayTail,heads,td->blockNum,seq,group,
+#if defined(__DAV_C220_VEC__)
+            1+lane,
+#else
+            0,
+#endif
+            head,chunks);
+#endif
 #if defined(KDA_PC_TRACE) && defined(__DAV_C220_CUBE__)
         const bool traceEnabled=
 #if defined(KDA_PC_TRACE_SAFE)

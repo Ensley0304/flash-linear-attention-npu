@@ -1,0 +1,122 @@
+{
+  "h4-t131072-dense": {
+    "bytewise_output": true,
+    "bytewise_state": true,
+    "fp64_output": {
+      "nrmse": 0.004228325213551808,
+      "maxabs": 3.583761111438429e-05,
+      "nonfinite": 0
+    },
+    "fp64_state": {
+      "nrmse": 0.0035598509535933517,
+      "maxabs": 0.00040128912464441197,
+      "nonfinite": 0
+    },
+    "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+  },
+  "h4-t131072-varlen": {
+    "bytewise_output": true,
+    "bytewise_state": true,
+    "fp64_output": {
+      "nrmse": 0.004228193734970775,
+      "maxabs": 3.583761111438429e-05,
+      "nonfinite": 0
+    },
+    "fp64_state": {
+      "nrmse": 0.0035522019938124877,
+      "maxabs": 0.00047621298136353574,
+      "nonfinite": 0
+    },
+    "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+  },
+  "h4-t16384-dense": {
+    "bytewise_output": true,
+    "bytewise_state": true,
+    "fp64_output": {
+      "nrmse": 0.004135899388095351,
+      "maxabs": 3.19016562060296e-05,
+      "nonfinite": 0
+    },
+    "fp64_state": {
+      "nrmse": 0.003434423583482984,
+      "maxabs": 0.0003173695063668769,
+      "nonfinite": 0
+    },
+    "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+  },
+  "h4-t16384-varlen": {
+    "bytewise_output": true,
+    "bytewise_state": true,
+    "fp64_output": {
+      "nrmse": 0.004135499050001648,
+      "maxabs": 3.19016562091573e-05,
+      "nonfinite": 0
+    },
+    "fp64_state": {
+      "nrmse": 0.0034029990733588987,
+      "maxabs": 0.0003544074371401168,
+      "nonfinite": 0
+    },
+    "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+  },
+  "h8-t131072-dense": {
+    "bytewise_output": true,
+    "bytewise_state": true,
+    "fp64_output": {
+      "nrmse": 0.00414040701901662,
+      "maxabs": 5.404784900357989e-05,
+      "nonfinite": 0
+    },
+    "fp64_state": {
+      "nrmse": 0.0034111322221123787,
+      "maxabs": 0.00036330906695977716,
+      "nonfinite": 0
+    },
+    "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+  },
+  "h8-t131072-varlen": {
+    "bytewise_output": true,
+    "bytewise_state": true,
+    "fp64_output": {
+      "nrmse": 0.004140381832980519,
+      "maxabs": 5.404784900357989e-05,
+      "nonfinite": 0
+    },
+    "fp64_state": {
+      "nrmse": 0.0034213828471552792,
+      "maxabs": 0.0004427278740182297,
+      "nonfinite": 0
+    },
+    "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+  },
+  "h8-t16384-dense": {
+    "bytewise_output": true,
+    "bytewise_state": true,
+    "fp64_output": {
+      "nrmse": 0.004208981209237879,
+      "maxabs": 3.316697495202303e-05,
+      "nonfinite": 0
+    },
+    "fp64_state": {
+      "nrmse": 0.0035707516355227274,
+      "maxabs": 0.0006038053857077424,
+      "nonfinite": 0
+    },
+    "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+  },
+  "h8-t16384-varlen": {
+    "bytewise_output": true,
+    "bytewise_state": true,
+    "fp64_output": {
+      "nrmse": 0.004208492642509749,
+      "maxabs": 3.3096626886809644e-05,
+      "nonfinite": 0
+    },
+    "fp64_state": {
+      "nrmse": 0.0035463482737316046,
+      "maxabs": 0.0006038053857077424,
+      "nonfinite": 0
+    },
+    "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+  }
+}

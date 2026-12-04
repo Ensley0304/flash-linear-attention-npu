@@ -14,6 +14,7 @@ p.add_argument('--output',type=Path,required=True)
 p.add_argument('--reference-dir',type=Path,required=True)
 p.add_argument('--card',type=int,required=True)
 p.add_argument('--chip',type=int,required=True)
+p.add_argument('--skip-fp64',action='store_true',help='reuse existing same-input precision evidence')
 a=p.parse_args()
 a.output.mkdir(parents=True,exist_ok=True)
 rows=[]
@@ -29,8 +30,8 @@ for h in (4,8):
             idle(label+'-before')
             cmd=[sys.executable,'tests/check_chunk_kda_c32_replay.py',
                  '--directory','replay-build','--heads',str(h),'--tokens',str(t),
-                 '--repeat','5','--result',str(a.output/(label+'.json')),
-                 '--fp64-reference-dir',str(a.reference_dir),'--c64']
+                 '--repeat','5','--result',str(a.output/(label+'.json')),'--c64']
+            if not a.skip_fp64: cmd+=['--fp64-reference-dir',str(a.reference_dir)]
             if varlen: cmd+=['--varlen']
             elif h==4: cmd+=['--quartet']
             import shlex

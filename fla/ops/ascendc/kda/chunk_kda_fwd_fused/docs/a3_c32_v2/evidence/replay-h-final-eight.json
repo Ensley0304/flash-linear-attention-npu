@@ -1,0 +1,1138 @@
+[
+  {
+    "case": "h4-t131072-dense",
+    "measurements": {
+      "full": {
+        "samples": [
+          16877.543,
+          16880.983,
+          16817.024,
+          16721.126,
+          16905.522
+        ],
+        "median": 16877.543,
+        "min": 16721.126,
+        "max": 16905.522
+      },
+      "full_again": {
+        "samples": [
+          16713.666,
+          16912.022,
+          16874.143,
+          16887.463,
+          16814.744
+        ],
+        "median": 16874.143,
+        "min": 16713.666,
+        "max": 16912.022
+      },
+      "ho": {
+        "samples": [
+          16147.717,
+          16365.533,
+          16436.331,
+          16352.033,
+          16380.573
+        ],
+        "median": 16365.533,
+        "min": 16147.717,
+        "max": 16436.331
+      },
+      "h": {
+        "samples": [
+          15931.242,
+          15842.484,
+          15849.563,
+          15621.788,
+          15868.663
+        ],
+        "median": 15849.563,
+        "min": 15621.788,
+        "max": 15931.242
+      },
+      "prepare": {
+        "samples": [
+          13991.16,
+          13989.961,
+          14031.399,
+          13985.501,
+          13955.121
+        ],
+        "median": 13989.961,
+        "min": 13955.121,
+        "max": 14031.399
+      },
+      "ChunkKdaFwdPrepare": {
+        "samples": [
+          3256.475,
+          3249.315,
+          3253.495,
+          3255.035,
+          3260.635
+        ],
+        "median": 3255.035,
+        "min": 3249.315,
+        "max": 3260.635
+      },
+      "ChunkFwdH": {
+        "samples": [
+          15629.687,
+          15608.608,
+          15500.47,
+          15689.727,
+          15690.847
+        ],
+        "median": 15629.687,
+        "min": 15500.47,
+        "max": 15690.847
+      },
+      "ChunkKdaFwdFinalize": {
+        "samples": [
+          851.043,
+          854.663,
+          849.343,
+          848.043,
+          849.103
+        ],
+        "median": 849.343,
+        "min": 848.043,
+        "max": 854.663
+      },
+      "c64_full": {
+        "samples": [
+          19737.205,
+          19712.586,
+          19603.308,
+          19792.805000000004,
+          19800.585
+        ],
+        "median": 19737.205,
+        "min": 19603.308,
+        "max": 19800.585
+      }
+    },
+    "device_block_mix": [
+      "15",
+      "16",
+      "32"
+    ],
+    "online_prepare_increment_us": 512.010000000002,
+    "output_increment_us": 515.9699999999993,
+    "c64_over_full": 1.1694359184864764,
+    "c64_over_h": 1.2452838605077,
+    "timing_output_final_state": false,
+    "measurement_profile": "profiles-matched-scope",
+    "precision": {
+      "bytewise_output": true,
+      "bytewise_state": true,
+      "fp64_output": {
+        "nrmse": 0.004228325213551808,
+        "maxabs": 3.583761111438429e-05,
+        "nonfinite": 0
+      },
+      "fp64_state": {
+        "nrmse": 0.0035598509535933517,
+        "maxabs": 0.00040128912464441197,
+        "nonfinite": 0
+      },
+      "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+    },
+    "bytewise_attention_only_scope": true,
+    "precision_record": "corrected quartet host reconstruction",
+    "additional_core_speedup_needed_for_1_8": 1.4454535685270533
+  },
+  {
+    "case": "h4-t131072-varlen",
+    "measurements": {
+      "full": {
+        "samples": [
+          14886.103,
+          14910.082,
+          14868.123,
+          14891.222,
+          14869.463
+        ],
+        "median": 14886.103,
+        "min": 14868.123,
+        "max": 14910.082
+      },
+      "full_again": {
+        "samples": [
+          14903.222,
+          14867.503,
+          14879.903,
+          14907.043,
+          14876.383
+        ],
+        "median": 14879.903,
+        "min": 14867.503,
+        "max": 14907.043
+      },
+      "ho": {
+        "samples": [
+          14222.596,
+          14098.818,
+          14099.478,
+          14078.779,
+          14231.036
+        ],
+        "median": 14099.478,
+        "min": 14078.779,
+        "max": 14231.036
+      },
+      "h": {
+        "samples": [
+          12824.184,
+          12807.204,
+          12963.641,
+          12945.382,
+          12837.244
+        ],
+        "median": 12837.244,
+        "min": 12807.204,
+        "max": 12963.641
+      },
+      "prepare": {
+        "samples": [
+          17456.892,
+          17397.933,
+          17386.753,
+          17354.733,
+          17450.891
+        ],
+        "median": 17397.933,
+        "min": 17354.733,
+        "max": 17456.892
+      },
+      "ChunkKdaFwdPrepare": {
+        "samples": [
+          3260.015,
+          3257.915,
+          3253.275,
+          3251.235,
+          3258.855
+        ],
+        "median": 3257.915,
+        "min": 3251.235,
+        "max": 3260.015
+      },
+      "ChunkFwdH": {
+        "samples": [
+          12790.724,
+          12624.468,
+          12666.607,
+          12596.148,
+          12579.249
+        ],
+        "median": 12624.468,
+        "min": 12579.249,
+        "max": 12790.724
+      },
+      "ChunkKdaFwdFinalize": {
+        "samples": [
+          852.903,
+          848.563,
+          848.383,
+          851.503,
+          846.183
+        ],
+        "median": 848.563,
+        "min": 846.183,
+        "max": 852.903
+      },
+      "c64_full": {
+        "samples": [
+          16903.642,
+          16730.946,
+          16768.265,
+          16698.886,
+          16684.287
+        ],
+        "median": 16730.946,
+        "min": 16684.287,
+        "max": 16903.642
+      }
+    },
+    "device_block_mix": [
+      "15",
+      "16",
+      "32"
+    ],
+    "online_prepare_increment_us": 786.625,
+    "output_increment_us": 1262.2339999999986,
+    "c64_over_full": 1.1239305545581675,
+    "c64_over_h": 1.3033129229295632,
+    "timing_output_final_state": false,
+    "measurement_profile": "profiles-matched-scope",
+    "precision": {
+      "bytewise_output": true,
+      "bytewise_state": true,
+      "fp64_output": {
+        "nrmse": 0.004228193734970775,
+        "maxabs": 3.583761111438429e-05,
+        "nonfinite": 0
+      },
+      "fp64_state": {
+        "nrmse": 0.0035522019938124877,
+        "maxabs": 0.00047621298136353574,
+        "nonfinite": 0
+      },
+      "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+    },
+    "bytewise_attention_only_scope": true,
+    "precision_record": "original paired session",
+    "additional_core_speedup_needed_for_1_8": 1.3810957969740625
+  },
+  {
+    "case": "h4-t16384-dense",
+    "measurements": {
+      "full": {
+        "samples": [
+          2098.618,
+          2115.738,
+          2134.917,
+          2128.038,
+          2119.458
+        ],
+        "median": 2119.458,
+        "min": 2098.618,
+        "max": 2134.917
+      },
+      "full_again": {
+        "samples": [
+          2128.937,
+          2117.838,
+          2101.658,
+          2117.518,
+          2133.558
+        ],
+        "median": 2117.838,
+        "min": 2101.658,
+        "max": 2133.558
+      },
+      "ho": {
+        "samples": [
+          2015.879,
+          2010.88,
+          2013.06,
+          2000.04,
+          2013.58
+        ],
+        "median": 2013.06,
+        "min": 2000.04,
+        "max": 2015.879
+      },
+      "h": {
+        "samples": [
+          1952.301,
+          1935.241,
+          1953.981,
+          1959.541,
+          1952.581
+        ],
+        "median": 1952.581,
+        "min": 1935.241,
+        "max": 1959.541
+      },
+      "prepare": {
+        "samples": [
+          1723.326,
+          1720.985,
+          1721.586,
+          1726.165,
+          1722.266
+        ],
+        "median": 1722.266,
+        "min": 1720.985,
+        "max": 1726.165
+      },
+      "ChunkKdaFwdPrepare": {
+        "samples": [
+          435.911,
+          432.752,
+          434.671,
+          434.971,
+          433.932
+        ],
+        "median": 434.671,
+        "min": 432.752,
+        "max": 435.911
+      },
+      "ChunkFwdH": {
+        "samples": [
+          1881.263,
+          1887.142,
+          1895.362,
+          1881.282,
+          1868.842
+        ],
+        "median": 1881.282,
+        "min": 1868.842,
+        "max": 1895.362
+      },
+      "ChunkKdaFwdFinalize": {
+        "samples": [
+          85.458,
+          86.518,
+          86.839,
+          86.019,
+          86.138
+        ],
+        "median": 86.138,
+        "min": 85.458,
+        "max": 86.839
+      },
+      "c64_full": {
+        "samples": [
+          2402.632,
+          2406.4120000000003,
+          2416.872,
+          2402.272,
+          2388.9120000000003
+        ],
+        "median": 2402.632,
+        "min": 2388.9120000000003,
+        "max": 2416.872
+      }
+    },
+    "device_block_mix": [
+      "15",
+      "16",
+      "32"
+    ],
+    "online_prepare_increment_us": 106.39800000000014,
+    "output_increment_us": 60.47900000000004,
+    "c64_over_full": 1.1336067994742052,
+    "c64_over_h": 1.2304903100050653,
+    "timing_output_final_state": false,
+    "measurement_profile": "profiles-matched-scope",
+    "precision": {
+      "bytewise_output": true,
+      "bytewise_state": true,
+      "fp64_output": {
+        "nrmse": 0.004135899388095351,
+        "maxabs": 3.19016562060296e-05,
+        "nonfinite": 0
+      },
+      "fp64_state": {
+        "nrmse": 0.003434423583482984,
+        "maxabs": 0.0003173695063668769,
+        "nonfinite": 0
+      },
+      "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+    },
+    "bytewise_attention_only_scope": true,
+    "precision_record": "corrected quartet host reconstruction",
+    "additional_core_speedup_needed_for_1_8": 1.4628315114424513
+  },
+  {
+    "case": "h4-t16384-varlen",
+    "measurements": {
+      "full": {
+        "samples": [
+          1797.384,
+          1801.864,
+          1786.344,
+          1819.164,
+          1806.363
+        ],
+        "median": 1801.864,
+        "min": 1786.344,
+        "max": 1819.164
+      },
+      "full_again": {
+        "samples": [
+          1818.804,
+          1807.944,
+          1797.584,
+          1797.424,
+          1794.624
+        ],
+        "median": 1797.584,
+        "min": 1794.624,
+        "max": 1818.804
+      },
+      "ho": {
+        "samples": [
+          1732.986,
+          1751.125,
+          1753.925,
+          1735.285,
+          1736.105
+        ],
+        "median": 1736.105,
+        "min": 1732.986,
+        "max": 1753.925
+      },
+      "h": {
+        "samples": [
+          1583.408,
+          1569.789,
+          1569.889,
+          1569.508,
+          1587.808
+        ],
+        "median": 1569.889,
+        "min": 1569.508,
+        "max": 1587.808
+      },
+      "prepare": {
+        "samples": [
+          2110.418,
+          2115.057,
+          2124.918,
+          2117.798,
+          2116.478
+        ],
+        "median": 2116.478,
+        "min": 2110.418,
+        "max": 2124.918
+      },
+      "ChunkKdaFwdPrepare": {
+        "samples": [
+          435.111,
+          432.032,
+          433.372,
+          431.991,
+          433.671
+        ],
+        "median": 433.372,
+        "min": 431.991,
+        "max": 435.111
+      },
+      "ChunkFwdH": {
+        "samples": [
+          1511.67,
+          1516.45,
+          1505.79,
+          1536.35,
+          1504.75
+        ],
+        "median": 1511.67,
+        "min": 1504.75,
+        "max": 1536.35
+      },
+      "ChunkKdaFwdFinalize": {
+        "samples": [
+          86.138,
+          84.458,
+          88.218,
+          85.078,
+          85.698
+        ],
+        "median": 85.698,
+        "min": 84.458,
+        "max": 88.218
+      },
+      "c64_full": {
+        "samples": [
+          2032.9189999999999,
+          2032.94,
+          2027.38,
+          2053.419,
+          2024.1190000000001
+        ],
+        "median": 2032.9189999999999,
+        "min": 2024.1190000000001,
+        "max": 2053.419
+      }
+    },
+    "device_block_mix": [
+      "15",
+      "16",
+      "32"
+    ],
+    "online_prepare_increment_us": 65.75900000000001,
+    "output_increment_us": 166.21600000000012,
+    "c64_over_full": 1.128231098462481,
+    "c64_over_h": 1.2949444196373119,
+    "timing_output_final_state": false,
+    "measurement_profile": "profiles-matched-scope",
+    "precision": {
+      "bytewise_output": true,
+      "bytewise_state": true,
+      "fp64_output": {
+        "nrmse": 0.004135499050001648,
+        "maxabs": 3.19016562091573e-05,
+        "nonfinite": 0
+      },
+      "fp64_state": {
+        "nrmse": 0.0034029990733588987,
+        "maxabs": 0.0003544074371401168,
+        "nonfinite": 0
+      },
+      "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+    },
+    "bytewise_attention_only_scope": true,
+    "precision_record": "original paired session",
+    "additional_core_speedup_needed_for_1_8": 1.3900210485513689
+  },
+  {
+    "case": "h8-t131072-dense",
+    "measurements": {
+      "full": {
+        "samples": [
+          23903.842,
+          23855.743,
+          23863.663,
+          23916.703,
+          23858.904
+        ],
+        "median": 23863.663,
+        "min": 23855.743,
+        "max": 23916.703
+      },
+      "full_again": {
+        "samples": [
+          23910.002,
+          23865.083,
+          23897.183,
+          23860.783,
+          23859.243
+        ],
+        "median": 23865.083,
+        "min": 23859.243,
+        "max": 23910.002
+      },
+      "ho": {
+        "samples": [
+          22794.684,
+          22795.524,
+          22787.565,
+          22503.67,
+          22763.825
+        ],
+        "median": 22787.565,
+        "min": 22503.67,
+        "max": 22795.524
+      },
+      "h": {
+        "samples": [
+          20703.366,
+          20537.749,
+          20765.505,
+          20741.705,
+          20765.445
+        ],
+        "median": 20741.705,
+        "min": 20537.749,
+        "max": 20765.505
+      },
+      "prepare": {
+        "samples": [
+          27909.522,
+          27913.682,
+          28023.4,
+          27818.704,
+          27953.721
+        ],
+        "median": 27913.682,
+        "min": 27818.704,
+        "max": 28023.4
+      },
+      "ChunkKdaFwdPrepare": {
+        "samples": [
+          6491.37,
+          6478.691,
+          6496.711,
+          6490.69,
+          6491.97
+        ],
+        "median": 6491.37,
+        "min": 6478.691,
+        "max": 6496.711
+      },
+      "ChunkFwdH": {
+        "samples": [
+          15777.585,
+          15591.928,
+          15817.003,
+          15702.807,
+          15773.505
+        ],
+        "median": 15773.505,
+        "min": 15591.928,
+        "max": 15817.003
+      },
+      "ChunkKdaFwdFinalize": {
+        "samples": [
+          1636.927,
+          1640.428,
+          1634.528,
+          1636.348,
+          1637.467
+        ],
+        "median": 1636.927,
+        "min": 1634.528,
+        "max": 1640.428
+      },
+      "c64_full": {
+        "samples": [
+          23905.881999999998,
+          23711.047,
+          23948.242,
+          23829.845,
+          23902.942
+        ],
+        "median": 23902.942,
+        "min": 23711.047,
+        "max": 23948.242
+      }
+    },
+    "device_block_mix": [
+      "15",
+      "16",
+      "32"
+    ],
+    "online_prepare_increment_us": 1076.0980000000018,
+    "output_increment_us": 2045.859999999997,
+    "c64_over_full": 1.001645975305635,
+    "c64_over_h": 1.152409698238404,
+    "timing_output_final_state": false,
+    "measurement_profile": "profiles-matched-scope",
+    "precision": {
+      "bytewise_output": true,
+      "bytewise_state": true,
+      "fp64_output": {
+        "nrmse": 0.00414040701901662,
+        "maxabs": 5.404784900357989e-05,
+        "nonfinite": 0
+      },
+      "fp64_state": {
+        "nrmse": 0.0034111322221123787,
+        "maxabs": 0.00036330906695977716,
+        "nonfinite": 0
+      },
+      "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+    },
+    "bytewise_attention_only_scope": true,
+    "precision_record": "original paired session",
+    "additional_core_speedup_needed_for_1_8": 1.5619445087554498
+  },
+  {
+    "case": "h8-t131072-varlen",
+    "measurements": {
+      "full": {
+        "samples": [
+          20716.266,
+          20702.986,
+          20702.246,
+          20715.726,
+          20708.206
+        ],
+        "median": 20708.206,
+        "min": 20702.246,
+        "max": 20716.266
+      },
+      "full_again": {
+        "samples": [
+          20707.086,
+          20712.166,
+          20710.586,
+          20705.626,
+          20718.546
+        ],
+        "median": 20710.586,
+        "min": 20705.626,
+        "max": 20718.546
+      },
+      "ho": {
+        "samples": [
+          20017.56,
+          20020.58,
+          20034.88,
+          20015.12,
+          20011.4
+        ],
+        "median": 20017.56,
+        "min": 20011.4,
+        "max": 20034.88
+      },
+      "h": {
+        "samples": [
+          18301.514,
+          18299.114,
+          18314.494,
+          18309.214,
+          18311.134
+        ],
+        "median": 18309.214,
+        "min": 18299.114,
+        "max": 18314.494
+      },
+      "prepare": {
+        "samples": [
+          24324.074,
+          24317.835,
+          24322.654,
+          24319.194,
+          24325.634
+        ],
+        "median": 24322.654,
+        "min": 24317.835,
+        "max": 24325.634
+      },
+      "ChunkKdaFwdPrepare": {
+        "samples": [
+          6476.231,
+          6485.83,
+          6492.65,
+          6491.371,
+          6495.21
+        ],
+        "median": 6491.371,
+        "min": 6476.231,
+        "max": 6495.21
+      },
+      "ChunkFwdH": {
+        "samples": [
+          13964.781,
+          13967.841,
+          13972.161,
+          13968.141,
+          13967.181
+        ],
+        "median": 13967.841,
+        "min": 13964.781,
+        "max": 13972.161
+      },
+      "ChunkKdaFwdFinalize": {
+        "samples": [
+          1647.408,
+          1650.007,
+          1647.727,
+          1643.088,
+          1645.187
+        ],
+        "median": 1647.408,
+        "min": 1643.088,
+        "max": 1650.007
+      },
+      "c64_full": {
+        "samples": [
+          22088.420000000002,
+          22103.678000000004,
+          22112.538,
+          22102.6,
+          22107.578
+        ],
+        "median": 22103.678000000004,
+        "min": 22088.420000000002,
+        "max": 22112.538
+      }
+    },
+    "device_block_mix": [
+      "15",
+      "20",
+      "40"
+    ],
+    "online_prepare_increment_us": 690.645999999997,
+    "output_increment_us": 1708.3460000000014,
+    "c64_over_full": 1.067387392225092,
+    "c64_over_h": 1.2072434130705996,
+    "timing_output_final_state": false,
+    "measurement_profile": "profiles-matched-scope",
+    "precision": {
+      "bytewise_output": true,
+      "bytewise_state": true,
+      "fp64_output": {
+        "nrmse": 0.004140381832980519,
+        "maxabs": 5.404784900357989e-05,
+        "nonfinite": 0
+      },
+      "fp64_state": {
+        "nrmse": 0.0034213828471552792,
+        "maxabs": 0.0004427278740182297,
+        "nonfinite": 0
+      },
+      "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+    },
+    "bytewise_attention_only_scope": true,
+    "precision_record": "original paired session",
+    "additional_core_speedup_needed_for_1_8": 1.4910000589042238
+  },
+  {
+    "case": "h8-t16384-dense",
+    "measurements": {
+      "full": {
+        "samples": [
+          2969.301,
+          2952.901,
+          2966.241,
+          2945.341,
+          2956.201
+        ],
+        "median": 2956.201,
+        "min": 2945.341,
+        "max": 2969.301
+      },
+      "full_again": {
+        "samples": [
+          2967.101,
+          2960.181,
+          2970.08,
+          2964.781,
+          2962.181
+        ],
+        "median": 2964.781,
+        "min": 2960.181,
+        "max": 2970.08
+      },
+      "ho": {
+        "samples": [
+          2840.783,
+          2847.443,
+          2849.663,
+          2842.303,
+          2798.664
+        ],
+        "median": 2842.303,
+        "min": 2798.664,
+        "max": 2849.663
+      },
+      "h": {
+        "samples": [
+          2579.168,
+          2571.528,
+          2541.61,
+          2567.388,
+          2575.328
+        ],
+        "median": 2571.528,
+        "min": 2541.61,
+        "max": 2579.168
+      },
+      "prepare": {
+        "samples": [
+          3488.791,
+          3486.65,
+          3491.63,
+          3492.99,
+          3471.711
+        ],
+        "median": 3488.791,
+        "min": 3471.711,
+        "max": 3492.99
+      },
+      "ChunkKdaFwdPrepare": {
+        "samples": [
+          846.744,
+          840.583,
+          841.403,
+          841.064,
+          842.184
+        ],
+        "median": 841.403,
+        "min": 840.583,
+        "max": 846.744
+      },
+      "ChunkFwdH": {
+        "samples": [
+          1960.361,
+          1954.981,
+          1972.14,
+          1946.961,
+          1972.08
+        ],
+        "median": 1960.361,
+        "min": 1946.961,
+        "max": 1972.14
+      },
+      "ChunkKdaFwdFinalize": {
+        "samples": [
+          225.236,
+          221.915,
+          222.756,
+          221.895,
+          221.316
+        ],
+        "median": 221.915,
+        "min": 221.316,
+        "max": 225.236
+      },
+      "c64_full": {
+        "samples": [
+          3032.341,
+          3017.479,
+          3036.299,
+          3009.92,
+          3035.58
+        ],
+        "median": 3032.341,
+        "min": 3009.92,
+        "max": 3036.299
+      }
+    },
+    "device_block_mix": [
+      "15",
+      "16",
+      "32"
+    ],
+    "online_prepare_increment_us": 113.89800000000014,
+    "output_increment_us": 270.7750000000001,
+    "c64_over_full": 1.0257560294445471,
+    "c64_over_h": 1.1791981265613285,
+    "timing_output_final_state": false,
+    "measurement_profile": "profiles-matched-scope",
+    "precision": {
+      "bytewise_output": true,
+      "bytewise_state": true,
+      "fp64_output": {
+        "nrmse": 0.004208981209237879,
+        "maxabs": 3.316697495202303e-05,
+        "nonfinite": 0
+      },
+      "fp64_state": {
+        "nrmse": 0.0035707516355227274,
+        "maxabs": 0.0006038053857077424,
+        "nonfinite": 0
+      },
+      "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+    },
+    "bytewise_attention_only_scope": true,
+    "precision_record": "original paired session",
+    "additional_core_speedup_needed_for_1_8": 1.5264610411559913
+  },
+  {
+    "case": "h8-t16384-varlen",
+    "measurements": {
+      "full": {
+        "samples": [
+          2605.588,
+          2593.708,
+          2599.688,
+          2593.228,
+          2604.428
+        ],
+        "median": 2599.688,
+        "min": 2593.228,
+        "max": 2605.588
+      },
+      "full_again": {
+        "samples": [
+          2601.688,
+          2597.528,
+          2594.328,
+          2600.348,
+          2595.409
+        ],
+        "median": 2597.528,
+        "min": 2594.328,
+        "max": 2601.688
+      },
+      "ho": {
+        "samples": [
+          2528.63,
+          2523.729,
+          2532.89,
+          2526.469,
+          2530.29
+        ],
+        "median": 2528.63,
+        "min": 2523.729,
+        "max": 2532.89
+      },
+      "h": {
+        "samples": [
+          2270.674,
+          2268.754,
+          2267.775,
+          2270.915,
+          2269.694
+        ],
+        "median": 2269.694,
+        "min": 2267.775,
+        "max": 2270.915
+      },
+      "prepare": {
+        "samples": [
+          3049.02,
+          3050.779,
+          3051.559,
+          3052.579,
+          3049.18
+        ],
+        "median": 3050.779,
+        "min": 3049.02,
+        "max": 3052.579
+      },
+      "ChunkKdaFwdPrepare": {
+        "samples": [
+          850.643,
+          851.463,
+          850.143,
+          848.843,
+          847.843
+        ],
+        "median": 850.143,
+        "min": 847.843,
+        "max": 851.463
+      },
+      "ChunkFwdH": {
+        "samples": [
+          1751.365,
+          1751.145,
+          1752.745,
+          1751.165,
+          1753.105
+        ],
+        "median": 1751.365,
+        "min": 1751.145,
+        "max": 1753.105
+      },
+      "ChunkKdaFwdFinalize": {
+        "samples": [
+          227.115,
+          225.215,
+          226.756,
+          225.976,
+          227.056
+        ],
+        "median": 226.756,
+        "min": 225.215,
+        "max": 227.115
+      },
+      "c64_full": {
+        "samples": [
+          2829.1229999999996,
+          2827.8230000000003,
+          2829.644,
+          2825.984,
+          2828.004
+        ],
+        "median": 2828.004,
+        "min": 2825.984,
+        "max": 2829.644
+      }
+    },
+    "device_block_mix": [
+      "15",
+      "20",
+      "40"
+    ],
+    "online_prepare_increment_us": 71.05799999999999,
+    "output_increment_us": 258.93600000000015,
+    "c64_over_full": 1.0878243850800557,
+    "c64_over_h": 1.2459847010213712,
+    "timing_output_final_state": false,
+    "measurement_profile": "profiles-matched-scope",
+    "precision": {
+      "bytewise_output": true,
+      "bytewise_state": true,
+      "fp64_output": {
+        "nrmse": 0.004208492642509749,
+        "maxabs": 3.3096626886809644e-05,
+        "nonfinite": 0
+      },
+      "fp64_state": {
+        "nrmse": 0.0035463482737316046,
+        "maxabs": 0.0006038053857077424,
+        "nonfinite": 0
+      },
+      "precision_status": "bytewise passed; FP64 diagnostic, formal threshold undefined"
+    },
+    "bytewise_attention_only_scope": true,
+    "precision_record": "original paired session",
+    "additional_core_speedup_needed_for_1_8": 1.4446405309186268
+  }
+]

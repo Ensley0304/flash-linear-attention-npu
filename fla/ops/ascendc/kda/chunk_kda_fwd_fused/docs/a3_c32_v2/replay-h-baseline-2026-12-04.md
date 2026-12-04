@@ -1,5 +1,10 @@
 # V2 recurrence replay baseline
 
+Historical design/checkpoints. Final recovered results, matched measurement
+scope and current completion status are in
+[the results report](replay-h-baseline-results-2026-12-04.md). Pending/blocked
+statements below describe the earlier checkpoints, not the current state.
+
 Base: exact `9afa2b23`, isolated branch `codex/kda-c32-replay-baseline-a3`.
 This is a counterfactual diagnostic, not a full-forward performance candidate.
 Public schema, host tiling, default/C64/CP routes are unchanged. Private direct

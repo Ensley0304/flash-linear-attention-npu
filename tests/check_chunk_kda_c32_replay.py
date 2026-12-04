@@ -28,6 +28,9 @@ def main():
     p.add_argument('--result', type=Path, required=True)
     p.add_argument('--fp64-reference-dir', type=Path)
     p.add_argument('--c64', action='store_true')
+    p.add_argument('--trace-directory',type=Path)
+    p.add_argument('--timing-final-state',action='store_true',
+                   help='include optional final-state export in timing, default off on both sides')
     a = p.parse_args()
     assert a.tokens % 32 == 0
     assert not (a.quartet and (a.initial or a.varlen))
@@ -54,7 +57,8 @@ def main():
     workspace_bytes=pairs*4*181*1024+128+(9*32+12*128)*blocks*2
     workspace=torch.empty(workspace_bytes,dtype=torch.uint8,device='npu')
     factor_bytes=t//32*h*29*1024
-    factors=torch.zeros((factor_bytes,),dtype=torch.uint8,device='npu')
+    trace_bytes=ns*h*blocks*3*5*1024 if a.trace_directory else 0
+    factors=torch.zeros((factor_bytes+trace_bytes,),dtype=torch.uint8,device='npu')
     def bits(f): return struct.unpack('I',struct.pack('f',f))[0]
     flags=3|4|16|64|(8 if a.varlen else 0)|(128|4096 if a.quartet else 0)
     words=[t//32,bits(128**-.5)>>16,bits(-5.),h,t,int(a.initial),1,1,
@@ -69,11 +73,14 @@ def main():
     stream=torch.npu.current_stream().npu_stream
     functions={}
     handles=[]
-    for mode in ['full','capture','ho','h','prepare']:
+    modes=['full','capture','ho','h','prepare']+(['baseline'] if a.trace_directory else [])
+    for mode in modes:
         binary,fn=c.c_void_p(),c.c_void_p()
-        binary_path=a.directory/(mode+'.o')
+        binary_mode='full' if mode=='baseline' else mode
+        binary_path=(a.trace_directory if a.trace_directory and mode in ('full','ho','h')
+            else a.directory)/(binary_mode+'.o')
         e=lib.replay_load(str(binary_path).encode(),
-            ('chunk_kda_c32_replay_'+mode).encode(),c.byref(binary),c.byref(fn))
+            ('chunk_kda_c32_replay_'+binary_mode).encode(),c.byref(binary),c.byref(fn))
         if e: raise RuntimeError(('load',mode,e))
         functions[mode]=fn
         handles.append(binary)
@@ -95,9 +102,20 @@ def main():
             begin=head*4*181*1024+(chunks-1)%4*180*1024+148*1024
             result.append(ring[begin:begin+32*1024].view(torch.bfloat16).clone())
         return torch.stack(result).reshape(h,2,128,64).permute(0,2,1,3).contiguous().reshape(1,h,128,128)
-    run('full')
+    run('baseline' if a.trace_directory else 'full')
     reference=out.cpu().clone()
     state=state_snapshot()
+    trace_files={}
+    def snapshot_trace(mode):
+        if a.trace_directory:
+            trace_path=a.result.with_suffix('.'+mode+'.trace.bin')
+            trace_path.write_bytes(bytes(factors[factor_bytes:].cpu().tolist()))
+            trace_files[mode]=str(trace_path)
+    if a.trace_directory:
+        run('full')
+        assert torch.equal(out.cpu(),reference), 'trace changed FULL output'
+        assert torch.equal(state_snapshot(),state), 'trace changed FULL state'
+        snapshot_trace('full')
     capture_wall=run('capture')
     assert torch.equal(out.cpu(),reference), 'capture changed output'
     assert torch.equal(state_snapshot(),state), 'capture changed state'
@@ -109,23 +127,38 @@ def main():
         run(mode)
         assert torch.equal(state_snapshot(),state), (mode,'state mismatch')
         if mode=='ho': assert torch.equal(out.cpu(),reference), 'HO output mismatch'
+        snapshot_trace(mode)
+    # Precision above exports final state; measured calls follow the original
+    # attention-only C64 scope. No recurrent state update is removed.
+    words[6]=int(a.timing_final_state)
+    timing_tiling=torch.tensor(words,dtype=torch.uint64).view(torch.uint8).npu()
+    argv[11]=timing_tiling.data_ptr()
     samples={}
-    for mode in ['full','ho','h','prepare','full']:
+    for mode in ['full','ho','h','prepare','full']+(['baseline'] if a.trace_directory else []):
         for _ in range(2): run(mode)
         key=mode if mode not in samples else mode+'_again'
         samples[key]=[run(mode) for _ in range(a.repeat)]
+        if mode in ('full','ho','baseline'):
+            assert torch.equal(out.cpu(),reference), (mode,'timed-scope output mismatch')
     result=dict(tokens=t,heads=h,cu=cu,quartet=a.quartet,initial=a.initial,
                 blocks=blocks,mix=2*blocks,workspace_bytes=workspace_bytes,
                 immutable_alloc_bytes=factors.numel(),captured_payload_bytes=t//32*h*(28*1024+640),
                 capture_full_wall_us=capture_wall,wall_us=samples,
                 bytewise_output=True,bytewise_state=True,
+                bytewise_timed_output=True,
                 precision_status='bytewise only; direct FP64 pending',
+                correctness_output_final_state=True,
+                timing_output_final_state=a.timing_final_state,
                 prepare_only_wall_us=samples['prepare'])
+    if a.trace_directory:
+        result['trace_files']=trace_files
+        result['trace_layout_version']=2
+        result['timing_status']='instrumented diagnostic wall only'
     if a.c64:
         from fla_npu.ops.ascendc import chunk_kda_fwd
         def baseline():
             return chunk_kda_fwd(q,k,v,g,beta,128**-.5,64,layout='BSND',
-                initial_state=initial if a.initial else None,output_final_state=False,
+                initial_state=initial if a.initial else None,output_final_state=a.timing_final_state,
                 cu_seqlens=cu if a.varlen else None,chunk_indices=None,safe_gate=True,
                 lower_bound=-5.,use_gate_in_kernel=True,A_log=alog,dt_bias=dt,
                 disable_recompute=False,return_intermediate_states=False,
