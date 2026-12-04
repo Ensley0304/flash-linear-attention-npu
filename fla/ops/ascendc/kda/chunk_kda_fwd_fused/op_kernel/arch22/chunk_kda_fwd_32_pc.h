@@ -556,7 +556,14 @@ __aicore__ inline void RunProducerConsumer(
 #endif
                 // The producer's solve runs concurrently with S3/S8a/S4;
                 // only the M/A load and its later consumers wait for it.
+#if defined(KDA_FIXED_LAG_TRACE)
+                REPLAY_MARK(19);
+#endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,1));
+#if defined(KDA_FIXED_LAG_TRACE) && defined(KDA_SLOT_SPARSE_TRACE)
+                if constexpr (SlotPipeline) stages.TraceObserveCorrReady();
+                REPLAY_MARK(20);
+#endif
                 REPLAY_MARK(7);
 #if defined(KDA_PC_TRACE)
                 cubeWaitMA+=AscendC::GetSystemCycle()-cubeAt;

@@ -429,7 +429,7 @@ def main():
         if a.pool_causal_trace:result['pool_trace_bytes']=trace_bytes;result['pool_causal_schema']=3
         result['trace_layout_version']=2
         if a.slot_directory:result['slot_trace_observation_version']=2
-        if a.fixed8_trace:result['fixed8_trace_schema']=1
+        if a.fixed8_trace:result['fixed8_trace_schema']=2
         result['timing_status']='instrumented diagnostic wall only'
     if a.bridge_directory:
         result['bridge_bytewise']=bridge_bytewise

@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 import statistics
 import tarfile
 from pathlib import Path
@@ -12,7 +13,7 @@ p.add_argument('root',type=Path)
 p.add_argument('--source-archive',type=Path)
 p.add_argument('--source-root',type=Path)
 p.add_argument('--output',type=Path,required=True)
-a=p.parse_args();root=a.root
+a=p.parse_args();root=a.root.resolve()
 sha=lambda path:hashlib.sha256(path.read_bytes()).hexdigest()
 objects={path.name:sha(path) for path in (root/'fixed8-v1').glob('*.o')}
 assert len(objects)==6
@@ -51,9 +52,11 @@ for row,capture in zip(rows,captures):
     for name in ('ChunkKdaFwdPrepare','ChunkFwdH','ChunkKdaFwdFinalize'):
         group=[x for x in tail if x['Op Name'].endswith('_'+name+'_'+name)];assert len(group)==7
         c64.append([float(x['Task Duration(us)']) for x in group[2:7]])
-    summed=[sum(x) for x in zip(*c64)]
-    assert summed==row['c64_full']['samples_us']
-    assert statistics.median(summed)/statistics.median(samples)==row['c64_over_selected']
+    summed=[math.fsum(x) for x in zip(*c64)]
+    # Python3.12 changed builtin sum's float accumulation. This is a
+    # sub-picosecond serialization allowance, not an accuracy/timing gate.
+    assert all(abs(x-y)<1e-9 for x,y in zip(summed,row['c64_full']['samples_us']))
+    assert abs(statistics.median(summed)/statistics.median(samples)-row['c64_over_selected'])<1e-12
 checks={}
 for name in ('fixed8-full-a3-phy1','fixed8-reverse-a3-phy1'):
     report=json.loads((root/name/'summary.json').read_text());assert len(report)==2

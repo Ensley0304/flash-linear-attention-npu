@@ -137,6 +137,13 @@ public:
         }
         if(traceNext_) {Wait<AscendC::HardEvent::MTE2_S>(traceScalar_);Mark(26);}
     }
+    __aicore__ inline void TraceObserveCorrReady() {
+        if(traceSample_>=4) return;
+        // TraceObserveD consumed the earlier Kres token. This fresh token
+        // observes the queued VecReady1 MTE2 wait, not merely its issue.
+        Set<AscendC::HardEvent::MTE2_S>(traceScalar_);
+        Wait<AscendC::HardEvent::MTE2_S>(traceScalar_);
+    }
     __aicore__ inline void TraceObserveState() {
         if(traceSample_>=4) return;
         Mark(35);Set<AscendC::HardEvent::MTE2_S>(traceScalar_);

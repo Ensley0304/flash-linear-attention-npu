@@ -50,3 +50,23 @@ sporadic pre-kernel TSD device-init stalls without changing system services.
 No task remains running. Next evidence should locate P12's remaining supply
 vs consumer wait before score-first or another structural variable; do not
 derive it from the old P8 local elapsed totals.
+
+2026-12-04 fixed-resource V128 lag closure: implementation checkpoint da845100
+and final diagnostic/evidence commit retain native16MIX P8+C8 and six exact
+fallback routes. See fixed-v128-lag-results-2026-12-04.md and its A5 alignment
+matrix/four-chunk lifecycle table. Ten short poison/initial runs,16 component
+pattern combinations,all8 original mixed-output gates and all8 same-A3 C64
+complete-call comparisons pass their measurement/accuracy checks. The1.8x
+performance target does not pass (fixed-resource C64/C32 about1.007–1.197).
+HO improves about4%, H unchanged, FULL changes are noise/mixed; lag is not
+promoted. The accepted9e selector including P12 remains separate and unchanged.
+Four-chunk completed component track plus whole8-head consecutive sparse
+issue/completion-observed trace prove the restricted mechanism, not full A5
+integration/busy. Schema2 fixes VecReady1 acquire observation; local long
+FULL acquire remains63.5→63.5ticks, D→Ccorr26 and Delta→state44, with fences.
+Final code/source/object/raw/PID/C64 manifest were rechecked locally. Some
+earlier batches had foreign processes/TSD failures and stay invalid. A2 P12
+lag about4% is side evidence only, not A3 promotion. No own NPU work remains.
+Next useful fixed-resource task is whole Prepare factor-stage work reduction
+after actual P8 supply evidence, not more producer-count scans or O-flag moves.
+Only the turn-end handoff is sent to main coordination, once.
