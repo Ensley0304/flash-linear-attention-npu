@@ -14,7 +14,9 @@ Twelve complete18-sample integrated diagnostics verify cache generations and
 single logical LOAD/ready/consume/release; one foreign-affected trace row is
 explicitly replaced, not silently accepted. Model snapshot has three lanes
 but aborted near init; it is not a complete four-job instruction timeline.
-105 measured/recompiled objects match exactly. No G6/P12/new math/public
+105 production plus10 source-control measured/recompiled objects match exactly.
+Historical H8longvar C0/current-source AIV discrepancy has a separate serial
+source control, not silently counted as G5. No G6/P12/new math/public
 change. Stop at coordinator review after own jobs complete, report once.
 
 2026-12-05 G4: complete A (score-first,16KiB private norm cache) and B

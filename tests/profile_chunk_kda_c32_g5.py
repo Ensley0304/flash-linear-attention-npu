@@ -10,7 +10,7 @@ CASES=((4,16384,False,'gl_base_on'),(4,16384,True,'g_ab_on'),
 p=argparse.ArgumentParser()
 for k in ('old','bulk','slots','bridges','selected','g4','accepted','output'):p.add_argument('--'+k,type=Path,required=True)
 p.add_argument('--g4-baseline',type=Path,required=True);p.add_argument('--policy',type=int,choices=(0,1,2),required=True)
-p.add_argument('--slot-control',type=Path);p.add_argument('--production',type=Path)
+p.add_argument('--slot-control',type=Path);p.add_argument('--production',type=Path);p.add_argument('--source-control',type=Path)
 p.add_argument('--trace-off',type=Path);p.add_argument('--score-dump',type=Path);p.add_argument('--score-reference',type=Path)
 p.add_argument('--case-indices',type=int,nargs='+')
 p.add_argument('--trace-case-indices',type=int,nargs='+')
@@ -63,6 +63,7 @@ if a.worker:
   if cfg.endswith('_on'):cmd+=['--g3-baseline-directory',str(a.accepted)]
   if order(h,t,var,cfg):cmd+=['--g4-baseline-directory',str(a.g4_baseline)]
   if cfg=='old_base_off' and a.slot_control and a.policy:cmd+=['--slot-control-directory',str(a.slot_control)]
+  if a.source_control:cmd+=['--source-control-directory',str(a.source_control)]
   if a.trace:cmd+=['--g5-production-directory',str(a.production)]
   if var:cmd+=['--varlen']
   elif h==4:cmd+=['--quartet']
@@ -128,6 +129,11 @@ for ci,((h,t,var,cfg,initial,no_prefetch),cap) in enumerate(zip(cases,caps)):
   control=[x for x in tasks if x['Op Name']==control_name]
   if cfg=='old_base_off' and a.slot_control and a.policy and control:
    assert len(control)==8;row['C1_'+mode]=stats(control[3:8])
+ if a.source_control:
+  ck=key(h,t,var,cfg).rsplit('_s',1)[0]+'_s0_p0'
+  for mode in ('full','ho','h'):
+   group=[x for x in tasks if x['Op Name']==f'chunk_kda_c32_g5_{ck}_{mode}'];assert len(group)==8
+   row['source_'+mode]=stats(group[3:8])
  row['valid']=not row['external_or_unknown'];row['G4_over_G1']=row['G4']['median_us']/row['G1']['median_us'];row['C64_over_G4']=row['C64']['median_us']/row['G4']['median_us']
  if 'mixed_original_output' in r:
   row['fresh_precision']=r.get('prepare_precision',dict(output=r['fp64_output'],state=r['fp64_state'],mixed_output=r['mixed_original_output'],mixed_state_auxiliary=r['mixed_original_state_auxiliary']))

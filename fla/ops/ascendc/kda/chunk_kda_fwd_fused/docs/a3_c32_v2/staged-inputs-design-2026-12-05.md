@@ -20,6 +20,12 @@ L0C128KiB remains E0/E1[0,32),Short[32,64),Delta[64,128).
 L1 200KiB, UB180KiB and four GM records unchanged. No extra production event.
 Two old8/32KiB L0 paths get controls C0 exact old, C1 slots policy0,
 C2 slots policy1/2, never attribute C1/C0 to G5.
+The historical H8-long-var fallback has different AIV code from current-source
+codegen. An extra C0-source control preserves slots=false/policy0 and separates
+that compilation/source lineage from C1 slot and C2 prefetch effects. Current
+source controls and C1 have identical AIV code, as do all three policies per
+tuple. Production G5 therefore adds no AIV code/spill; raw stack metadata is
+retained without interpreting its advertised bound as measured UB usage.
 
 Every A slot owns one M_MTE1 free token and MTE1_M ready token. The existing
 MMAD issues ReleaseA after its last input read; future Acquire is on MTE1.

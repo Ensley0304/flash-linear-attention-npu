@@ -14,7 +14,7 @@ def stats(rows,reference):
 reports={}
 for batch,count,physical in [('p1-eight-v1',8,'13'),('p1-eight-v2',8,'15'),('p2-eight-v2',8,'15'),
  ('p1-reverse-v2',4,'15'),('p2-reverse-v2',4,'15'),('p0-reverse-v2',2,'15'),
- ('p1-oldcore-v3',2,'15'),('p2-oldcore-v3',2,'15'),('p1-confirm-v4',1,'15'),('p2-confirm-v4',1,'15'),('p2-fp64-v4',2,'15')]:
+ ('p1-oldcore-v3',2,'15'),('p2-oldcore-v3',2,'15'),('p1-confirm-v4',1,'15'),('p2-confirm-v4',1,'15'),('p2-fp64-v4',2,'15'),('p2-source-control-v5',2,'15')]:
  rows=read(root/batch/'summary.json')['rows'];assert len(rows)==count
  stream=[]
  for f in (root/batch/'all-cases').rglob('op_summary_*.csv'):stream+=list(csv.DictReader(f.open()))
@@ -50,6 +50,10 @@ for batch,count,physical in [('p1-eight-v1',8,'13'),('p1-eight-v2',8,'15'),('p2-
     label='C1' if mode=='full' else 'C1_'+mode
     if label not in row:continue # early rows predate the supplementary core controls
     group=[x for x in tasks if x['Op Name']==f'chunk_kda_c32_g5_{control_key}_{mode}'];assert len(group)==8;stats(group[3:8],row[label])
+  if 'source_full' in row:
+   ck=key.rsplit('_s',1)[0]+'_s0_p0'
+   for mode in ('full','ho','h'):
+    group=[x for x in tasks if x['Op Name']==f'chunk_kda_c32_g5_{ck}_{mode}'];assert len(group)==8;stats(group[3:8],row['source_'+mode])
   precision=row.get('fresh_precision',row['precision']);assert precision['mixed_output']['result']
   assert precision['output']['nonfinite']==precision['state']['nonfinite']==0
  reports[batch]=rows
@@ -61,7 +65,7 @@ for policy in (1,2):
    if 'score' in name:
     h=r['full_T_score_uint8_hashes'];assert set(h)=={'baseline','g4_capture','g4_prepare'} and len(set(h.values()))==1
     assert r['full_T_score_bytes']==r['tokens']//32*r['heads']*32*1024
-rebuild=read(root/'recompile-receipt.json');assert len(rebuild)==105
+rebuild=read(root/'recompile-receipt.json');assert len(rebuild)==115
 for path,digest in rebuild.items():
  parts=Path(path).parts;other=root/(parts[0].replace('-v1','-rebuild-final'))/Path(*parts[1:]);assert sha(root/path)==sha(other)==digest
 for item in read(root/'object-manifest.json').values():assert sha(root/item['archive_path'])==item['sha256']
@@ -76,4 +80,4 @@ with tarfile.open(root/'source-final.tar') as t:
    data=t.extractfile(m).read();source[m.name]=hashlib.sha256(data).hexdigest()
    if a.source_root:assert (a.source_root/m.name).read_bytes()==data,m.name
 a.output.write_text(json.dumps(dict(rows=reports,source=source,trace_datasets=len(trace['cases']),auxiliary_state='original strict mixed failure unchanged',goal1p8=False),indent=2))
-print('G5 audited fixed tuples, raw paired FULL/H/HO/C1 controls,64 short/init,16 score streams,105 rebuilds and12 trace datasets')
+print('G5 audited44 valid rows, fixed tuples/C0-source/C1 controls,64 short/init,16 score streams,115 rebuilds and12 trace datasets')

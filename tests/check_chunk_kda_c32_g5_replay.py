@@ -29,6 +29,7 @@ def main():
     p.add_argument('--g3-baseline-directory',type=Path)
     p.add_argument('--g4-baseline-directory',type=Path)
     p.add_argument('--slot-control-directory',type=Path)
+    p.add_argument('--source-control-directory',type=Path)
     p.add_argument('--g5-production-directory',type=Path)
     p.add_argument('--g5-key',required=True)
     p.add_argument('--trace-off-directory',type=Path)
@@ -195,6 +196,7 @@ def main():
         if a.g3_baseline_directory:modes+=['accepted_full','accepted_ho','accepted_h']
         if a.g4_baseline_directory:modes+=['current_full','current_ho','current_h']
         if a.slot_control_directory:modes+=['c1_full','c1_ho','c1_h']
+        if a.source_control_directory:modes+=['source_full','source_ho','source_h']
         if a.trace_off_directory:modes+=['notrace_full']
         if a.score_dump_directory:modes+=['score_ref_capture']
     for mode in modes:
@@ -229,6 +231,10 @@ def main():
         if mode.startswith('c1_'):
             control_key=a.g5_key.rsplit('_p',1)[0]+'_p0'
             target=mode[3:];binary_path=a.slot_control_directory/control_key/(target+'.o')
+            entry=f'chunk_kda_c32_g5_{control_key}_{target}'
+        if mode.startswith('source_'):
+            control_key=a.g5_key.rsplit('_s',1)[0]+'_s0_p0';target=mode[7:]
+            binary_path=a.source_control_directory/control_key/(target+'.o')
             entry=f'chunk_kda_c32_g5_{control_key}_{target}'
         if mode=='notrace_full':
             binary_path=a.trace_off_directory/a.g5_key/'full.o'
@@ -407,6 +413,7 @@ def main():
         if a.g3_baseline_directory:check_modes+=['accepted_full','accepted_ho','accepted_h']
         if a.g4_baseline_directory:check_modes+=['current_full','current_ho','current_h']
         if a.slot_control_directory:check_modes+=['c1_full','c1_ho','c1_h']
+        if a.source_control_directory:check_modes+=['source_full','source_ho','source_h']
         if a.trace_off_directory:check_modes+=['notrace_full']
         for mode in check_modes:
             out.fill_(float('nan'));final.fill_(float('nan'));workspace.fill_(0xa5)
@@ -434,7 +441,7 @@ def main():
                     del ring
             if mode!='g4_prepare':
                 assert raw_equal(state_snapshot(),expected_state),(mode,'state')
-                if mode not in ('g4_h','accepted_h','current_h','c1_h'):assert raw_equal(out.cpu(),expected_output),(mode,'output')
+                if mode not in ('g4_h','accepted_h','current_h','c1_h','source_h'):assert raw_equal(out.cpu(),expected_output),(mode,'output')
             if mode in ('g4_capture','g4_prepare'):
                 captured=factors[:factor_bytes].cpu().reshape(-1,29*1024)
                 assert raw_equal(captured[:,:28*1024+640],trusted[:,:28*1024+640]),(mode,'unique full-T prepared fields')
@@ -561,6 +568,8 @@ def main():
         if a.lag_reverse:measured_modes=['g4_full',base,'g4_full','g4_ho',ho,'g4_h',hh]
         if a.slot_control_directory:
             measured_modes.insert(1,'c1_full');measured_modes.insert(5,'c1_ho');measured_modes.insert(8,'c1_h')
+        if a.source_control_directory:
+            measured_modes.insert(1,'source_full');measured_modes.insert(6,'source_ho');measured_modes.insert(10,'source_h')
     if a.trace_off_directory:
         assert a.g5_trace and not a.score_dump_directory
         measured_modes=['notrace_full','g4_full','notrace_full']
@@ -578,7 +587,7 @@ def main():
             assert raw_equal(out.cpu(),bridge_outputs['dgl']),(mode,'timed-scope output mismatch')
         if mode.startswith('fixed8_') and not mode.endswith('_h'):
             assert raw_equal(out.cpu(),bridge_outputs['dgl']),(mode,'timed-scope output mismatch')
-        if mode in ('g4_full','g4_ho','current_full','current_ho','c1_full','c1_ho'):assert raw_equal(out.cpu(),expected_output),(mode,'timed output')
+        if mode in ('g4_full','g4_ho','current_full','current_ho','c1_full','c1_ho','source_full','source_ho'):assert raw_equal(out.cpu(),expected_output),(mode,'timed output')
         if mode=='batch_full':assert raw_equal(out.cpu(),expected_output),'batched timed output'
     result=dict(tokens=t,heads=h,cu=cu,quartet=a.quartet,initial=a.initial,weak_gate_stress=a.weak_gate_stress,loaded_objects=loaded_objects,
                 queried_cores=queried_cores,

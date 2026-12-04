@@ -10,6 +10,11 @@ for policy in (0,1,2):
   other=root/f'p{policy}-rebuild-final'/f.relative_to(root/f'p{policy}-v1');assert sha(f)==sha(other),f
   rebuilt[str(f.relative_to(root))]=sha(f)
 (root/'recompile-receipt.json').write_text(json.dumps(rebuilt,indent=2))
+for f in (root/'source-control-v1').rglob('*.o'):
+ other=root/'source-control-rebuild-final'/f.relative_to(root/'source-control-v1');assert sha(f)==sha(other)
+ rebuilt[str(f.relative_to(root))]=sha(f)
+assert len(rebuilt)==115
+(root/'recompile-receipt.json').write_text(json.dumps(rebuilt,indent=2))
 def visit(x):
  if isinstance(x,dict):
   if {'path','sha256'}<=x.keys():
@@ -23,7 +28,7 @@ def visit(x):
   for v in x:visit(v)
 names=[f'p{policy}-{suffix}' for policy in (0,1,2) for suffix in ('v1','rebuild-final','trace-v3','trace-v4','reverse-v2','long-trace-v3','long-trace-v4')]
 names += [f'p{policy}-{suffix}' for policy in (1,2) for suffix in ('short-v1','var-init-v1','eight-v1','eight-v2','oldcore-v3','score-v1','score-check-v1','confirm-v4')]
-names+=['p2-fp64-v4','p2-long-trace-v5','p0-trace-v1','p0-trace-v2','p1-trace-v2','p2-trace-v2','consumer-v1','consumer-check-v1','consumer-check-v2','sim-consumer4-v1','sim-consumer4-v2','disasm-final']
+names+=['p2-fp64-v4','p2-long-trace-v5','p2-source-control-v5','source-control-v1','source-control-rebuild-final','p0-trace-v1','p0-trace-v2','p1-trace-v2','p2-trace-v2','consumer-v1','consumer-check-v1','consumer-check-v2','sim-consumer4-v1','sim-consumer4-v2','disasm-final']
 for name in names:
  for f in (root/name).rglob('*.json'):
   if 'OPPROF_' not in str(f) and '/all-cases/' not in str(f):visit(json.loads(f.read_text()))
