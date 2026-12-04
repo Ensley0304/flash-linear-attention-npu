@@ -1,0 +1,32 @@
+{
+  "g1-evidence-v3.tar.gz": {
+    "sha256": "51770e946c0e4b83ca212a5722208578ddbd229b870c20210ed6b0a3deabdad0",
+    "bytes": 12637152
+  },
+  "source-v3.tar": {
+    "sha256": "02221f8d05cbf2f5c893c88b85f9e16c3b825fe01678403a6cc72fea227120b0",
+    "bytes": 1218560
+  },
+  "source-v4.tar": {
+    "sha256": "7af2a178ac01b6dd6f6205f2055813e0a0d58d733e1c0634d208d51488b2f26d",
+    "bytes": 1259520
+  },
+  "simulator-dynamic-counts.json": {
+    "sha256": "0f947d08265e84d51fc64938b44f0b1667d7d70a6bacd29e7ba33d2f6fe38ede",
+    "bytes": 7075
+  },
+  "local_root": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\prepare-vector-batch-20261204",
+  "remote_root": "/data/codex-kda-c32-prepare-batch-20261204",
+  "source_files": 81,
+  "recompiled_objects": 42,
+  "actual_loaded_objects": 90,
+  "model_rows": 16,
+  "source_base": "acd0c70bc634d940c25291cc281a241cc0c4e06c",
+  "A": "bb1528d4",
+  "B": "0bc7f55b",
+  "stages": {
+    "G1": "implemented and validated; coordinator review pending",
+    "G2": "not started"
+  },
+  "trace_scope": "S0 simulator plus output/state/prepared-suffix-preserving full-kernel sparse records; no fused instruction timeline"
+}

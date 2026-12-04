@@ -7,7 +7,9 @@ struct ReplayTrace {
     uint32_t ticks[32]{};
     uint32_t sample;
     __aicore__ inline ReplayTrace(uint32_t chunk) : sample(
-#if defined(KDA_FIXED_LAG_TRACE)
+#if defined(KDA_FIXED_PREPARE_TRACE)
+        chunk==8 ? 0U : chunk==9 ? 1U : chunk==128 ? 2U : chunk==129 ? 3U : 5U) {}
+#elif defined(KDA_FIXED_LAG_TRACE)
         chunk>=8 && chunk<12 ? chunk-8 : 5U) {}
 #else
         chunk==8 ? 0U : chunk==128 ? 1U : chunk==512 ? 2U : chunk==2048 ? 3U : 5U) {}

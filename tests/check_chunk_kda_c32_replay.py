@@ -53,6 +53,12 @@ def main():
     p.add_argument('--allow-a2-pool',action='store_true',help='private910B3 test only; requires queried>=20 Cube/40Vector')
     p.add_argument('--fixed8-directory',type=Path,help='fixed original8P8C mapping,16MIX; optional V128 output lag')
     p.add_argument('--fixed8-compare',action='store_true')
+    p.add_argument('--prepare-batch-compare',action='store_true',help='fixed mapping old/new/old; no lag variable')
+    p.add_argument('--prepare-service-trace',action='store_true',help='fixed P8 sparse8/9/128/129 true phase completions')
+    p.add_argument('--prepare-candidate-directory',type=Path,help='generic fixed-mapping A+B full/capture entries')
+    p.add_argument('--prepare-route',choices=['old','g','gl','dgl','l'])
+    p.add_argument('--prepare-model-compare',action='store_true')
+    p.add_argument('--prepare-best-reference',action='store_true',help='also time frozen P12 as separate best-selection reference')
     p.add_argument('--fixed8-trace',action='store_true',help='diagnostic objects only; consecutive chunks8..11, independent GM')
     p.add_argument('--pool-lag-compare',action='store_true')
     p.add_argument('--lag-reverse',action='store_true')
@@ -153,6 +159,9 @@ def main():
     if a.fixed8_directory:
         assert a.heads==8 and not a.varlen and a.bridge_directory and 'dgl' in a.bridge_configs
         modes+=['fixed8_full','fixed8_lag','fixed8_ho','fixed8_h','fixed8_lag_ho','fixed8_lag_h']
+    if a.prepare_candidate_directory:
+        assert a.prepare_route and a.bridge_directory
+        modes+=['batch_full','batch_capture']
     for mode in modes:
         binary,fn=c.c_void_p(),c.c_void_p()
         binary_mode='full' if mode=='baseline' else mode
@@ -172,6 +181,9 @@ def main():
             binary_path=(a.pool_directory if mode in ('pool8','pool12') else a.pool_schedule_directory)/(mode+'.o');entry='chunk_kda_c32_'+mode
         if mode.startswith('fixed8_'):
             binary_path=a.fixed8_directory/(mode+'.o');entry='chunk_kda_c32_'+mode
+        if mode.startswith('batch_'):
+            target=mode[6:];binary_path=a.prepare_candidate_directory/a.prepare_route/(target+'.o')
+            entry=f'chunk_kda_c32_prepare_ab_{a.prepare_route}_{target}'
         loaded_objects[mode]=dict(path=str(binary_path),sha256=hashlib.sha256(binary_path.read_bytes()).hexdigest(),entry=entry)
         e=lib.replay_load(str(binary_path).encode(),
             entry.encode(),c.byref(binary),c.byref(fn))
@@ -281,6 +293,16 @@ def main():
             candidate_output=out.cpu().clone();candidate_state=state_snapshot()
             if a.bridge_production:
                 assert torch.equal(candidate_output,production_output) and torch.equal(candidate_state,production_state),(config,'trace vs production')
+            if a.prepare_service_trace:
+                assert h==8 and not a.varlen
+                ring=workspace.cpu();trusted=factors[:factor_bytes].cpu()
+                for chunk in range(max(0,t//32-4),t//32):
+                    for head in range(h):
+                        base=head*4*181*1024;rec=base+(chunk%4)*180*1024
+                        meta=base+4*180*1024+(chunk%4)*1024;ref=(chunk*h+head)*29*1024
+                        assert torch.equal(ring[rec+24*1024:rec+52*1024],trusted[ref:ref+28*1024]),'trace prepared factor suffix'
+                        assert torch.equal(ring[meta:meta+640],trusted[ref+28*1024:ref+28*1024+640]),'trace metadata suffix'
+                del ring,trusted
             bridge_outputs[config]=candidate_output;bridge_states[config]=candidate_state
             snapshot_trace(f'bridge_{config}_full')
             for target in ('ho','h'):
@@ -298,6 +320,20 @@ def main():
             if config=='dg' and 'd' in bridge_outputs:
                 assert torch.equal(candidate_output,bridge_outputs['d']) and torch.equal(candidate_state,bridge_states['d']),'EarlyGamma changes BF16-D rounding'
                 bridge_bytewise[config]='BF16-D output/state bytewise to d-only'
+    if a.prepare_candidate_directory:
+        expected_output=reference if a.prepare_route=='old' else bridge_outputs[a.prepare_route]
+        expected_state=state if a.prepare_route=='old' else bridge_states[a.prepare_route]
+        out.fill_(float('nan'));final.fill_(float('nan'));workspace.fill_(0xa5)
+        run('batch_full')
+        assert torch.equal(out.cpu(),expected_output) and torch.equal(state_snapshot(),expected_state),'batched FULL output/state'
+        trusted=factors[:factor_bytes].cpu().reshape(-1,29*1024)
+        factors[:factor_bytes].fill_(0xa5)
+        out.fill_(float('nan'));final.fill_(float('nan'));workspace.fill_(0xa5)
+        run('batch_capture')
+        assert torch.equal(out.cpu(),expected_output) and torch.equal(state_snapshot(),expected_state),'batched capture output/state'
+        captured=factors[:factor_bytes].cpu().reshape(-1,29*1024)
+        assert torch.equal(trusted[:,:28*1024+640],captured[:,:28*1024+640]),'full-T projection/M-A/metadata bytes'
+        del trusted,captured
     # Precision above exports final state; measured calls follow the original
     # attention-only C64 scope. No recurrent state update is removed.
     if a.pool_directory or a.fixed8_directory:
@@ -382,6 +418,21 @@ def main():
         assert a.fixed8_directory
         measured_modes=['bridge_dgl_full','fixed8_full','fixed8_lag','fixed8_full','bridge_dgl_full','fixed8_ho','fixed8_lag_ho','fixed8_h','fixed8_lag_h']
         if a.lag_reverse:measured_modes=['fixed8_lag','fixed8_full','bridge_dgl_full','fixed8_full','fixed8_lag','fixed8_ho','fixed8_lag_ho','fixed8_h','fixed8_lag_h']
+    if a.prepare_batch_compare:
+        assert a.fixed8_directory
+        measured_modes=['bridge_dgl_full','fixed8_full','bridge_dgl_full']
+        if a.lag_reverse:measured_modes=['fixed8_full','bridge_dgl_full','fixed8_full']
+    if a.prepare_service_trace:
+        assert a.bridge_production
+        measured_modes=['bridge_dgl_production','bridge_dgl_full','bridge_dgl_production']
+    if a.prepare_model_compare:
+        assert a.prepare_candidate_directory
+        baseline='full' if a.prepare_route=='old' else f'bridge_{a.prepare_route}_full'
+        measured_modes=[baseline,'batch_full',baseline]
+        if a.lag_reverse:measured_modes=['batch_full',baseline,'batch_full']
+        if a.prepare_best_reference:
+            assert a.pool_directory
+            measured_modes+=['pool12']
     if a.pool_lag_compare:
         assert a.pool_lag
         measured_modes=['pool12','pool12_full','pool12_lag','pool12_full','pool12','pool12_ho','pool12_h']
@@ -403,6 +454,7 @@ def main():
             assert torch.equal(out.cpu(),bridge_outputs['dgl']),(mode,'timed-scope output mismatch')
         if mode.startswith('fixed8_') and not mode.endswith('_h'):
             assert torch.equal(out.cpu(),bridge_outputs['dgl']),(mode,'timed-scope output mismatch')
+        if mode=='batch_full':assert torch.equal(out.cpu(),expected_output),'batched timed output'
     result=dict(tokens=t,heads=h,cu=cu,quartet=a.quartet,initial=a.initial,weak_gate_stress=a.weak_gate_stress,loaded_objects=loaded_objects,
                 queried_cores=queried_cores,
                 physical_device_selector=os.getenv('ASCEND_RT_VISIBLE_DEVICES'),device_name=torch.npu.get_device_name(0),
@@ -441,6 +493,13 @@ def main():
         result['pool_poison_check']=a.pool_poison_check
         result['pool_schedule_bytewise']=bool(a.pool_schedule_directory)
     if a.fixed8_directory:result['fixed8_output_state_prepared_bytewise']=True
+    if a.prepare_service_trace:
+        assert a.supply_trace and a.bridge_trace
+        result['prepare_service_trace_schema']=1
+        result['prepare_service_suffix_bytewise']=True
+    if a.prepare_candidate_directory:
+        result['prepare_route']=a.prepare_route;result['prepare_output_state_bytewise']=True
+        result['prepare_full_stream_bytewise']=True;result['prepare_stream_records']=t//32*h
     if a.c64:
         from fla_npu.ops.ascendc import chunk_kda_fwd
         def baseline():
@@ -501,6 +560,10 @@ def main():
                     mixed_state_auxiliary=compare(cs.float().reshape(expected[1].shape),expected[1],'final_state_auxiliary'))
             if a.pool_directory:
                 result['pool_precision']={mode:dict(equal_to_dgl=True,**result['bridge_precision']['dgl']) for mode in ('pool8','pool12')}
+            if a.prepare_candidate_directory:
+                result['prepare_precision']=(dict(output=result['fp64_output'],state=result['fp64_state'],
+                    mixed_output=result['mixed_original_output'],mixed_state_auxiliary=result['mixed_original_state_auxiliary'])
+                    if a.prepare_route=='old' else result['bridge_precision'][a.prepare_route])
             result['precision_status']='original mixed_tolerance_bm comparator; state extra diagnostic; no ATK runner'
 
     a.result.write_text(json.dumps(result,indent=2))

@@ -10,7 +10,11 @@ struct SupplyTrace {
     GM_ADDR target{};AscendC::TEventID vecDone{};
     __aicore__ inline void Begin(GM_ADDR tail,uint32_t seq,uint32_t head,uint32_t group,
         uint32_t lane,uint32_t chunk,uint32_t heads,uint32_t blocks) {
+#if defined(KDA_FIXED_PREPARE_TRACE)
+        sample=chunk==8?0U:chunk==9?1U:chunk==128?2U:chunk==129?3U:5U;
+#else
         sample=chunk==8?0U:chunk==128?1U:chunk==512?2U:chunk==2048?3U:5U;
+#endif
         active=sample<4;if(!active)return;
         for(uint32_t i=0;i<32;++i)data[i]=0;
         data[0]=0x53555050;data[1]=seq;data[2]=head;data[3]=chunk;data[4]=group;data[5]=lane;

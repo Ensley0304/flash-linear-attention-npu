@@ -2,6 +2,24 @@
 
 This development chat reports **once**, immediately before its final reply, to the main coordination chat `01a22f4a-c1f5-7931-8172-9eadb5d2a937` (local host). Do not send a cross-chat message for every build, probe, or intermediate experiment. Continue authorized work within the turn without waiting for coordination replies.
 
+2026-12-04 G1 Prepare-stage batching: see
+`prepare-vector-batch-results-2026-12-04.md` and private baseline selection JSON.
+A/B and A+B are implemented with exact original arithmetic/UB180KiB, two
+default-false macros.80 component launches,40 short cases and all8 full-model
+output/state/full-T factor streams are bytewise; original output mixed passes,
+auxiliary FP32-state strict mixed still fails in the original. Same-A3 fixed
+H8 P8C8 FULL improves11–12%, S0-only about16%, replayed H/HO binaries unchanged.
+16 forward/reverse model rows are audited from raw; H4shortdense/H8longvar
+gain is not reproducible and exact old fallbacks remain. H4longvar is a noisy
+small-positive opt-in for coordinator review. Frozen P12 remains faster for
+H8 dense and is not counted as this fixed-resource improvement. AB+V128lag has
+no positive full-call result. No public route/install/CP/C64 change. G1 only;
+the current roadmap is the coordinator's
+`C:/Users/w00929470/Documents/ChatGPT/flan/outputs/chunk-kda-c32-design/a5-c32-fixed-core-pipeline-roadmap-20261204.md`,
+with its tracker/source manifest. G2 QK/late-Kres, G3 independent M/A DMA,
+G4 score/projection, G5 four-chunk and G6 state staging await separate designs
+and coordinator review. Do not restart P/C scans or call this full A5 alignment.
+
 The handoff states the retained source commit and any experimental candidate/fallback; the exact precision gate and same-device full-call performance numbers with sample/statistical scope; kernel and launch count; source/object/OPP or raw evidence paths; failed candidates and the reason they were not promoted; the current bottleneck; the next highest-return step; and whether work is still running. A planning or source-only audit is labeled as such and never reported as a device result. If the main chat cannot be reached, include the same complete handoff in the final reply. The eight fixed dense/varlen cases and 1.8× goal remain open until actually measured and passed.
 
 2026-12-04 bulk-L0 phase A: device validation and same-A3 eight-case measurements

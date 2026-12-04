@@ -7,6 +7,13 @@ mixed output gates, exact reference seeds and optional-state timing scope
 remain. Goal8 cases >=1.8x C64 full still open. No double-head, score-first,
 producer-count scan or O-notification variable mixed into A/B.
 
+G1 is the only stage implemented here. Follow the coordinator's fixed-core
+roadmap at `outputs/chunk-kda-c32-design/a5-c32-fixed-core-pipeline-roadmap-20261204.md`
+(outside this repository), its tracker JSON and source manifest. G2 operand
+ready/late-Kres, G3 independent M/A DMA, G4 complete score-first, G5 full four
+chunk staging and G6 segmented state are not implemented by this change.
+Final results and precision scope: `prepare-vector-batch-results-2026-12-04.md`.
+
 ## Mechanism and gate
 
 Evidence motivating the candidate is the accepted fixed8 lag round: HO about
@@ -90,3 +97,26 @@ Target SDK source signature: P009 basic_api/kernel_operator_vec_binary_intf.h
 Sub(mask,repeatTimes,BinaryRepeatParams); Brcb(maskless repeat,BrcbRepeatParams).
 16/32 repeats are below255; all offsets32-byte aligned. Record actual SDK and
 component evidence with the results. No unsupported UB↔L1/L0C direct path.
+
+## Fixed-resource bookkeeping
+
+| Model route | MIX | P/C | Consumer value width | Longest sequential chunk work atT128K |
+| --- | ---: | --- | ---: | --- |
+|H4 dense quartet|16|8/8,2P+2C per head|64|4096/consumer|
+|H8 dense native|16|8/8,1P+1C per head|128|4096/consumer|
+|H4 three-segment varlen|16|8/8 pairs|128|four2560,four1536|
+|H8 three-segment varlen|20|10/10 pairs|128|four3584,six3072|
+
+T16K longest work scales by1/8. H8 does not automatically gain consumers
+because it has more heads; H4's quartet cannot be copied to H8 within20MIX
+(it would require32). Fixed-resource candidate and accepted best-selection
+(including P12 side route) are separate tables. Varlen speedup-ratio changes
+also depend on C64 denominator; report absolute full-call time and mapping,
+not only a ratio or an assumed head/sequence parallelism change.
+
+Static A per16token Q/K pair reduces normalization high-level API sequences
+22→11 and corresponding PIPE_V boundaries20→10. Across a full chunk this
+is44→22 and40→20. It removes two V_MTE2 and two MTE2_V set/wait pairs per
+chunk, with the same twoQ/twoK strided DMAs and identical bytes. B's96→12
+Sub calls retains the same total element arithmetic. These are source-level
+counts, not a claim of hardware instruction counts or a measured gain.

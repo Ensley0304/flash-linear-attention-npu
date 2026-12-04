@@ -60,16 +60,18 @@ for heads,steps,pattern in cases:
     def run(config,kind):
         assert lib.replay_launch_sync(functions[config,kind],1,torch.npu.current_stream().npu_stream,argv)==0
         torch.npu.synchronize()
-    snapshots={};wall={}
+    snapshots={};wall={};windows=[]
     sequence=('old','a','b','ab','old') if a.service else ('old','a','b','ab')
     for config in sequence:
         records.fill_(0xa5);norms.fill_(-333);metadata.fill_(-333);torch.npu.synchronize()
         print('START',heads,steps,pattern,config,flush=True)
         if a.service:
+            window_begin=time.monotonic()
             for _ in range(2):run(config,'service')
             key=config if config not in wall else config+'_again';wall[key]=[]
             for _ in range(5):
                 start=time.perf_counter_ns();run(config,'service');wall[key].append((time.perf_counter_ns()-start)/1000)
+            windows.append(dict(mode=key,begin_monotonic=window_begin,end_monotonic=time.monotonic()))
         else:run(config,'probe')
         snapshots[config]=(records.cpu().reshape(jobs,180*1024)[:,:48*1024].clone(),norms.cpu().clone(),metadata.cpu().clone())
         if config!='old':
@@ -85,6 +87,6 @@ for heads,steps,pattern in cases:
             maxabs=float((actual-cpu).abs().max());norm_error['q' if kind==0 else 'k']=maxabs
             assert torch.isfinite(actual).all() and maxabs<2e-6,(pattern,kind,maxabs)
     rows.append(dict(heads=heads,steps=steps,pattern=pattern,all_fields_bytewise=True,cpu_norm_maxabs=norm_error,
-                     wall_us=wall,scope='isolated S0 component; no Cube/score/solve/recurrence/credits'))
+                     wall_us=wall,timing_windows=windows,scope='isolated S0 component; no Cube/score/solve/recurrence/credits'))
 result=dict(device=torch.npu.get_device_name(0),loaded={str(k):v for k,v in loaded.items()},rows=rows)
 a.output.write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)

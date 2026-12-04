@@ -190,6 +190,9 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_SUPPLY_TRACE)
     AscendC::TEventID scoreTraceEvent{};if(role==0)scoreTraceEvent=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
 #endif
+#if defined(KDA_FIXED_PREPARE_TRACE)
+    auto inputTraceEvent=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
+#endif
     ConsumerL0Slots stages;
     if constexpr (SlotPipeline) {if(role==1) stages.Init(aa,bb,cc);}
     AscendC::GlobalTensor<bfloat16_t> p,ma,corr,state,out;
@@ -428,6 +431,13 @@ __aicore__ inline void RunProducerConsumer(
 #endif
                 REPLAY_MARK(1);
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,0));
+#if defined(KDA_FIXED_PREPARE_TRACE)
+                if(replayTrace.sample<4) {
+                    AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(inputTraceEvent);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(inputTraceEvent);
+                    replayTrace.Mark(19); // score-ready really acquired before input DMA
+                }
+#endif
 #if defined(KDA_PC_TRACE)
                 cubeWaitFactors+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();
@@ -556,13 +566,20 @@ __aicore__ inline void RunProducerConsumer(
 #endif
                 // The producer's solve runs concurrently with S3/S8a/S4;
                 // only the M/A load and its later consumers wait for it.
-#if defined(KDA_FIXED_LAG_TRACE)
+#if defined(KDA_FIXED_LAG_TRACE) || defined(KDA_FIXED_PREPARE_TRACE)
                 REPLAY_MARK(19);
 #endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,1));
 #if defined(KDA_FIXED_LAG_TRACE) && defined(KDA_SLOT_SPARSE_TRACE)
                 if constexpr (SlotPipeline) stages.TraceObserveCorrReady();
                 REPLAY_MARK(20);
+#endif
+#if defined(KDA_FIXED_PREPARE_TRACE)
+                if(replayTrace.sample<4) {
+                    AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(inputTraceEvent);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(inputTraceEvent);
+                    replayTrace.Mark(20);
+                }
 #endif
                 REPLAY_MARK(7);
 #if defined(KDA_PC_TRACE)
@@ -940,7 +957,11 @@ __aicore__ inline void RunProducerConsumer(
                     SolveScore32(scores,betas,inverse,lower,coefficients,rowCopy,
                         baseIndex,gatherIndex,gathered,negativeBeta,mOut,aOut);
 #if defined(KDA_SUPPLY_TRACE)
+#if defined(KDA_FIXED_PREPARE_TRACE)
+                    producerSupply.VectorDone(25);
+#else
                     producerSupply.Mark(25);
+#endif
 #endif
                     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
                     AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
@@ -1398,6 +1419,9 @@ __aicore__ inline void RunProducerConsumer(
     if constexpr (SlotPipeline) {if(role==1) stages.Release();}
 #if defined(KDA_SUPPLY_TRACE)
     if(role==0)pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(scoreTraceEvent);
+#endif
+#if defined(KDA_FIXED_PREPARE_TRACE) && defined(__DAV_C220_CUBE__)
+    pipe.ReleaseEventID<AscendC::HardEvent::MTE2_S>(inputTraceEvent);
 #endif
 #endif
 #if defined(__DAV_C220_VEC__) && defined(KDA_BRIDGE_STATE_TRACE) && defined(KDA_REPLAY_SPARSE_TRACE)
