@@ -2,6 +2,18 @@
 
 This development chat reports **once**, immediately before its final reply, to the main coordination chat `01a22f4a-c1f5-7931-8172-9eadb5d2a937` (local host). Do not send a cross-chat message for every build, probe, or intermediate experiment. Continue authorized work within the turn without waiting for coordination replies.
 
+2026-12-05 G4: complete A (score-first,16KiB private norm cache) and B
+(S2-before-projection,32KiB pending cache) are closed in score-order design,
+results,selection/artifact receipts. A five-case private selection is proposed;
+B all eight FULL regress9–34%, retained as a complete negative checkpoint.
+Current exact G3/G1 selection and all old/G2/P12 fallbacks remain. All64 short
+checks, A/B eight outputs/state and whole-T factor/actual-score bytes pass
+uint8 identity; original output mixed passes, auxiliary FP32 state strict
+failure remains explicit. A3 paired FULL raw and reverse measurements, A2
+independent mapping/lifecycle checks,60 exact Release rebuilds and sparse
+completion observations are archived. No integrated instruction bin or G5
+implementation is claimed. Stop at G4 review, with own jobs completed.
+
 2026-12-05 G3: independent-y-design/results/selection document the complete
 private candidate on G1, without G2 epochs.32 short/init,8 model outputs pass
 bytewise/mixed; original auxiliary FP32-state strict failure remains. Four

@@ -66,7 +66,11 @@ __aicore__ inline void ComputeScoreTriangular32(
     AscendC::LocalTensor<bfloat16_t> l0a,
     AscendC::LocalTensor<bfloat16_t> l0b,
     AscendC::LocalTensor<float> l0c,
-    AscendC::GlobalTensor<float> score)
+    AscendC::GlobalTensor<float> score
+#if defined(KDA_G4_TRACE)
+    ,__gm__ uint32_t* firstFixMarker=nullptr,AscendC::TEventID firstFixEvent={}
+#endif
+    )
 {
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
@@ -104,6 +108,14 @@ __aicore__ inline void ComputeScoreTriangular32(
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
         AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
         AscendC::PipeBarrier<PIPE_ALL>();
+#if defined(KDA_G4_TRACE)
+        if(scoreKind==0 && firstFixMarker) {
+            AscendC::SetFlag<AscendC::HardEvent::FIX_S>(firstFixEvent);
+            AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(firstFixEvent);
+            AscendC::WriteGmBypassDCache<uint32_t>(firstFixMarker,1);
+            AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        }
+#endif
     }
 }
 

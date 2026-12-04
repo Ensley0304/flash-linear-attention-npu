@@ -1,0 +1,61 @@
+{
+  "phase": "G4 complete; coordinator review pending; no G5",
+  "base_commit": "c41db10b46767c2836d810559adc3a99829cdf3a",
+  "branch": "codex/kda-c32-score-order-g4-a3",
+  "a3": {
+    "remote": "root@199.211.3.2:/data/codex-kda-c32-g4-20261205",
+    "device": "Ascend910_9362",
+    "CANN": "9.3.0.P009",
+    "physical_chip": 13,
+    "card": 6,
+    "chip": 1,
+    "primary_rows": 30,
+    "warmup": 2,
+    "repeat": 5,
+    "state_export_timing": false,
+    "loaded_identities": 264,
+    "recompiled_objects_exact": 60,
+    "object_manifest": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\evidence-a3\\object-manifest.json",
+    "object_manifest_sha256": "550d94fa08ed2815b3477e365bd2976705af9d2787327a61e578b3cbd19b4466"
+  },
+  "a2": {
+    "remote": "chenlinxin@179.166.1.3:/home/chenlinxin/codex-kda-c32-g4-20261205",
+    "device": "Ascend910B3",
+    "CANN": "9.2.0",
+    "physical_chip": 0,
+    "scope": "mapping/cache/lifecycle/full-T score validation only; not mixed into A3 timing",
+    "loaded_identities": 117,
+    "object_manifest": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\evidence-a2\\object-manifest.json",
+    "object_manifest_sha256": "73b54ce11475206003968219ef23131cf245c469adc7c7633f326c51abf01af4"
+  },
+  "source_files": 109,
+  "archives": {
+    "source-final.tar": {
+      "path": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\source-final.tar",
+      "bytes": 1812480,
+      "sha256": "9e8e8a08f79d829aebe9db7b0dd26a50f896c7a4ef013aebcbf9de068496e86e"
+    },
+    "g4-a3-evidence-final.tar.gz": {
+      "path": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\g4-a3-evidence-final.tar.gz",
+      "bytes": 44846622,
+      "sha256": "dd2dc46b4248e57025476912fd25ef051d43d7a84ed25ac81e0193793dc9e4ac"
+    },
+    "g4-a2-evidence-final.tar.gz": {
+      "path": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\g4-a2-evidence-final.tar.gz",
+      "bytes": 9895521,
+      "sha256": "5636201c76027f1ca973ecb673f769593a706ac18fa6e18d947463b153979fbb"
+    }
+  },
+  "local_evidence": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205",
+  "raw_a3": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\evidence-a3",
+  "raw_a2": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\evidence-a2",
+  "audit": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\verified-local-final.json",
+  "decoder": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\decoded-local-v5.json",
+  "trace": "local completion observed, perturbed1.3\u20136.9% for A; no busy or cross-core time subtraction",
+  "instruction_bin": "no integrated G4 simulator/instruction bin collected",
+  "mixed_output": "eight pass using unchanged original mixed rule; four fresh CPU rows plus exact bytes and matching frozen receipts",
+  "auxiliary_state": "original exported FP32 strict mixed failure unchanged; not counted pass",
+  "recommendation": "A on five cases; exact current on three. H8shortvar A low-confidence optional; B none. Public default0 unchanged.",
+  "goal1p8": false,
+  "own_remote_jobs": "completed"
+}

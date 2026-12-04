@@ -11,7 +11,12 @@
 #define KDA_C32_PREPARE_QK_BATCH false
 #endif
 
+#ifndef KDA_C32_SCORE_ORDER
+#define KDA_C32_SCORE_ORDER 0
+#endif
+
 namespace KdaForward::Arch22::Chunk32 {
+static_assert(KDA_C32_SCORE_ORDER>=0 && KDA_C32_SCORE_ORDER<=2);
 
 // The complete prefix for the next chunk is independent of the current
 // score, solve, state and D. Keep it above the 68 KiB Work slot used by
@@ -65,7 +70,7 @@ __aicore__ inline void PrepareGatePrefix32(
 // AIV0/1 write disjoint 16-row halves, then the caller signals AIC only after
 // the final MTE3 transfer has retired. This stage consumes no state.
 template <bool GatePrepared = false, bool PublishScoreEarly = false,
-          bool SignalScoreReady = true>
+          bool SignalScoreReady = true, uint32_t ScoreOnly = 0>
 __aicore__ inline void PrepareFactors32(
     AscendC::TBuf<AscendC::TPosition::VECCALC> &ub,
     AscendC::GlobalTensor<bfloat16_t> q,
@@ -162,6 +167,13 @@ __aicore__ inline void PrepareFactors32(
 #if defined(KDA_SUPPLY_TRACE)
         if(supply)supply->Mark(lane==0?13:19);
 #endif
+        if constexpr (ScoreOnly==1) {
+            auto cq=ub.GetWithOffset<float>(2048,StateUb+lane*16*KiB);
+            auto ck=ub.GetWithOffset<float>(2048,StateUb+lane*16*KiB+8*KiB);
+            AscendC::Copy(cq.ReinterpretCast<uint32_t>(),qNorm.ReinterpretCast<uint32_t>(),uint64_t(64),uint8_t(32),{1,1,8,8});
+            AscendC::Copy(ck.ReinterpretCast<uint32_t>(),kNorm.ReinterpretCast<uint32_t>(),uint64_t(64),uint8_t(32),{1,1,8,8});
+            AscendC::PipeBarrier<PIPE_V>();
+        }
         if constexpr (SignalScoreReady)
             AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(scoreReadyFlag);
 #if defined(KDA_SUPPLY_TRACE)
@@ -170,6 +182,7 @@ __aicore__ inline void PrepareFactors32(
 #if defined(KDA_SUPPLY_TRACE)
         if(supply)supply->Mark(lane==0?14:20);
 #endif
+        if constexpr (ScoreOnly!=0) return;
         BuildProjectionOperandsAfterScore16(qNorm, kNorm,
             gate[lane * 16 * KeyDim], last, factors, exponent, product, scale);
         AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
@@ -198,5 +211,31 @@ __aicore__ inline void PrepareFactors32(
         AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
     }
 }
+
+#if defined(__DAV_C220_VEC__)
+template<bool Cached>
+__aicore__ inline void G4ProjectHalf(
+    AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    AscendC::GlobalTensor<bfloat16_t> record,uint32_t half,uint32_t bank,float scale)
+{
+    constexpr uint32_t W=WorkUb;
+    const uint32_t nq=Cached ? StateUb+half*16*KiB : W+32*KiB;
+    auto qn=ub.GetWithOffset<float>(2048,nq);
+    auto kn=ub.GetWithOffset<float>(2048,nq+8*KiB);
+    ScoreFactors16 f{
+        ub.GetWithOffset<bfloat16_t>(2048,W+48*KiB),ub.GetWithOffset<bfloat16_t>(2048,W+52*KiB),
+        ub.GetWithOffset<bfloat16_t>(2048,W+56*KiB),ub.GetWithOffset<bfloat16_t>(2048,W+60*KiB),
+        ub.GetWithOffset<bfloat16_t>(2048,W+64*KiB),ub.GetWithOffset<bfloat16_t>(2048,W+68*KiB)};
+    auto gate=ub.GetWithOffset<float>(4096,W+116*KiB);
+    auto last=ub.GetWithOffset<float>(128,MetadataUb+bank*2*KiB+640);
+    auto ex=ub.GetWithOffset<float>(2048,W+72*KiB),prod=ub.GetWithOffset<float>(2048,W+80*KiB);
+    BuildProjectionOperandsAfterScore16(qn,kn,gate[half*2048],last,f,ex,prod,scale);
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::DataCopy(record[QplusP/2+half*2048],f.qPlus,2048);
+    AscendC::DataCopy(record[KplusP/2+half*2048],f.kPlus,2048);
+    AscendC::DataCopy(record[KresP/2+half*2048],f.kResidual,2048);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+}
+#endif
 
 } // namespace KdaForward::Arch22::Chunk32

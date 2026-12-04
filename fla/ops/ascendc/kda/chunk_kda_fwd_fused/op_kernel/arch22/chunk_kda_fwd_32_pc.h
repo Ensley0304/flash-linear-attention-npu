@@ -9,6 +9,7 @@
 #include "chunk_kda_fwd_32_replay_trace.h"
 #include "chunk_kda_fwd_32_slots.h"
 #include "chunk_kda_fwd_32_y_inputs_trace.h"
+#include "chunk_kda_fwd_32_g4_trace.h"
 
 #ifndef KDA_C32_INDEPENDENT_Y_INPUTS
 #define KDA_C32_INDEPENDENT_Y_INPUTS false
@@ -95,15 +96,54 @@ __aicore__ inline void PcPrepareOwnedFactors(
 #if defined(KDA_SUPPLY_TRACE)
     ,SupplyTrace *supply=nullptr
 #endif
+#if defined(KDA_G4_TRACE)
+    ,G4PhaseTrace* phase=nullptr
+#endif
     )
 {
 #if defined(KDA_SUPPLY_TRACE)
     if(supply)supply->Mark(8);
 #endif
+#if defined(KDA_G4_TRACE)
+    if(phase)phase->Mark(16);
+#endif
     PrepareGatePrefix32(ub,g,betaInput,aLogInput,dtBiasInput,
                         token,head,heads,bank,lowerBound);
 #if defined(KDA_SUPPLY_TRACE)
     if(supply)supply->VectorDone(9);
+#endif
+#if defined(KDA_G4_TRACE)
+    if(phase)phase->Done(17);
+#endif
+    if constexpr (KDA_C32_SCORE_ORDER!=0) {
+#if defined(KDA_G4_TRACE)
+        if(phase)phase->Mark(18);
+#endif
+        PrepareFactors32<true,true,false,1>(ub,q,k,g,betaInput,aLogInput,dtBiasInput,
+            record,token,head,heads,0,bank,scale,lowerBound,scoreReadyFlag);
+#if defined(KDA_G4_TRACE)
+        if(phase)phase->Done(19);
+        if(phase)phase->Mark(20);
+#endif
+        PrepareFactors32<true,true,true,(KDA_C32_SCORE_ORDER==2 ? 1U : 2U)>(ub,q,k,g,betaInput,aLogInput,dtBiasInput,
+            record,token,head,heads,1,bank,scale,lowerBound,scoreReadyFlag);
+#if defined(KDA_G4_TRACE)
+        if(phase)phase->Done(21);
+        if(phase)phase->Mark(22);
+#endif
+        if constexpr (KDA_C32_SCORE_ORDER==1) {
+#if defined(KDA_G4_TRACE)
+            if(phase) {phase->Mark(23);phase->Set(42,phase->Peer(0,40));phase->Set(43,phase->Peer(0,41));phase->Set(47,phase->Peer(0,46));}
+#endif
+            G4ProjectHalf<true>(ub,record,0,bank,scale);
+            G4ProjectHalf<false>(ub,record,1,bank,scale);
+#if defined(KDA_G4_TRACE)
+            if(phase) {phase->Mark(24);phase->Set(44,phase->Peer(0,40));phase->Set(45,phase->Peer(0,41));phase->Set(48,phase->Peer(0,46));}
+#endif
+        }
+    } else {
+#if defined(KDA_G4_TRACE)
+    if(phase)phase->Mark(18);
 #endif
     PrepareFactors32<true,true,false>(ub,q,k,g,betaInput,aLogInput,
         dtBiasInput,record,token,head,heads,0,bank,scale,lowerBound,
@@ -112,6 +152,10 @@ __aicore__ inline void PcPrepareOwnedFactors(
         ,supply
 #endif
         );
+#if defined(KDA_G4_TRACE)
+    if(phase)phase->Done(19);
+    if(phase)phase->Mark(20);
+#endif
     PrepareFactors32<true,true,true>(ub,q,k,g,betaInput,aLogInput,
         dtBiasInput,record,token,head,heads,1,bank,scale,lowerBound,
         scoreReadyFlag
@@ -119,6 +163,10 @@ __aicore__ inline void PcPrepareOwnedFactors(
         ,supply
 #endif
         );
+    }
+#if defined(KDA_G4_TRACE)
+    if constexpr(KDA_C32_SCORE_ORDER==0) {if(phase) {phase->Done(21);phase->Mark(22);}}
+#endif
     auto betas=ub.GetWithOffset<float>(Chunk,MetadataUb+bank*2*KiB);
     auto gamma=ub.GetWithOffset<float>(KeyDim,
         MetadataUb+bank*2*KiB+128);
@@ -128,6 +176,7 @@ __aicore__ inline void PcPrepareOwnedFactors(
     AscendC::DataCopy(metadata[Chunk],gamma,KeyDim);
     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    if constexpr (KDA_C32_SCORE_ORDER!=2) {
     AscendC::WriteGmBypassDCache<int32_t>(
         PcFactorEpochPtr(flagBase,aivCount,slot,producerIndex),
         int32_t(factorEpoch));
@@ -135,10 +184,49 @@ __aicore__ inline void PcPrepareOwnedFactors(
         PcFactorEpochPtr(flagBase,aivCount,slot,producerIndex^1U),
         int32_t(factorEpoch));
     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+    }
 #if defined(KDA_SUPPLY_TRACE)
     if(supply)supply->Mark(22);
 #endif
+#if defined(KDA_G4_TRACE)
+    if(phase)phase->Mark(25);
+#endif
 }
+
+__aicore__ inline void PcG4FinishPending(
+    AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    AscendC::GlobalTensor<bfloat16_t> record,GM_ADDR flagBase,uint32_t aivCount,
+    uint32_t slot,uint32_t producerIndex,uint32_t bank,uint32_t factorEpoch,float scale)
+{
+    G4ProjectHalf<true>(ub,record,0,bank,scale);
+    G4ProjectHalf<true>(ub,record,1,bank,scale);
+    AscendC::WriteGmBypassDCache<int32_t>(
+        PcFactorEpochPtr(flagBase,aivCount,slot,producerIndex),
+        int32_t(factorEpoch));
+    AscendC::WriteGmBypassDCache<int32_t>(
+        PcFactorEpochPtr(flagBase,aivCount,slot,producerIndex^1U),
+        int32_t(factorEpoch));
+    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+}
+#if defined(KDA_G4_SCORE_DUMP)
+// Untimed validation only: every real score operand and FP32 S1 result, full T.
+__aicore__ inline void G4DumpScoreFields(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    GM_ADDR rec,GM_ADDR dest)
+{
+    auto bytes=ub.GetWithOffset<uint8_t>(4096,WorkUb);
+    AscendC::GlobalTensor<uint8_t> src,dst;
+    src.SetGlobalBuffer(reinterpret_cast<__gm__ uint8_t *>(rec));
+    dst.SetGlobalBuffer(reinterpret_cast<__gm__ uint8_t *>(dest));
+    for(uint32_t at=0;at<32*KiB;at+=4096) {
+        const uint32_t from=at<24*KiB ? at : Score+(at-24*KiB);
+        AscendC::DataCopy(bytes,src[from],4096);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+        AscendC::DataCopy(dst[at],bytes,4096);
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_MTE2>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_MTE2>(0);
+    }
+}
+#endif
+
 #endif
 
 // Private diagnostic modes: 0 FULL, 1 capture, 2 REPLAY_HO, 3 REPLAY_H, 4 Prepare.
@@ -201,6 +289,10 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_G3_TRACE)
     auto g3InputTraceEvent=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
 #endif
+#if defined(KDA_G4_TRACE)
+    AscendC::TEventID g4InputEvent{},g4FixEvent{};
+    if(role==0) {g4InputEvent=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();g4FixEvent=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();}
+#endif
     ConsumerL0Slots stages;
     if constexpr (SlotPipeline) {if(role==1) stages.Init(aa,bb,cc);}
     AscendC::GlobalTensor<bfloat16_t> p,ma,corr,state,out;
@@ -211,6 +303,11 @@ __aicore__ inline void RunProducerConsumer(
 #elif defined(__DAV_C220_VEC__)
     AscendC::TBuf<AscendC::TPosition::VECCALC> ub;
     pipe.InitBuffer(ub,UbBytes);
+#if defined(KDA_G4_TRACE)
+    G4PhaseTrace g4Phase;
+    AscendC::TEventID g4InputEvent{};
+    if(role==0) {g4Phase.vec=pipe.AllocEventID<AscendC::HardEvent::V_S>();g4InputEvent=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();}
+#endif
 #if defined(KDA_SUPPLY_TRACE)
     SupplyTrace producerSupply;
 #endif
@@ -394,6 +491,9 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(__DAV_C220_CUBE__)
         if constexpr (SlotPipeline) {if(role==1) stages.BeginTask();}
 #endif
+#if defined(__DAV_C220_VEC__)
+        uint32_t g4PendingChunk=0xffffffffU;
+#endif
         for(uint32_t chunk=0;chunk<chunks;++chunk) {
             if(quartet && role==0 && (chunk&1U)!=(pair&1U))
                 continue;
@@ -448,6 +548,10 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                 int64_t cubeAt=AscendC::GetSystemCycle();
 #endif
+#if defined(KDA_G4_TRACE)
+                G4PhaseTrace scorePhase;scorePhase.Begin(factorStream+uint64_t(td->seqLen/Chunk)*heads*PcReplayBytes,
+                    seq,head,group,0,chunk,chunks,heads,uint32_t(td->blockNum));scorePhase.Set(8,KDA_C32_SCORE_ORDER);scorePhase.Mark(16);
+#endif
                 REPLAY_MARK(1);
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,0));
 #if defined(KDA_FIXED_PREPARE_TRACE)
@@ -469,15 +573,28 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);replayTrace.Mark(2);
                 }
 #endif
+#if defined(KDA_G4_TRACE)
+                if(scorePhase.Active()) {AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(g4InputEvent);AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(g4InputEvent);scorePhase.Mark(17);scorePhase.Set(40,1);AscendC::WriteGmBypassDCache<uint32_t>(scorePhase.Cell(40),1);AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();}
+#endif
                 ComputeScoreTriangular32(
                     nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],
-                    nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
+                    nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score
+#if defined(KDA_G4_TRACE)
+                    ,scorePhase.Active() ? scorePhase.Cell(46) : nullptr,g4FixEvent
+#endif
+                    );
 #if defined(KDA_SUPPLY_TRACE)
                 if(replayTrace.sample<4) {
                     AscendC::SetFlag<AscendC::HardEvent::FIX_S>(scoreTraceEvent);AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(scoreTraceEvent);replayTrace.Mark(3);
                 }
 #endif
+#if defined(KDA_G4_TRACE)
+                if(scorePhase.Active()) {AscendC::SetFlag<AscendC::HardEvent::FIX_S>(g4FixEvent);AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(g4FixEvent);scorePhase.Mark(18);scorePhase.Set(41,1);AscendC::WriteGmBypassDCache<uint32_t>(scorePhase.Cell(41),1);AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();}
+#endif
                 AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,0));
+#if defined(KDA_G4_TRACE)
+                if(scorePhase.Active())scorePhase.Store();
+#endif
 #if defined(KDA_PC_TRACE)
                 cubeScore+=AscendC::GetSystemCycle()-cubeAt;
 #endif
@@ -844,13 +961,27 @@ __aicore__ inline void RunProducerConsumer(
                     if(chunk==initialChunk && !owner)
                         AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(
                             VecReadyFlag(flagOrdinal,0));
-                    if(chunk==initialChunk && owner)
+                    if(chunk==initialChunk && owner) {
+#if defined(KDA_G4_TRACE)
+                        g4Phase.Begin(factorStream+uint64_t(td->seqLen/Chunk)*heads*PcReplayBytes,
+                            seq,head,group,lane+1,chunk,chunks,heads,uint32_t(td->blockNum));
+                        g4Phase.Set(8,KDA_C32_SCORE_ORDER);
+#endif
                         PcPrepareOwnedFactors(ub,qGm,kGm,gGm,bGm,aGm,dtGm,
                             p,metadata,flagBase,aivCount,index,slot,
                             firstToken+chunk*Chunk,head,heads,bank,
                             factorEpochBase+chunk/PcSlots+1,
                             VecReadyFlag(flagOrdinal,0),
-                            scaleBits.value,lowerBits.value);
+                            scaleBits.value,lowerBits.value
+#if defined(KDA_SUPPLY_TRACE)
+                            ,nullptr
+#endif
+#if defined(KDA_G4_TRACE)
+                            ,&g4Phase
+#endif
+                            );
+                        if constexpr(KDA_C32_SCORE_ORDER==2) g4PendingChunk=chunk;
+                    }
                     if(owner && chunk+stride<chunks) {
                         const uint32_t nextOrdinal=balancedVarlen
                             ? flagChunkBase+chunk+stride : chunk+stride;
@@ -898,6 +1029,11 @@ __aicore__ inline void RunProducerConsumer(
                             metadataBase+nextSlot*PcMetadataBytes));
                         const uint32_t nextOrdinal=balancedVarlen
                             ? flagChunkBase+nextChunk : nextChunk;
+#if defined(KDA_G4_TRACE)
+                        g4Phase.Begin(factorStream+uint64_t(td->seqLen/Chunk)*heads*PcReplayBytes,
+                            seq,head,group,lane+1,nextChunk,chunks,heads,uint32_t(td->blockNum));
+                        g4Phase.Set(8,KDA_C32_SCORE_ORDER);
+#endif
                         PcPrepareOwnedFactors(ub,qGm,kGm,gGm,bGm,aGm,dtGm,
                             p,metadata,flagBase,aivCount,index,nextSlot,
                             firstToken+nextChunk*Chunk,head,heads,nextBank,
@@ -907,7 +1043,11 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_SUPPLY_TRACE)
                             ,&producerSupply
 #endif
+#if defined(KDA_G4_TRACE)
+                            ,&g4Phase
+#endif
                             );
+                        if constexpr(KDA_C32_SCORE_ORDER==2) g4PendingChunk=nextChunk;
                     }
 #if defined(KDA_PC_TRACE)
                     traceLookahead+=AscendC::GetSystemCycle()-traceAt;
@@ -1028,12 +1168,21 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_SUPPLY_TRACE)
                     producerSupply.Mark(23);
 #endif
+#if defined(KDA_G4_TRACE)
+                    g4Phase.Mark(30);
+#endif
                     AscendC::DataCopy(scores,score,2048);
+#if defined(KDA_G4_TRACE)
+                    if(g4Phase.Active()) {AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(g4InputEvent);AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(g4InputEvent);g4Phase.Mark(33);}
+#endif
 #if defined(KDA_SUPPLY_TRACE)
                     if(producerSupply.active) {AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);producerSupply.Mark(24);}
 #endif
                     SolveScore32(scores,betas,inverse,lower,coefficients,rowCopy,
                         baseIndex,gatherIndex,gathered,negativeBeta,mOut,aOut);
+#if defined(KDA_G4_TRACE)
+                    g4Phase.Done(34);
+#endif
 #if defined(KDA_SUPPLY_TRACE)
 #if defined(KDA_FIXED_PREPARE_TRACE)
                     producerSupply.VectorDone(25);
@@ -1050,6 +1199,58 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_SUPPLY_TRACE)
                     producerSupply.Mark(26);
 #endif
+#if defined(KDA_G4_TRACE)
+                    g4Phase.Mark(35);
+#endif
+                    if constexpr ((ReplayMode==1 || ReplayMode==4) && KDA_C32_SCORE_ORDER!=2) {
+                        auto bytes=ub.GetWithOffset<uint8_t>(4096,WorkUb);
+                        AscendC::GlobalTensor<uint8_t> src,dst;
+                        src.SetGlobalBuffer(reinterpret_cast<__gm__ uint8_t *>(rec));
+                        dst.SetGlobalBuffer(reinterpret_cast<__gm__ uint8_t *>(immutable));
+                        for(uint32_t at=24*KiB;at<52*KiB;at+=4096) {
+                            AscendC::DataCopy(bytes,src[at],4096);
+                            AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+                            AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+                            AscendC::DataCopy(dst[at-24*KiB],bytes,4096);
+                            AscendC::SetFlag<AscendC::HardEvent::MTE3_MTE2>(0);
+                            AscendC::WaitFlag<AscendC::HardEvent::MTE3_MTE2>(0);
+                        }
+                        src.SetGlobalBuffer(reinterpret_cast<__gm__ uint8_t *>(
+                            metadataBase+slot*PcMetadataBytes));
+                        AscendC::DataCopy(bytes,src,640);
+                        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+                        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+                        AscendC::DataCopy(dst[28*KiB],bytes,640);
+                        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+                        AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+#if defined(KDA_G4_SCORE_DUMP)
+                        G4DumpScoreFields(ub,rec,factorStream+
+                            uint64_t(td->seqLen/Chunk)*heads*PcReplayBytes+
+                            (uint64_t(firstToken/Chunk+chunk)*heads+head)*32*KiB);
+#endif
+                    }
+#if defined(KDA_G3_DELAY_SOLVE)
+                    if(chunk==8) { const uint64_t until=AscendC::GetSystemCycle()+100000;
+                        while(AscendC::GetSystemCycle()<until) {} }
+#endif
+                    AscendC::WriteGmBypassDCache<int32_t>(
+                        PcSolveEpochPtr(flagBase,aivCount,slot,index),
+                        int32_t(solveEpochBase+chunk/PcSlots+1));
+                    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#if defined(KDA_G4_TRACE)
+                    g4Phase.Mark(36);
+#endif
+                    if constexpr(KDA_C32_SCORE_ORDER==2) {
+                        ASCENDC_ASSERT(g4PendingChunk==chunk, { KERNEL_LOG(KERNEL_ERROR,"G4 pending generation mismatch"); });
+#if defined(KDA_G4_TRACE)
+                        g4Phase.Mark(23);
+#endif
+                        PcG4FinishPending(ub,p,flagBase,aivCount,slot,index,bank,
+                            factorEpochBase+chunk/PcSlots+1,scaleBits.value);
+#if defined(KDA_G4_TRACE)
+                        g4Phase.Mark(24);
+#endif
+                        g4PendingChunk=0xffffffffU;
                     if constexpr (ReplayMode==1 || ReplayMode==4) {
                         auto bytes=ub.GetWithOffset<uint8_t>(4096,WorkUb);
                         AscendC::GlobalTensor<uint8_t> src,dst;
@@ -1071,17 +1272,19 @@ __aicore__ inline void RunProducerConsumer(
                         AscendC::DataCopy(dst[28*KiB],bytes,640);
                         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
                         AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-                    }
-#if defined(KDA_G3_DELAY_SOLVE)
-                    if(chunk==8) { const uint64_t until=AscendC::GetSystemCycle()+100000;
-                        while(AscendC::GetSystemCycle()<until) {} }
+#if defined(KDA_G4_SCORE_DUMP)
+                        G4DumpScoreFields(ub,rec,factorStream+
+                            uint64_t(td->seqLen/Chunk)*heads*PcReplayBytes+
+                            (uint64_t(firstToken/Chunk+chunk)*heads+head)*32*KiB);
 #endif
-                    AscendC::WriteGmBypassDCache<int32_t>(
-                        PcSolveEpochPtr(flagBase,aivCount,slot,index),
-                        int32_t(solveEpochBase+chunk/PcSlots+1));
-                    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+                    }
+                    }
+
 #if defined(KDA_SUPPLY_TRACE)
                     producerSupply.Mark(27);producerSupply.Store(ub);
+#endif
+#if defined(KDA_G4_TRACE)
+                    g4Phase.Store();
 #endif
                 }
 #if defined(KDA_PC_TRACE)
