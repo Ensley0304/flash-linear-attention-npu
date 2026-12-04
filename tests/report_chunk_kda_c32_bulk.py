@@ -61,7 +61,7 @@ result=dict(base='5e7546ad; math/output-lag base 9afa2b23',device='A3 Ascend910_
         'Trace group IDs are logical MIX groups, not captured hardware COREID',
         'No production route promoted; no double-head or slot pipeline implemented'])
 destination.parent.mkdir(parents=True,exist_ok=True)
-destination.write_text(json.dumps(result,indent=2))
+destination.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n')
 for row in full:
     print(row['case'],*[round(row[key]['median_us'],3) for key in ('old','bulk','old_again','c64_full')],
           round(row['c64_over_bulk'],4),row['precision'])
