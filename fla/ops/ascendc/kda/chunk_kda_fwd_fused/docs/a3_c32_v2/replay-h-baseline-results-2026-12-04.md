@@ -49,6 +49,10 @@ C64 配置按实际输入 BF16 q/k/v、FP32 g/beta 选择 Prepare `9a5c7ba...`�
 H 单一对象 SHA256=2f86141800c2ac02978043f80fcd9ca1e356d5807909d3e74bb07c6cc10e329d，
 Finalize 单一对象 SHA256=326622454f1c6ae92918922d877f6de1a0a97b4c4f6cd454454dd9563ef2b67e。
 `c64-resolved-artifacts.json` 保存首个匹配 vendor 层和所有后备层、dtype/config 映射。
+另以 strace 的 open/openat 审计实际文件读取，确认三对象均来自首层 d67db834...，
+与上列路径/哈希相符，见原始 `c64-open-files.log`。该单次加载审计使用同机空闲、
+健康的 Phy-ID13，仅核对路径；其含 strace 的 wall 不参与任何性能比值，正式数据
+仍全部来自 Phy-ID15。
 
 ## 无 trace 完整 Task Duration
 
