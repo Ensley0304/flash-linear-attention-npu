@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-05",
+  "base": "7bc423d3cfd2ccc71871b26183b9e91d38223de4",
+  "branch": "codex/kda-c32-independent-y-g3-a3",
+  "local_root": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\independent-y-g3-20261205",
+  "remote_root": "/data/codex-kda-c32-g3-20261205",
+  "device": {
+    "soc": "Ascend910_9362",
+    "CANN": "9.3.0.P009",
+    "physical": 7,
+    "card": 3,
+    "chip": 1
+  },
+  "source_files": 94,
+  "source_sha256": "f28792eb1839b2fa428168dc92f02ce47d4c5c5c3e03a2af3526bebaf8de6902",
+  "archive_sha256": "3828a67ceb475b5210eba64cb7d4cfe0bdcae2193c1fb1da96525f6632686cb9",
+  "archive_bytes": 15653270,
+  "recompiled_production_objects": 25,
+  "loaded_identities": 82,
+  "C64_manifest": {
+    "source": "/data/codex-kda-c32-supply-20261204/c64-manifest-reference.json",
+    "source_sha256": "ead42fd75ca3cf4b0f0232107f833e74ff8dc08e8c43910272e1d7edc1ab7f9d",
+    "files_checked": 120,
+    "failures": [],
+    "unchanged": true
+  },
+  "gates": {
+    "short_cases": 32,
+    "forward_model_rows": 8,
+    "reverse_model_rows": 4,
+    "trace_sets": 12,
+    "forced_V64_V128_each_order_records": 8,
+    "output_mixed_pass": 8,
+    "output_state_nonfinite": 0,
+    "output_state_prepared_bytewise": true,
+    "fresh_CPU_FP64": 2,
+    "matching_frozen_CPU_receipts": 6,
+    "auxiliary_FP32_state": "original strict mixed failure unchanged"
+  },
+  "scope": {
+    "warmup": 2,
+    "repeats": 5,
+    "C32_task_launches": 1,
+    "C64_tasks_per_call": 3,
+    "output_final_state": false,
+    "formal_trace": false,
+    "independent_y_default": false,
+    "new_epochs": 0,
+    "new_production_events": 0
+  },
+  "full_instruction_sim": false,
+  "new_component_bin": false,
+  "geometry": "unchanged G1 geometry; fresh complete-kernel delayed two-order proofs",
+  "proposed_cases": [
+    "h4-t16384-dense-gl_base",
+    "h4-t16384-varlen-g_ab",
+    "h4-t131072-dense-dgl_ab",
+    "h8-t16384-varlen-l_ab"
+  ],
+  "coordinator_accepted": false,
+  "P12": "frozen",
+  "G4_started": false,
+  "public_route_changed": false,
+  "mechanical_review": {
+    "errors": 8,
+    "warnings": 2,
+    "classification": "four inherited DFX,two inherited canonical doc gaps,two task- false positives,two unchanged README warnings; not a clean public merge gate",
+    "issue_coverage": "188 completed/21 rules pass"
+  },
+  "tasks_running": false,
+  "external_block": false,
+  "goal1p8": false
+}

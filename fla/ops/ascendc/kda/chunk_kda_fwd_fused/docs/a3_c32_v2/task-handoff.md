@@ -2,6 +2,13 @@
 
 This development chat reports **once**, immediately before its final reply, to the main coordination chat `01a22f4a-c1f5-7931-8172-9eadb5d2a937` (local host). Do not send a cross-chat message for every build, probe, or intermediate experiment. Continue authorized work within the turn without waiting for coordination replies.
 
+2026-12-05 G3: independent-y-design/results/selection document the complete
+private candidate on G1, without G2 epochs.32 short/init,8 model outputs pass
+bytewise/mixed; original auxiliary FP32-state strict failure remains. Four
+FULL gains are confirmed in reverse and proposed for coordinator review;
+other4 exact G1.12 invariant local completion trace datasets prove both input
+orders. No integrated instruction bin claimed, no G4/P12/public changes.
+
 2026-12-04 G1 Prepare-stage batching: see
 `prepare-vector-batch-results-2026-12-04.md` and private baseline selection JSON.
 A/B and A+B are implemented with exact original arithmetic/UB180KiB, two

@@ -8,6 +8,11 @@
 #include "chunk_kda_fwd_32.h"
 #include "chunk_kda_fwd_32_replay_trace.h"
 #include "chunk_kda_fwd_32_slots.h"
+#include "chunk_kda_fwd_32_y_inputs_trace.h"
+
+#ifndef KDA_C32_INDEPENDENT_Y_INPUTS
+#define KDA_C32_INDEPENDENT_Y_INPUTS false
+#endif
 
 namespace KdaForward::Arch22::Chunk32 {
 constexpr uint32_t PcSlots=4;
@@ -192,6 +197,9 @@ __aicore__ inline void RunProducerConsumer(
 #endif
 #if defined(KDA_FIXED_PREPARE_TRACE)
     auto inputTraceEvent=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
+#endif
+#if defined(KDA_G3_TRACE)
+    auto g3InputTraceEvent=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
 #endif
     ConsumerL0Slots stages;
     if constexpr (SlotPipeline) {if(role==1) stages.Init(aa,bb,cc);}
@@ -404,6 +412,17 @@ __aicore__ inline void RunProducerConsumer(
                 (uint64_t(firstToken/Chunk+chunk)*heads+head)*PcReplayBytes;
 
             GM_ADDR rec=recordBase+slot*RecordBytes;
+#if defined(KDA_G3_TRACE)
+            YInputsTrace yTrace(factorStream+uint64_t(td->seqLen/Chunk)*heads*PcReplayBytes,
+                seq,head,group,
+#if defined(__DAV_C220_VEC__)
+                lane+1,
+#else
+                0,
+#endif
+                chunk,chunks,heads,uint32_t(td->blockNum));
+            yTrace.Set(8,solveEpochBase+chunk/PcSlots+1);
+#endif
             if constexpr (Replay) { if(role==0) continue; }
             if constexpr (ReplayMode==4) { if(role==1) continue; }
 #if defined(KDA_REPLAY_SPARSE_TRACE)
@@ -569,6 +588,44 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_FIXED_LAG_TRACE) || defined(KDA_FIXED_PREPARE_TRACE)
                 REPLAY_MARK(19);
 #endif
+                AscendC::Nd2NzParams small{};
+                small.ndNum=1;small.nValue=Chunk;small.dValue=Chunk;
+                small.srcDValue=Chunk;small.dstNzNStride=1;
+                small.dstNzC0Stride=Chunk;
+#if defined(KDA_G3_DELAY_CORR)
+                // Fixture only: let solve settle before the single probe;
+                // CAV holds its real Corr publication substantially longer.
+                if(chunk==8) { const uint64_t until=AscendC::GetSystemCycle()+10000;
+                    while(AscendC::GetSystemCycle()<until) {} }
+#endif
+                bool maLoaded=false;
+                const uint32_t maOwner=quartet
+                    ? 8*head+4*bank+((chunk/2)&1U) : 4*pair+bank;
+                const uint32_t maExpected=solveEpochBase+chunk/PcSlots+1;
+#if defined(KDA_G3_TRACE)
+                yTrace.Mark(16);
+                if constexpr (!Replay) yTrace.Set(17,AscendC::ReadGmBypassDCache<int32_t>(
+                    PcSolveEpochPtr(flagBase,uint32_t(td->blockNum)*2,slot,maOwner)));
+#endif
+                if constexpr (KDA_C32_INDEPENDENT_Y_INPUTS) {
+                    bool ready=Replay;
+                    if constexpr (!Replay) ready=AscendC::ReadGmBypassDCache<int32_t>(
+                        PcSolveEpochPtr(flagBase,uint32_t(td->blockNum)*2,slot,maOwner))>=int32_t(maExpected);
+                    if(ready) {
+                        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+                        AscendC::DataCopy(nz[ML1/2+mb],ma,small);
+                        if constexpr (Output) AscendC::DataCopy(nz[AL1/2+mb],ma[Chunk*Chunk],small);
+                        maLoaded=true;
+#if defined(KDA_G3_TRACE)
+                        yTrace.Mark(18);
+                        if(yTrace.Active()) {
+                            AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(g3InputTraceEvent);
+                            AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(g3InputTraceEvent);
+                            yTrace.Mark(19);yTrace.Set(25,yTrace.Peer(1,34));yTrace.Set(26,yTrace.Peer(2,34));
+                        }
+#endif
+                    }
+                }
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,1));
 #if defined(KDA_FIXED_LAG_TRACE) && defined(KDA_SLOT_SPARSE_TRACE)
                 if constexpr (SlotPipeline) stages.TraceObserveCorrReady();
@@ -586,15 +643,36 @@ __aicore__ inline void RunProducerConsumer(
                 cubeWaitMA+=AscendC::GetSystemCycle()-cubeAt;
                 cubeAt=AscendC::GetSystemCycle();
 #endif
-                AscendC::Nd2NzParams small{};
-                small.ndNum=1;small.nValue=Chunk;small.dValue=Chunk;
-                small.srcDValue=Chunk;small.dstNzNStride=1;
-                small.dstNzC0Stride=Chunk;
-                AscendC::DataCopy(nz[ML1/2+mb],ma,small);
-                if constexpr (Output) AscendC::DataCopy(nz[AL1/2+mb],ma[Chunk*Chunk],small);
+                if constexpr (KDA_C32_INDEPENDENT_Y_INPUTS) {
+                    if(quartet) LoadProjectFactor32<64>(nz[CcorrL1/2+cb],corr);
+                    else LoadProjectFactor32(nz[CcorrL1/2+cb],corr);
+#if defined(KDA_G3_TRACE)
+                    yTrace.Mark(20);
+                    if(yTrace.Active()) {
+                        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(g3InputTraceEvent);
+                        AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(g3InputTraceEvent);
+                        yTrace.Mark(21);
+                        if constexpr (!Replay) yTrace.Set(22,AscendC::ReadGmBypassDCache<int32_t>(
+                            PcSolveEpochPtr(flagBase,uint32_t(td->blockNum)*2,slot,maOwner)));
+                    }
+#endif
+                    if(!maLoaded) {
+                        if constexpr (!Replay) PcWaitEpoch(PcSolveEpochPtr(
+                            flagBase,uint32_t(td->blockNum)*2,slot,maOwner),maExpected);
+                        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+                        AscendC::DataCopy(nz[ML1/2+mb],ma,small);
+                        if constexpr (Output) AscendC::DataCopy(nz[AL1/2+mb],ma[Chunk*Chunk],small);
+                    }
+                } else {
+                    AscendC::DataCopy(nz[ML1/2+mb],ma,small);
+                    if constexpr (Output) AscendC::DataCopy(nz[AL1/2+mb],ma[Chunk*Chunk],small);
+                }
+#if defined(KDA_G3_TRACE)
+                yTrace.Set(23,maLoaded);yTrace.Mark(24);yTrace.Store();
+#endif
                 REPLAY_MARK(8);
                 if(quartet) {
-                    LoadProjectFactor32<64>(nz[CcorrL1/2+cb],corr);
+                    if constexpr (!KDA_C32_INDEPENDENT_Y_INPUTS) LoadProjectFactor32<64>(nz[CcorrL1/2+cb],corr);
                     if constexpr (SlotPipeline) {
                         stages.LoadY<64>(nz[ML1/2+mb],nz[CcorrL1/2+cb]);
                         stages.IssueY<64,FastConsumer>(nz[YL1/2+cb]);
@@ -608,7 +686,7 @@ __aicore__ inline void RunProducerConsumer(
                                        cc[DeltaL0C/4],delta);
                     }
                 } else {
-                    LoadProjectFactor32(nz[CcorrL1/2+cb],corr);
+                    if constexpr (!KDA_C32_INDEPENDENT_Y_INPUTS) LoadProjectFactor32(nz[CcorrL1/2+cb],corr);
                     if constexpr (SlotPipeline) {
                         stages.LoadY<ValueDim>(nz[ML1/2+mb],nz[CcorrL1/2+cb]);
                         stages.IssueY<ValueDim,FastConsumer>(nz[YL1/2+cb]);
@@ -994,6 +1072,10 @@ __aicore__ inline void RunProducerConsumer(
                         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
                         AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
                     }
+#if defined(KDA_G3_DELAY_SOLVE)
+                    if(chunk==8) { const uint64_t until=AscendC::GetSystemCycle()+100000;
+                        while(AscendC::GetSystemCycle()<until) {} }
+#endif
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcSolveEpochPtr(flagBase,aivCount,slot,index),
                         int32_t(solveEpochBase+chunk/PcSlots+1));
@@ -1090,7 +1172,17 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_SUPPLY_TRACE)
                 replayTrace.Mark(23);
 #endif
-                if(!Replay && lane==solveOwnerLane)
+#if defined(KDA_G3_TRACE)
+                yTrace.Mark(32);
+                if constexpr (!Replay) yTrace.Set(33,AscendC::ReadGmBypassDCache<int32_t>(
+                    PcSolveEpochPtr(flagBase,aivCount,slot,quartet ? 8*head+4*bank+solveOwnerLane : 4*pair+solveOwnerLane)));
+                yTrace.Store();
+#endif
+#if defined(KDA_G3_DELAY_CORR)
+                if(chunk==8) { const uint64_t until=AscendC::GetSystemCycle()+100000;
+                    while(AscendC::GetSystemCycle()<until) {} }
+#endif
+                if(!KDA_C32_INDEPENDENT_Y_INPUTS && !Replay && lane==solveOwnerLane)
                     PcWaitEpoch(PcSolveEpochPtr(flagBase,aivCount,slot,peer),
                         solveEpochBase+chunk/PcSlots+1);
 #if defined(KDA_SUPPLY_TRACE)
@@ -1100,8 +1192,12 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                 traceSolveWait+=AscendC::GetSystemCycle()-traceAt;
 #endif
-                // Ccorr and M/A are both ready. Preserve the local flag
+                // G3: Ccorr only; M/A is acquired independently by AIC.
+                // G1: Ccorr and M/A are both ready. Preserve the local flag
                 // counter order: VecReady0 then VecReady1 on both lanes.
+#if defined(KDA_G3_TRACE)
+                yTrace.Set(34,1);yTrace.Mark(35);yTrace.Store();
+#endif
                 AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,1));
 #if defined(KDA_SUPPLY_TRACE)
                 replayTrace.Mark(25);
