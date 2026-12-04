@@ -26,3 +26,11 @@ for op in ('chunk_kda_fwd_prepare','chunk_fwd_h','chunk_kda_fwd_finalize'):
         layers.append(dict(root=str(root),files={str(p):digest(p) for p in files if p.is_file()},bins=bins))
     manifest['operators'][op]=layers
 Path(sys.argv[1]).write_text(json.dumps(manifest,indent=2))
+if len(sys.argv)>2:
+    old=json.loads(Path(sys.argv[2]).read_text())
+    for key in ('package','vendor_search_order','package_libraries'):
+        assert manifest[key]==old[key],('artifact provenance changed',key)
+    for op,layers in old['operators'].items():
+        current=manifest['operators'][op]
+        assert [(x['root'],x['files']) for x in layers]==[(x['root'],x['files']) for x in current],op
+    print('MATCH: all original package/library/OPP file hashes and search order',flush=True)

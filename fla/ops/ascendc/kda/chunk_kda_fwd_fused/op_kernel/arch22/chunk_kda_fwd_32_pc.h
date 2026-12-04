@@ -116,7 +116,7 @@ __aicore__ inline void PcPrepareOwnedFactors(
 // Compact immutable records: Qplus/Kplus/Kres 24KiB, M/A 4KiB, metadata 640B.
 // The shifted tensor base preserves P-relative reads; no mutable bridges.
 constexpr uint32_t PcReplayBytes=29*KiB;
-template <bool FastConsumer, bool LagOutput = false, uint32_t ReplayMode = 0>
+template <bool FastConsumer, bool LagOutput = false, uint32_t ReplayMode = 0, bool BulkCopy = false>
 __aicore__ inline void RunProducerConsumer(
     GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR aLog,
     GM_ADDR dtBias,GM_ADDR initialState,GM_ADDR workspace,GM_ADDR output,
@@ -417,11 +417,11 @@ __aicore__ inline void RunProducerConsumer(
                 REPLAY_MARK(3);
                 if(quartet) {
                     LoadProjectState128<64>(nz[StateL1/2+sb],state);
-                    ProjectState32<false,64>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
+                    ProjectState32<false,64,BulkCopy>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
                                              aa,bb,cc[Short0L0C/4],d);
                 } else {
                     LoadProjectState128(nz[StateL1/2+sb],state);
-                    ProjectState32<false>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
+                    ProjectState32<false,ValueDim,BulkCopy>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
                                           aa,bb,cc[Short0L0C/4],d);
                 }
                 REPLAY_MARK(4);
@@ -432,10 +432,10 @@ __aicore__ inline void RunProducerConsumer(
 #endif
                 if constexpr (Output) {
                 if(quartet)
-                    ProjectState32<true,64>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
+                    ProjectState32<true,64,BulkCopy>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
                                             aa,bb,cc[E0L0C/4+eb],d);
                 else
-                    ProjectState32<true>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
+                    ProjectState32<true,ValueDim,BulkCopy>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
                                          aa,bb,cc[E0L0C/4+eb],d);
                 }
                 REPLAY_MARK(5);
@@ -475,17 +475,17 @@ __aicore__ inline void RunProducerConsumer(
                 REPLAY_MARK(8);
                 if(quartet) {
                     LoadProjectFactor32<64>(nz[CcorrL1/2+cb],corr);
-                    ComputeY32<64,FastConsumer>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
+                    ComputeY32<64,FastConsumer,BulkCopy>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
                                    nz[YL1/2+cb],aa,bb,cc[Short0L0C/4]);
                     REPLAY_MARK(9);
-                    ComputeDelta32<64>(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
+                    ComputeDelta32<64,BulkCopy>(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
                                        cc[DeltaL0C/4],delta);
                 } else {
                     LoadProjectFactor32(nz[CcorrL1/2+cb],corr);
-                    ComputeY32<ValueDim,FastConsumer>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
+                    ComputeY32<ValueDim,FastConsumer,BulkCopy>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
                                nz[YL1/2+cb],aa,bb,cc[Short0L0C/4]);
                     REPLAY_MARK(9);
-                    ComputeDelta32(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
+                    ComputeDelta32<ValueDim,BulkCopy>(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
                                    cc[DeltaL0C/4],delta);
                 }
                 REPLAY_MARK(10);

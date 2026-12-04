@@ -3,6 +3,7 @@
 
 #include "kernel_operator.h"
 #include "chunk_kda_fwd_32_layout.h"
+#include "chunk_kda_fwd_32_bulk_copy.h"
 
 namespace KdaForward::Arch22::Chunk32 {
 constexpr AscendC::FixpipeConfig YNzOutput{AscendC::CO2Layout::NZ, false};
@@ -11,7 +12,7 @@ constexpr AscendC::FixpipeConfig YNzOutput{AscendC::CO2Layout::NZ, false};
 // Y is rounded BF16 directly into its resident NZ L1 region on DAV_2201.
 // No GM Y relay or separate launch is involved. The L0C tile is a short
 // result slot and must not alias S8a's retained E bank.
-template <uint32_t Columns = ValueDim, bool ColumnBandFixpipe = false>
+template <uint32_t Columns = ValueDim, bool ColumnBandFixpipe = false, bool BulkCopy = false>
 __aicore__ inline void ComputeY32(
     AscendC::LocalTensor<bfloat16_t> mL1,
     AscendC::LocalTensor<bfloat16_t> cL1,
@@ -23,6 +24,10 @@ __aicore__ inline void ComputeY32(
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     // M is NZ [K/16,M/16]; L0A for this MMAD is [M/16,K/16].
+    if constexpr (BulkCopy) {
+        BulkLeft<Chunk,Chunk>(l0a,mL1);
+        BulkRight<Chunk,Columns>(l0b,cL1);
+    } else {
     AscendC::LoadData2DParams left{};
     left.repeatTimes=1;
     for (uint32_t rowBand=0;rowBand<Chunk/16;++rowBand)
@@ -39,6 +44,7 @@ __aicore__ inline void ComputeY32(
             AscendC::LoadDataWithTranspose(
                 l0b[kBand*Columns*16+colBand*16*16],
                 cL1[colBand*Chunk*16+kBand*16*16],right);
+    }
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::MmadParams mm{};

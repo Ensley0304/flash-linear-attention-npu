@@ -3,6 +3,7 @@
 
 #include "kernel_operator.h"
 #include "chunk_kda_fwd_32_layout.h"
+#include "chunk_kda_fwd_32_bulk_copy.h"
 
 namespace KdaForward::Arch22::Chunk32 {
 constexpr AscendC::FixpipeConfig ProjectNdOutput{AscendC::CO2Layout::ROW_MAJOR, false};
@@ -66,7 +67,7 @@ __aicore__ inline void LoadProjectRight128x16(
 // S3 projects Kplus@H to FP32 D in GM. S8a projects Qplus@H into a
 // dedicated 16 KiB L0C bank and leaves it there until S8b. Both issue one
 // full 32x128 MMAD; KeepL0C determines whether Fixpipe runs.
-template <bool KeepL0C, uint32_t Columns = ValueDim>
+template <bool KeepL0C, uint32_t Columns = ValueDim, bool BulkCopy = false>
 __aicore__ inline void ProjectState32(
     AscendC::LocalTensor<bfloat16_t> leftL1,
     AscendC::LocalTensor<bfloat16_t> stateL1,
@@ -79,6 +80,10 @@ __aicore__ inline void ProjectState32(
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     // Both S3 and S8a issue one full-size MMAD. E stays in the same NZ
     // ordering as S8b's full-size accumulation.
+    if constexpr (BulkCopy) {
+        BulkLeft<Chunk,KeyDim>(l0a,leftL1);
+        BulkRight<KeyDim,Columns>(l0b,stateL1);
+    } else {
     AscendC::LoadData2DParams left{};
     left.repeatTimes=1;
     for(uint32_t rowBand=0;rowBand<Chunk/16;++rowBand)
@@ -94,6 +99,7 @@ __aicore__ inline void ProjectState32(
             AscendC::LoadDataWithTranspose(
                 l0b[kBand*Columns*16+colBand*16*16],
                 stateL1[colBand*KeyDim*16+kBand*16*16],right);
+    }
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::MmadParams mm{};

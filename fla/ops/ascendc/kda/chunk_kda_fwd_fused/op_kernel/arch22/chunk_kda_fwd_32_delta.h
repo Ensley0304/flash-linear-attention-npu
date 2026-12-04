@@ -3,6 +3,7 @@
 
 #include "kernel_operator.h"
 #include "chunk_kda_fwd_32_layout.h"
+#include "chunk_kda_fwd_32_bulk_copy.h"
 
 namespace KdaForward::Arch22::Chunk32 {
 constexpr AscendC::FixpipeConfig DeltaNdOutput{AscendC::CO2Layout::ROW_MAJOR, false};
@@ -10,7 +11,7 @@ constexpr AscendC::FixpipeConfig DeltaNdOutput{AscendC::CO2Layout::ROW_MAJOR, fa
 // S6: Delta[128,128] = Kres[32,128]^T @ Y[32,128]. Both BF16 inputs
 // remain NZ in L1. The complete 64 KiB FP32 Delta occupies one L0C slot;
 // the caller must wait for every Fixpipe before releasing Delta to S7.
-template <uint32_t Columns = ValueDim>
+template <uint32_t Columns = ValueDim, bool BulkCopy = false>
 __aicore__ inline void ComputeDelta32(
     AscendC::LocalTensor<bfloat16_t> kresL1,
     AscendC::LocalTensor<bfloat16_t> yL1,
@@ -21,6 +22,10 @@ __aicore__ inline void ComputeDelta32(
 {
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
+    if constexpr (BulkCopy) {
+        BulkDeltaLeft(l0a,kresL1);
+        BulkRight<Chunk,Columns>(l0b,yL1);
+    } else {
     AscendC::LoadData2dTransposeParams left{};
     left.repeatTimes=Chunk/16;
     left.srcStride=1;
@@ -35,6 +40,7 @@ __aicore__ inline void ComputeDelta32(
             AscendC::LoadDataWithTranspose(
                 l0b[kBand*Columns*16+valueBand*16*16],
                 yL1[valueBand*Chunk*16+kBand*16*16],right);
+    }
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::MmadParams mm{};

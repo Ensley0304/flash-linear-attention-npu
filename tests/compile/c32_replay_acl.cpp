@@ -11,3 +11,9 @@ extern "C" int replay_launch(void *func,uint32_t blocks,void *stream,void **args
     return aclrtLaunchKernelWithHostArgs(reinterpret_cast<aclrtFuncHandle>(func),
         blocks,reinterpret_cast<aclrtStream>(stream),nullptr,args,13*sizeof(void *),nullptr,0);
 }
+// Private explicit-sync ABI. The caller obtains the address once, on the same
+// current device, via aclrtGetHardwareSyncAddr and appends it after 13 pointers.
+extern "C" int replay_launch_sync(void *func,uint32_t blocks,void *stream,void **args) {
+    return aclrtLaunchKernelWithHostArgs(reinterpret_cast<aclrtFuncHandle>(func),
+        blocks,reinterpret_cast<aclrtStream>(stream),nullptr,args,14*sizeof(void *),nullptr,0);
+}

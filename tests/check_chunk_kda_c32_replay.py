@@ -31,7 +31,11 @@ def main():
     p.add_argument('--trace-directory',type=Path)
     p.add_argument('--timing-final-state',action='store_true',
                    help='include optional final-state export in timing, default off on both sides')
+    p.add_argument('--core-bulk-directory',type=Path)
+    p.add_argument('--full-bulk-directory',type=Path)
+    p.add_argument('--sync-base',action='store_true',help='requires explicit-sync 14-argument private objects')
     a = p.parse_args()
+    assert not (a.core_bulk_directory and a.full_bulk_directory)
     assert a.tokens % 32 == 0
     assert not (a.quartet and (a.initial or a.varlen))
     torch.npu.set_device(0)
@@ -67,29 +71,43 @@ def main():
     tiling=torch.tensor(words,dtype=torch.uint64).view(torch.uint8).npu()
     lib=c.CDLL(str(a.directory/'libreplay_acl.so'))
     lib.replay_load.argtypes=[c.c_char_p,c.c_char_p,c.POINTER(c.c_void_p),c.POINTER(c.c_void_p)]
-    lib.replay_launch.argtypes=[c.c_void_p,c.c_uint32,c.c_void_p,c.POINTER(c.c_void_p)]
+    launch=lib.replay_launch_sync if a.sync_base else lib.replay_launch
+    launch.argtypes=[c.c_void_p,c.c_uint32,c.c_void_p,c.POINTER(c.c_void_p)]
     tensors=[q,k,v,g,beta,alog,dt,initial,workspace,out,final,tiling,factors]
-    argv=(c.c_void_p*len(tensors))(*[x.data_ptr() for x in tensors])
+    pointers=[x.data_ptr() for x in tensors]
+    if a.sync_base:
+        acl=c.CDLL('libascendcl.so');sync=c.c_void_p()
+        acl.aclrtGetHardwareSyncAddr.argtypes=[c.POINTER(c.c_void_p)]
+        assert acl.aclrtGetHardwareSyncAddr(c.byref(sync))==0
+        pointers.append(sync.value)
+    argv=(c.c_void_p*len(pointers))(*pointers)
     stream=torch.npu.current_stream().npu_stream
     functions={}
     handles=[]
     modes=['full','capture','ho','h','prepare']+(['baseline'] if a.trace_directory else [])
+    if a.core_bulk_directory or a.full_bulk_directory: modes+=['bulk_h']
+    if a.full_bulk_directory: modes+=['bulk_full','bulk_ho']
     for mode in modes:
         binary,fn=c.c_void_p(),c.c_void_p()
         binary_mode='full' if mode=='baseline' else mode
+        if mode.startswith('bulk_'): binary_mode=mode[5:]+'_bulk'
         binary_path=(a.trace_directory if a.trace_directory and mode in ('full','ho','h')
             else a.directory)/(binary_mode+'.o')
+        if mode.startswith('bulk_'):
+            binary_path=(a.core_bulk_directory or a.full_bulk_directory)/(mode[5:]+'.o')
         e=lib.replay_load(str(binary_path).encode(),
             ('chunk_kda_c32_replay_'+binary_mode).encode(),c.byref(binary),c.byref(fn))
         if e: raise RuntimeError(('load',mode,e))
         functions[mode]=fn
         handles.append(binary)
     def run(mode):
+        if os.getenv('KDA_REPLAY_PROGRESS'): print('START',mode,flush=True)
         torch.npu.synchronize()
         start=time.perf_counter_ns()
-        e=lib.replay_launch(functions[mode],blocks,stream,argv)
+        e=launch(functions[mode],blocks,stream,argv)
         if e: raise RuntimeError(('launch',mode,e))
         torch.npu.synchronize()
+        if os.getenv('KDA_REPLAY_PROGRESS'): print('DONE',mode,flush=True)
         return (time.perf_counter_ns()-start)/1000
     def state_snapshot():
         # final_state is populated by V128 baseline. Quartet has no final
@@ -128,28 +146,44 @@ def main():
         assert torch.equal(state_snapshot(),state), (mode,'state mismatch')
         if mode=='ho': assert torch.equal(out.cpu(),reference), 'HO output mismatch'
         snapshot_trace(mode)
+    if a.core_bulk_directory or a.full_bulk_directory:
+        run('bulk_h')
+        assert torch.equal(state_snapshot(),state), 'bulk H state mismatch'
+        snapshot_trace('bulk_h')
+    if a.full_bulk_directory:
+        for mode in ('bulk_ho','bulk_full'):
+            run(mode)
+            assert torch.equal(state_snapshot(),state), (mode,'state mismatch')
+            assert torch.equal(out.cpu(),reference), (mode,'output mismatch')
+            snapshot_trace(mode)
     # Precision above exports final state; measured calls follow the original
     # attention-only C64 scope. No recurrent state update is removed.
     words[6]=int(a.timing_final_state)
     timing_tiling=torch.tensor(words,dtype=torch.uint64).view(torch.uint8).npu()
     argv[11]=timing_tiling.data_ptr()
     samples={}
-    for mode in ['full','ho','h','prepare','full']+(['baseline'] if a.trace_directory else []):
+    measured_modes=(['h','bulk_h','h'] if a.core_bulk_directory else
+        ['full','bulk_full','full','ho','bulk_ho','h','bulk_h'] if a.full_bulk_directory else
+        ['full','ho','h','prepare','full']+(['baseline'] if a.trace_directory else []))
+    for mode in measured_modes:
         for _ in range(2): run(mode)
         key=mode if mode not in samples else mode+'_again'
         samples[key]=[run(mode) for _ in range(a.repeat)]
-        if mode in ('full','ho','baseline'):
+        if mode in ('full','ho','baseline','bulk_full','bulk_ho'):
             assert torch.equal(out.cpu(),reference), (mode,'timed-scope output mismatch')
     result=dict(tokens=t,heads=h,cu=cu,quartet=a.quartet,initial=a.initial,
                 blocks=blocks,mix=2*blocks,workspace_bytes=workspace_bytes,
                 immutable_alloc_bytes=factors.numel(),captured_payload_bytes=t//32*h*(28*1024+640),
                 capture_full_wall_us=capture_wall,wall_us=samples,
                 bytewise_output=True,bytewise_state=True,
-                bytewise_timed_output=True,
+                bytewise_timed_output=not bool(a.core_bulk_directory),
+                bulk_h_state_bytewise=bool(a.core_bulk_directory or a.full_bulk_directory),
+                bulk_full_output_state_bytewise=bool(a.full_bulk_directory),
                 precision_status='bytewise only; direct FP64 pending',
                 correctness_output_final_state=True,
+                explicit_hardware_sync_base=a.sync_base,
                 timing_output_final_state=a.timing_final_state,
-                prepare_only_wall_us=samples['prepare'])
+                prepare_only_wall_us=samples.get('prepare'))
     if a.trace_directory:
         result['trace_files']=trace_files
         result['trace_layout_version']=2

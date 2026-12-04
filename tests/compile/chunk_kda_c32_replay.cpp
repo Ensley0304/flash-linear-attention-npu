@@ -7,21 +7,34 @@
 #ifndef REPLAY_ENTRY
 #define REPLAY_ENTRY chunk_kda_c32_replay
 #endif
+#ifndef KDA_C32_BULK_COPY
+#define KDA_C32_BULK_COPY false
+#endif
+#ifndef KDA_REPLAY_SYNC_BASE
+#define KDA_REPLAY_SYNC_BASE 0
+#endif
 extern "C" __global__ __aicore__ void REPLAY_ENTRY(
     GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR aLog,
     GM_ADDR dtBias,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,
-    GM_ADDR final,GM_ADDR tiling,GM_ADDR factors)
+    GM_ADDR final,GM_ADDR tiling,GM_ADDR factors
+#if KDA_REPLAY_SYNC_BASE
+    ,uint64_t hardwareSyncBase
+#endif
+    )
 {
     KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIC_1_2);
+#if KDA_REPLAY_SYNC_BASE
+    AscendC::SetSyncBaseAddr(hardwareSyncBase);
+#endif
     using namespace KdaForward::Arch22::Chunk32;
     const auto *td=reinterpret_cast<const __gm__ FusedTilingData *>(tiling);
     if((td->gateFlags&8U)!=0 && td->headNum==8)
-        RunProducerConsumer<false,false,REPLAY_MODE>(q,k,v,g,beta,aLog,dtBias,
+        RunProducerConsumer<false,false,REPLAY_MODE,KDA_C32_BULK_COPY>(q,k,v,g,beta,aLog,dtBias,
             initial,workspace,output,final,tiling,factors);
     else if((td->gateFlags&4096U)!=0)
-        RunProducerConsumer<true,true,REPLAY_MODE>(q,k,v,g,beta,aLog,dtBias,
+        RunProducerConsumer<true,true,REPLAY_MODE,KDA_C32_BULK_COPY>(q,k,v,g,beta,aLog,dtBias,
             initial,workspace,output,final,tiling,factors);
     else
-        RunProducerConsumer<true,false,REPLAY_MODE>(q,k,v,g,beta,aLog,dtBias,
+        RunProducerConsumer<true,false,REPLAY_MODE,KDA_C32_BULK_COPY>(q,k,v,g,beta,aLog,dtBias,
             initial,workspace,output,final,tiling,factors);
 }
