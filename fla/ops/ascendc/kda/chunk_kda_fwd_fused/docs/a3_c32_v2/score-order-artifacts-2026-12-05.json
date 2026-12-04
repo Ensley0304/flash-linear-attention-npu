@@ -32,13 +32,13 @@
   "archives": {
     "source-final.tar": {
       "path": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\source-final.tar",
-      "bytes": 1812480,
-      "sha256": "9e8e8a08f79d829aebe9db7b0dd26a50f896c7a4ef013aebcbf9de068496e86e"
+      "bytes": 1699840,
+      "sha256": "a73efbe57d480d7747dde911148a904ecc10291050f40d40cea2f40f42e4d3a5"
     },
     "g4-a3-evidence-final.tar.gz": {
       "path": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\g4-a3-evidence-final.tar.gz",
-      "bytes": 44846622,
-      "sha256": "dd2dc46b4248e57025476912fd25ef051d43d7a84ed25ac81e0193793dc9e4ac"
+      "bytes": 44840434,
+      "sha256": "2c2614e77ca4475193e374d212e3812c6032c6cb4e787001c827cd91dc8608c4"
     },
     "g4-a2-evidence-final.tar.gz": {
       "path": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\g4-a2-evidence-final.tar.gz",
@@ -57,5 +57,7 @@
   "auxiliary_state": "original exported FP32 strict mixed failure unchanged; not counted pass",
   "recommendation": "A on five cases; exact current on three. H8shortvar A low-confidence optional; B none. Public default0 unchanged.",
   "goal1p8": false,
-  "own_remote_jobs": "completed"
+  "own_remote_jobs": "completed",
+  "source_git_commit": "1605489d9b73fb6db53a21af1f78b8b9852603d6",
+  "source_git_check": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\score-order-g4-20261205\\source-git-check.json"
 }
