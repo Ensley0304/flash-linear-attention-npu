@@ -7,6 +7,9 @@
 #include "chunk_kda_fwd_32_gate.h"
 #include "chunk_kda_fwd_32_factors.h"
 #include "chunk_kda_fwd_32_supply_trace.h"
+#ifndef KDA_C32_PREPARE_QK_BATCH
+#define KDA_C32_PREPARE_QK_BATCH false
+#endif
 
 namespace KdaForward::Arch22::Chunk32 {
 
@@ -82,7 +85,7 @@ __aicore__ inline void PrepareFactors32(
 {
     constexpr uint32_t W = WorkUb;
     auto gate = ub.GetWithOffset<float>(Chunk * KeyDim, W + 116 * KiB);
-    auto qNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 32 * KiB);
+    auto qNorm = ub.GetWithOffset<float>((KDA_C32_PREPARE_QK_BATCH ? Chunk : Chunk/2)*KeyDim, W + 32 * KiB);
     auto kNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 40 * KiB);
     ScoreFactors16 factors{
         ub.GetWithOffset<bfloat16_t>(2048, W + 48 * KiB),
@@ -94,11 +97,12 @@ __aicore__ inline void PrepareFactors32(
     };
     auto exponent = ub.GetWithOffset<float>(2048, W + 72 * KiB);
     auto product = ub.GetWithOffset<float>(2048, W + 80 * KiB);
-    auto raw = ub.GetWithOffset<bfloat16_t>(2048, W + 88 * KiB);
-    auto squares = ub.GetWithOffset<float>(2048, W + 92 * KiB);
+    auto raw = ub.GetWithOffset<bfloat16_t>(KDA_C32_PREPARE_QK_BATCH ? 4096 : 2048, W + 88 * KiB);
+    auto squares = ub.GetWithOffset<float>(KDA_C32_PREPARE_QK_BATCH ? 4096 : 2048,
+        W + (KDA_C32_PREPARE_QK_BATCH ? 0 : 92*KiB));
     auto rstd = ub.GetWithOffset<float>(64, W + 100 * KiB);
     auto ones = ub.GetWithOffset<float>(64, W + 100 * KiB + 256);
-    auto blocks = ub.GetWithOffset<float>(128, W + 100 * KiB + 512);
+    auto blocks = ub.GetWithOffset<float>(KDA_C32_PREPARE_QK_BATCH ? 256 : 128, W + 100 * KiB + 512);
     const uint32_t metaOffset = MetadataUb + bank * 2 * KiB;
     auto last = ub.GetWithOffset<float>(KeyDim, metaOffset + 640);
     auto anchor = ub.GetWithOffset<float>(KeyDim, metaOffset + 1152);
@@ -116,6 +120,15 @@ __aicore__ inline void PrepareFactors32(
         static_cast<uint16_t>((heads-1)*8),0};
     uint64_t qkOffset=(uint64_t(token+lane*16)*heads+head)*KeyDim;
     AscendC::DataCopy(raw,q[qkOffset],qkRows);
+    if constexpr (KDA_C32_PREPARE_QK_BATCH) {
+        // Distinct adjacent raw tiles: no Vector->MTE2 release edge between
+        // Q and K. Neither source is read until both DMA operations retire.
+        auto rawK=ub.GetWithOffset<bfloat16_t>(2048,W+92*KiB);
+        AscendC::DataCopy(rawK,k[qkOffset],qkRows);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+        NormalizeQkRows32(qNorm,raw,squares,rstd,ones,blocks,1.0e-6F);
+    } else {
     AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
     NormalizeQkRows16(qNorm, raw, squares, rstd, ones, blocks, 1.0e-6F);
@@ -127,6 +140,7 @@ __aicore__ inline void PrepareFactors32(
     AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
     NormalizeQkRows16(kNorm, raw, squares, rstd, ones, blocks, 1.0e-6F);
+    }
 
 #if defined(KDA_SUPPLY_TRACE)
     if(supply)supply->VectorDone(lane==0?11:17);
