@@ -33,6 +33,10 @@ def main():
                    help='include optional final-state export in timing, default off on both sides')
     p.add_argument('--core-bulk-directory',type=Path)
     p.add_argument('--full-bulk-directory',type=Path)
+    p.add_argument('--slot-directory',type=Path)
+    p.add_argument('--confirm-slots',action='store_true',help='same-input slot FULL/original/slot FULL confirmation')
+    p.add_argument('--simulator-target',choices=['slot_h','slot_full'],
+                   help='single selected target launch, no output reads or precision work')
     p.add_argument('--sync-base',action='store_true',help='requires explicit-sync 14-argument private objects')
     a = p.parse_args()
     assert not (a.core_bulk_directory and a.full_bulk_directory)
@@ -61,7 +65,8 @@ def main():
     workspace_bytes=pairs*4*181*1024+128+(9*32+12*128)*blocks*2
     workspace=torch.empty(workspace_bytes,dtype=torch.uint8,device='npu')
     factor_bytes=t//32*h*29*1024
-    trace_bytes=ns*h*blocks*3*5*1024 if a.trace_directory else 0
+    standard_trace_bytes=ns*h*blocks*3*5*1024 if a.trace_directory else 0
+    trace_bytes=standard_trace_bytes*(2 if a.slot_directory else 1)
     factors=torch.zeros((factor_bytes+trace_bytes,),dtype=torch.uint8,device='npu')
     def bits(f): return struct.unpack('I',struct.pack('f',f))[0]
     flags=3|4|16|64|(8 if a.varlen else 0)|(128|4096 if a.quartet else 0)
@@ -87,14 +92,19 @@ def main():
     modes=['full','capture','ho','h','prepare']+(['baseline'] if a.trace_directory else [])
     if a.core_bulk_directory or a.full_bulk_directory: modes+=['bulk_h']
     if a.full_bulk_directory: modes+=['bulk_full','bulk_ho']
+    if a.slot_directory:
+        modes+=['slot_h']
+        if a.full_bulk_directory:modes+=['slot_full','slot_ho']
     for mode in modes:
         binary,fn=c.c_void_p(),c.c_void_p()
         binary_mode='full' if mode=='baseline' else mode
         if mode.startswith('bulk_'): binary_mode=mode[5:]+'_bulk'
+        if mode.startswith('slot_'): binary_mode=mode[5:]+'_slots'
         binary_path=(a.trace_directory if a.trace_directory and mode in ('full','ho','h')
             else a.directory)/(binary_mode+'.o')
         if mode.startswith('bulk_'):
             binary_path=(a.core_bulk_directory or a.full_bulk_directory)/(mode[5:]+'.o')
+        if mode.startswith('slot_'): binary_path=a.slot_directory/(mode[5:]+'.o')
         e=lib.replay_load(str(binary_path).encode(),
             ('chunk_kda_c32_replay_'+binary_mode).encode(),c.byref(binary),c.byref(fn))
         if e: raise RuntimeError(('load',mode,e))
@@ -120,15 +130,26 @@ def main():
             begin=head*4*181*1024+(chunks-1)%4*180*1024+148*1024
             result.append(ring[begin:begin+32*1024].view(torch.bfloat16).clone())
         return torch.stack(result).reshape(h,2,128,64).permute(0,2,1,3).contiguous().reshape(1,h,128,128)
+    if a.simulator_target:
+        assert a.slot_directory and not a.trace_directory
+        if a.simulator_target=='slot_h':run('prepare') # Actual V2 factors, no recurrent intermediates.
+        run(a.simulator_target)
+        print('DONE simulator target only; no host output reads',flush=True)
+        return
     run('baseline' if a.trace_directory else 'full')
     reference=out.cpu().clone()
     state=state_snapshot()
     trace_files={}
+    slot_trace_files={}
     def snapshot_trace(mode):
         if a.trace_directory:
             trace_path=a.result.with_suffix('.'+mode+'.trace.bin')
-            trace_path.write_bytes(bytes(factors[factor_bytes:].cpu().tolist()))
+            trace_path.write_bytes(bytes(factors[factor_bytes:factor_bytes+standard_trace_bytes].cpu().tolist()))
             trace_files[mode]=str(trace_path)
+            if mode.startswith('slot_'):
+                slot_path=a.result.with_suffix('.'+mode+'.slots.trace.bin')
+                slot_path.write_bytes(bytes(factors[factor_bytes+standard_trace_bytes:].cpu().tolist()))
+                slot_trace_files[mode]=str(slot_path)
     if a.trace_directory:
         run('full')
         assert torch.equal(out.cpu(),reference), 'trace changed FULL output'
@@ -156,6 +177,12 @@ def main():
             assert torch.equal(state_snapshot(),state), (mode,'state mismatch')
             assert torch.equal(out.cpu(),reference), (mode,'output mismatch')
             snapshot_trace(mode)
+    if a.slot_directory:
+        for mode in (['slot_h','slot_ho','slot_full'] if a.full_bulk_directory else ['slot_h']):
+            run(mode)
+            assert torch.equal(state_snapshot(),state), (mode,'state mismatch')
+            if mode!='slot_h':assert torch.equal(out.cpu(),reference),(mode,'output mismatch')
+            snapshot_trace(mode)
     # Precision above exports final state; measured calls follow the original
     # attention-only C64 scope. No recurrent state update is removed.
     words[6]=int(a.timing_final_state)
@@ -165,11 +192,17 @@ def main():
     measured_modes=(['h','bulk_h','h'] if a.core_bulk_directory else
         ['full','bulk_full','full','ho','bulk_ho','h','bulk_h'] if a.full_bulk_directory else
         ['full','ho','h','prepare','full']+(['baseline'] if a.trace_directory else []))
+    if a.slot_directory:
+        measured_modes=(['full','bulk_full','slot_full','full','ho','bulk_ho','slot_ho','h','bulk_h','slot_h']
+            if a.full_bulk_directory else ['h','bulk_h','slot_h','h'])
+    if a.confirm_slots:
+        assert a.slot_directory and a.full_bulk_directory and not a.trace_directory
+        measured_modes=['slot_full','full','slot_full']
     for mode in measured_modes:
         for _ in range(2): run(mode)
         key=mode if mode not in samples else mode+'_again'
         samples[key]=[run(mode) for _ in range(a.repeat)]
-        if mode in ('full','ho','baseline','bulk_full','bulk_ho'):
+        if mode in ('full','ho','baseline','bulk_full','bulk_ho','slot_full','slot_ho'):
             assert torch.equal(out.cpu(),reference), (mode,'timed-scope output mismatch')
     result=dict(tokens=t,heads=h,cu=cu,quartet=a.quartet,initial=a.initial,
                 blocks=blocks,mix=2*blocks,workspace_bytes=workspace_bytes,
@@ -179,6 +212,8 @@ def main():
                 bytewise_timed_output=not bool(a.core_bulk_directory),
                 bulk_h_state_bytewise=bool(a.core_bulk_directory or a.full_bulk_directory),
                 bulk_full_output_state_bytewise=bool(a.full_bulk_directory),
+                slot_h_state_bytewise=bool(a.slot_directory),
+                slot_full_output_state_bytewise=bool(a.slot_directory and a.full_bulk_directory),
                 precision_status='bytewise only; direct FP64 pending',
                 correctness_output_final_state=True,
                 explicit_hardware_sync_base=a.sync_base,
@@ -186,7 +221,9 @@ def main():
                 prepare_only_wall_us=samples.get('prepare'))
     if a.trace_directory:
         result['trace_files']=trace_files
+        result['slot_trace_files']=slot_trace_files
         result['trace_layout_version']=2
+        if a.slot_directory:result['slot_trace_observation_version']=2
         result['timing_status']='instrumented diagnostic wall only'
     if a.c64:
         from fla_npu.ops.ascendc import chunk_kda_fwd

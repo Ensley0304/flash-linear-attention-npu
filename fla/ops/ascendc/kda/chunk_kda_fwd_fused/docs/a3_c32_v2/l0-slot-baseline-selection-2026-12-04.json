@@ -1,0 +1,61 @@
+{
+  "scope": "private next-development artifact selection; no public routing change",
+  "comparison": "same-chip Task Duration, initial old/A/B/old plus reverse B/old/B confirmation",
+  "source": "introducing commit of this manifest; math/output-lag base 9afa2b23",
+  "cases": [
+    {
+      "case": "h4-t16384-dense",
+      "strategy": "slots",
+      "full_object_sha256": "047c456990825fc77733a6db7872bb0e9943fce77742696897c05e7df8fb16b8",
+      "reason": "confirmed small gain in both orders"
+    },
+    {
+      "case": "h4-t16384-varlen",
+      "strategy": "slots",
+      "full_object_sha256": "047c456990825fc77733a6db7872bb0e9943fce77742696897c05e7df8fb16b8",
+      "reason": "confirmed small gain in both orders"
+    },
+    {
+      "case": "h4-t131072-dense",
+      "strategy": "slots",
+      "full_object_sha256": "047c456990825fc77733a6db7872bb0e9943fce77742696897c05e7df8fb16b8",
+      "reason": "confirmed small gain in both orders"
+    },
+    {
+      "case": "h4-t131072-varlen",
+      "strategy": "old",
+      "full_object_sha256": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+      "reason": "not confirmed; retain exact original"
+    },
+    {
+      "case": "h8-t16384-dense",
+      "strategy": "old",
+      "full_object_sha256": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+      "reason": "not confirmed; retain exact original"
+    },
+    {
+      "case": "h8-t16384-varlen",
+      "strategy": "old",
+      "full_object_sha256": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+      "reason": "not confirmed; retain exact original"
+    },
+    {
+      "case": "h8-t131072-dense",
+      "strategy": "old",
+      "full_object_sha256": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+      "reason": "not confirmed; retain exact original"
+    },
+    {
+      "case": "h8-t131072-varlen",
+      "strategy": "old",
+      "full_object_sha256": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+      "reason": "not confirmed; retain exact original"
+    }
+  ],
+  "objects": {
+    "old": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+    "slots": "047c456990825fc77733a6db7872bb0e9943fce77742696897c05e7df8fb16b8"
+  },
+  "public_default_changed": false,
+  "goal_1p8_achieved": false
+}

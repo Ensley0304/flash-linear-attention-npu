@@ -1,0 +1,10 @@
+{
+  "evidence_sha256": "17981a37a09a213164533846946509d89b33868d66a07315a162ef01805f709a",
+  "source_release_v1_sha256": "1f39a16021ba8eb5e3f806d9be64d54855b96eb5f68c388b516df4f181998dbc",
+  "source_final_sha256": "83186ae9de5817f5d3ddef7d291fa07947b16f8c7bef48cacbf48ed485ba7bec",
+  "bytes": 3679815,
+  "b_nontrace_rebuild_byte_identical": true,
+  "fallback_rebuild_byte_identical": true,
+  "root": "/data/codex-kda-c32-slots-b-20261204",
+  "file_count": 760
+}

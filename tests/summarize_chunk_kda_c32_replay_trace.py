@@ -45,6 +45,17 @@ def summarize(path):
                 spans[group,lane]=spans.get((group,lane),0)+diff(v,0,1)
             else:
                 fields=AIC if lane==0 else AIV
+                if lane==0 and mode.startswith('slot_'):
+                    fields={key.replace('complete','issue'):ab for key,ab in AIC.items()}
+                    for previous,current in (
+                        ('S3_state_load_D_issue','state_copy_D_Kres_issue'),
+                        ('E_projection_issue','E_issue_D_completion_observation'),
+                        ('wait_Ccorr_MA','Ccorr_MA_acquire_mixed'),
+                        ('Delta_issue','Y_completion_observation_and_Delta_issue')):
+                        fields[current]=fields.pop(previous)
+                    label=('Delta_O_completion_and_StateReady_observation' if result.get('slot_trace_observation_version',1)>=2
+                           else 'Delta_O_completion_StateReady_observation_and_trace_dump')
+                    fields[label]=fields.pop('wait_state')
                 fields={k:ab for k,ab in fields.items() if max(ab)<14 or v[19]!=0}
                 records.append(dict(seq=seq,head=v[2],chunk=v[3],group=group,lane=lane,
                     elapsed_ticks={k:diff(v,*ab) for k,ab in fields.items()}))

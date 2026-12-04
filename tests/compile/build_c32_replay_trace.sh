@@ -11,7 +11,8 @@ for spec in full:0 ho:2 h:3; do
     -DREPLAY_ENTRY="chunk_kda_c32_replay_${name}${REPLAY_ENTRY_SUFFIX:-}" \
     -DKDA_REPLAY_SYNC_BASE="${REPLAY_SYNC_BASE:-0}" \
     -DKDA_C32_BULK_COPY="${REPLAY_BULK_COPY:-false}" \
-    -DKDA_REPLAY_SPARSE_TRACE \
+    -DKDA_C32_SLOT_PIPELINE="${REPLAY_SLOT_PIPELINE:-false}" \
+    -DKDA_REPLAY_SPARSE_TRACE ${REPLAY_EXTRA_FLAGS:-} \
     -I"$ASCEND_HOME_PATH/asc" -I"$ASCEND_HOME_PATH/asc/include" \
     -I"$ASCEND_HOME_PATH/asc/include/basic_api" \
     -I"$ASCEND_HOME_PATH/aarch64-linux/ascendc/include/highlevel_api" \

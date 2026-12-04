@@ -7,6 +7,7 @@
 // single-group RunFixed remains the default until all eight gates pass.
 #include "chunk_kda_fwd_32.h"
 #include "chunk_kda_fwd_32_replay_trace.h"
+#include "chunk_kda_fwd_32_slots.h"
 
 namespace KdaForward::Arch22::Chunk32 {
 constexpr uint32_t PcSlots=4;
@@ -116,7 +117,8 @@ __aicore__ inline void PcPrepareOwnedFactors(
 // Compact immutable records: Qplus/Kplus/Kres 24KiB, M/A 4KiB, metadata 640B.
 // The shifted tensor base preserves P-relative reads; no mutable bridges.
 constexpr uint32_t PcReplayBytes=29*KiB;
-template <bool FastConsumer, bool LagOutput = false, uint32_t ReplayMode = 0, bool BulkCopy = false>
+template <bool FastConsumer, bool LagOutput = false, uint32_t ReplayMode = 0,
+          bool BulkCopy = false, bool SlotPipeline = false>
 __aicore__ inline void RunProducerConsumer(
     GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR aLog,
     GM_ADDR dtBias,GM_ADDR initialState,GM_ADDR workspace,GM_ADDR output,
@@ -155,12 +157,14 @@ __aicore__ inline void RunProducerConsumer(
     AscendC::TBuf<AscendC::TPosition::B2> l0b;
     AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,L1Bytes);
-    pipe.InitBuffer(l0a,8*KiB);
-    pipe.InitBuffer(l0b,32*KiB);
+    pipe.InitBuffer(l0a,SlotPipeline ? SlotsL0ABytes : 8*KiB);
+    pipe.InitBuffer(l0b,SlotPipeline ? SlotsL0BBytes : 32*KiB);
     pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>();
     auto aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();
     auto cc=l0c.Get<float>();
+    ConsumerL0Slots stages;
+    if constexpr (SlotPipeline) {if(role==1) stages.Init(aa,bb,cc);}
     AscendC::GlobalTensor<bfloat16_t> p,ma,corr,state,out;
     AscendC::GlobalTensor<float> score,d,delta;
     out.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(output));
@@ -338,6 +342,9 @@ __aicore__ inline void RunProducerConsumer(
             AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
         }
 #endif
+#if defined(__DAV_C220_CUBE__)
+        if constexpr (SlotPipeline) {if(role==1) stages.BeginTask();}
+#endif
         for(uint32_t chunk=0;chunk<chunks;++chunk) {
             if(quartet && role==0 && (chunk&1U)!=(pair&1U))
                 continue;
@@ -362,6 +369,9 @@ __aicore__ inline void RunProducerConsumer(
             ReplayTrace replayTrace(chunk);
 #endif
             REPLAY_MARK(0);
+#if defined(KDA_SLOT_SPARSE_TRACE) && defined(__DAV_C220_CUBE__)
+            if constexpr (SlotPipeline) {if(role==1) stages.TraceStart(seq,head,group,chunk);}
+#endif
 #if defined(__DAV_C220_CUBE__)
             p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(Replay ? immutable-24*KiB : rec));
             ma.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(Replay ? immutable+24*KiB : rec+MA));
@@ -417,12 +427,24 @@ __aicore__ inline void RunProducerConsumer(
                 REPLAY_MARK(3);
                 if(quartet) {
                     LoadProjectState128<64>(nz[StateL1/2+sb],state);
+                    if constexpr (SlotPipeline) {
+                        stages.LoadD<64>(nz[KplusL1/2+pb],nz[StateL1/2+sb]);
+                        stages.IssueD<64,Output>(d);
+                        stages.PreloadKres(nz[KresL1/2+pb]);
+                    } else {
                     ProjectState32<false,64,BulkCopy>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
                                              aa,bb,cc[Short0L0C/4],d);
+                    }
                 } else {
                     LoadProjectState128(nz[StateL1/2+sb],state);
+                    if constexpr (SlotPipeline) {
+                        stages.LoadD<ValueDim>(nz[KplusL1/2+pb],nz[StateL1/2+sb]);
+                        stages.IssueD<ValueDim,Output>(d);
+                        stages.PreloadKres(nz[KresL1/2+pb]);
+                    } else {
                     ProjectState32<false,ValueDim,BulkCopy>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
                                           aa,bb,cc[Short0L0C/4],d);
+                    }
                 }
                 REPLAY_MARK(4);
                 AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(flagOrdinal,1));
@@ -431,6 +453,10 @@ __aicore__ inline void RunProducerConsumer(
                 cubeAt=AscendC::GetSystemCycle();
 #endif
                 if constexpr (Output) {
+                if constexpr (SlotPipeline) {
+                    if(quartet) stages.IssueE<64>(nz[QplusL1/2+pb],bank);
+                    else stages.IssueE<ValueDim>(nz[QplusL1/2+pb],bank);
+                } else {
                 if(quartet)
                     ProjectState32<true,64,BulkCopy>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
                                             aa,bb,cc[E0L0C/4+eb],d);
@@ -438,6 +464,10 @@ __aicore__ inline void RunProducerConsumer(
                     ProjectState32<true,ValueDim,BulkCopy>(nz[QplusL1/2+pb],nz[StateL1/2+sb],
                                          aa,bb,cc[E0L0C/4+eb],d);
                 }
+                }
+#if defined(KDA_SLOT_SPARSE_TRACE)
+                if constexpr (SlotPipeline) stages.TraceObserveD();
+#endif
                 REPLAY_MARK(5);
                 // The previous output uses the other E/A/Y bank. S3/S8a(j)
                 // have already consumed oldState(j), and S5(j) has not yet
@@ -448,7 +478,11 @@ __aicore__ inline void RunProducerConsumer(
                     const uint32_t prevMb=prevBank*KiB;
                     const uint32_t prevCb=prevBank*4*KiB;
                     const uint32_t prevEb=prevBank*(16*KiB/4);
-                    AccumulateOutput32<64>(nz[AL1/2+prevMb],
+                    if constexpr (SlotPipeline)
+                        stages.IssueOutput<64>(nz[AL1/2+prevMb],
+                            out[((firstToken+(chunk-1)*Chunk)*heads+head)*ValueDim+
+                                valuePart*64],heads*ValueDim,prevBank,chunk-1);
+                    else AccumulateOutput32<64>(nz[AL1/2+prevMb],
                         nz[YL1/2+prevCb],aa,bb,cc[E0L0C/4+prevEb],
                         out[((firstToken+(chunk-1)*Chunk)*heads+head)*ValueDim+
                             valuePart*64],heads*ValueDim);
@@ -475,18 +509,32 @@ __aicore__ inline void RunProducerConsumer(
                 REPLAY_MARK(8);
                 if(quartet) {
                     LoadProjectFactor32<64>(nz[CcorrL1/2+cb],corr);
+                    if constexpr (SlotPipeline) {
+                        stages.LoadY<64>(nz[ML1/2+mb],nz[CcorrL1/2+cb]);
+                        stages.IssueY<64,FastConsumer>(nz[YL1/2+cb]);
+                        REPLAY_MARK(9);
+                        stages.IssueDelta<64>(nz[YL1/2+cb],delta,bank);
+                    } else {
                     ComputeY32<64,FastConsumer,BulkCopy>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
                                    nz[YL1/2+cb],aa,bb,cc[Short0L0C/4]);
                     REPLAY_MARK(9);
                     ComputeDelta32<64,BulkCopy>(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
                                        cc[DeltaL0C/4],delta);
+                    }
                 } else {
                     LoadProjectFactor32(nz[CcorrL1/2+cb],corr);
+                    if constexpr (SlotPipeline) {
+                        stages.LoadY<ValueDim>(nz[ML1/2+mb],nz[CcorrL1/2+cb]);
+                        stages.IssueY<ValueDim,FastConsumer>(nz[YL1/2+cb]);
+                        REPLAY_MARK(9);
+                        stages.IssueDelta<ValueDim>(nz[YL1/2+cb],delta,bank);
+                    } else {
                     ComputeY32<ValueDim,FastConsumer,BulkCopy>(nz[ML1/2+mb],nz[CcorrL1/2+cb],
                                nz[YL1/2+cb],aa,bb,cc[Short0L0C/4]);
                     REPLAY_MARK(9);
                     ComputeDelta32<ValueDim,BulkCopy>(nz[KresL1/2+pb],nz[YL1/2+cb],aa,bb,
                                    cc[DeltaL0C/4],delta);
+                    }
                 }
                 REPLAY_MARK(10);
 #if defined(KDA_PC_STATE_TRACE)
@@ -499,6 +547,13 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(
                         CubeReadyFlag(flagOrdinal,2));
                 if(Output && (!LagOutput || chunk+1==chunks)) {
+                    if constexpr (SlotPipeline) {
+                        if(quartet) stages.IssueOutput<64>(nz[AL1/2+mb],
+                            out[((firstToken+chunk*Chunk)*heads+head)*ValueDim+valuePart*64],
+                            heads*ValueDim,bank,chunk);
+                        else stages.IssueOutput<ValueDim>(nz[AL1/2+mb],
+                            out[((firstToken+chunk*Chunk)*heads+head)*ValueDim],heads*ValueDim,bank,chunk);
+                    } else {
                     if(quartet)
                         AccumulateOutput32<64>(nz[AL1/2+mb],nz[YL1/2+cb],aa,bb,
                             cc[E0L0C/4+eb],
@@ -509,6 +564,7 @@ __aicore__ inline void RunProducerConsumer(
                             cc[E0L0C/4+eb],
                             out[((firstToken+chunk*Chunk)*heads+head)*ValueDim],
                             heads*ValueDim);
+                    }
                 }
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT1=AscendC::GetSystemCycle();
@@ -538,8 +594,12 @@ __aicore__ inline void RunProducerConsumer(
                     if constexpr (Output) LoadProjectFactor32(nz[QplusL1/2+nextPb],nextP[QplusP/2]);
                     LoadProjectFactor32(nz[KplusL1/2+nextPb],nextP[KplusP/2]);
                     LoadProjectFactor32(nz[KresL1/2+nextPb],nextP[KresP/2]);
+                    if constexpr (SlotPipeline) stages.PreloadNextKplus(nz[KplusL1/2+nextPb]);
                 }
                 REPLAY_MARK(12);
+#if defined(KDA_SLOT_SPARSE_TRACE)
+                if constexpr (SlotPipeline) stages.TraceFinishIssued();
+#endif
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT2=AscendC::GetSystemCycle();
 #endif
@@ -549,7 +609,18 @@ __aicore__ inline void RunProducerConsumer(
                 cubeAt=AscendC::GetSystemCycle();
 #endif
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(StateReadyFlag(flagOrdinal));
+#if defined(KDA_SLOT_SPARSE_TRACE)
+                if constexpr (SlotPipeline) {
+                    stages.TraceObserveState();
+                }
+#endif
                 REPLAY_MARK(13);
+#if defined(KDA_SLOT_SPARSE_TRACE)
+                if constexpr (SlotPipeline) {
+                    const uint64_t standardTraceBytes=uint64_t(sequences)*heads*td->blockNum*3*5*1024;
+                    stages.TraceStore(replayTail+standardTraceBytes,heads,td->blockNum);
+                }
+#endif
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) {
                     stateTraceT3=AscendC::GetSystemCycle();
@@ -1051,6 +1122,9 @@ __aicore__ inline void RunProducerConsumer(
                 head,chunk);
 #endif
         }
+#if defined(__DAV_C220_CUBE__)
+        if constexpr (SlotPipeline) {if(role==1) stages.EndTask();}
+#endif
 #if defined(KDA_REPLAY_SPARSE_TRACE)
         taskTrace.Mark(1);
         taskTrace.Store(replayTail,heads,td->blockNum,seq,group,
@@ -1160,5 +1234,8 @@ __aicore__ inline void RunProducerConsumer(
         if(!balancedVarlen)
             AscendC::SyncAll<false>();
     }
+#if defined(__DAV_C220_CUBE__)
+    if constexpr (SlotPipeline) {if(role==1) stages.Release();}
+#endif
 }
 } // namespace KdaForward::Arch22::Chunk32

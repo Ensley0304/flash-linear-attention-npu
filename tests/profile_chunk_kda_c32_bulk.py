@@ -19,6 +19,7 @@ p.add_argument('--card',type=int,required=True);p.add_argument('--chip',type=int
 p.add_argument('--sync-base',action='store_true')
 p.add_argument('--full',action='store_true')
 p.add_argument('--reference-dir',type=Path)
+p.add_argument('--slots',type=Path)
 a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
 rows=[]
 def occupancy(label):
@@ -49,6 +50,7 @@ for h,t,quartet,varlen in cases:
     if a.sync_base:cmd+=['--sync-base']
     if a.full:cmd+=['--c64']
     if a.reference_dir:cmd+=['--fp64-reference-dir',str(a.reference_dir)]
+    if a.slots:cmd+=['--slot-directory',str(a.slots)]
     profile=a.output/label
     evidence=[];invalid=[]
     with (a.output/(label+'.log')).open('w') as log:
@@ -87,9 +89,18 @@ for h,t,quartet,varlen in cases:
         mapping=list(mapping)[0],valid=not invalid,unknown_or_external_pids=invalid)
     row['bulk_over_old']=row['bulk']['median_us']/row['old']['median_us']
     row['bulk_over_old_again']=row['bulk']['median_us']/row['old_again']['median_us']
+    if a.slots:
+        selected=[r for r in tasks if r.get('Op Name')=='chunk_kda_c32_replay_'+mode+'_slots']
+        assert len(selected)==8,('slots count',len(selected))
+        assert {(r['Device_id'],r['Block Num'],r['Mix Block Num']) for r in selected}==mapping
+        row['slots']=stats(selected[3:8])
+        row['slots_over_old']=row['slots']['median_us']/row['old']['median_us']
+        row['slots_over_a_only']=row['slots']['median_us']/row['bulk']['median_us']
+        row['slots_over_old_again']=row['slots']['median_us']/row['old_again']['median_us']
     if a.full:
         row['other_modes']={}
-        for name in ('ho','ho_bulk','h','h_bulk'):
+        names=('ho','ho_bulk','h','h_bulk')+(('ho_slots','h_slots') if a.slots else ())
+        for name in names:
             selected=[r for r in tasks if r.get('Op Name')=='chunk_kda_c32_replay_'+name]
             assert len(selected)==8,(name,len(selected))
             assert {(r['Device_id'],r['Block Num'],r['Mix Block Num']) for r in selected}==mapping
@@ -104,6 +115,9 @@ for h,t,quartet,varlen in cases:
                             min_us=min(values),max_us=max(values))
         row['c64_over_bulk']=row['c64_full']['median_us']/row['bulk']['median_us']
         row['bulk_over_c64']=1/row['c64_over_bulk']
+        if a.slots:
+            row['c64_over_slots']=row['c64_full']['median_us']/row['slots']['median_us']
+            row['slots_over_c64']=1/row['c64_over_slots']
     rows.append(row);(a.output/'summary.json').write_text(json.dumps(rows,indent=2))
     print(json.dumps(row),flush=True)
     if invalid:raise RuntimeError('External/unknown process during '+label)
