@@ -161,7 +161,7 @@ public:
         BulkRight<KeyDim,N>(b_,state);
         InputReady(AD);
     }
-    template<uint32_t N,bool Output> __aicore__ inline void IssueD(AscendC::GlobalTensor<float> out) {
+    template<uint32_t N,bool Output,typename DType=float> __aicore__ inline void IssueD(AscendC::GlobalTensor<DType> out) {
         Consume(AD);AcquireC(CD);
         AscendC::MmadParams mm{};mm.m=Chunk;mm.n=N;mm.k=KeyDim;mm.cmatrixInitVal=true;
 #if defined(KDA_SLOT_SPARSE_TRACE)
@@ -175,8 +175,8 @@ public:
         if constexpr (!Output) Set<AscendC::HardEvent::M_MTE1>(stateFree_);
         ResultReady(CD);
         auto store=AscendC::FixpipeParamsV220(N,Chunk,Chunk,N,false);
-        store.quantPre=QuantMode_t::NoQuant;
-        AscendC::Fixpipe<float,float,ProjectNdOutput>(out,c_[Short0L0C/4],store);
+        store.quantPre=sizeof(DType)==2 ? QuantMode_t::F322BF16 : QuantMode_t::NoQuant;
+        AscendC::Fixpipe<DType,float,ProjectNdOutput>(out,c_[Short0L0C/4],store);
         ReleaseC(CD);
 #if defined(KDA_SLOT_SPARSE_TRACE)
         if(traceSample_<4) Set<AscendC::HardEvent::FIX_S>(traceFix_[0]);

@@ -11,6 +11,8 @@
 
 namespace KdaForward::Arch22::Chunk32 {
 constexpr uint32_t PcSlots=4;
+template<bool BF> struct PcBridgeType {using Type=float;};
+template<> struct PcBridgeType<true> {using Type=bfloat16_t;};
 constexpr uint32_t PcMetadataBytes=KiB;
 constexpr uint32_t PcHeadBytes=PcSlots*(RecordBytes+PcMetadataBytes);
 // DAV2201 scalar bypass stores only affect the first 32 B of each 128 B
@@ -118,7 +120,8 @@ __aicore__ inline void PcPrepareOwnedFactors(
 // The shifted tensor base preserves P-relative reads; no mutable bridges.
 constexpr uint32_t PcReplayBytes=29*KiB;
 template <bool FastConsumer, bool LagOutput = false, uint32_t ReplayMode = 0,
-          bool BulkCopy = false, bool SlotPipeline = false>
+          bool BulkCopy = false, bool SlotPipeline = false,
+          bool DBf16 = false, bool EarlyGamma = false>
 __aicore__ inline void RunProducerConsumer(
     GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR aLog,
     GM_ADDR dtBias,GM_ADDR initialState,GM_ADDR workspace,GM_ADDR output,
@@ -166,13 +169,19 @@ __aicore__ inline void RunProducerConsumer(
     ConsumerL0Slots stages;
     if constexpr (SlotPipeline) {if(role==1) stages.Init(aa,bb,cc);}
     AscendC::GlobalTensor<bfloat16_t> p,ma,corr,state,out;
-    AscendC::GlobalTensor<float> score,d,delta;
+    AscendC::GlobalTensor<float> score,delta;
+    AscendC::GlobalTensor<typename PcBridgeType<DBf16>::Type> d;
     out.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(output));
 #elif defined(__DAV_C220_VEC__)
     AscendC::TBuf<AscendC::TPosition::VECCALC> ub;
     pipe.InitBuffer(ub,UbBytes);
+#if defined(KDA_BRIDGE_STATE_TRACE) && defined(KDA_REPLAY_SPARSE_TRACE)
+    AscendC::TEventID scaledTraceEvent{};
+    if constexpr (EarlyGamma) {if(role==1) scaledTraceEvent=pipe.AllocEventID<AscendC::HardEvent::V_S>();}
+#endif
     AscendC::GlobalTensor<bfloat16_t> qGm,kGm,vGm,p,ma,corr,state;
-    AscendC::GlobalTensor<float> gGm,bGm,aGm,dtGm,initialGm,score,d,delta,finalGm,metadata;
+    AscendC::GlobalTensor<float> gGm,bGm,aGm,dtGm,initialGm,score,delta,finalGm,metadata;
+    AscendC::GlobalTensor<typename PcBridgeType<DBf16>::Type> d;
     qGm.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(q));
     kGm.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(k));
     vGm.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(v));
@@ -378,7 +387,7 @@ __aicore__ inline void RunProducerConsumer(
             corr.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
                 rec+Ccorr+(quartet ? valuePart*4*KiB : 0U)));
             score.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(rec+Score));
-            d.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
+            d.SetGlobalBuffer(reinterpret_cast<__gm__ typename PcBridgeType<DBf16>::Type *>(
                 rec+D+(quartet ? valuePart*8*KiB : 0U)));
             delta.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
                 rec+Delta+(quartet ? valuePart*32*KiB : 0U)));
@@ -653,7 +662,7 @@ __aicore__ inline void RunProducerConsumer(
             state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
                 rec+State+(quartet ? valuePart*16*KiB : 0U)));
             score.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(rec+Score));
-            d.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
+            d.SetGlobalBuffer(reinterpret_cast<__gm__ typename PcBridgeType<DBf16>::Type *>(
                 rec+D+(quartet ? valuePart*8*KiB : 0U)));
             delta.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
                 rec+Delta+(quartet ? valuePart*32*KiB : 0U)));
@@ -934,7 +943,14 @@ __aicore__ inline void RunProducerConsumer(
                 auto cOut=ub.GetWithOffset<bfloat16_t>(correctionElems,W+16*KiB);
                 auto rowScale4=ub.GetWithOffset<float>(128,
                     W+(quartet ? 12U : 20U)*KiB);
-                AscendC::DataCopy(dLocal,d[lane*correctionElems],correctionElems);
+                if constexpr (DBf16) {
+                    auto dInput=ub.GetWithOffset<bfloat16_t>(correctionElems,W+WorkSlotBytes);
+                    AscendC::DataCopy(dInput,d[lane*correctionElems],correctionElems);
+                    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+                    AscendC::Cast(dLocal,dInput,AscendC::RoundMode::CAST_NONE,correctionElems);
+                    AscendC::PipeBarrier<PIPE_V>();
+                } else AscendC::DataCopy(dLocal,d[lane*correctionElems],correctionElems);
                 if constexpr (!FastConsumer) {
                     for(uint32_t row=0;row<16;++row) {
                         uint64_t source=(uint64_t(firstToken+chunk*Chunk+lane*16+row)*heads+head)*ValueDim+
@@ -993,6 +1009,21 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT0=AscendC::GetSystemCycle();
 #endif
+                if constexpr (EarlyGamma) {
+                    REPLAY_MARK(17);
+                const uint32_t stateElems=64*(quartet ? 64U : ValueDim);
+                auto currentState=ub.GetWithOffset<bfloat16_t>(stateElems,StateUb+bank*16*KiB);
+                auto nextState=ub.GetWithOffset<bfloat16_t>(stateElems,StateUb+(bank^1)*16*KiB);
+                auto d64=ub.GetWithOffset<float>(stateElems,W);
+                auto work7=ub.GetWithOffset<float>(stateElems,W+32*KiB);
+                auto rowScale7=ub.GetWithOffset<float>(512,W+64*KiB);
+                    if(quartet) PrepareScaledState64<64>(currentState,gamma[lane*64],work7,rowScale7);
+                    else PrepareScaledState64(currentState,gamma[lane*64],work7,rowScale7);
+                    REPLAY_MARK(18);
+#if defined(KDA_BRIDGE_STATE_TRACE) && defined(KDA_REPLAY_SPARSE_TRACE)
+                    if(replayTrace.sample<4) AscendC::SetFlag<AscendC::HardEvent::V_S>(scaledTraceEvent);
+#endif
+                }
                 REPLAY_MARK(7);
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,2));
                 REPLAY_MARK(8);
@@ -1019,12 +1050,33 @@ __aicore__ inline void RunProducerConsumer(
                 traceS7DeltaEnqueue+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
 #endif
+#if defined(KDA_BRIDGE_STATE_TRACE) && defined(KDA_REPLAY_SPARSE_TRACE)
+                if(replayTrace.sample<4) {
+                    AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+                    REPLAY_MARK(16); // Delta GM -> UB really completed; scalar observation.
+                    if constexpr (EarlyGamma) {
+                        REPLAY_MARK(19);
+                        AscendC::WaitFlag<AscendC::HardEvent::V_S>(scaledTraceEvent);
+                        REPLAY_MARK(20); // Scaled-state Vector work completed, observed after Delta arrival.
+                    }
+                }
+#endif
+                if constexpr (EarlyGamma) {
+                    AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+                    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+                    if(quartet) FinishState64<64>(d64,work7,nextState);
+                    else FinishState64(d64,work7,nextState);
+                } else {
                 if(quartet)
                     UpdateState64<64>(currentState,d64,gamma[lane*64],
                                       work7,rowScale7,nextState);
                 else
                     UpdateState64(currentState,d64,gamma[lane*64],
                                   work7,rowScale7,nextState);
+                }
                 REPLAY_MARK(10);
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT3=AscendC::GetSystemCycle();
@@ -1236,6 +1288,9 @@ __aicore__ inline void RunProducerConsumer(
     }
 #if defined(__DAV_C220_CUBE__)
     if constexpr (SlotPipeline) {if(role==1) stages.Release();}
+#endif
+#if defined(__DAV_C220_VEC__) && defined(KDA_BRIDGE_STATE_TRACE) && defined(KDA_REPLAY_SPARSE_TRACE)
+    if constexpr (EarlyGamma) {if(role==1) pipe.ReleaseEventID<AscendC::HardEvent::V_S>(scaledTraceEvent);}
 #endif
 }
 } // namespace KdaForward::Arch22::Chunk32

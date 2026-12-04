@@ -5,6 +5,7 @@ Wall samples include stream synchronization and must be reported separately.
 """
 import argparse
 import ctypes as c
+import hashlib
 import json
 import os
 import struct
@@ -34,6 +35,12 @@ def main():
     p.add_argument('--core-bulk-directory',type=Path)
     p.add_argument('--full-bulk-directory',type=Path)
     p.add_argument('--slot-directory',type=Path)
+    p.add_argument('--bridge-directory',type=Path)
+    p.add_argument('--bridge-core',action='store_true')
+    p.add_argument('--bridge-trace',action='store_true')
+    p.add_argument('--bridge-production',type=Path)
+    p.add_argument('--bridge-configs',nargs='+',default=['d','g','dg'])
+    p.add_argument('--mixed-case-file',type=Path)
     p.add_argument('--confirm-slots',action='store_true',help='same-input slot FULL/original/slot FULL confirmation')
     p.add_argument('--simulator-target',choices=['slot_h','slot_full'],
                    help='single selected target launch, no output reads or precision work')
@@ -65,7 +72,8 @@ def main():
     workspace_bytes=pairs*4*181*1024+128+(9*32+12*128)*blocks*2
     workspace=torch.empty(workspace_bytes,dtype=torch.uint8,device='npu')
     factor_bytes=t//32*h*29*1024
-    standard_trace_bytes=ns*h*blocks*3*5*1024 if a.trace_directory else 0
+    trace_enabled=bool(a.trace_directory or a.bridge_trace)
+    standard_trace_bytes=ns*h*blocks*3*5*1024 if trace_enabled else 0
     trace_bytes=standard_trace_bytes*(2 if a.slot_directory else 1)
     factors=torch.zeros((factor_bytes+trace_bytes,),dtype=torch.uint8,device='npu')
     def bits(f): return struct.unpack('I',struct.pack('f',f))[0]
@@ -88,6 +96,7 @@ def main():
     argv=(c.c_void_p*len(pointers))(*pointers)
     stream=torch.npu.current_stream().npu_stream
     functions={}
+    loaded_objects={}
     handles=[]
     modes=['full','capture','ho','h','prepare']+(['baseline'] if a.trace_directory else [])
     if a.core_bulk_directory or a.full_bulk_directory: modes+=['bulk_h']
@@ -95,16 +104,25 @@ def main():
     if a.slot_directory:
         modes+=['slot_h']
         if a.full_bulk_directory:modes+=['slot_full','slot_ho']
+    if a.bridge_directory:
+        assert a.slot_directory and a.full_bulk_directory and not a.trace_directory
+        modes += [f'bridge_{config}_{mode}' for config in a.bridge_configs for mode in ('full','ho','h')]
+        if a.bridge_production:modes += [f'bridge_{config}_production' for config in a.bridge_configs]
     for mode in modes:
         binary,fn=c.c_void_p(),c.c_void_p()
         binary_mode='full' if mode=='baseline' else mode
         if mode.startswith('bulk_'): binary_mode=mode[5:]+'_bulk'
         if mode.startswith('slot_'): binary_mode=mode[5:]+'_slots'
+        if mode.startswith('bridge_'):
+            _,config,target=mode.split('_');binary_mode=('full' if target=='production' else target)+'_bridge_'+config
         binary_path=(a.trace_directory if a.trace_directory and mode in ('full','ho','h')
             else a.directory)/(binary_mode+'.o')
         if mode.startswith('bulk_'):
             binary_path=(a.core_bulk_directory or a.full_bulk_directory)/(mode[5:]+'.o')
         if mode.startswith('slot_'): binary_path=a.slot_directory/(mode[5:]+'.o')
+        if mode.startswith('bridge_'):
+            binary_path=(a.bridge_production/config/'full.o' if target=='production' else a.bridge_directory/config/(target+'.o'))
+        loaded_objects[mode]=dict(path=str(binary_path),sha256=hashlib.sha256(binary_path.read_bytes()).hexdigest(),entry='chunk_kda_c32_replay_'+binary_mode)
         e=lib.replay_load(str(binary_path).encode(),
             ('chunk_kda_c32_replay_'+binary_mode).encode(),c.byref(binary),c.byref(fn))
         if e: raise RuntimeError(('load',mode,e))
@@ -142,11 +160,12 @@ def main():
     trace_files={}
     slot_trace_files={}
     def snapshot_trace(mode):
-        if a.trace_directory:
+        if a.bridge_trace and not mode.startswith(('slot_','bridge_')):return
+        if trace_enabled:
             trace_path=a.result.with_suffix('.'+mode+'.trace.bin')
             trace_path.write_bytes(bytes(factors[factor_bytes:factor_bytes+standard_trace_bytes].cpu().tolist()))
             trace_files[mode]=str(trace_path)
-            if mode.startswith('slot_'):
+            if mode.startswith('slot_') and not a.bridge_trace:
                 slot_path=a.result.with_suffix('.'+mode+'.slots.trace.bin')
                 slot_path.write_bytes(bytes(factors[factor_bytes+standard_trace_bytes:].cpu().tolist()))
                 slot_trace_files[mode]=str(slot_path)
@@ -183,6 +202,28 @@ def main():
             assert torch.equal(state_snapshot(),state), (mode,'state mismatch')
             if mode!='slot_h':assert torch.equal(out.cpu(),reference),(mode,'output mismatch')
             snapshot_trace(mode)
+    bridge_outputs={};bridge_states={};bridge_bytewise={}
+    if a.bridge_directory:
+        for config in a.bridge_configs:
+            if a.bridge_production:
+                run(f'bridge_{config}_production');production_output=out.cpu().clone();production_state=state_snapshot()
+            run(f'bridge_{config}_full')
+            candidate_output=out.cpu().clone();candidate_state=state_snapshot()
+            if a.bridge_production:
+                assert torch.equal(candidate_output,production_output) and torch.equal(candidate_state,production_state),(config,'trace vs production')
+            bridge_outputs[config]=candidate_output;bridge_states[config]=candidate_state
+            snapshot_trace(f'bridge_{config}_full')
+            for target in ('ho','h'):
+                run(f'bridge_{config}_{target}')
+                assert torch.equal(state_snapshot(),candidate_state),(config,target,'state')
+                if target=='ho':assert torch.equal(out.cpu(),candidate_output),(config,'HO output')
+                snapshot_trace(f'bridge_{config}_{target}')
+            if config=='g':
+                assert torch.equal(candidate_output,reference) and torch.equal(candidate_state,state),'EarlyGamma changes rounding'
+                bridge_bytewise[config]='same dtype original output/state bytewise'
+            if config=='dg' and 'd' in bridge_outputs:
+                assert torch.equal(candidate_output,bridge_outputs['d']) and torch.equal(candidate_state,bridge_states['d']),'EarlyGamma changes BF16-D rounding'
+                bridge_bytewise[config]='BF16-D output/state bytewise to d-only'
     # Precision above exports final state; measured calls follow the original
     # attention-only C64 scope. No recurrent state update is removed.
     words[6]=int(a.timing_final_state)
@@ -195,6 +236,10 @@ def main():
     if a.slot_directory:
         measured_modes=(['full','bulk_full','slot_full','full','ho','bulk_ho','slot_ho','h','bulk_h','slot_h']
             if a.full_bulk_directory else ['h','bulk_h','slot_h','h'])
+    if a.bridge_directory:
+        target='h' if a.bridge_core else 'full'
+        measured_modes=['slot_'+target]+[f'bridge_{c}_{target}' for c in a.bridge_configs]+['slot_'+target]
+        if target=='full':measured_modes += ['full']
     if a.confirm_slots:
         assert a.slot_directory and a.full_bulk_directory and not a.trace_directory
         measured_modes=['slot_full','full','slot_full']
@@ -202,9 +247,11 @@ def main():
         for _ in range(2): run(mode)
         key=mode if mode not in samples else mode+'_again'
         samples[key]=[run(mode) for _ in range(a.repeat)]
+        if mode.startswith('bridge_') and mode.endswith('_full'):
+            assert torch.equal(out.cpu(),bridge_outputs[mode.split('_')[1]]),(mode,'timed output mismatch')
         if mode in ('full','ho','baseline','bulk_full','bulk_ho','slot_full','slot_ho'):
             assert torch.equal(out.cpu(),reference), (mode,'timed-scope output mismatch')
-    result=dict(tokens=t,heads=h,cu=cu,quartet=a.quartet,initial=a.initial,
+    result=dict(tokens=t,heads=h,cu=cu,quartet=a.quartet,initial=a.initial,loaded_objects=loaded_objects,
                 blocks=blocks,mix=2*blocks,workspace_bytes=workspace_bytes,
                 immutable_alloc_bytes=factors.numel(),captured_payload_bytes=t//32*h*(28*1024+640),
                 capture_full_wall_us=capture_wall,wall_us=samples,
@@ -219,12 +266,16 @@ def main():
                 explicit_hardware_sync_base=a.sync_base,
                 timing_output_final_state=a.timing_final_state,
                 prepare_only_wall_us=samples.get('prepare'))
-    if a.trace_directory:
+    if trace_enabled:
         result['trace_files']=trace_files
         result['slot_trace_files']=slot_trace_files
         result['trace_layout_version']=2
         if a.slot_directory:result['slot_trace_observation_version']=2
         result['timing_status']='instrumented diagnostic wall only'
+    if a.bridge_directory:
+        result['bridge_bytewise']=bridge_bytewise
+        result['bridge_configs']=a.bridge_configs
+        result['bridge_trace_matches_production']=bool(a.bridge_production)
     if a.c64:
         from fla_npu.ops.ascendc import chunk_kda_fwd
         def baseline():
@@ -235,8 +286,9 @@ def main():
                 disable_recompute=False,return_intermediate_states=False,
                 state_v_first=False,epsilon=1e-6,use_qk_l2norm_in_kernel=True,
                 use_beta_sigmoid_in_kernel=True,allow_neg_eigval=False,use_exp2=True)
-        for _ in range(2): baseline()
+        for _ in range(2):c64_correctness=baseline()
         torch.npu.synchronize()
+        c64_output=c64_correctness[0].cpu().clone()
         values=[]
         for _ in range(a.repeat):
             at=time.perf_counter_ns(); baseline(); torch.npu.synchronize()
@@ -266,6 +318,22 @@ def main():
         result['fp64_output']=metrics(reference,expected[0])
         result['fp64_state']=metrics(state,expected[1])
         result['precision_status']='bytewise passed; FP64 diagnostic, formal threshold undefined'
+        if a.mixed_case_file:
+            from kda_mixed_tolerance import comparator
+            compare,receipt=comparator(a.mixed_case_file)
+            result['mixed_rule']=receipt
+            result['mixed_original_output']=compare(reference,expected[0],'attn_out')
+            if a.c64:
+                result['c64_output_precision']=dict(error=metrics(c64_output,expected[0]),mixed_output=compare(c64_output,expected[0],'attn_out'))
+            result['mixed_original_state_auxiliary']=compare(state.float(),expected[1],'final_state_auxiliary')
+            result['bridge_precision']={}
+            for config in a.bridge_configs if a.bridge_directory else []:
+                co,cs=bridge_outputs[config],bridge_states[config]
+                result['bridge_precision'][config]=dict(output=metrics(co,expected[0]),state=metrics(cs,expected[1]),
+                    mixed_output=compare(co,expected[0],'attn_out'),
+                    mixed_state_auxiliary=compare(cs.float().reshape(expected[1].shape),expected[1],'final_state_auxiliary'))
+            result['precision_status']='original mixed_tolerance_bm comparator; state extra diagnostic; no ATK runner'
+
     a.result.write_text(json.dumps(result,indent=2))
     print(json.dumps(result),flush=True)
 

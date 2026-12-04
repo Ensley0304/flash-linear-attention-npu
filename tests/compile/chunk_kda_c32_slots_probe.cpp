@@ -1,7 +1,11 @@
 #include "kernel_operator.h"
+#include <type_traits>
 #include "../../fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_slots.h"
 #ifndef ENTRY
 #define ENTRY slots_probe
+#endif
+#ifndef PROBE_D_BF16
+#define PROBE_D_BF16 false
 #endif
 #ifndef PROBE_N
 #define PROBE_N 128
@@ -32,7 +36,9 @@ extern "C" __global__ __aicore__ void ENTRY(GM_ADDR kp,GM_ADDR qp,GM_ADDR st,
     slots.BeginTask();
     const uint32_t steps=*reinterpret_cast<__gm__ uint64_t *>(tiling);
     AscendC::GlobalTensor<bfloat16_t> gkp,gqp,gst,gkr,gm,gc,ga,go;
-    AscendC::GlobalTensor<float> gd,gdelta;
+    AscendC::GlobalTensor<float> gdelta;
+    using ProbeDType=typename std::conditional<PROBE_D_BF16,bfloat16_t,float>::type;
+    AscendC::GlobalTensor<ProbeDType> gd;
     gkp.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(kp));
     gqp.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(qp));
     gst.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(st));
@@ -40,7 +46,7 @@ extern "C" __global__ __aicore__ void ENTRY(GM_ADDR kp,GM_ADDR qp,GM_ADDR st,
     gm.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(m));
     gc.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(corr));
     ga.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(a));
-    gd.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(dout));
+    gd.SetGlobalBuffer(reinterpret_cast<__gm__ ProbeDType *>(dout));
     gdelta.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(deltaout));
     go.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(oout));
     for(uint32_t j=0;j<steps;++j) {

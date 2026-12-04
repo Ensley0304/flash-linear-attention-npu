@@ -13,7 +13,7 @@ for n in 64 128; do
     for column in true false; do
       name=probe_${n}_${serial}_${column}
       bisheng "${flags[@]}" "${includes[@]}" -DPROBE_N="$n" -DSLOT_PROBE_SERIAL="$serial" \
-        -DPROBE_COLUMN_BAND="$column" -DENTRY="slots_$name" \
+        -DPROBE_COLUMN_BAND="$column" -DENTRY="slots_$name" ${SLOTS_PROBE_FLAGS:-} \
         -c tests/compile/chunk_kda_c32_slots_probe.cpp -o "$out/$name.o" \
         >"$out/$name.log" 2>&1 & pids+=("$!")
     done

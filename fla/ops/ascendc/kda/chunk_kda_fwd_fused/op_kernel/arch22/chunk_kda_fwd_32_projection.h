@@ -67,14 +67,14 @@ __aicore__ inline void LoadProjectRight128x16(
 // S3 projects Kplus@H to FP32 D in GM. S8a projects Qplus@H into a
 // dedicated 16 KiB L0C bank and leaves it there until S8b. Both issue one
 // full 32x128 MMAD; KeepL0C determines whether Fixpipe runs.
-template <bool KeepL0C, uint32_t Columns = ValueDim, bool BulkCopy = false>
+template <bool KeepL0C, uint32_t Columns = ValueDim, bool BulkCopy = false, typename DType = float>
 __aicore__ inline void ProjectState32(
     AscendC::LocalTensor<bfloat16_t> leftL1,
     AscendC::LocalTensor<bfloat16_t> stateL1,
     AscendC::LocalTensor<bfloat16_t> l0a,
     AscendC::LocalTensor<bfloat16_t> l0b,
     AscendC::LocalTensor<float> l0c,
-    AscendC::GlobalTensor<float> dOut)
+    AscendC::GlobalTensor<DType> dOut)
 {
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
@@ -113,8 +113,8 @@ __aicore__ inline void ProjectState32(
         // FixpipeParamsV220 takes N, M, source M stride, destination D.
         auto store=AscendC::FixpipeParamsV220(
             Columns,Chunk,Chunk,Columns,false);
-        store.quantPre=QuantMode_t::NoQuant;
-        AscendC::Fixpipe<float,float,ProjectNdOutput>(dOut,l0c,store);
+        store.quantPre=sizeof(DType)==2 ? QuantMode_t::F322BF16 : QuantMode_t::NoQuant;
+        AscendC::Fixpipe<DType,float,ProjectNdOutput>(dOut,l0c,store);
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
         AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
     }
