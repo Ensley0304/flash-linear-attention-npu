@@ -1,0 +1,55 @@
+{
+  "phase": "G5 complete; coordinator review pending",
+  "source_commit": "78f1175d73144bae645469ffc6c5a0c7c36c1510",
+  "implementation_commit": "ec7ee888bb565493cf5a5022bad820828b5ff855",
+  "branch": "codex/kda-c32-staged-inputs-g5-a3",
+  "base_commit": "4f4949b96d602166bb6b97200c7a133cd2ffc0b4",
+  "remote": "root@199.211.3.2:/data/codex-kda-c32-g5-20261205",
+  "device": "Ascend910_9362",
+  "CANN": "9.3.0.P009",
+  "primary_physical": 15,
+  "card": 7,
+  "chip": 1,
+  "exploratory_physical": 13,
+  "warmup": 2,
+  "repeat": 5,
+  "output_final_state_timing": false,
+  "valid_model_rows": 44,
+  "short_init_cases": 64,
+  "score_full_T_cases": 16,
+  "component_target_launches": 120,
+  "source_files": 124,
+  "loaded_identities": 217,
+  "recompiled_identical": 115,
+  "local_evidence": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\staged-inputs-g5-20261205",
+  "raw_evidence": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\staged-inputs-g5-20261205\\evidence-final",
+  "local_audit": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\staged-inputs-g5-20261205\\verified-local-final.json",
+  "local_decoder": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\staged-inputs-g5-20261205\\decoded-local-final.json",
+  "simulator_complete": false,
+  "simulator_snapshot": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\staged-inputs-g5-20261205\\simulator-init-snapshot-v2\\visualize_data.bin",
+  "windows_audit_note": "Use absolute \\?\\ prefixed evidence root for long profiler file names on Windows; Linux takes normal paths.",
+  "source_control": "C0-source serial controls separate historical H8-long-var vector-code difference; no G5 AIV code/spill change across policies",
+  "precision": "all8 output original mixed pass via strict bytes/frozen receipts;2 fresh FP64 H8 dense; original auxiliary FP32 strict-state failure unchanged",
+  "proposed_choices": [
+    "H4shortvar policy1, small .2-.4%",
+    "H4longvar C1 slots-only policy0",
+    "H8longvar policy2+slots, variable .4-2.7%",
+    "other5 exact G4"
+  ],
+  "goal1p8": false,
+  "own_background_jobs": "none",
+  "archives": {
+    "source-final.tar": {
+      "path": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\staged-inputs-g5-20261205\\source-final.tar",
+      "bytes": 1925120,
+      "sha256": "9a115fca27705e27e2e721514808e78d34bdf1a8c6d359eb947e7319ec0c42f4"
+    },
+    "g5-evidence-final.tar.gz": {
+      "path": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\staged-inputs-g5-20261205\\g5-evidence-final.tar.gz",
+      "bytes": 57160155,
+      "sha256": "714abad2e849186112ff28e0a748e471e08b62b6c3413ec0df60321e6e3770b3"
+    }
+  },
+  "object_manifest_sha256": "6a23e8b4a2509513f0c13add26e9d966f9e05074ffb4c351ea9080c7b54fdcbc",
+  "source_git_check": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\staged-inputs-g5-20261205\\source-git-check.json"
+}
