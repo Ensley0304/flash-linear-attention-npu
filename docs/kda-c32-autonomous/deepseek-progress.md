@@ -1060,3 +1060,39 @@ M2b 的全部改动仍在 `KDA_C32_STATE_LAG` 之下、默认关闭；**出货�
 
 下一轮定位方式：把 L0A 的第二份 Kplus 改成读同一段（数学上 D = 2·Kplus@U，值是错的但必须有限），
 若仍非有限 → 问题在 k=256 本身；若变有限 → 问题在双份 fractal 的索引/装载。
+
+## 50. 第 14 轮 / M2b 定位：缺的是同步，不是算术
+
+把拼接投影退化成 k=128（只装第一项，数学上等于 `Kplus@U`）后，现象变了：
+
+| 变体 | 结果 |
+|---|---|
+| k=2K（完整拼接） | `nonfinite FULL output/state` |
+| k=128（只第一项，装载方式相同） | 值**有限**，但 `attention-only timed output differs` |
+
+后者是 `validate.py` 的"同一输入两次 launch 结果必须逐 bit 相同"检查失败，也就是**结果不确定**。
+`stateScaled` / `DeltaBf16` 的内容若在两次 launch 间不同，只可能是**读到未初始化/未同步的数据**。
+
+也就是说：**AIC 读这两个新字段时没有对应的 ordering 保证**。现有 `State` 字段之所以能用，
+是因为它由消费者 AIV 在"state 就绪"那一步之后才被 AIC 读（`wait_state` 计到的时间就是这条链）；
+而我新加的两个发布**早于**那个点，且没有额外的 flag/epoch 让 AIC 知道它们已写好。
+k=2K 时同一份未同步数据被读两次拼成一个 MMAD，误差被放大成 NaN/Inf；k=128 时只是偶发不一致。
+
+**这是 D 路线真正要补的协议部分**（也正是 M3 合批前必须做的）：
+新的"滞后状态已发布"必须有自己的 epoch/flag，或者把现有 state-ready 的语义拆成
+`scaled-ready` 与 `delta-ready` 两个点。这属于协议改动，不是换个 MMAD 写法能解决的。
+
+## 51. 第 14 轮结论与状态
+
+- 本轮**没有**新的性能采纳（上一轮采纳的 `SLOT_PIPELINE=false` 仍是最近一次真实收益，
+  已把两个 H4-dense case 推到 **1.292 / 1.353**）。
+- M2b 的三种写法全部失败，但失败模式已经把问题指向**同步协议**而非算术/布局：
+  L0C 累加 → abort；k=2K 拼一个 MMAD → NaN/Inf；k=2K 退化成 k=128 → 有限但不确定。
+- 出货仍是 `a3-sel8`；所有 D 改动在 `KDA_C32_STATE_LAG` 之下默认关闭，
+  默认构建与 `a3-sel6`/`a3-sel8` 输出逐 bit 相同。
+
+**下一步（M2b 收尾的唯一路径）**：给两个滞后字段加显式 epoch。
+具体做法：在 AIV 写完 `StateScaled` 后 set 一个 `scaledReady` epoch（每 slot 一个），
+AIC 在 S3 前 wait 这个 epoch；`DeltaBf16` 复用现有 Delta 的完成顺序即可。
+这需要改 `PcSlots` 的 flag 布局（现有 flag 区还有余量：每 head 预留了 128 B/flag 组，
+第 15 节记录的 `flagBase` 只用了一部分），并同时更新 `replay_bench`/`validate` 的 workspace 计算。
