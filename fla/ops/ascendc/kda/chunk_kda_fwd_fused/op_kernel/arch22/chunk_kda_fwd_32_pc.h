@@ -517,6 +517,25 @@ __aicore__ inline void RunProducerConsumer(
             AscendC::DataCopy(state[lane*stateLaneElems],oldState,stateLaneElems);
             AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
             AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+#if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
+            if(quartet) {
+                // Chunk 0 reads slot 0 of both lag fields before this lane publishes
+                // anything, so they must start from zero, exactly like the state does.
+                auto zeroLag=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+84*KiB);
+                AscendC::Duplicate(zeroLag,static_cast<bfloat16_t>(0),4096);
+                AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+                AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+                AscendC::GlobalTensor<bfloat16_t> zScaled,zDelta;
+                zScaled.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
+                    recordBase+StateScaled+valuePart*16*KiB));
+                zDelta.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
+                    recordBase+DeltaBf16+valuePart*16*KiB));
+                AscendC::DataCopy(zScaled,zeroLag,4096);
+                AscendC::DataCopy(zDelta,zeroLag,4096);
+                AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
+                AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
+            }
+#endif
         }
 #endif
 #if defined(__DAV_C220_CUBE__)
