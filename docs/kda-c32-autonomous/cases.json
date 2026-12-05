@@ -11,17 +11,18 @@
       "tokens": 16384,
       "varlen": false,
       "quartet": true,
-      "config": "gl_base_on",
+      "config": "gl_ab_on",
       "g4_order": 0,
       "slots": true,
       "policy": 0,
-      "key": "gl_base_on_o0_s1_p0",
-      "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+      "key": "gl_ab_on_o0_s1_p0",
+      "entry": "chunk_kda_c32_g5_gl_ab_on_o0_s1_p0_full",
       "historical_object": {
         "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
         "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
         "entry": "chunk_kda_c32_g3_gl_base_full"
-      }
+      },
+      "selection_note": "2026-12-05 deepseek: q/k batching pair (PREPARE_QK_BATCH + FACTOR_SUB_BATCH) re-measured per case on A3 Task Duration and enabled; historical_object stays the pre-change identity."
     },
     {
       "id": "h4-t16384-varlen",
@@ -65,17 +66,18 @@
       "tokens": 131072,
       "varlen": true,
       "quartet": false,
-      "config": "old_base_off",
+      "config": "old_ab_on",
       "g4_order": 1,
       "slots": true,
       "policy": 0,
-      "key": "old_base_off_o1_s1_p0",
-      "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_full",
+      "key": "old_ab_on_o1_s1_p0",
+      "entry": "chunk_kda_c32_g5_old_ab_on_o1_s1_p0_full",
       "historical_object": {
         "path": "p0-v1/old_base_off_o1_s1_p0/full.o",
         "sha256": "08cf6c1c90cf0d7260ee26004b00572f7078e579a76a363f27557a0a0334c1f3",
         "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_full"
-      }
+      },
+      "selection_note": "2026-12-05 deepseek: q/k batching pair (PREPARE_QK_BATCH + FACTOR_SUB_BATCH) re-measured per case on A3 Task Duration and enabled; historical_object stays the pre-change identity."
     },
     {
       "id": "h8-t16384-dense",
@@ -137,23 +139,25 @@
       "tokens": 131072,
       "varlen": true,
       "quartet": false,
-      "config": "old_base_off",
+      "config": "old_ab_on",
       "g4_order": 0,
       "slots": true,
       "policy": 2,
-      "key": "old_base_off_o0_s1_p2",
-      "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_full",
+      "key": "old_ab_on_o0_s1_p2",
+      "entry": "chunk_kda_c32_g5_old_ab_on_o0_s1_p2_full",
       "historical_object": {
         "path": "p2-v1/old_base_off_o0_s1_p2/full.o",
         "sha256": "15170ff9d80ba8a6d9e0227eeeea31e5bb1d1b199d5ef1a4d80799198b78e0bd",
         "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_full"
-      }
+      },
+      "selection_note": "2026-12-05 deepseek: q/k batching pair (PREPARE_QK_BATCH + FACTOR_SUB_BATCH) re-measured per case on A3 Task Duration and enabled; historical_object stays the pre-change identity."
     }
   ],
   "notes": [
     "Source rebuild identities are recorded independently; do not assume rebuilt objects equal historical binaries.",
     "Public default route does not enable all private selected strategies; use the selected FULL entries.",
     "Private FULL consumes raw inputs; capture/HO/H are diagnostics only.",
-    "Historical 1.06-1.32 range is not a newly measured claim."
+    "Historical 1.06-1.32 range is not a newly measured claim.",
+    "2026-12-05 deepseek: three cases moved to the *_ab_* variant after a per-case A3 Task-Duration re-measurement (h4-t16384-dense -2.4%, h4-t131072-varlen -8.0%, h8-t131072-varlen -6.6%). Objects must be rebuilt; historical_object is the pre-change identity, not the current one."
   ]
 }
