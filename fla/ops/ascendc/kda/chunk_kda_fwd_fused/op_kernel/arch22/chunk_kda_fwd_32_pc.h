@@ -539,6 +539,9 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::DataCopy(zDelta,zeroLag,4096);
                 AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
+                AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
             }
 #endif
         }
@@ -1561,6 +1564,11 @@ __aicore__ inline void RunProducerConsumer(
                         AscendC::DataCopy(stateScaled[lane*stateElems],scaledOut,stateElems);
                         AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
                         AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
+                        // The consumer core reads this field, so it needs the same
+                        // device-scope fence the state store uses.
+                        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
                     }
 #endif
                     REPLAY_MARK(18);
@@ -1605,6 +1613,9 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::DataCopy(deltaBf16[lane*stateElems],deltaOut,stateElems);
                     AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
                     AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
+                    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
                 }
 #endif
                 REPLAY_MARK(9);
