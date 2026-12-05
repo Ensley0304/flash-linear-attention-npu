@@ -1206,7 +1206,23 @@ __aicore__ inline void RunProducerConsumer(
                     auto negativeBeta=ub.GetWithOffset<float>(32,W+16*KiB);
                     auto rowCopy=ub.GetWithOffset<float>(32,W+16*KiB+128);
                     auto baseIndex=ub.GetWithOffset<int32_t>(32,W+16*KiB+256);
+#if defined(KDA_C32_CACHED_GATHER)
+                    auto gatherIndex=ub.GetWithOffset<int32_t>(Chunk*Chunk,
+                        KDA_C32_CACHE_OFFSET);
+                    if(chunk==0) {
+                        auto rows=ub.GetWithOffset<int32_t>(Chunk,W+16*KiB+128);
+                        for(uint32_t r=0;r<Chunk;++r)
+                            rows.SetValue(r,static_cast<int32_t>(r*Chunk*sizeof(float)));
+                        AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
+                        AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+                        for(uint32_t c=0;c<Chunk;++c)
+                            AscendC::Adds(gatherIndex[c*Chunk],rows,
+                                          static_cast<int32_t>(c*sizeof(float)),Chunk);
+                        AscendC::PipeBarrier<PIPE_V>();
+                    }
+#else
                     auto gatherIndex=ub.GetWithOffset<int32_t>(Chunk*Chunk,W+20*KiB);
+#endif
                     auto gathered=ub.GetWithOffset<float>(Chunk*Chunk,W+24*KiB);
                     auto coefficients=ub.GetWithOffset<float>((Chunk-1)*Chunk*8,W+28*KiB);
                     auto mOut=ub.GetWithOffset<bfloat16_t>(1024,W+60*KiB);

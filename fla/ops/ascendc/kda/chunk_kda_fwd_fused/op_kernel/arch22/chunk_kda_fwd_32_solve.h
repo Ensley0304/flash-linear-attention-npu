@@ -44,18 +44,22 @@ __aicore__ inline void SolveScore32(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::SetFlag<AscendC::HardEvent::V_S>(0);
     AscendC::WaitFlag<AscendC::HardEvent::V_S>(0);
-    for (uint32_t row=0;row<Chunk;++row) {
+    for (uint32_t row=0;row<Chunk;++row)
         inverse.SetValue(row*Chunk+row,1.0F);
-        // Gather consumes byte offsets. The 32 row bases are expanded into
-        // one 32x32 column-major offset table below.
+    AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+#if !defined(KDA_C32_CACHED_GATHER)
+    for (uint32_t row=0;row<Chunk;++row)
         baseIndex.SetValue(row,static_cast<int32_t>(row*Chunk*sizeof(float)));
-    }
     AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
     AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
     for (uint32_t col=0;col<Chunk;++col)
         AscendC::Adds(gatherIndex[col*Chunk],baseIndex,
                       static_cast<int32_t>(col*sizeof(float)),Chunk);
     AscendC::PipeBarrier<PIPE_V>();
+#else
+    (void)baseIndex;  // gatherIndex is chunk-invariant and primed once per task
+#endif
     AscendC::Gather(gathered,score,gatherIndex.ReinterpretCast<uint32_t>(),0,Chunk*Chunk);
     AscendC::PipeBarrier<PIPE_V>();
     for (uint32_t col=0;col<Chunk;++col)
