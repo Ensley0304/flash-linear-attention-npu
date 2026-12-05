@@ -41,7 +41,7 @@ __aicore__ inline void SolveScore32(
         AscendC::Duplicate(score[row*Chunk],0.0F,upperMask,1,1,1);
         AscendC::Duplicate(score[Chunk*Chunk+row*Chunk],0.0F,upperMask,1,1,1);
     }
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::SetFlag<AscendC::HardEvent::V_S>(0);
     AscendC::WaitFlag<AscendC::HardEvent::V_S>(0);
     for (uint32_t row=0;row<Chunk;++row) {
@@ -55,27 +55,27 @@ __aicore__ inline void SolveScore32(
     for (uint32_t col=0;col<Chunk;++col)
         AscendC::Adds(gatherIndex[col*Chunk],baseIndex,
                       static_cast<int32_t>(col*sizeof(float)),Chunk);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Gather(gathered,score,gatherIndex.ReinterpretCast<uint32_t>(),0,Chunk*Chunk);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     for (uint32_t col=0;col<Chunk;++col)
         AscendC::Mul(negativeLowerByColumn[col*Chunk],gathered[col*Chunk],negativeBeta,Chunk);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     for (uint32_t col=0;col<Chunk;++col) {
         // A row r contributes only when r > col.
         uint64_t lowerMask[2]={((uint64_t(1)<<(col+1))-1),0};
         AscendC::Duplicate(negativeLowerByColumn[col*Chunk],0.0F,lowerMask,1,1,1);
     }
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     // Brcb uses four repeats per 32-element column and 31 columns fit the
     // uint8 repeat budget. Its output is 31 disjoint 32x8 coefficient blocks.
     AscendC::Brcb(coefficients,negativeLowerByColumn,4*(Chunk-1),{1,8});
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     InvertUnitLower32(inverse, negativeLowerByColumn, coefficients, rowCopy);
     AscendC::Cast(mOut, inverse, AscendC::RoundMode::CAST_RINT, Chunk * Chunk);
     AscendC::Cast(aOut, score[Chunk * Chunk], AscendC::RoundMode::CAST_RINT,
                   Chunk * Chunk);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
 }
 
 } // namespace KdaForward::Arch22::Chunk32

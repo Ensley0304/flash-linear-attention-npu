@@ -7,11 +7,19 @@
 // docs/a3_c32_v2/design-errata.md. These are offsets, not a claim that the
 // complete fused kernel fits or has passed synchronization validation.
 namespace KdaForward::Arch22::Chunk32 {
-constexpr uint32_t KiB = 1024;
-constexpr uint32_t Chunk = 32;
+constexpr uint32_t KiB = 1024;constexpr uint32_t Chunk = 32;
 constexpr uint32_t KeyDim = 128;
 constexpr uint32_t ValueDim = 128;
 constexpr uint32_t GroupChunks = 4;
+
+// PIPE_V issues in order, so a barrier between two vector instructions that
+// only depend on each other through PIPE_V is conservative, not required.
+// This switch is a private experiment: default keeps the original barriers.
+#if defined(KDA_C32_NO_INTRAPIPE_BARRIER)
+#define KDA_VS ((void)0)
+#else
+#define KDA_VS AscendC::PipeBarrier<PIPE_V>()
+#endif
 
 // Each value head owns two independently recycled GM records. Fields may be
 // released separately after their last asynchronous consumer has finished.

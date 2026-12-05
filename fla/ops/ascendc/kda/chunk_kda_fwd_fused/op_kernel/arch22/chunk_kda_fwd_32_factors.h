@@ -63,55 +63,55 @@ __aicore__ inline void BuildCenteredScoreFactors16(
     constexpr uint32_t rows = Chunk / 2;
     constexpr uint32_t elems = rows * KeyDim;
     RowVectorSub16<false>(exponent,prefix,anchor);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Exp(exponent, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Mul(product, q, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Muls(product, product, scale, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.qScore, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     // kScorePlus uses the same centered exponent as qScore. Keep exponent
     // live until both FP32 products have been rounded to BF16.
     AscendC::Mul(product, k, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.kScorePlus, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
 
     AscendC::Adds(exponent, prefix, 0.0F, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Exp(exponent, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Mul(product, q, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Muls(product, product, scale, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.qPlus, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     // kPlus uses the same uncentered exponent as qPlus.
     AscendC::Mul(product, k, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.kPlus, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
 
     RowVectorSub16<true>(exponent,prefix,anchor);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Exp(exponent, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Mul(product, k, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.kScoreMinus, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
 
     RowVectorSub16<true>(exponent,prefix,lastPrefix);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Exp(exponent, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Mul(product, k, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.kResidual, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
 }
 
 // Experimental P/C path: publish the three S1 operands before generating
@@ -128,27 +128,27 @@ __aicore__ inline void BuildScoreOperandsFirst16(
 {
     constexpr uint32_t elems = (Chunk / 2) * KeyDim;
     RowVectorSub16<false>(exponent,prefix,anchor);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Exp(exponent, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Mul(product, q, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Muls(product, product, scale, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.qScore, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Mul(product, k, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.kScorePlus, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     RowVectorSub16<true>(exponent,prefix,anchor);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Exp(exponent, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Mul(product, k, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.kScoreMinus, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
 }
 
 __aicore__ inline void BuildProjectionOperandsAfterScore16(
@@ -163,26 +163,26 @@ __aicore__ inline void BuildProjectionOperandsAfterScore16(
 {
     constexpr uint32_t elems = (Chunk / 2) * KeyDim;
     AscendC::Adds(exponent, prefix, 0.0F, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Exp(exponent, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Mul(product, q, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Muls(product, product, scale, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.qPlus, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Mul(product, k, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.kPlus, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     RowVectorSub16<true>(exponent,prefix,lastPrefix);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Exp(exponent, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Mul(product, k, exponent, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Cast(out.kResidual, product, AscendC::RoundMode::CAST_RINT, elems);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
 }
 } // namespace KdaForward::Arch22::Chunk32

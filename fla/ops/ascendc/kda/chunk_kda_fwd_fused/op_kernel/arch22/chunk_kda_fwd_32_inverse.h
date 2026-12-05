@@ -29,7 +29,7 @@ __aicore__ inline void InvertUnitLower32(
         AscendC::BinaryRepeatParams update{1, 1, 0, 4, 0, 1};
         AscendC::MulAddDst(inverse[first * Chunk], inverse[k * Chunk],
                              coefficients[k * Chunk * 8 + first * 8], Chunk, remaining, update);
-        AscendC::PipeBarrier<PIPE_V>();
+        KDA_VS;
     }
 }
 } // namespace KdaForward::Arch22::Chunk32

@@ -30,22 +30,22 @@ __aicore__ inline void ActivateSafeGatePrefix32(
         for (uint32_t row = 0; row < Chunk; ++row) {
             AscendC::Add(gate[row * KeyDim], gate[row * KeyDim], dtBias, KeyDim);
         }
-        AscendC::PipeBarrier<PIPE_V>();
+        KDA_VS;
     }
     AscendC::Muls(scratch, gate, -eig, count);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Exp(scratch, scratch, count);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Adds(scratch, scratch, 1.0F, count);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Duplicate(gate, lowerBound, count);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Div(gate, gate, scratch, count);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     for (uint32_t row = 1; row < Chunk; ++row) {
         AscendC::Add(gate[row * KeyDim], gate[row * KeyDim],
                      gate[(row - 1) * KeyDim], KeyDim);
-        AscendC::PipeBarrier<PIPE_V>();
+        KDA_VS;
     }
 }
 
@@ -56,10 +56,10 @@ __aicore__ inline void BuildGateMetadata32(
     AscendC::LocalTensor<float> fullPrefix)
 {
     AscendC::Adds(lastPrefix, fullPrefix[(Chunk - 1) * KeyDim], 0.0F, KeyDim);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Muls(anchor, lastPrefix, 0.5F, KeyDim);
     AscendC::Exp(gamma, lastPrefix, KeyDim);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
 }
 
 // S0 beta metadata: sigmoid(rawBeta) in FP32, shared by the S2 and S4
@@ -69,14 +69,14 @@ __aicore__ inline void ActivateBeta32(
     AscendC::LocalTensor<float> scratch)
 {
     AscendC::Muls(scratch, beta, -1.0F, Chunk);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Exp(scratch, scratch, Chunk);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Adds(scratch, scratch, 1.0F, Chunk);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Duplicate(beta, 1.0F, Chunk);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
     AscendC::Div(beta, beta, scratch, Chunk);
-    AscendC::PipeBarrier<PIPE_V>();
+    KDA_VS;
 }
 } // namespace KdaForward::Arch22::Chunk32
