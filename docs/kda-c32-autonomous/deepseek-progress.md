@@ -104,3 +104,72 @@ python scripts/kda_c32_autonomous/replay_bench.py --case h4-t16384-dense --shim 
 
 限制：`--dump-cycles` 只在 quartet（H4 dense）且 `output_final_state=true` 时写记录；H8 与非 quartet
 路径需要另加诊断（当前无记录，脚本会明确报 `not_applicable`）。
+
+## 7. A2 任务时长平台（2026-12-05 17:00 打通）
+
+用户追加授权三台 A2 备选后实测：**`chenlinxin@179.166.1.3` 的 `msprof --task-time=l0` 可用**，
+而 `199.211.3.2` 当前采不到任何数据。因此把 A2 作为 **Task Duration 的替代口径**，
+C64 与 C32 在同一台 A2、同一 session、同一输入上配对（不跨机求倍率）。
+
+A2 私有环境 `/home/chenlinxin/dsh-kda-c32-20261205/`：`source` 由本机工作树 tar 同步，
+`venv` 只读借用 `codex-kda-c32-a3-pipeline-a16/venv` 的 site-packages；CANN `9.2.0`；
+Python 3.10.12 / torch 2.7.1 / torch_npu 2.7.1.post6 / ATK 26.9.24；`fla_npu` 的 C64 路径可导入。
+设备 8×`Ascend910B3` 单 die、全部空闲。A2 无 GitHub 出口、也没有到 A3 的出口（实测 TCP22 被拦），
+**同步只能经由本机**；`build_selected.py` 已支持无 `.git` 的平铺源码树（记 `KDA_SOURCE_REV`）。
+
+八项 A2 任务时长（`--c64 --skip-fp64 --allow-soc Ascend910B3`，warmup2/repeat5，
+每次先把 C64 的 P/H/F 三任务求和再取中位）：
+
+| case | C32 TD (µs) | C64 TD (µs) | × | 达 1.8 需 ≤ |
+|---|---|---|---|---|
+| h4-t16384-dense | 1851.6 | 2223.0 | 1.201 | 1235.0 |
+| h8-t16384-dense | 2372.0 | 2886.9 | 1.217 | 1603.9 |
+| h8-t131072-dense | 18944.6 | 23272.4 | 1.228 | 12929.1 |
+| h4-t16384-varlen | 1452.4 | 1881.3 | 1.295 | 1045.2 |
+| h4-t131072-varlen | 13695.3 | 16274.9 | 1.188 | 9041.6 |
+| h8-t16384-varlen | 2124.2 | 2648.1 | 1.247 | 1471.1 |
+| h8-t131072-varlen | 19365.6 | 21538.9 | 1.112 | 11966.0 |
+
+（`h4-t131072-dense` 该轮未取到 CSV，待补。）A2 与 A3 的比值分布一致，说明瓶颈是结构性的，
+不是单机偶然。**A2 结果不得当作 A3 的 1.8× 结论。**
+
+## 8. 已排除：批内 PIPE_V 屏障剪枝（负结果）
+
+`KDA_VS` / `KDA_C32_NO_INTRAPIPE_BARRIER`（提交 `75572e30`）把 gate/factors/norm/solve/inverse
+的 86 处 `PipeBarrier<PIPE_V>` 全部替换为空，A2 构建后**输出非有限**。
+进一步用 `KDA_C32_SCAN_NO_BARRIER`（提交 `397873e9`）只去掉 32 行前缀扫描里的 31 次屏障，
+**仍然非有限**。
+
+结论：这套 CANN/硬件上，`PIPE_V` 上的普通 `Add` 也不是天然按序完成，32 步串行前缀必须保留逐级屏障。
+这条 1.5 µs/chunk 级别的"免费收益"不存在，生产者向量路径基本是实打实的相依工作。
+两个宏保留为 opt-in 诊断，默认路径不变。
+
+## 9. 下一步（按收益排序）
+
+1. **把 M/A 生产提前一代（最高收益）**：消费者 AIC 的 `wait_MA` 在 H4 是 759 µs、H8 是 1110 µs，
+   占其总时长 38–43%。根因不是生产者吞吐不足（H4 每 head 有 2 个生产者块，有富余），
+   而是 **S1(score)+S2(solve) 只在 chunk j 自己的时间窗内生产**，而 j+1 的因子本已预取。
+   把 score/solve 也提前一代，M/A(j) 在 chunk j 开始时已在 GM，可消掉这段等待。
+   涉及 record 槽位/epoch 与 AIC-AIV 握手顺序，需重跑原 mixed 与污染稳定性。
+2. **state 回传跳**（`wait_state` 527/697 µs）：AIC 用 `diag(gamma)@H + Delta` 两 MMAD 自持状态，
+   让 S3(j+1) 不再等 AIV 的 BF16 状态写回；代价是每 chunk 约 +1.05 MMAC 与 gamma 精度桥。
+3. **D/Delta 的 BF16 桥**：既有 `KDA_D_BRIDGE_BF16` / `KDA_DELTA_BRIDGE_BF16` 开关，
+   现可用 `--set` 逐 case 覆盖（提交 `cbdf4a2a`），属低风险补充项，需逐项重跑原 mixed。
+4. 生产者 gate 的 2× 冗余：两个 AIV lane 各自算完整 32 行 gate；按 T 半区拆分并交换 128 个通道 base
+   可省约 0.3–0.5 µs/head-chunk，但需跨 lane 握手，收益小、风险中，排最后。
+
+## 10. 复现 A2 口径
+
+```bash
+cd /home/chenlinxin/dsh-kda-c32-20261205/source
+source /usr/local/Ascend/cann-9.2.0/set_env.sh
+export ASCEND_RT_VISIBLE_DEVICES=7
+python scripts/kda_c32_autonomous/build_selected.py --output ../build/selected-build --jobs 8
+msprof --task-time=l0 --output=../profile/<case> \
+  --application="<venv>/bin/python scripts/kda_c32_autonomous/validate.py \
+   --build ../build/selected-build --case <case> --output ../accuracy/prof-<case> \
+   --c64 --skip-fp64 --allow-soc Ascend910B3"
+python scripts/kda_c32_autonomous/summarize_msprof.py --csv <PROF>/mindstudio_profiler_output/op_summary_*.csv \
+  --case <case> --output ../accuracy/eight/<case>.json
+```
+
