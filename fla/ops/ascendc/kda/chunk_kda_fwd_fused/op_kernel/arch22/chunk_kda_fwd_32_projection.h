@@ -207,6 +207,64 @@ __aicore__ inline void ProjectState32TwoTerm(
     AscendC::PipeBarrier<PIPE_ALL>();
 }
 
+// State-lag projection as ONE MMAD along a doubled K: the left factor is stacked with
+// itself and the right operand stacks U = BF16(gamma*H_prev) over Delta =
+// BF16(Delta_prev), so
+//     [left | left] (32 x 2K) @ [U ; Delta] (2K x N) == left@U + left@Delta.
+// This avoids accumulating two MMADs into the same L0C, which aborted on device.
+// Requires L0A sized for 2K and L0B sized for 2K x N.
+template <bool KeepL0C, uint32_t Columns = ValueDim, typename DType = float>
+__aicore__ inline void ProjectState32ConcatK(
+    AscendC::LocalTensor<bfloat16_t> leftL1,
+    AscendC::LocalTensor<bfloat16_t> stateL1,
+    AscendC::LocalTensor<bfloat16_t> deltaL1,
+    AscendC::LocalTensor<bfloat16_t> l0a,
+    AscendC::LocalTensor<bfloat16_t> l0b,
+    AscendC::LocalTensor<float> l0c,
+    AscendC::GlobalTensor<DType> dOut)
+{
+    constexpr uint32_t K = KeyDim;
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
+    AscendC::LoadData2DParams left{};
+    left.repeatTimes = 1;
+    for (uint32_t rowBand = 0; rowBand < Chunk / 16; ++rowBand)
+        for (uint32_t kBand = 0; kBand < K / 16; ++kBand) {
+            AscendC::LoadData(l0a[rowBand * 2 * K * 16 + kBand * 16 * 16],
+                              leftL1[kBand * Chunk * 16 + rowBand * 16 * 16], left);
+            AscendC::LoadData(l0a[rowBand * 2 * K * 16 + (kBand + K / 16) * 16 * 16],
+                              leftL1[kBand * Chunk * 16 + rowBand * 16 * 16], left);
+        }
+    AscendC::LoadData2dTransposeParams right{};
+    right.repeatTimes = 1;
+    right.srcStride = 1;
+    for (uint32_t colBand = 0; colBand < Columns / 16; ++colBand)
+        for (uint32_t kBand = 0; kBand < K / 16; ++kBand) {
+            AscendC::LoadDataWithTranspose(l0b[kBand * Columns * 16 + colBand * 16 * 16],
+                                           stateL1[colBand * K * 16 + kBand * 16 * 16], right);
+            AscendC::LoadDataWithTranspose(
+                l0b[(kBand + K / 16) * Columns * 16 + colBand * 16 * 16],
+                deltaL1[colBand * K * 16 + kBand * 16 * 16], right);
+        }
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::MmadParams mm{};
+    mm.m = Chunk; mm.n = Columns; mm.k = 2 * K; mm.cmatrixInitVal = true;
+    AscendC::Mmad(l0c, l0a, l0b, mm);
+    AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
+    if constexpr (!KeepL0C) {
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
+        auto store = AscendC::FixpipeParamsV220(Columns, Chunk, Chunk, Columns, false);
+        store.quantPre = sizeof(DType) == 2 ? QuantMode_t::F322BF16 : QuantMode_t::NoQuant;
+        AscendC::Fixpipe<DType, float, ProjectNdOutput>(dOut, l0c, store);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
+    }
+    AscendC::PipeBarrier<PIPE_ALL>();
+}
+
 // S8b consumes the full NZ E left by ProjectState32<true>. A is 32x32 BF16
 // and Y is 32x128 BF16 in L1 NZ. The MMAD must accumulate into E; the final
 // Fixpipe writes BF16 at the caller's actual row stride (128 for head-major,

@@ -13,16 +13,16 @@
       "quartet": true,
       "config": "gl_ab_on",
       "g4_order": 0,
-      "slots": true,
+      "slots": false,
       "policy": 0,
-      "key": "gl_ab_on_o0_s1_p0",
-      "entry": "chunk_kda_c32_g5_gl_ab_on_o0_s1_p0_full",
+      "key": "gl_ab_on_o0_s0_p0",
+      "entry": "chunk_kda_c32_g5_gl_ab_on_o0_s0_p0_full",
       "historical_object": {
         "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
         "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
         "entry": "chunk_kda_c32_g3_gl_base_full"
       },
-      "selection_note": "2026-12-05 deepseek: q/k batching pair (PREPARE_QK_BATCH + FACTOR_SUB_BATCH) re-measured per case on A3 Task Duration and enabled; historical_object stays the pre-change identity. 2026-12-05: output lag (LagOutput) enabled, -3.4%/-3.2% on A3 Task Duration.",
+      "selection_note": "2026-12-05 deepseek: q/k batching pair (PREPARE_QK_BATCH + FACTOR_SUB_BATCH) re-measured per case on A3 Task Duration and enabled; historical_object stays the pre-change identity. 2026-12-05: output lag (LagOutput) enabled, -3.4%/-3.2% on A3 Task Duration. 2026-12-05: SLOT_PIPELINE disabled, -3.2%/-2.1% on A3 Task Duration (3 samples each).",
       "lag_output": true
     },
     {
@@ -51,17 +51,17 @@
       "quartet": true,
       "config": "dgl_ab_on",
       "g4_order": 1,
-      "slots": true,
+      "slots": false,
       "policy": 0,
-      "key": "dgl_ab_on_o1_s1_p0",
-      "entry": "chunk_kda_c32_g5_dgl_ab_on_o1_s1_p0_full",
+      "key": "dgl_ab_on_o1_s0_p0",
+      "entry": "chunk_kda_c32_g5_dgl_ab_on_o1_s0_p0_full",
       "historical_object": {
         "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_on/full.o",
         "sha256": "15a79c96dcd9a9afe976600f475b81a22d0da3c50ef3ca71b0e11e3b39697e6a",
         "entry": "chunk_kda_c32_g4_dgl_ab_on_full"
       },
       "lag_output": true,
-      "selection_note": "2026-12-05: output lag (LagOutput) enabled, -3.4%/-3.2% on A3 Task Duration."
+      "selection_note": "2026-12-05: output lag (LagOutput) enabled, -3.4%/-3.2% on A3 Task Duration. 2026-12-05: SLOT_PIPELINE disabled, -3.2%/-2.1% on A3 Task Duration (3 samples each)."
     },
     {
       "id": "h4-t131072-varlen",
@@ -168,6 +168,7 @@
     "2026-12-05 deepseek: three cases moved to the *_ab_* variant after a per-case A3 Task-Duration re-measurement (h4-t16384-dense -2.4%, h4-t131072-varlen -8.0%, h8-t131072-varlen -6.6%). Objects must be rebuilt; historical_object is the pre-change identity, not the current one.",
     "2026-12-05 deepseek: three varlen cases set early_gamma=true explicitly (h4-t131072-varlen -4.6%, h8-t131072-varlen -5.3%, h8-t16384-varlen -2.5%). KDA_C32_INDEPENDENT_Y_INPUTS was measured on dgl_ab_off and regressed 1.1-1.2%, so it stays off.",
     "2026-12-05 deepseek: h8-t16384-varlen moved to g4_order=1 (-3.1%). D_BRIDGE_BF16=true helped h4-t16384-varlen only -0.7% (noise) and regressed two other keys, so it stays off. DELTA_BRIDGE_BF16=false regressed h8-t131072-dense +3.7%, so it stays on. BULK_COPY for the old route was -1.4%/-0.3% (noise) and is not adopted.",
-    "2026-12-05 deepseek: output lag enabled for the two H4-dense cases only. LagOutput was a hardcoded-false template parameter; with it on, h4-t16384-dense 1996.4->1928.8 us (-3.4%) and h4-t131072-dense 15616.0->15117.9 us (-3.2%), three samples each with non-overlapping ranges. The producer-bound cases (H8, varlen) measured neutral to +1.0% worse, so lag stays off there."
+    "2026-12-05 deepseek: output lag enabled for the two H4-dense cases only. LagOutput was a hardcoded-false template parameter; with it on, h4-t16384-dense 1996.4->1928.8 us (-3.4%) and h4-t131072-dense 15616.0->15117.9 us (-3.2%), three samples each with non-overlapping ranges. The producer-bound cases (H8, varlen) measured neutral to +1.0% worse, so lag stays off there.",
+    "2026-12-05 deepseek: SLOT_PIPELINE turned off for the two H4-dense cases (h4-t16384-dense 1947.2->1885.8 us, h4-t131072-dense 15193.3->14880.0 us; three samples per side). The round-17 single-sample sweep had called it neutral; with 3 samples it is a consistent ~2-3% win on exactly the consumer-bound cases and a loss on the producer-bound ones."
   ]
 }
