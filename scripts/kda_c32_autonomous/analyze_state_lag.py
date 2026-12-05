@@ -33,8 +33,17 @@ MA, CCORR, SCORE, D, DELTA, STATE = 48 * KiB, 52 * KiB, 60 * KiB, 68 * KiB, 84 *
 KEY = VAL = 128
 
 
-def bf16(x):
-    return x.astype(np.float32).astype(np.bfloat16).astype(np.float32)
+def bf16_round(x):
+    """Round float32 to the nearest BF16 value (round-half-to-even, as CAST_RINT does)."""
+    u = np.ascontiguousarray(x, dtype=np.float32).view(np.uint32)
+    rounded = (u + np.uint32(0x7FFF) + ((u >> np.uint32(16)) & np.uint32(1))) >> np.uint32(16)
+    return (rounded << np.uint32(16)).view(np.float32)
+
+
+def from_bf16_bytes(buf):
+    """Decode raw little-endian BF16 bytes (upper 16 bits of float32)."""
+    u16 = np.frombuffer(buf.tobytes(), dtype="<u2")
+    return (u16.astype(np.uint32) << np.uint32(16)).view(np.float32)
 
 
 def decode(ring, heads, quartet):
@@ -46,12 +55,12 @@ def decode(ring, heads, quartet):
             rec = ring[base + s * RecordBytes: base + (s + 1) * RecordBytes]
             meta = ring[base + Slots * RecordBytes + s * MetaBytes:
                         base + Slots * RecordBytes + (s + 1) * MetaBytes]
-            kplus = rec[P_KPLUS:P_KPLUS + 8 * KiB].view(np.bfloat16).astype(np.float32)
+            kplus = from_bf16_bytes(rec[P_KPLUS:P_KPLUS + 8 * KiB])
             gamma = meta[128:128 + 4 * KEY].view(np.float32)
             if quartet:
                 state = np.concatenate([
-                    rec[STATE:STATE + 16 * KiB].view(np.bfloat16).astype(np.float32),
-                    rec[STATE + 16 * KiB:STATE + 32 * KiB].view(np.bfloat16).astype(np.float32)])
+                    from_bf16_bytes(rec[STATE:STATE + 16 * KiB]),
+                    from_bf16_bytes(rec[STATE + 16 * KiB:STATE + 32 * KiB])])
                 delta = np.concatenate([
                     rec[DELTA:DELTA + 32 * KiB].view(np.float32),
                     rec[DELTA + 32 * KiB:DELTA + 64 * KiB].view(np.float32)])
@@ -59,7 +68,7 @@ def decode(ring, heads, quartet):
                     rec[D:D + 8 * KiB].view(np.float32),
                     rec[D + 8 * KiB:D + 16 * KiB].view(np.float32)])
             else:
-                state = rec[STATE:STATE + 32 * KiB].view(np.bfloat16).astype(np.float32)
+                state = from_bf16_bytes(rec[STATE:STATE + 32 * KiB])
                 delta = rec[DELTA:DELTA + 64 * KiB].view(np.float32)
                 d = rec[D:D + 16 * KiB].view(np.float32)
             out[(h, s)] = dict(
@@ -89,10 +98,10 @@ def main():
             cur = rec[(h, s)]
             old = rec[(h, prev)]
             # self-check: reconstruct D_old for the previous chunk and compare with the record
-            recon = bf16(cur["kplus"]) @ bf16(cur["state"])
+            recon = bf16_round(cur["kplus"]) @ bf16_round(cur["state"])
             # D of the current chunk is what the record holds; rebuild it from prev state+delta
-            d_new = (bf16(cur["kplus"] * old["gamma"][None, :]) @ bf16(old["state"])
-                     + bf16(cur["kplus"]) @ bf16(old["delta"]))
+            d_new = (bf16_round(cur["kplus"] * old["gamma"][None, :]) @ bf16_round(old["state"])
+                     + bf16_round(cur["kplus"]) @ bf16_round(old["delta"]))
             d_rec = cur["d"]
             scale = float(np.sqrt((d_rec.astype(np.float64) ** 2).mean())) or 1.0
             rows.append(dict(
