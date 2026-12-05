@@ -526,7 +526,8 @@ __aicore__ inline void RunProducerConsumer(
             if(quartet) {
                 // Chunk 0 reads slot 0 of both lag fields before this lane publishes
                 // anything, so they must start from zero, exactly like the state does.
-                auto zeroLag=ub.GetWithOffset<bfloat16_t>(4096,StateUb+(bank^1)*16*KiB);
+                // Before the chunk loop nothing else is live, so WorkUb is safe here.
+                auto zeroLag=ub.GetWithOffset<bfloat16_t>(4096,WorkUb);
                 AscendC::Duplicate(zeroLag,static_cast<bfloat16_t>(0),4096);
                 AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
