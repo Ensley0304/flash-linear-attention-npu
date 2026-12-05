@@ -38,7 +38,9 @@ def main():
     a = p.parse_args()
     if a.warmup < 0 or a.repeat < 1:
         p.error("invalid warmup/repeat")
-    cases = [c for c in read_cases()["cases"] if a.case in ("all", c["id"])]
+    # "all" is the eight-case acceptance set; dbg-* cases are never included.
+    cases = [c for c in read_cases()["cases"]
+             if (a.case == "all" and not c["id"].startswith("dbg-")) or a.case == c["id"]]
     if not cases:
         p.error("unknown --case")
     # NPU dependencies are deliberately loaded after argument parsing (--help is portable).
