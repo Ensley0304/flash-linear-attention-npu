@@ -1,0 +1,579 @@
+{
+  "case": "h4-t16384-dense",
+  "heads": 4,
+  "tokens": 3072,
+  "diagnostic_tokens": 3072,
+  "weak": false,
+  "loaded": {
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_cp_gl_base_on_o0_s1_p0_prefetch",
+    "file": "gl_base_on_o0_s1_p0.o",
+    "sha256": "9116b9ea6e4d820a7aae626b463960947cddda525de0c28f704aa9466c24ee4e",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=2",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DCP_ENTRY=chunk_kda_c32_cp_gl_base_on_o0_s1_p0_prefetch",
+      "-DCP_D_BF16=false",
+      "-DCP_DELTA_BF16=true",
+      "-DCP_EARLY_GAMMA=true",
+      "-DKDA_CP_PREFETCH=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_cp.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/cp-prefetch-short-v4/gl_base_on_o0_s1_p0.o"
+    ]
+  },
+  "baseline": {
+    "key": "gl_base_on_o0_s1_p0",
+    "mode": "full",
+    "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+    "file": "gl_base_on_o0_s1_p0/full.o",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DREPLAY_MODE=0",
+      "-DREPLAY_ENTRY=chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+      "-c",
+      "tests/compile/chunk_kda_c32_replay.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/gl_base_on_o0_s1_p0/full.o"
+    ],
+    "sha256": "ccc3b1b7fa1d9efadc2ec1803a3079b35f0fda5cc23ff90fea0561732de178b4"
+  },
+  "output_uint8_equal": false,
+  "state_uint8_equal": false,
+  "finite": true,
+  "poison_equal": true,
+  "workspace_bytes": 25929600,
+  "factor_bytes": 11403264,
+  "jobs": [
+    [
+      0,
+      0,
+      16,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      16,
+      32,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      32,
+      48,
+      0,
+      1,
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      48,
+      64,
+      0,
+      2,
+      3,
+      3,
+      0
+    ],
+    [
+      0,
+      64,
+      80,
+      0,
+      3,
+      4,
+      4,
+      0
+    ],
+    [
+      0,
+      80,
+      96,
+      0,
+      4,
+      5,
+      5,
+      0
+    ],
+    [
+      1,
+      0,
+      16,
+      1,
+      0,
+      0,
+      6,
+      0
+    ],
+    [
+      1,
+      16,
+      32,
+      0,
+      6,
+      1,
+      7,
+      0
+    ],
+    [
+      1,
+      32,
+      48,
+      0,
+      7,
+      2,
+      8,
+      0
+    ],
+    [
+      1,
+      48,
+      64,
+      0,
+      8,
+      3,
+      9,
+      0
+    ],
+    [
+      1,
+      64,
+      80,
+      0,
+      9,
+      4,
+      10,
+      0
+    ],
+    [
+      1,
+      80,
+      96,
+      0,
+      10,
+      5,
+      11,
+      0
+    ],
+    [
+      2,
+      0,
+      16,
+      1,
+      0,
+      0,
+      12,
+      0
+    ],
+    [
+      2,
+      16,
+      32,
+      0,
+      12,
+      1,
+      13,
+      0
+    ],
+    [
+      2,
+      32,
+      48,
+      0,
+      13,
+      2,
+      14,
+      0
+    ],
+    [
+      2,
+      48,
+      64,
+      0,
+      14,
+      3,
+      15,
+      0
+    ],
+    [
+      2,
+      64,
+      80,
+      0,
+      15,
+      4,
+      16,
+      0
+    ],
+    [
+      2,
+      80,
+      96,
+      0,
+      16,
+      5,
+      17,
+      0
+    ],
+    [
+      3,
+      0,
+      16,
+      1,
+      0,
+      0,
+      18,
+      0
+    ],
+    [
+      3,
+      16,
+      32,
+      0,
+      18,
+      1,
+      19,
+      0
+    ],
+    [
+      3,
+      32,
+      48,
+      0,
+      19,
+      2,
+      20,
+      0
+    ],
+    [
+      3,
+      48,
+      64,
+      0,
+      20,
+      3,
+      21,
+      0
+    ],
+    [
+      3,
+      64,
+      80,
+      0,
+      21,
+      4,
+      22,
+      0
+    ],
+    [
+      3,
+      80,
+      96,
+      0,
+      22,
+      5,
+      23,
+      0
+    ]
+  ],
+  "trace_enabled": false,
+  "segments": 6,
+  "math_changed": true,
+  "model_case": false,
+  "reference_cp_loaded": {
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_cp_gl_base_on_o0_s1_p0",
+    "file": "gl_base_on_o0_s1_p0.o",
+    "sha256": "876032793c01a191fe43acdc62ac263bc9dc3c4030b33729075574c25f5b8cd4",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DCP_ENTRY=chunk_kda_c32_cp_gl_base_on_o0_s1_p0",
+      "-DCP_D_BF16=false",
+      "-DCP_DELTA_BF16=true",
+      "-DCP_EARLY_GAMMA=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_cp.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/cp-v2/gl_base_on_o0_s1_p0.o"
+    ]
+  },
+  "reference_cp_output_state_uint8_equal": true,
+  "last_merge_checks": [
+    {
+      "head": 0,
+      "max_abs": 3.490097100211642e-12
+    },
+    {
+      "head": 1,
+      "max_abs": 1.6130374813627668e-11
+    },
+    {
+      "head": 2,
+      "max_abs": 1.3186673974985297e-13
+    },
+    {
+      "head": 3,
+      "max_abs": 1.4440004747484636e-11
+    }
+  ],
+  "summary_f_stats": [
+    {
+      "head": 0,
+      "segment": 1,
+      "nonzero": 16384,
+      "max_abs": 0.0014801025390625
+    },
+    {
+      "head": 0,
+      "segment": 2,
+      "nonzero": 16384,
+      "max_abs": 0.00098419189453125
+    },
+    {
+      "head": 0,
+      "segment": 3,
+      "nonzero": 16384,
+      "max_abs": 0.00112152099609375
+    },
+    {
+      "head": 0,
+      "segment": 4,
+      "nonzero": 16384,
+      "max_abs": 0.00064849853515625
+    },
+    {
+      "head": 1,
+      "segment": 1,
+      "nonzero": 16384,
+      "max_abs": 0.00274658203125
+    },
+    {
+      "head": 1,
+      "segment": 2,
+      "nonzero": 16384,
+      "max_abs": 0.003509521484375
+    },
+    {
+      "head": 1,
+      "segment": 3,
+      "nonzero": 16384,
+      "max_abs": 0.004364013671875
+    },
+    {
+      "head": 1,
+      "segment": 4,
+      "nonzero": 16384,
+      "max_abs": 0.0024261474609375
+    },
+    {
+      "head": 2,
+      "segment": 1,
+      "nonzero": 16384,
+      "max_abs": 1.3887882232666016e-05
+    },
+    {
+      "head": 2,
+      "segment": 2,
+      "nonzero": 16384,
+      "max_abs": 0.00012683868408203125
+    },
+    {
+      "head": 2,
+      "segment": 3,
+      "nonzero": 16384,
+      "max_abs": 6.771087646484375e-05
+    },
+    {
+      "head": 2,
+      "segment": 4,
+      "nonzero": 16384,
+      "max_abs": 4.029273986816406e-05
+    },
+    {
+      "head": 3,
+      "segment": 1,
+      "nonzero": 16384,
+      "max_abs": 0.0022430419921875
+    },
+    {
+      "head": 3,
+      "segment": 2,
+      "nonzero": 16384,
+      "max_abs": 0.0023193359375
+    },
+    {
+      "head": 3,
+      "segment": 3,
+      "nonzero": 16384,
+      "max_abs": 0.0025634765625
+    },
+    {
+      "head": 3,
+      "segment": 4,
+      "nonzero": 16384,
+      "max_abs": 0.0035552978515625
+    }
+  ],
+  "timing_baseline_identity": {
+    "key": "gl_base_on_o0_s1_p0",
+    "mode": "full",
+    "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+    "file": "gl_base_on_o0_s1_p0/full.o",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DREPLAY_MODE=0",
+      "-DREPLAY_ENTRY=chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+      "-c",
+      "tests/compile/chunk_kda_c32_replay.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/gl_base_on_o0_s1_p0/full.o"
+    ],
+    "sha256": "ccc3b1b7fa1d9efadc2ec1803a3079b35f0fda5cc23ff90fea0561732de178b4"
+  },
+  "baseline_wall_us": [
+    443.76000005286187
+  ],
+  "wall_us": [
+    468.6900001615868
+  ],
+  "bracket_wall_us": [
+    433.85000026319176
+  ],
+  "measurement_windows": [
+    {
+      "begin_monotonic": 6894.47251993,
+      "end_monotonic": 6894.47941146,
+      "scope": "baseline brackets, candidate, warmups and C64"
+    }
+  ],
+  "precision_pass": true,
+  "mixed_rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  },
+  "output_mixed": {
+    "filename": "attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": -3.4682079430581325e-10,
+    "max_abs_diff": 2.681720070540905e-05,
+    "max_abs_idx": 248714,
+    "max_rel_diff": 0.0
+  },
+  "state_mixed_auxiliary": {
+    "filename": "final_state_auxiliary",
+    "result": false,
+    "error_info": "\u5c0f\u503c\u57df\u6700\u5927\u7edd\u5bf9\u8bef\u5dee\u4e3a0.00042672455310821533, \u8d85\u8fc7\u9608\u503c6.103515625e-05.\n",
+    "error_balance": 3.321269304024099e-08,
+    "max_abs_diff": 0.00042672455310821533,
+    "max_abs_idx": 63681,
+    "max_rel_diff": 0.0
+  },
+  "fp64_nrmse": 0.00424636824162185
+}

@@ -6,7 +6,9 @@
 [`evidence/round-01/manifest.json`](evidence/round-01/manifest.json)与
 [`evidence/round-02/manifest.json`](evidence/round-02/manifest.json)。第二轮真实W/U数值链已
 通过H8短dense原CPU/mixed，但FULL慢于P12，未采用。独立S0候选仅一项约2.2%改善，
-尚未切换选择表。双摘要CPU可行性与下一实现契约见[CP-ACTUAL-DESIGN.md](CP-ACTUAL-DESIGN.md)。
+尚未切换选择表。完整双摘要NPU原型已通过H4短/长原精度，独立预取变体仅一项3.5%收益、
+完整倍率1.19，未采用。见[CP-ACTUAL-DESIGN.md](CP-ACTUAL-DESIGN.md)与round-03。
+下一状态仿射矩阵方案仅CPU阶段，见[STATE-MAP-DESIGN.md](STATE-MAP-DESIGN.md)。
 
 本分支从历史准确快路径 `f04af582e3dbf3c8b7f70ff913a67990cf4817f2` 建立。默认数学和选择表保持原基线；新增候选均默认关闭或独立私有entry。历史完整倍率约1.06–1.32×，不是本次重新测量的数字，也不是默认公开路由自动选中的统一配置。
 

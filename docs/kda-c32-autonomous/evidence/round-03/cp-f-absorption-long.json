@@ -1,0 +1,87 @@
+{
+  "scope": "CPU real-factor F absorption only; no precision/performance acceptance",
+  "case": {
+    "id": "h4-t131072-dense",
+    "heads": 4,
+    "tokens": 131072,
+    "varlen": false,
+    "quartet": true,
+    "config": "dgl_ab_on",
+    "g4_order": 1,
+    "slots": true,
+    "policy": 0,
+    "key": "dgl_ab_on_o1_s1_p0",
+    "entry": "chunk_kda_c32_g5_dgl_ab_on_o1_s1_p0_full",
+    "historical_object": {
+      "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_on/full.o",
+      "sha256": "15a79c96dcd9a9afe976600f475b81a22d0da3c50ef3ca71b0e11e3b39697e6a",
+      "entry": "chunk_kda_c32_g4_dgl_ab_on_full"
+    }
+  },
+  "rows": [
+    {
+      "segment": 1,
+      "count": 683,
+      "first_exact_zero": [
+        null,
+        61,
+        146,
+        null
+      ],
+      "final_max_abs": [
+        9.183549615799121e-41,
+        0.0,
+        0.0,
+        9.183549615799121e-41
+      ]
+    },
+    {
+      "segment": 2,
+      "count": 683,
+      "first_exact_zero": [
+        null,
+        62,
+        139,
+        null
+      ],
+      "final_max_abs": [
+        9.183549615799121e-41,
+        0.0,
+        0.0,
+        9.183549615799121e-41
+      ]
+    },
+    {
+      "segment": 3,
+      "count": 682,
+      "first_exact_zero": [
+        null,
+        59,
+        157,
+        641
+      ],
+      "final_max_abs": [
+        9.183549615799121e-41,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "segment": 4,
+      "count": 683,
+      "first_exact_zero": [
+        null,
+        62,
+        154,
+        null
+      ],
+      "final_max_abs": [
+        9.183549615799121e-41,
+        0.0,
+        0.0,
+        9.183549615799121e-41
+      ]
+    }
+  ]
+}

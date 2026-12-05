@@ -1,0 +1,132 @@
+[
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/checks.json",
+    "sha256": "4a3388fa62d4b6c336ab55f889920886301d1dd02937e8c17c350e34be6d5fe0",
+    "bytes": 719
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-boundary6-v2/result.json",
+    "sha256": "71ec9c2b5e00ac4002897895bef37a64184544f18893bff9d0ffee87ccd7d5d4",
+    "bytes": 6983
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-boundary96-v2/result.json",
+    "sha256": "3260a5acac569f38a6172e4af355986322deb9c91b2b4f85c782851d8b238422",
+    "bytes": 7036
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-f-absorption-long.json",
+    "sha256": "bc6c44beace96022f49d3cdeeb0d351952c57e9307172a973fa5e321de8b88df",
+    "bytes": 1669
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-long-v2/cp-build.json",
+    "sha256": "6c5c8fb331cff2aa8ea74a534bdc47ed2f47c9b6f7c9b9d0723eec2872a96464",
+    "bytes": 8985
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-model-long-v2/result.json",
+    "sha256": "904c02e5411574bfbca7a2daab63d02ed493d2b63f8fc7b431d5acc77ec9baf6",
+    "bytes": 7350
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-model-short-v2/result.json",
+    "sha256": "e1f98ec0fd7b696b828cfab6c2348ae7df35b846ecda052a9e5390543c790f98",
+    "bytes": 7352
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-profile-short-v2/all-cases/PROF_000001_20261205184035065_04124662EHRNJKAO/mindstudio_profiler_output/op_summary_20261205184050.csv",
+    "sha256": "705b857e888f47f7e2ed4fd78265ca16caecb60fe764d2db3bde910f32e4949b",
+    "bytes": 22730
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-profile-short-v2/measurement-guard.json",
+    "sha256": "b12eba307fa71e3628673b749b1e20bb9aec14c6cac35ffa59fdca0f8ab14d5e",
+    "bytes": 2241
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-profile-short-v2/processes.json",
+    "sha256": "5f6767586a238d625c22468dd3fb3b0935ff4bcb73500bd1cf7c7dcb0466aa22",
+    "bytes": 6894
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-profile-short-v2/result.json",
+    "sha256": "25f6ae48ab496f2aef456a6968cfe2d44b1613eefbfa1d89145f52c8db67ad8a",
+    "bytes": 15847
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-v1/cp-build.json",
+    "sha256": "df44e088232b72dcb913330dac069cc184fe3948e27914e875821c030054144c",
+    "bytes": 8898
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-v1/failure.json",
+    "sha256": "20ad5450417ec08f367a96a69c4a70580f20e1734f51383399ce365dd58bb3dc",
+    "bytes": 548
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/cp-v2/cp-build.json",
+    "sha256": "cb4a2374db6ce825a5a07ad1bcb7fe4f1a6c7c0437ddd52f96f3fae3ae013e40",
+    "bytes": 8989
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-phase-long-v3/result.json",
+    "sha256": "6d1a0b267bb9773811dfc10b1d00c7e7a07b8306ebd26b6b897f9cd0c6b082b2",
+    "bytes": 11066
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-phase-short-v3/result.json",
+    "sha256": "924768233366bf12526e1bfe69bce744ef2069c2d6bb9b26928e7e5d7b7d176c",
+    "bytes": 11222
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-prefetch-boundary96-v4/result.json",
+    "sha256": "8b10b294e60b62cff9d01113973ccd6dffe6a178acd96065f297fc5044c2780c",
+    "bytes": 11741
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-prefetch-model-short-v4/result.json",
+    "sha256": "d18b73640871fdc522f74d741d8e9c352d447064804789657bfe6045460e5228",
+    "bytes": 12097
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-prefetch-profile-short-v4/all-cases/PROF_000001_20261205185501937_00088355ADMQCHQH/mindstudio_profiler_output/op_summary_20261205185521.csv",
+    "sha256": "a6472b2f8df3da385a13b6dc9b3c002d468c3e74fa4b20a8191f3a622a8d720e",
+    "bytes": 23736
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-prefetch-profile-short-v4/measurement-guard.json",
+    "sha256": "bd97eac3ce980097fc6fe78f9b1e158b3e0f0117e7dfec8439e801585b146d34",
+    "bytes": 310
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-prefetch-profile-short-v4/processes.json",
+    "sha256": "c7381f1fa684808af2f5f77a407df489a788765b18f43962f9e27bb7ee205db7",
+    "bytes": 3411
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-prefetch-profile-short-v4/result.json",
+    "sha256": "7d464ff1e7500cc4b0ab13264f74e492f9c7f880a94082a1f8b77722145c0f32",
+    "bytes": 20589
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-prefetch-profile-short-v4/task-summary.json",
+    "sha256": "5c14e14973e86b8deed361cb2ba439ee432bb4a6c08f3815b38834a8b9add853",
+    "bytes": 1230
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-prefetch-short-v4/cp-build.json",
+    "sha256": "28c504de95a21f1189c92408aa0e5aa9820927557ee6402e21026e9b06958ec5",
+    "bytes": 9176
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-trace-long-v3/cp-build.json",
+    "sha256": "c10f88afb7d087bc1a282ccf262bfdba9ed966038dc97022c1b409f7681457b8",
+    "bytes": 9118
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-03/v3-v4/cp-trace-short-v3/cp-build.json",
+    "sha256": "9b0dc97f2387581dd53a2669d09634ed8b6c0ca54833c0a5b08d8279e73a2e93",
+    "bytes": 9128
+  }
+]

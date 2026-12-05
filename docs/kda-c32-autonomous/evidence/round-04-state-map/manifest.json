@@ -1,0 +1,62 @@
+[
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/artifacts/device-caps-physical15.json",
+    "sha256": "ae9910c1dd58df4ddcf2b3343195c8a21b99160f0bbe3a80a5dfbc4bf3d827de",
+    "bytes": 401
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/state-map-long-v2.json",
+    "sha256": "0799463e9f1e035168a4d88313d2b3800bc2ee45a6208e6b1672d8ac8f8a3669",
+    "bytes": 1698
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/state-map-probe-random20-v1/result.json",
+    "sha256": "b9c2c7173378414621aa003c531c6c955a4af447644941abb5b5ed2c809b9ded",
+    "bytes": 7747
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/state-map-probe-v1/build.json",
+    "sha256": "30c1a65d1ed930f44be4473ed73269c5921856929a1c2a66815153c6c250e656",
+    "bytes": 6526
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/state-map-short-v2.json",
+    "sha256": "112369335f8be9461b7f6be29bd3c236551608f12113c9d8de197a34ca8821a6",
+    "bytes": 1698
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/state-map-six-round-v1/bf16-basis/result.json",
+    "sha256": "dbac09d4bf46b19d2e2073d10160c69734818e9e78527a2feda32bcf554f6938",
+    "bytes": 7710
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/state-map-six-round-v1/bf16-random/result.json",
+    "sha256": "edc98f6bdd4e78eadd67f7af6b5e30bfc04e92d3705f93e26e1e5fac6dea7e8b",
+    "bytes": 7746
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/state-map-six-round-v1/bf16-zero/result.json",
+    "sha256": "b81f1aaa11119c6ded01f1ea75f16d9e038df6fc391a5ea6ab4d1c3a533d4c01",
+    "bytes": 7690
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/state-map-six-round-v1/dual-basis/result.json",
+    "sha256": "0e2d128a2fedf8f3d3fc313bd644108057fbca13194a598f85c38d8fa1fd0d4c",
+    "bytes": 7711
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/state-map-six-round-v1/dual-random/result.json",
+    "sha256": "e7d7ed8f497a6bf82e59bb26746b7d3b3c63550a6f61cecc97d93ade931f8a65",
+    "bytes": 7743
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/state-map-six-round-v1/dual-zero/result.json",
+    "sha256": "a091fad38f24f51d467621146353c39e783c17eaded69451004e8fddb53c0590",
+    "bytes": 7691
+  },
+  {
+    "path": "docs/kda-c32-autonomous/evidence/round-04-state-map/state-map-weak-nonzero-v2.json",
+    "sha256": "ee57f602d7d0cff63ad7bd1841884d86b0a4689a60afb261a96f15b61f230a4e",
+    "bytes": 2417
+  }
+]

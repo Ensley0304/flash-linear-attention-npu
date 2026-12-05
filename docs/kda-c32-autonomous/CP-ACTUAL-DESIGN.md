@@ -1,7 +1,8 @@
 # PR1493 双摘要的 KDA BF16 实因子版本
 
 方案规则V2，工作流03；独立自审。使用ascendc-operator-design整理完整契约，
-用户已授权实现和实测。当前只有CPU可行性，不声称NPU候选已完成。
+用户已授权实现和实测。完整NPU原型V2已通过H4短/长dense原精度；
+已得到V4对V2的一项有效配对FULL计量，增益约3.5%、C64倍率仅1.19，未采用。
 
 ## 契约与证据
 
@@ -75,3 +76,45 @@ prepare barrier、两次摘要、merge barrier、replay与大因子GM流量都�
 同chip/context/input A/B/A及反向、逐调用完整C64三task和→H8/varlen完整适配→
 八项fresh原CPU/mixed及正式ATK/实际路由。每个对象保存entry、源码snapshot与SHA。
 任何skip-fp64、CPU模型、组件计时、wall或被foreign干扰的采集都不算最终达标证据。
+
+## 当前实现、错误修复与下一变量
+
+cp_contract.h冻结PrepareBytes=14900608、ScratchOffset同值、FOffset=18587008、
+GOffset=20684160、SeedOffset=22781312、ProductOffset=24878464、FinalOffset=25402752。
+V2 workspace=25927040B；V3起另留20*128B阶段端点，合计25929600B，其他偏移不变。
+29KiB因子另按T/32*H实际分配，每次launch在线重算；未计时外预备。
+
+V1六段×单chunk首测在seed merge报507015/L0A读写冲突，PC=entry+0x3d34。
+保留源码/对象/plog。V2把merge的六类raw event0改为TPipe Alloc/Release事件，
+其余数学不变，随后192/3072 token边界、原H4短/长dense全部通过poison、finite、
+原CPU FP64/mixed；原两模型输出/末态均对G5逐uint8一致。
+最后一次merge额外按FP64 dot及标准FP32累计误差界检查product，并逐uint8检查seed舍入。
+原辅助FP32末态strict mixed依旧单列失败，不把attention通过说成导出接口已通过。
+修复因果已由功能复测支持；没有进一步声称已证明底层raw event冲突的全部内部原因。
+
+短/长wall约2.23/15.34ms仅诊断，首轮msprof因foreign落入完整计量窗±2s拒绝，
+没有合法Task倍率或采用结论。V3单独编译阶段端点，仅在同核求Prepare/摘要/merge/replay
+周期差，不跨核减、不包装为最终速度；经历A3外部EP16等待后已采回。
+
+V4独立变量为下一chunk输入预取，KDA_CP_PREFETCH默认false，显式--prefetch启用policy2。
+所有因子在Prepare阶段已完成；当前Delta真发布后，在HReady前将下一bank的Kplus/Qplus/Kres
+搬L1并调用原G5 PreloadNextInputs占用独立AD/AE/AK L0槽。下一chunk只搬当前state，
+真实LOAD完成由MTE1_M保护；当前AD/AE/AK最后读后才可预取，末chunk无多余缓存。
+summary无输出时不预取Qplus/AE；Begin/End/Release保持原slots信用。未改任何数学边界，
+但必须对V2逐uint8并fresh原CPU/mixed，再进行完整A/B/A，不以编译成功作收益证据。
+
+CPU F完全归零诊断显示长例head0有BF16最小subnormal残留，head3也有未归零段；
+因此没有仅凭强gate假定F很早为0，更没有实现固定长度截断或宣称该剪枝可获益。
+V3真实NPU F已读回，短例最大值都非零；长例head0约4.59e-39、head3约9.18e-41，
+head1/2为0。慢head有subnormal残留，未推进F必然早零的裁剪。
+
+V3同核四阶段周期中位：短30991.5/47823/1440/25481，
+长213429/352190/1440/188733（Prepare/summary/merge/replay）。摘要及replay约70%，
+merge不是主要成本。这些周期仅定位，不转换为接受的Task倍率。
+V3两模型输出/末态仍对G5逐uint8，skip-fp64为null，不新增精度通过宣称。
+
+V4的96chunk/原短模型对V2输出/末态逐uint8、fresh原CPU/mixed通过。
+physical15同context V2/V4/V2，五样本中位2093.120/2022.480/2094.380µs，
+预取仅约3.5%；同一轮完整C64=2401.780µs，倍率1.18754，未达到目标，不采用。
+PID guard已通过，仍未做反向或其他case，不把一项结果泛化。原G5正确性记录与
+真正CP2计时baseline identity分开列明，解析器对两者均使用准确entry和block数。

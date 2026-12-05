@@ -137,3 +137,53 @@ V6整块beta搬运七边界和H8原模型均对V4逐uint8并fresh原mixed通过�
 性能因EP16 foreign落入measurement_windows±2s拒绝。完整V6归档SHA256
 f205d7b21746c575980fed54eb0ae94e4d74c86776c82d2b299e0994ca681888。
 本轮所有候选仍opt-in，默认选择表和原CPU/mixed规则未改。
+
+## 完整双摘要 NPU 原型 V1→V2
+
+已经完整实现单MIX launch在线Prepare→首段真输出/中段F/G→seed合并→后段replay，
+不是只实现组件。H4/S6的summary/replay各20组，符合PR1493每phase仅S−1段的映射。
+中段F/G不算E和output，F不读V，首段没有F0或重放，末段没有摘要。
+先限定私有dense H4；未适配的H8/varlen与默认生产选择表均保留原G5。
+
+V1最小192-token例在merge报507015，PC+0x3d34，L0A读写冲突；未重置卡/服务。
+V2仅把merge的raw事件0改为TPipe分配/释放，随后192/3072token边界和H4短/长dense
+fresh原CPU FP64/mixed、poison、finite全部通过。原两模型输出/末态相对G5逐uint8通过。
+merge最后乘积另按FP64 dot及标准FP32累计误差界，seed舍入逐uint8通过。
+原strict FP32末态mixed仍单列，未伪报完整导出接口通过。
+
+wall短约2.23ms、长约15.34ms仅作诊断。首次msprof因foreign拒绝，未得到可接受Task倍率。
+原始证据evidence/round-03；完整对象/源码snapshot与采集包在本地outputs/round-cp-v1/v2。
+V2包SHA256=ca5e77514d1bc1ddef67ebd5cf2acb63d844d45e30cdf28e58829cd06cc302b1。
+长/弱真实context另收本地real-context-long-weak.tar.gz，SHA256
+6a28b99d1d5d85524e64ed67c70bb6b266e19e1c8cfff1351d23395170a90235，避免外部重启丢失。
+
+V3阶段端点诊断及V4原G5下一输入槽预取详见CP-ACTUAL-DESIGN；当前仅完成构建，
+V3等待外部EP16释放卡，V4还未NPU执行。没有将预取或F归零猜想宣称已获益。
+目标仍active，八项1.8×未完成，继续自主推进。
+
+V3已采回同核周期：短30991.5/47823/1440/25481，长213429/352190/1440/188733，
+分别为Prepare/summary/merge/replay。摘要及replay约70%，merge很小。
+真实NPU长F慢head0/3仍有subnormal，未实施“F必早归零”剪枝。
+
+V4预取96chunk及原短模型对CP2逐uint8、fresh原CPU/mixed通过。physical15同context
+V2/V4/V2 Task中位2093.120/2022.480/2094.380µs，约3.5%改善；
+完整C64=2401.780µs，C64/V4=1.18754。PID guard通过，无反向/全八项，不采用。
+V3/V4完整归档SHA256=3f2d47b95f1c496518e346c3c6a6c445c8398e7c7e56de62c8d238f023a1f254。
+继续从状态递推本身寻找结构变化；新的仿射状态map仅开始真实因子CPU可行性，未有NPU实现。
+
+状态map CPU新线：F=diag(gamma)-Kres^T W、B=Kres^T BF16(U)，
+Hnext=BF16(F H+B)，attention保留W/U的Y/O。短/长map_bf16 NRMSE0.00416578/0.00429651，
+map_dual0.00414769/0.00424238，fresh原mixed通过。弱gate+非零态额外例也通过；
+非零BF16初始化与baseline不可比字段已修正，以v2为准；旧v1仅初步CPU实验，不混入NPU证据。
+三份v2 self source SHA与当前analyzer实际bytes一致，见round-04-state-map。
+这些仍CPU，不是新完整NPU路线。设计见STATE-MAP-DESIGN.md。
+新分量F/B/状态投影probe已编译（349175b0...），首测20random等待空卡，尚无NPU通过结论。
+准备完整在线路线前必须继续严格dot/对角/舍入/poison诊断，不从CPU正结果推算速度。
+
+新state-map分量随后通过20random首测及6×640job（BF16/dual各random/zero/basis），
+三项FP32标准dot界、F对角与符号、hi/lo RNE、state自身RNE、poison/finite全过。
+它的W/U由CPU实因子生成后上传，严格仅新F/B与状态原语，不是完整forward或性能证据。
+完整source/object/raw包SHA256=dbb84d21102f5b15b1582c10b48dc7fc5b0f521e3d79add705ba37ada78cd22d。
+官方ACL实际属性核20/20/40，cap JSON与分量结果在round-04；不会假设24Cube能解决吞吐。
+下一步三phase完整在线单launch原型、再流式池，设计和风险已写STATE-MAP-DESIGN。
+默认最优G5仍未改变；真实goal active，不因这3840个分量通过就标为完成。

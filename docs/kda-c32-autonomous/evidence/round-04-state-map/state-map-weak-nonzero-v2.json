@@ -1,0 +1,85 @@
+{
+  "case": "h4-t16384-dense",
+  "scope": "CPU real-factor mathematical feasibility only",
+  "weak_gate_stress": true,
+  "nonzero_initial": true,
+  "script_sha256": "8a3cba326ec372073fbd99e3428e8309e2df822adc188b1270b5f878cde22cf9",
+  "rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  },
+  "rows": [
+    {
+      "variant": "wu_bf16",
+      "baseline_nrmse": null,
+      "fp64_nrmse": 0.006076305778891849,
+      "mixed": {
+        "filename": "attn_out",
+        "result": true,
+        "error_info": "",
+        "error_balance": 2.5977359152662416e-10,
+        "max_abs_diff": 0.00012115389108657837,
+        "max_abs_idx": 4556955,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "variant": "map_bf16",
+      "baseline_nrmse": null,
+      "fp64_nrmse": 0.00608601831028716,
+      "mixed": {
+        "filename": "attn_out",
+        "result": true,
+        "error_info": "",
+        "error_balance": 5.930465007963903e-09,
+        "max_abs_diff": 0.0001171426847577095,
+        "max_abs_idx": 3922064,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "variant": "map_dual",
+      "baseline_nrmse": null,
+      "fp64_nrmse": 0.005641798546606652,
+      "mixed": {
+        "filename": "attn_out",
+        "result": true,
+        "error_info": "",
+        "error_balance": 2.3588091480064577e-09,
+        "max_abs_diff": 0.00010821293108165264,
+        "max_abs_idx": 3871429,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "variant": "map_float",
+      "baseline_nrmse": null,
+      "fp64_nrmse": 0.005642825907603875,
+      "mixed": {
+        "filename": "attn_out",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.7137046226523012e-09,
+        "max_abs_diff": 0.00010400544852018356,
+        "max_abs_idx": 7611108,
+        "max_rel_diff": 0.0
+      }
+    }
+  ]
+}

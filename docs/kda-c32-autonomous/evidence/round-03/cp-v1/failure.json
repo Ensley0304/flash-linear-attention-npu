@@ -1,0 +1,12 @@
+{
+  "scope": "failed first NPU boundary; never performance evidence",
+  "pid": 4007356,
+  "tokens": 192,
+  "segments": 6,
+  "physical_device": 14,
+  "error": 507015,
+  "detail": "L0A read/write conflict, error code 0x4000000800; PC offset 0x3d34 in seed merge",
+  "plog_sha256": "c2a3f9bb9a1dce1205580ee268d597743112fc2904f2e20feb4840332e575de6",
+  "raw_archive": "outputs/kda-c32-autonomous/round-cp-v1/cp-v1-failure.tar.gz",
+  "next_change": "V2 allocates/releases merge event IDs; boundary and both dense H4 model cases then pass"
+}

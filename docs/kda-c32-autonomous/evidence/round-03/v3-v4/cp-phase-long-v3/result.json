@@ -1,0 +1,734 @@
+{
+  "case": "h4-t131072-dense",
+  "weak": false,
+  "loaded": {
+    "key": "dgl_ab_on_o1_s1_p0",
+    "entry": "chunk_kda_c32_cp_dgl_ab_on_o1_s1_p0_trace",
+    "file": "dgl_ab_on_o1_s1_p0.o",
+    "sha256": "b42c472ba894a40c251124a0829f60e7d73912d2b4779abb984e155072d0e0ac",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DCP_ENTRY=chunk_kda_c32_cp_dgl_ab_on_o1_s1_p0_trace",
+      "-DCP_D_BF16=true",
+      "-DCP_DELTA_BF16=true",
+      "-DCP_EARLY_GAMMA=true",
+      "-DKDA_CP_TRACE=1",
+      "-c",
+      "tests/compile/chunk_kda_c32_cp.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/cp-trace-long-v3/dgl_ab_on_o1_s1_p0.o"
+    ]
+  },
+  "baseline": {
+    "key": "dgl_ab_on_o1_s1_p0",
+    "mode": "full",
+    "entry": "chunk_kda_c32_g5_dgl_ab_on_o1_s1_p0_full",
+    "file": "dgl_ab_on_o1_s1_p0/full.o",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DREPLAY_MODE=0",
+      "-DREPLAY_ENTRY=chunk_kda_c32_g5_dgl_ab_on_o1_s1_p0_full",
+      "-c",
+      "tests/compile/chunk_kda_c32_replay.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/dgl_ab_on_o1_s1_p0/full.o"
+    ],
+    "sha256": "12fc21f9e68f0a0e37d8a0372d5408b41043fa0eda0c1cc9c6cb33fe59725127"
+  },
+  "output_uint8_equal": true,
+  "state_uint8_equal": true,
+  "finite": true,
+  "poison_equal": true,
+  "workspace_bytes": 25929600,
+  "factor_bytes": 486539264,
+  "jobs": [
+    [
+      0,
+      0,
+      682,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      682,
+      1365,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1365,
+      2048,
+      0,
+      1,
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      2048,
+      2730,
+      0,
+      2,
+      3,
+      3,
+      0
+    ],
+    [
+      0,
+      2730,
+      3413,
+      0,
+      3,
+      4,
+      4,
+      0
+    ],
+    [
+      0,
+      3413,
+      4096,
+      0,
+      4,
+      5,
+      5,
+      0
+    ],
+    [
+      1,
+      0,
+      682,
+      1,
+      0,
+      0,
+      6,
+      0
+    ],
+    [
+      1,
+      682,
+      1365,
+      0,
+      6,
+      1,
+      7,
+      0
+    ],
+    [
+      1,
+      1365,
+      2048,
+      0,
+      7,
+      2,
+      8,
+      0
+    ],
+    [
+      1,
+      2048,
+      2730,
+      0,
+      8,
+      3,
+      9,
+      0
+    ],
+    [
+      1,
+      2730,
+      3413,
+      0,
+      9,
+      4,
+      10,
+      0
+    ],
+    [
+      1,
+      3413,
+      4096,
+      0,
+      10,
+      5,
+      11,
+      0
+    ],
+    [
+      2,
+      0,
+      682,
+      1,
+      0,
+      0,
+      12,
+      0
+    ],
+    [
+      2,
+      682,
+      1365,
+      0,
+      12,
+      1,
+      13,
+      0
+    ],
+    [
+      2,
+      1365,
+      2048,
+      0,
+      13,
+      2,
+      14,
+      0
+    ],
+    [
+      2,
+      2048,
+      2730,
+      0,
+      14,
+      3,
+      15,
+      0
+    ],
+    [
+      2,
+      2730,
+      3413,
+      0,
+      15,
+      4,
+      16,
+      0
+    ],
+    [
+      2,
+      3413,
+      4096,
+      0,
+      16,
+      5,
+      17,
+      0
+    ],
+    [
+      3,
+      0,
+      682,
+      1,
+      0,
+      0,
+      18,
+      0
+    ],
+    [
+      3,
+      682,
+      1365,
+      0,
+      18,
+      1,
+      19,
+      0
+    ],
+    [
+      3,
+      1365,
+      2048,
+      0,
+      19,
+      2,
+      20,
+      0
+    ],
+    [
+      3,
+      2048,
+      2730,
+      0,
+      20,
+      3,
+      21,
+      0
+    ],
+    [
+      3,
+      2730,
+      3413,
+      0,
+      21,
+      4,
+      22,
+      0
+    ],
+    [
+      3,
+      3413,
+      4096,
+      0,
+      22,
+      5,
+      23,
+      0
+    ]
+  ],
+  "trace_enabled": true,
+  "phase_endpoint_cycles": [
+    [
+      2657087946,
+      2657301411,
+      2657653600,
+      2657655040,
+      2657843773
+    ],
+    [
+      2657087995,
+      2657301411,
+      2657653600,
+      2657655040,
+      2657843779
+    ],
+    [
+      2657087947,
+      2657301409,
+      2657653599,
+      2657655044,
+      2657843777
+    ],
+    [
+      2657087958,
+      2657301409,
+      2657653599,
+      2657655044,
+      2657843777
+    ],
+    [
+      2657088015,
+      2657301409,
+      2657653599,
+      2657655044,
+      2657843778
+    ],
+    [
+      2657088051,
+      2657301409,
+      2657653599,
+      2657655044,
+      2657843777
+    ],
+    [
+      2657088076,
+      2657301409,
+      2657653599,
+      2657655044,
+      2657843778
+    ],
+    [
+      2657087951,
+      2657301415,
+      2657653599,
+      2657655045,
+      2657843778
+    ],
+    [
+      2657088039,
+      2657301413,
+      2657653596,
+      2657655042,
+      2657843775
+    ],
+    [
+      2657088072,
+      2657301413,
+      2657653602,
+      2657655042,
+      2657843775
+    ],
+    [
+      2657087951,
+      2657301413,
+      2657653603,
+      2657655042,
+      2657843775
+    ],
+    [
+      2657087960,
+      2657301413,
+      2657653602,
+      2657655042,
+      2657843775
+    ],
+    [
+      2657087963,
+      2657301413,
+      2657653603,
+      2657655042,
+      2657843775
+    ],
+    [
+      2657087986,
+      2657301413,
+      2657653603,
+      2657655042,
+      2657843775
+    ],
+    [
+      2657087961,
+      2657301410,
+      2657653600,
+      2657655039,
+      2657843772
+    ],
+    [
+      2657087967,
+      2657301410,
+      2657653600,
+      2657655039,
+      2657843772
+    ],
+    [
+      2657087980,
+      2657301411,
+      2657653601,
+      2657655040,
+      2657843774
+    ],
+    [
+      2657087992,
+      2657301411,
+      2657653601,
+      2657655040,
+      2657843774
+    ],
+    [
+      2657087988,
+      2657301409,
+      2657653599,
+      2657655039,
+      2657843772
+    ],
+    [
+      2657088000,
+      2657301410,
+      2657653600,
+      2657655039,
+      2657843772
+    ]
+  ],
+  "same_core_phase_elapsed_cycles": [
+    [
+      213465,
+      352189,
+      1440,
+      188733
+    ],
+    [
+      213416,
+      352189,
+      1440,
+      188739
+    ],
+    [
+      213462,
+      352190,
+      1445,
+      188733
+    ],
+    [
+      213451,
+      352190,
+      1445,
+      188733
+    ],
+    [
+      213394,
+      352190,
+      1445,
+      188734
+    ],
+    [
+      213358,
+      352190,
+      1445,
+      188733
+    ],
+    [
+      213333,
+      352190,
+      1445,
+      188734
+    ],
+    [
+      213464,
+      352184,
+      1446,
+      188733
+    ],
+    [
+      213374,
+      352183,
+      1446,
+      188733
+    ],
+    [
+      213341,
+      352189,
+      1440,
+      188733
+    ],
+    [
+      213462,
+      352190,
+      1439,
+      188733
+    ],
+    [
+      213453,
+      352189,
+      1440,
+      188733
+    ],
+    [
+      213450,
+      352190,
+      1439,
+      188733
+    ],
+    [
+      213427,
+      352190,
+      1439,
+      188733
+    ],
+    [
+      213449,
+      352190,
+      1439,
+      188733
+    ],
+    [
+      213443,
+      352190,
+      1439,
+      188733
+    ],
+    [
+      213431,
+      352190,
+      1439,
+      188734
+    ],
+    [
+      213419,
+      352190,
+      1439,
+      188734
+    ],
+    [
+      213421,
+      352190,
+      1440,
+      188733
+    ],
+    [
+      213410,
+      352190,
+      1439,
+      188733
+    ]
+  ],
+  "phase_names": [
+    "online_prepare",
+    "summaries",
+    "seed_merges",
+    "replay"
+  ],
+  "trace_note": "diagnostic trace only; same-core cycle deltas, not accepted Task Duration",
+  "segments": 6,
+  "math_changed": true,
+  "model_case": true,
+  "last_merge_checks": [
+    {
+      "head": 0,
+      "max_abs": 1.0848387928565992e-39
+    },
+    {
+      "head": 1,
+      "max_abs": 0.0
+    },
+    {
+      "head": 2,
+      "max_abs": 0.0
+    },
+    {
+      "head": 3,
+      "max_abs": 2.766793752886135e-41
+    }
+  ],
+  "summary_f_stats": [
+    {
+      "head": 0,
+      "segment": 1,
+      "nonzero": 256,
+      "max_abs": 4.408103815583578e-39
+    },
+    {
+      "head": 0,
+      "segment": 2,
+      "nonzero": 256,
+      "max_abs": 4.5917748078995606e-39
+    },
+    {
+      "head": 0,
+      "segment": 3,
+      "nonzero": 384,
+      "max_abs": 3.948926334793622e-39
+    },
+    {
+      "head": 0,
+      "segment": 4,
+      "nonzero": 512,
+      "max_abs": 4.5917748078995606e-39
+    },
+    {
+      "head": 1,
+      "segment": 1,
+      "nonzero": 0,
+      "max_abs": 0.0
+    },
+    {
+      "head": 1,
+      "segment": 2,
+      "nonzero": 0,
+      "max_abs": 0.0
+    },
+    {
+      "head": 1,
+      "segment": 3,
+      "nonzero": 0,
+      "max_abs": 0.0
+    },
+    {
+      "head": 1,
+      "segment": 4,
+      "nonzero": 0,
+      "max_abs": 0.0
+    },
+    {
+      "head": 2,
+      "segment": 1,
+      "nonzero": 0,
+      "max_abs": 0.0
+    },
+    {
+      "head": 2,
+      "segment": 2,
+      "nonzero": 0,
+      "max_abs": 0.0
+    },
+    {
+      "head": 2,
+      "segment": 3,
+      "nonzero": 0,
+      "max_abs": 0.0
+    },
+    {
+      "head": 2,
+      "segment": 4,
+      "nonzero": 0,
+      "max_abs": 0.0
+    },
+    {
+      "head": 3,
+      "segment": 1,
+      "nonzero": 128,
+      "max_abs": 9.183549615799121e-41
+    },
+    {
+      "head": 3,
+      "segment": 2,
+      "nonzero": 128,
+      "max_abs": 9.183549615799121e-41
+    },
+    {
+      "head": 3,
+      "segment": 3,
+      "nonzero": 0,
+      "max_abs": 0.0
+    },
+    {
+      "head": 3,
+      "segment": 4,
+      "nonzero": 128,
+      "max_abs": 9.183549615799121e-41
+    }
+  ],
+  "baseline_wall_us": [
+    15401.19999935996
+  ],
+  "wall_us": [
+    15302.669999982754
+  ],
+  "bracket_wall_us": [
+    15250.430000378401
+  ],
+  "measurement_windows": [
+    {
+      "begin_monotonic": 6795.10532171,
+      "end_monotonic": 6795.34089863,
+      "scope": "baseline brackets, candidate, warmups and C64"
+    }
+  ],
+  "precision_pass": null
+}

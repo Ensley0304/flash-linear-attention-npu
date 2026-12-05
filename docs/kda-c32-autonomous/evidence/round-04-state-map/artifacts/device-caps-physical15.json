@@ -1,0 +1,21 @@
+{
+  "visible_physical": "15",
+  "logical_device": 0,
+  "acl_init_status": 0,
+  "attributes": {
+    "aicore_num": {
+      "status": 0,
+      "value": 20
+    },
+    "cube_num": {
+      "status": 0,
+      "value": 20
+    },
+    "vector_num": {
+      "status": 0,
+      "value": 40
+    }
+  },
+  "no_set_device_or_kernel_calls": true,
+  "source": "/usr/local/Ascend/cann-9.3.0.P009/include/acl/acl_rt.h"
+}

@@ -1,0 +1,31 @@
+{
+  "scope": "local static and artifact checks only",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "output_coverage": {
+    "heads": 4,
+    "segments": 6,
+    "chunks": [
+      6,
+      7,
+      13,
+      512,
+      4096
+    ],
+    "every_output_chunk_written_once": true
+  },
+  "snapshot_object_sha_verified": [
+    "cp-v2",
+    "cp-long-v2"
+  ],
+  "original_precision_cases": [
+    "h4-t16384-dense",
+    "h4-t131072-dense"
+  ],
+  "extra_boundary_tokens": [
+    192,
+    3072
+  ],
+  "all_eight_verified": false,
+  "task_duration_accepted": false,
+  "profile_rejected": "cp-profile-short-v2: foreign in padded measurement window"
+}

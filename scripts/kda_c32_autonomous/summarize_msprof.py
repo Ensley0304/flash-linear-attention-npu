@@ -21,17 +21,19 @@ def main():
     p.add_argument("--warmup", type=int, default=2)
     p.add_argument("--repeat", type=int, default=5)
     p.add_argument("--variant-tag", default="")
+    p.add_argument("--candidate-entry",help="exact private FULL symbol when it does not use the G5 naming convention")
     p.add_argument("--bracket-baseline", action="store_true")
     p.add_argument("--candidate-blocks", type=int, choices=(16,20))
     p.add_argument("--baseline-blocks", type=int, choices=(16,20))
     p.add_argument("--baseline-variant-tag",default="")
+    p.add_argument("--baseline-entry",help="exact private A/B/A reference symbol")
     a = p.parse_args()
     if a.warmup < 0 or a.repeat < 1:
         p.error("invalid warmup/repeat")
     case = next(c for c in read_cases()["cases"] if c["id"] == a.case)
     with a.csv.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    entry = case["entry"][:-5] + ("_" + a.variant_tag if a.variant_tag else "") + "_full"
+    entry = a.candidate_entry or case["entry"][:-5] + ("_" + a.variant_tag if a.variant_tag else "") + "_full"
     c32 = [r for r in rows if r["Op Name"] == entry]
     count = a.warmup + a.repeat
     assert len(c32) == 2 + count, ("expected two correctness launches plus timed sequence", len(c32))
@@ -54,8 +56,8 @@ def main():
                occupancy_verified=False, original_precision_verified=False, target_accepted=False,
                note="Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.")
     if a.bracket_baseline:
-        assert a.variant_tag!=a.baseline_variant_tag, "bracket requires distinct entries"
-        baseline_entry=case["entry"][:-5]+("_"+a.baseline_variant_tag if a.baseline_variant_tag else "")+"_full"
+        baseline_entry=a.baseline_entry or case["entry"][:-5]+("_"+a.baseline_variant_tag if a.baseline_variant_tag else "")+"_full"
+        assert entry!=baseline_entry, "bracket requires distinct entries"
         baseline = [r for r in rows if r["Op Name"] == baseline_entry]
         assert len(baseline) == 1 + 2 * count, ("one correctness plus A/B/A", len(baseline))
         baseline_blocks=a.baseline_blocks or (20 if case["heads"]==8 and case["varlen"] else 16)

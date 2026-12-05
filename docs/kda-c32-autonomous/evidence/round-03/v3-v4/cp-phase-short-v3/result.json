@@ -1,0 +1,734 @@
+{
+  "case": "h4-t16384-dense",
+  "weak": false,
+  "loaded": {
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_cp_gl_base_on_o0_s1_p0_trace",
+    "file": "gl_base_on_o0_s1_p0.o",
+    "sha256": "40562914d9996830f52d667df9930672e61cf47a0d1f074f1b6d30457427b572",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DCP_ENTRY=chunk_kda_c32_cp_gl_base_on_o0_s1_p0_trace",
+      "-DCP_D_BF16=false",
+      "-DCP_DELTA_BF16=true",
+      "-DCP_EARLY_GAMMA=true",
+      "-DKDA_CP_TRACE=1",
+      "-c",
+      "tests/compile/chunk_kda_c32_cp.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/cp-trace-short-v3/gl_base_on_o0_s1_p0.o"
+    ]
+  },
+  "baseline": {
+    "key": "gl_base_on_o0_s1_p0",
+    "mode": "full",
+    "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+    "file": "gl_base_on_o0_s1_p0/full.o",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DREPLAY_MODE=0",
+      "-DREPLAY_ENTRY=chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+      "-c",
+      "tests/compile/chunk_kda_c32_replay.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/gl_base_on_o0_s1_p0/full.o"
+    ],
+    "sha256": "ccc3b1b7fa1d9efadc2ec1803a3079b35f0fda5cc23ff90fea0561732de178b4"
+  },
+  "output_uint8_equal": true,
+  "state_uint8_equal": true,
+  "finite": true,
+  "poison_equal": true,
+  "workspace_bytes": 25929600,
+  "factor_bytes": 60817408,
+  "jobs": [
+    [
+      0,
+      0,
+      85,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      85,
+      170,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      170,
+      256,
+      0,
+      1,
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      256,
+      341,
+      0,
+      2,
+      3,
+      3,
+      0
+    ],
+    [
+      0,
+      341,
+      426,
+      0,
+      3,
+      4,
+      4,
+      0
+    ],
+    [
+      0,
+      426,
+      512,
+      0,
+      4,
+      5,
+      5,
+      0
+    ],
+    [
+      1,
+      0,
+      85,
+      1,
+      0,
+      0,
+      6,
+      0
+    ],
+    [
+      1,
+      85,
+      170,
+      0,
+      6,
+      1,
+      7,
+      0
+    ],
+    [
+      1,
+      170,
+      256,
+      0,
+      7,
+      2,
+      8,
+      0
+    ],
+    [
+      1,
+      256,
+      341,
+      0,
+      8,
+      3,
+      9,
+      0
+    ],
+    [
+      1,
+      341,
+      426,
+      0,
+      9,
+      4,
+      10,
+      0
+    ],
+    [
+      1,
+      426,
+      512,
+      0,
+      10,
+      5,
+      11,
+      0
+    ],
+    [
+      2,
+      0,
+      85,
+      1,
+      0,
+      0,
+      12,
+      0
+    ],
+    [
+      2,
+      85,
+      170,
+      0,
+      12,
+      1,
+      13,
+      0
+    ],
+    [
+      2,
+      170,
+      256,
+      0,
+      13,
+      2,
+      14,
+      0
+    ],
+    [
+      2,
+      256,
+      341,
+      0,
+      14,
+      3,
+      15,
+      0
+    ],
+    [
+      2,
+      341,
+      426,
+      0,
+      15,
+      4,
+      16,
+      0
+    ],
+    [
+      2,
+      426,
+      512,
+      0,
+      16,
+      5,
+      17,
+      0
+    ],
+    [
+      3,
+      0,
+      85,
+      1,
+      0,
+      0,
+      18,
+      0
+    ],
+    [
+      3,
+      85,
+      170,
+      0,
+      18,
+      1,
+      19,
+      0
+    ],
+    [
+      3,
+      170,
+      256,
+      0,
+      19,
+      2,
+      20,
+      0
+    ],
+    [
+      3,
+      256,
+      341,
+      0,
+      20,
+      3,
+      21,
+      0
+    ],
+    [
+      3,
+      341,
+      426,
+      0,
+      21,
+      4,
+      22,
+      0
+    ],
+    [
+      3,
+      426,
+      512,
+      0,
+      22,
+      5,
+      23,
+      0
+    ]
+  ],
+  "trace_enabled": true,
+  "phase_endpoint_cycles": [
+    [
+      1992764529,
+      1992795555,
+      1992843379,
+      1992844819,
+      1992870306
+    ],
+    [
+      1992764531,
+      1992795556,
+      1992843379,
+      1992844825,
+      1992870306
+    ],
+    [
+      1992764538,
+      1992795562,
+      1992843379,
+      1992844825,
+      1992870306
+    ],
+    [
+      1992764568,
+      1992795562,
+      1992843379,
+      1992844825,
+      1992870306
+    ],
+    [
+      1992764617,
+      1992795562,
+      1992843379,
+      1992844825,
+      1992870307
+    ],
+    [
+      1992764536,
+      1992795562,
+      1992843379,
+      1992844825,
+      1992870307
+    ],
+    [
+      1992764590,
+      1992795559,
+      1992843376,
+      1992844822,
+      1992870303
+    ],
+    [
+      1992764533,
+      1992795559,
+      1992843376,
+      1992844822,
+      1992870304
+    ],
+    [
+      1992764540,
+      1992795560,
+      1992843383,
+      1992844823,
+      1992870305
+    ],
+    [
+      1992764556,
+      1992795560,
+      1992843383,
+      1992844823,
+      1992870305
+    ],
+    [
+      1992764547,
+      1992795558,
+      1992843382,
+      1992844822,
+      1992870303
+    ],
+    [
+      1992764572,
+      1992795559,
+      1992843382,
+      1992844822,
+      1992870303
+    ],
+    [
+      1992764567,
+      1992795560,
+      1992843383,
+      1992844823,
+      1992870304
+    ],
+    [
+      1992764570,
+      1992795560,
+      1992843383,
+      1992844823,
+      1992870304
+    ],
+    [
+      1992764575,
+      1992795558,
+      1992843381,
+      1992844821,
+      1992870302
+    ],
+    [
+      1992764581,
+      1992795558,
+      1992843381,
+      1992844821,
+      1992870302
+    ],
+    [
+      1992764586,
+      1992795558,
+      1992843381,
+      1992844821,
+      1992870303
+    ],
+    [
+      1992764594,
+      1992795558,
+      1992843381,
+      1992844821,
+      1992870303
+    ],
+    [
+      1992764605,
+      1992795558,
+      1992843381,
+      1992844822,
+      1992870303
+    ],
+    [
+      1992764614,
+      1992795558,
+      1992843382,
+      1992844822,
+      1992870309
+    ]
+  ],
+  "same_core_phase_elapsed_cycles": [
+    [
+      31026,
+      47824,
+      1440,
+      25487
+    ],
+    [
+      31025,
+      47823,
+      1446,
+      25481
+    ],
+    [
+      31024,
+      47817,
+      1446,
+      25481
+    ],
+    [
+      30994,
+      47817,
+      1446,
+      25481
+    ],
+    [
+      30945,
+      47817,
+      1446,
+      25482
+    ],
+    [
+      31026,
+      47817,
+      1446,
+      25482
+    ],
+    [
+      30969,
+      47817,
+      1446,
+      25481
+    ],
+    [
+      31026,
+      47817,
+      1446,
+      25482
+    ],
+    [
+      31020,
+      47823,
+      1440,
+      25482
+    ],
+    [
+      31004,
+      47823,
+      1440,
+      25482
+    ],
+    [
+      31011,
+      47824,
+      1440,
+      25481
+    ],
+    [
+      30987,
+      47823,
+      1440,
+      25481
+    ],
+    [
+      30993,
+      47823,
+      1440,
+      25481
+    ],
+    [
+      30990,
+      47823,
+      1440,
+      25481
+    ],
+    [
+      30983,
+      47823,
+      1440,
+      25481
+    ],
+    [
+      30977,
+      47823,
+      1440,
+      25481
+    ],
+    [
+      30972,
+      47823,
+      1440,
+      25482
+    ],
+    [
+      30964,
+      47823,
+      1440,
+      25482
+    ],
+    [
+      30953,
+      47823,
+      1441,
+      25481
+    ],
+    [
+      30944,
+      47824,
+      1440,
+      25487
+    ]
+  ],
+  "phase_names": [
+    "online_prepare",
+    "summaries",
+    "seed_merges",
+    "replay"
+  ],
+  "trace_note": "diagnostic trace only; same-core cycle deltas, not accepted Task Duration",
+  "segments": 6,
+  "math_changed": true,
+  "model_case": true,
+  "last_merge_checks": [
+    {
+      "head": 0,
+      "max_abs": 1.1732844214427416e-33
+    },
+    {
+      "head": 1,
+      "max_abs": 1.9015914949797688e-23
+    },
+    {
+      "head": 2,
+      "max_abs": 1.2454192711847692e-38
+    },
+    {
+      "head": 3,
+      "max_abs": 5.781641693050482e-30
+    }
+  ],
+  "summary_f_stats": [
+    {
+      "head": 0,
+      "segment": 1,
+      "nonzero": 16384,
+      "max_abs": 2.8692827497933147e-24
+    },
+    {
+      "head": 0,
+      "segment": 2,
+      "nonzero": 16384,
+      "max_abs": 1.9144707536627691e-25
+    },
+    {
+      "head": 0,
+      "segment": 3,
+      "nonzero": 16384,
+      "max_abs": 1.822382287030889e-24
+    },
+    {
+      "head": 0,
+      "segment": 4,
+      "nonzero": 16384,
+      "max_abs": 5.816113682013476e-25
+    },
+    {
+      "head": 1,
+      "segment": 1,
+      "nonzero": 16384,
+      "max_abs": 5.9674487573602164e-15
+    },
+    {
+      "head": 1,
+      "segment": 2,
+      "nonzero": 16384,
+      "max_abs": 9.922618282587337e-16
+    },
+    {
+      "head": 1,
+      "segment": 3,
+      "nonzero": 16384,
+      "max_abs": 4.385380947269368e-15
+    },
+    {
+      "head": 1,
+      "segment": 4,
+      "nonzero": 16384,
+      "max_abs": 2.8449465006019636e-15
+    },
+    {
+      "head": 2,
+      "segment": 1,
+      "nonzero": 355,
+      "max_abs": 1.1990042378387333e-36
+    },
+    {
+      "head": 2,
+      "segment": 2,
+      "nonzero": 128,
+      "max_abs": 7.714181677271262e-38
+    },
+    {
+      "head": 2,
+      "segment": 3,
+      "nonzero": 254,
+      "max_abs": 2.6595559687354255e-37
+    },
+    {
+      "head": 2,
+      "segment": 4,
+      "nonzero": 279,
+      "max_abs": 5.965633830423109e-37
+    },
+    {
+      "head": 3,
+      "segment": 1,
+      "nonzero": 16384,
+      "max_abs": 4.18553389951832e-22
+    },
+    {
+      "head": 3,
+      "segment": 2,
+      "nonzero": 16384,
+      "max_abs": 4.367513634279986e-22
+    },
+    {
+      "head": 3,
+      "segment": 3,
+      "nonzero": 16384,
+      "max_abs": 5.161607022330893e-21
+    },
+    {
+      "head": 3,
+      "segment": 4,
+      "nonzero": 16384,
+      "max_abs": 3.546950466627383e-21
+    }
+  ],
+  "baseline_wall_us": [
+    2032.09000028437
+  ],
+  "wall_us": [
+    2175.7399999842164
+  ],
+  "bracket_wall_us": [
+    2007.7899998796056
+  ],
+  "measurement_windows": [
+    {
+      "begin_monotonic": 6781.40697092,
+      "end_monotonic": 6781.43862462,
+      "scope": "baseline brackets, candidate, warmups and C64"
+    }
+  ],
+  "precision_pass": null
+}

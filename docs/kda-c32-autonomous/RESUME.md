@@ -25,11 +25,29 @@ V6只改32行beta搬运，精度已过；性能被foreign EP16拒绝，尚无有
 代码与设计见WU-REVISIT-DESIGN；round-02存摘要/CSV/guard/对象SHA，
 完整source snapshots/对象在本地outputs/round-wu-v3、round-wu-v4-v5、round-wu-v6归档。
 
-当前高收益方向转向PR1493完整双摘要。analyze_cp.py真实因子CPU模拟：H4短、长六段
-replay对顺序CPU逐bit一致，原FP64/mixed通过；额外g-=8弱gate也原mixed通过，
-但seed约0.0062/replay约0.00594NRMSE，明确非精确仿射。此处还没有NPU CP实现或速度。
-完整下一实现契约已登记CP-ACTUAL-DESIGN.md，先原型denseH4/S6真实20MIX，
-再根据完整采时优化和扩到H8/varlen；不能把CPU、组件或shape静默路由当达标。
+PR1493完整双摘要已真实NPU实现，CP V2在H4短/长dense fresh原CPU/mixed通过，
+对G5两模型输出/末态逐uint8。V1 merge首错507015由raw事件改TPipe分配后功能修复，
+失败对象/plog和V2源码snapshot已收本地。V3阶段端点表明摘要/replay约70%，merge很小。
+V4只移植G5下一输入L0预取，96chunk/原短模型对CP2逐uint8且fresh原精度通过；
+physical15同context CP2/CP4/CP2 Task中位2093.120/2022.480/2094.380µs，
+C64完整2401.780µs，倍率1.18754，PID guard通过；只一项/一个方向，不采用。
+CP当前私有dense H4，不向H8/varlen或公开路由外推。细节CP-ACTUAL-DESIGN.md及round-03。
+V4长例未跑；当前不继续堆这条3.5%小收益，先评估更大的递推结构变化。
+
+当前方向STATE-MAP-DESIGN.md：W/U基础上预生成F=diag(gamma)-Kres^T W、
+B=Kres^T BF16(U)，Hnext=BF16(F H+B)，单BF16 F与dualBF16 F两种。
+真实H4短/长CPU模拟两种均原mixed通过；弱gate+非零初态额外例也通过。
+这些仅CPU，不是新NPU算子或速度。下一步先隔离NPU F/B及随机/基向量非零态投影，
+再完整在线P16H4/P12H8，所有原始输入在单launch内，不能只做半套后否决。
+注意analyze_wu.py已修非零BF16态初始化及零初态NPU baseline不可比的报告字段；
+弱非零CPU以state-map-weak-nonzero-v2.json为准。短/长v2同源码SHA回执已补齐，
+三份CPU报告原mixed都过且self-SHA与当前analyze_wu.py相符，见round-04-state-map。
+分量state-map-probe-v1已通过20random及BF16/dual各random/zero/basis六组640job，
+对象349175b0...，FP64标准dot界、对角/符号/RNE、poison/finite全过，详round-04。
+注意它上传CPU实因子生成的BF16 W/U，只验证新F/B及状态原语，不是在线FULL或速度证据。
+下一步按STATE-MAP-DESIGN新增完整单launch三phase初版（全在线Prepare→全T产品→state/O），
+先闭合数学与consumer，再接四槽流式P16H4/P12H8；不能从慢的初版直接否决整个方案。
+真实ACL cap为20AIC/20Cube/40AIV，不能假定还有4个空闲Cube。当前无本窗口后台worker。
 
 可复用context：A3`/tmp/codex-kda-c32-autonomous-a3-20261205/real-context-short.pt`，
 本地`outputs/kda-c32-autonomous/real-context-short.pt`。只允许诊断，不是最终性能输入。
@@ -37,11 +55,15 @@ replay对顺序CPU逐bit一致，原FP64/mixed通过；额外g-=8弱gate也原mi
 新增A3同目录real-context-long.pt与real-context-weak.pt均由本窗口在线Prepare导出，
 长例用repair-long-v1（不是只含短key的repair-v1），额外weak上下文明确model_case=false。
 这些/tmp文件在服务器重启后会消失；已经发生过一次外部重启，未由本窗口操作。
+长/弱context已收本地outputs/kda-c32-autonomous/real-context-long-weak.tar.gz（1.216GB），
+SHA256=6a28b99d1d5d85524e64ed67c70bb6b266e19e1c8cfff1351d23395170a90235。
 
 卡12上出现其他窗口同类测量，改用实时空闲physical14=card7/chip0，仍非预占。
 EP16会反复占用全部16片。validate.py和validate_repair.py支持导入后有界空卡等待，
 不打开NPU context等待；profile_one保留全部观测、真实完整测量窗和±2s guard。
-任何落入窗口的foreign都拒绝；perf-wu-async-v4、wu-async-profile-r2、wu-v6-chip14-r1均作废。
+后续选过physical15=card7/chip1；仍须每次重查，不是预占。其他芯片也会全片被EP16占用。
+任何落入窗口的foreign都拒绝；perf-wu-async-v4、wu-async-profile-r2、wu-v6-chip14-r1、
+cp-profile-short-v2均作废。
 这三次不能回溯挑样本接受。当前没有需要恢复的NPU后台worker。
 
 已关闭不采用的计量路径不重跑：S2 batch降低向量/标量占比但FULL零收益；

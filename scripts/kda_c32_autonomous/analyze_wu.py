@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """CPU numeric feasibility using real NPU factors. No performance claim."""
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -9,7 +10,10 @@ from selected_contract import ROOT
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--context",type=Path,required=True)
-    p.add_argument("--output",type=Path,required=True);a=p.parse_args()
+    p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--variants",default="original,wu_bf16,wu_float,wu_dual,wu_float_state")
+    p.add_argument("--nonzero-initial",action="store_true",help="extra CPU stress, never substitutes a model row")
+    a=p.parse_args()
     import torch
     torch.set_num_threads(1)
     d=torch.load(a.context,map_location="cpu",weights_only=False)
@@ -21,6 +25,8 @@ def main():
         d["has_initial"]=old.get("nonzero",False)
     case=d["case"];h,t=case["heads"],case["tokens"];n=t//32
     q,k,v,g,beta,alog,dt,initial=d["inputs"]
+    baseline_initial_matches=not a.nonzero_initial or bool(d.get("has_initial"))
+    if a.nonzero_initial:d["has_initial"]=True
     factors=d["factors"].reshape(n,h,-1)
     def matrix(chunk,offset,rows,cols):
         return factors[chunk,:,offset:offset+rows*cols*2].contiguous().view(torch.bfloat16).reshape(h,rows,cols).float()
@@ -37,8 +43,11 @@ def main():
     compare,rule=comparator(ROOT/"tests/atk/chunk_kda_fwd/atk_chunk_kda_fwd.json")
     bf=lambda x:x.bfloat16().float()
     report=[]
-    for variant in ("original","wu_bf16","wu_float","wu_dual","wu_float_state"):
+    variants=a.variants.split(",")
+    assert all(x in ("original","wu_bf16","wu_float","wu_dual","wu_float_state","map_bf16","map_dual","map_float") for x in variants)
+    for variant in variants:
         state=initial.float().reshape(h,128,128).clone() if d.get("has_initial") else torch.zeros((h,128,128));out=[]
+        if variant!="wu_float_state":state=bf(state)
         for j in range(n):
             qp=matrix(j,0,32,128);kp=matrix(j,8192,32,128);kr=matrix(j,16384,32,128)
             m=matrix(j,24576,32,32);aa=matrix(j,26624,32,32)
@@ -50,7 +59,7 @@ def main():
                 dd=kp@projected
                 if "d" in case["config"].split("_")[0] and not case["config"].startswith("old"):dd=bf(dd)
                 yy=bf(m@bf(weights*(vv-dd)))
-            elif variant=="wu_bf16":
+            elif variant in ("wu_bf16","map_bf16","map_dual","map_float"):
                 uu=m@bf(weights*vv);ww=bf(m@bf(weights*kp));yy=bf(uu-ww@projected)
             else:
                 uu=m@(weights*vv);ww=m@(weights*kp)
@@ -59,16 +68,29 @@ def main():
                 elif variant=="wu_float_state":yy=bf(uu-ww@projected)
                 else:yy=bf(uu-ww@projected)
             oo=bf(qp@projected+aa@yy);out.append(oo.permute(1,0,2))
-            delta=kr.transpose(1,2)@yy
-            if "l" in case["config"].split("_")[0] and not case["config"].startswith("old"):delta=bf(delta)
-            state=gamma*state+delta
+            if variant.startswith("map_"):
+                # B and F are generated online from real factors in a future
+                # implementation. This CPU model alone is not a kernel gain.
+                ff=torch.diag_embed(gamma.squeeze(-1))-kr.transpose(1,2)@ww
+                bb=kr.transpose(1,2)@bf(uu)
+                if variant=="map_bf16":state=bf(ff)@projected+bb
+                elif variant=="map_dual":
+                    high=bf(ff);low=bf(ff-high)
+                    state=(high@projected+low@projected)+bb
+                else:state=ff@projected+bb
+            else:
+                delta=kr.transpose(1,2)@yy
+                if "l" in case["config"].split("_")[0] and not case["config"].startswith("old"):delta=bf(delta)
+                state=gamma*state+delta
             if variant!="wu_float_state":state=bf(state)
         actual=torch.cat(out).unsqueeze(0).bfloat16()
         def nrmse(x,y):return float((x.double()-y.double()).square().mean().sqrt()/y.double().square().mean().sqrt())
-        row=dict(variant=variant,baseline_nrmse=nrmse(actual,d["baseline_output"]),fp64_nrmse=nrmse(actual,expected),
+        row=dict(variant=variant,baseline_nrmse=nrmse(actual,d["baseline_output"]) if baseline_initial_matches else None,fp64_nrmse=nrmse(actual,expected),
             mixed=compare(actual,expected,"attn_out"))
         report.append(row);print(json.dumps(row),flush=True)
-    a.output.write_text(json.dumps(dict(case=case["id"],scope="CPU real-factor mathematical feasibility only",rule=rule,rows=report),indent=2)+"\n")
+    a.output.write_text(json.dumps(dict(case=case["id"],scope="CPU real-factor mathematical feasibility only",
+        weak_gate_stress=d.get("weak",False),nonzero_initial=bool(d.get("has_initial")),
+        script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),rule=rule,rows=report),indent=2)+"\n")
 
 
 if __name__=="__main__":main()

@@ -1,0 +1,595 @@
+{
+  "case": "h4-t16384-dense",
+  "heads": 4,
+  "tokens": 16384,
+  "diagnostic_tokens": null,
+  "weak": false,
+  "loaded": {
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_cp_gl_base_on_o0_s1_p0_prefetch",
+    "file": "gl_base_on_o0_s1_p0.o",
+    "sha256": "9116b9ea6e4d820a7aae626b463960947cddda525de0c28f704aa9466c24ee4e",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=2",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DCP_ENTRY=chunk_kda_c32_cp_gl_base_on_o0_s1_p0_prefetch",
+      "-DCP_D_BF16=false",
+      "-DCP_DELTA_BF16=true",
+      "-DCP_EARLY_GAMMA=true",
+      "-DKDA_CP_PREFETCH=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_cp.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/cp-prefetch-short-v4/gl_base_on_o0_s1_p0.o"
+    ]
+  },
+  "baseline": {
+    "key": "gl_base_on_o0_s1_p0",
+    "mode": "full",
+    "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+    "file": "gl_base_on_o0_s1_p0/full.o",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DREPLAY_MODE=0",
+      "-DREPLAY_ENTRY=chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+      "-c",
+      "tests/compile/chunk_kda_c32_replay.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/gl_base_on_o0_s1_p0/full.o"
+    ],
+    "sha256": "ccc3b1b7fa1d9efadc2ec1803a3079b35f0fda5cc23ff90fea0561732de178b4"
+  },
+  "output_uint8_equal": true,
+  "state_uint8_equal": true,
+  "finite": true,
+  "poison_equal": true,
+  "workspace_bytes": 25929600,
+  "factor_bytes": 60817408,
+  "jobs": [
+    [
+      0,
+      0,
+      85,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      85,
+      170,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      170,
+      256,
+      0,
+      1,
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      256,
+      341,
+      0,
+      2,
+      3,
+      3,
+      0
+    ],
+    [
+      0,
+      341,
+      426,
+      0,
+      3,
+      4,
+      4,
+      0
+    ],
+    [
+      0,
+      426,
+      512,
+      0,
+      4,
+      5,
+      5,
+      0
+    ],
+    [
+      1,
+      0,
+      85,
+      1,
+      0,
+      0,
+      6,
+      0
+    ],
+    [
+      1,
+      85,
+      170,
+      0,
+      6,
+      1,
+      7,
+      0
+    ],
+    [
+      1,
+      170,
+      256,
+      0,
+      7,
+      2,
+      8,
+      0
+    ],
+    [
+      1,
+      256,
+      341,
+      0,
+      8,
+      3,
+      9,
+      0
+    ],
+    [
+      1,
+      341,
+      426,
+      0,
+      9,
+      4,
+      10,
+      0
+    ],
+    [
+      1,
+      426,
+      512,
+      0,
+      10,
+      5,
+      11,
+      0
+    ],
+    [
+      2,
+      0,
+      85,
+      1,
+      0,
+      0,
+      12,
+      0
+    ],
+    [
+      2,
+      85,
+      170,
+      0,
+      12,
+      1,
+      13,
+      0
+    ],
+    [
+      2,
+      170,
+      256,
+      0,
+      13,
+      2,
+      14,
+      0
+    ],
+    [
+      2,
+      256,
+      341,
+      0,
+      14,
+      3,
+      15,
+      0
+    ],
+    [
+      2,
+      341,
+      426,
+      0,
+      15,
+      4,
+      16,
+      0
+    ],
+    [
+      2,
+      426,
+      512,
+      0,
+      16,
+      5,
+      17,
+      0
+    ],
+    [
+      3,
+      0,
+      85,
+      1,
+      0,
+      0,
+      18,
+      0
+    ],
+    [
+      3,
+      85,
+      170,
+      0,
+      18,
+      1,
+      19,
+      0
+    ],
+    [
+      3,
+      170,
+      256,
+      0,
+      19,
+      2,
+      20,
+      0
+    ],
+    [
+      3,
+      256,
+      341,
+      0,
+      20,
+      3,
+      21,
+      0
+    ],
+    [
+      3,
+      341,
+      426,
+      0,
+      21,
+      4,
+      22,
+      0
+    ],
+    [
+      3,
+      426,
+      512,
+      0,
+      22,
+      5,
+      23,
+      0
+    ]
+  ],
+  "trace_enabled": false,
+  "segments": 6,
+  "math_changed": true,
+  "model_case": true,
+  "reference_cp_loaded": {
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_cp_gl_base_on_o0_s1_p0",
+    "file": "gl_base_on_o0_s1_p0.o",
+    "sha256": "876032793c01a191fe43acdc62ac263bc9dc3c4030b33729075574c25f5b8cd4",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DCP_ENTRY=chunk_kda_c32_cp_gl_base_on_o0_s1_p0",
+      "-DCP_D_BF16=false",
+      "-DCP_DELTA_BF16=true",
+      "-DCP_EARLY_GAMMA=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_cp.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/cp-v2/gl_base_on_o0_s1_p0.o"
+    ]
+  },
+  "reference_cp_output_state_uint8_equal": true,
+  "last_merge_checks": [
+    {
+      "head": 0,
+      "max_abs": 1.1732844214427416e-33
+    },
+    {
+      "head": 1,
+      "max_abs": 1.9015914949797688e-23
+    },
+    {
+      "head": 2,
+      "max_abs": 1.2454192711847692e-38
+    },
+    {
+      "head": 3,
+      "max_abs": 5.781641693050482e-30
+    }
+  ],
+  "summary_f_stats": [
+    {
+      "head": 0,
+      "segment": 1,
+      "nonzero": 16384,
+      "max_abs": 2.8692827497933147e-24
+    },
+    {
+      "head": 0,
+      "segment": 2,
+      "nonzero": 16384,
+      "max_abs": 1.9144707536627691e-25
+    },
+    {
+      "head": 0,
+      "segment": 3,
+      "nonzero": 16384,
+      "max_abs": 1.822382287030889e-24
+    },
+    {
+      "head": 0,
+      "segment": 4,
+      "nonzero": 16384,
+      "max_abs": 5.816113682013476e-25
+    },
+    {
+      "head": 1,
+      "segment": 1,
+      "nonzero": 16384,
+      "max_abs": 5.9674487573602164e-15
+    },
+    {
+      "head": 1,
+      "segment": 2,
+      "nonzero": 16384,
+      "max_abs": 9.922618282587337e-16
+    },
+    {
+      "head": 1,
+      "segment": 3,
+      "nonzero": 16384,
+      "max_abs": 4.385380947269368e-15
+    },
+    {
+      "head": 1,
+      "segment": 4,
+      "nonzero": 16384,
+      "max_abs": 2.8449465006019636e-15
+    },
+    {
+      "head": 2,
+      "segment": 1,
+      "nonzero": 355,
+      "max_abs": 1.1990042378387333e-36
+    },
+    {
+      "head": 2,
+      "segment": 2,
+      "nonzero": 128,
+      "max_abs": 7.714181677271262e-38
+    },
+    {
+      "head": 2,
+      "segment": 3,
+      "nonzero": 254,
+      "max_abs": 2.6595559687354255e-37
+    },
+    {
+      "head": 2,
+      "segment": 4,
+      "nonzero": 279,
+      "max_abs": 5.965633830423109e-37
+    },
+    {
+      "head": 3,
+      "segment": 1,
+      "nonzero": 16384,
+      "max_abs": 4.18553389951832e-22
+    },
+    {
+      "head": 3,
+      "segment": 2,
+      "nonzero": 16384,
+      "max_abs": 4.367513634279986e-22
+    },
+    {
+      "head": 3,
+      "segment": 3,
+      "nonzero": 16384,
+      "max_abs": 5.161607022330893e-21
+    },
+    {
+      "head": 3,
+      "segment": 4,
+      "nonzero": 16384,
+      "max_abs": 3.546950466627383e-21
+    }
+  ],
+  "timing_baseline_identity": {
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_cp_gl_base_on_o0_s1_p0",
+    "file": "gl_base_on_o0_s1_p0.o",
+    "sha256": "876032793c01a191fe43acdc62ac263bc9dc3c4030b33729075574c25f5b8cd4",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DCP_ENTRY=chunk_kda_c32_cp_gl_base_on_o0_s1_p0",
+      "-DCP_D_BF16=false",
+      "-DCP_DELTA_BF16=true",
+      "-DCP_EARLY_GAMMA=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_cp.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/cp-v2/gl_base_on_o0_s1_p0.o"
+    ]
+  },
+  "baseline_wall_us": [
+    2144.2500001285225,
+    2144.109999790089,
+    2144.340000086231,
+    2142.199999980221,
+    2135.650000127498
+  ],
+  "wall_us": [
+    2063.6400004150346,
+    2068.2800004578894,
+    2072.1900000353344,
+    2083.219999803987,
+    2070.83999976021
+  ],
+  "bracket_wall_us": [
+    2146.4599994942546,
+    2148.8299998964067,
+    2147.029999832739,
+    2142.670000466751,
+    2145.090000340133
+  ],
+  "c64_wall_us": [
+    2607.8700002472033,
+    2564.209999945888,
+    2588.409999589203,
+    2572.9799999680836,
+    2562.489999945683
+  ],
+  "c64_runtime_identity": {
+    "package": "/root/a3_fla/lib/python3.12/site-packages/fla_npu/__init__.py",
+    "custom_opp": "/root/a3_fla/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d67db834f32a427eb73cfbc75108a685/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d73cb2e8fbd2400dbe710729bf8d9b66/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/66896f1e53c14aba99006ed491c72231/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/5891f96005624f108b0a6ec76bfe34c9/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/bafd9441f2064cf1adffe732a3ced6a0/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/abd83595ebc442c48e93fda6580c4232/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer:/usr/local/Ascend/toolbox/latest/Ascend-DMI/lib64/op_models/ac_models/vendors/customize",
+    "mapped_libraries": {
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "bbf226a52046993d14d79bbefe0f3a9854840d5b533b8d63e76fd72e75e4b44f",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "aeeb63e4639bfcd9f427b834fd309cf4303a14a51519d1b9856dd793ad471ddb",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "9eeb7e3a49819c8d1ffe17946fbd8c21ea14cc0a5f5b17fcfe23099a838000ff",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/5891f96005624f108b0a6ec76bfe34c9/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/5891f96005624f108b0a6ec76bfe34c9/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/5891f96005624f108b0a6ec76bfe34c9/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "541d9a8e2c5b7dbe57829aad806afdf72fd9163dbe22ddfbcb6168ab6eb4a2e1",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/66896f1e53c14aba99006ed491c72231/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/66896f1e53c14aba99006ed491c72231/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/66896f1e53c14aba99006ed491c72231/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "541d9a8e2c5b7dbe57829aad806afdf72fd9163dbe22ddfbcb6168ab6eb4a2e1",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/abd83595ebc442c48e93fda6580c4232/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/abd83595ebc442c48e93fda6580c4232/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/abd83595ebc442c48e93fda6580c4232/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "541d9a8e2c5b7dbe57829aad806afdf72fd9163dbe22ddfbcb6168ab6eb4a2e1",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/bafd9441f2064cf1adffe732a3ced6a0/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/bafd9441f2064cf1adffe732a3ced6a0/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/bafd9441f2064cf1adffe732a3ced6a0/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "541d9a8e2c5b7dbe57829aad806afdf72fd9163dbe22ddfbcb6168ab6eb4a2e1",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d67db834f32a427eb73cfbc75108a685/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "bbf226a52046993d14d79bbefe0f3a9854840d5b533b8d63e76fd72e75e4b44f",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d67db834f32a427eb73cfbc75108a685/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "aeeb63e4639bfcd9f427b834fd309cf4303a14a51519d1b9856dd793ad471ddb",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d67db834f32a427eb73cfbc75108a685/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "9eeb7e3a49819c8d1ffe17946fbd8c21ea14cc0a5f5b17fcfe23099a838000ff",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d73cb2e8fbd2400dbe710729bf8d9b66/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d73cb2e8fbd2400dbe710729bf8d9b66/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+      "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d73cb2e8fbd2400dbe710729bf8d9b66/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "541d9a8e2c5b7dbe57829aad806afdf72fd9163dbe22ddfbcb6168ab6eb4a2e1",
+      "/root/a3_fla/lib/python3.12/site-packages/fla_npu/libfla_npu_stable.so": "fff51450f089008465625d0131fa2aae42c87f9eab9fc6b3b5fe4c651c364bee",
+      "/root/a3_fla/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so": "ba5b69529e527d3d934cc1b583b404cc6f88cceff41cab1126598d669c373d7b",
+      "/root/a3_fla/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "6a315bececf2d9edb0ed535ce589bd73bb70deaee0e06466f0f13956eee91353",
+      "/root/a3_fla/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "6a315bececf2d9edb0ed535ce589bd73bb70deaee0e06466f0f13956eee91353",
+      "/root/a3_fla/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "496dff15795f82beed1ccc550411270c5583648d097fd6b95db6bc7aacc1e50c",
+      "/usr/local/Ascend/cann-9.3.0.P009/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/liboptiling.so": "48e742f2ddce76006388c4ee26a016460148a4e0f19d18d76d40135ae01cf10e",
+      "/usr/local/Ascend/toolbox/26.1.0/Ascend-DMI/lib64/op_models/ac_models/vendors/customize/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "e8f234855c3045cb7f13e8fd679537a302482006c2c9fc85c5d52e5873597916",
+      "/usr/local/Ascend/toolbox/26.1.0/Ascend-DMI/lib64/op_models/ac_models/vendors/customize/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "e8f234855c3045cb7f13e8fd679537a302482006c2c9fc85c5d52e5873597916"
+    }
+  },
+  "measurement_windows": [
+    {
+      "begin_monotonic": 6934.81840614,
+      "end_monotonic": 6935.00044737,
+      "scope": "baseline brackets, candidate, warmups and C64"
+    }
+  ],
+  "precision_pass": null
+}

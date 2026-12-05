@@ -12,6 +12,7 @@ def main():
     p.add_argument("--context",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--segments",type=int,default=6)
+    p.add_argument("--f-only",action="store_true",help="diagnose exact-zero F absorption cost; no precision claim")
     a=p.parse_args()
     import torch
     torch.set_num_threads(1)
@@ -28,15 +29,29 @@ def main():
         fs.append((matrix(j,0,32,128),matrix(j,8192,32,128),matrix(j,16384,32,128),
             matrix(j,24576,32,32),matrix(j,26624,32,32),meta[:,:32,None],meta[:,32:,None],
             v[0,j*32:(j+1)*32].permute(1,0,2).float()))
-    def step(j,state,zero=False):
+    def step(j,state,zero=False,output=True):
         qp,kp,kr,m,aa,weight,gamma,vv=fs[j]
         projected=bf(state);dd=kp@projected
         if case["config"].split("_")[0].startswith("d"):dd=bf(dd)
         yy=bf(m@bf(weight*((torch.zeros_like(vv) if zero else vv)-dd)))
         delta=kr.transpose(1,2)@yy
         if "l" in case["config"].split("_")[0]:delta=bf(delta)
-        return bf(gamma*projected+delta),bf(qp@projected+aa@yy).permute(1,0,2)
+        return bf(gamma*projected+delta),bf(qp@projected+aa@yy).permute(1,0,2) if output else None
     start=bf(initial.reshape(h,128,128)) if d.get("has_initial") else torch.zeros(h,128,128)
+    if a.f_only:
+        rows=[];bounds=[n*s//a.segments for s in range(a.segments+1)]
+        for s in range(1,a.segments-1):
+            ff=torch.eye(128).expand(h,-1,-1).clone();first_zero=[None]*h
+            for j in range(bounds[s],bounds[s+1]):
+                ff,_=step(j,ff,True,False)
+                for head in range(h):
+                    if first_zero[head] is None and (ff[head]==0).all():first_zero[head]=j-bounds[s]+1
+                if all(x is not None for x in first_zero):break
+            rows.append(dict(segment=s,count=bounds[s+1]-bounds[s],first_exact_zero=first_zero,
+                final_max_abs=ff.abs().amax(dim=(1,2)).tolist()))
+        report=dict(scope="CPU real-factor F absorption only; no precision/performance acceptance",case=case,rows=rows)
+        a.output.write_text(json.dumps(report,indent=2)+"\n");print(json.dumps(report),flush=True)
+        return
     states=[start];seq=[]
     for j in range(n):
         state,out=step(j,states[-1]);states.append(state);seq.append(out)
@@ -45,7 +60,7 @@ def main():
     for s in range(1,a.segments-1):
         ff=torch.eye(128).expand(h,-1,-1).clone();gg=torch.zeros_like(start)
         for j in range(bounds[s],bounds[s+1]):
-            ff,_=step(j,ff,True);gg,_=step(j,gg)
+            ff,_=step(j,ff,True,False);gg,_=step(j,gg,False,False)
         summaries.append((ff,gg))
     seeds=[start,states[bounds[1]]];errors=[]
     def metrics(x,y):
