@@ -529,6 +529,11 @@ __aicore__ inline void RunProducerConsumer(
                 // Before the chunk loop nothing else is live, so WorkUb is safe here.
                 auto zeroLag=ub.GetWithOffset<bfloat16_t>(4096,WorkUb);
                 AscendC::Duplicate(zeroLag,static_cast<bfloat16_t>(0),4096);
+#if defined(KDA_C32_LAG_SENTINEL)
+                // Diagnostic: 1.0 in the delta field distinguishes "never written"
+                // (0xa5a5 workspace fill) from "written then clobbered".
+                AscendC::Duplicate(zeroLag,static_cast<bfloat16_t>(1.0F),4096);
+#endif
                 AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
                 AscendC::GlobalTensor<bfloat16_t> zScaled,zDelta;
@@ -536,8 +541,16 @@ __aicore__ inline void RunProducerConsumer(
                     recordBase+StateScaled+valuePart*16*KiB));
                 zDelta.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
                     recordBase+DeltaBf16+valuePart*16*KiB));
+#if defined(KDA_C32_LAG_SENTINEL)
+                AscendC::DataCopy(zDelta,zeroLag,4096);
+                AscendC::Duplicate(zeroLag,static_cast<bfloat16_t>(0),4096);
+                AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
+                AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+                AscendC::DataCopy(zScaled,zeroLag,4096);
+#else
                 AscendC::DataCopy(zScaled,zeroLag,4096);
                 AscendC::DataCopy(zDelta,zeroLag,4096);
+#endif
                 AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
 #if !defined(KDA_C32_ABLATE_DDR_BARRIER)
