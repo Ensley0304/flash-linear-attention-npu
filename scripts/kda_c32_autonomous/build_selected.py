@@ -21,6 +21,8 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--modes", nargs="+", choices=("full", "capture", "ho", "h", "prepare"), default=["full"])
+    p.add_argument("--keys", nargs="+", default=None,
+                   help="restrict to these unique config keys (default: all)")
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
     if a.jobs < 1:
@@ -35,6 +37,11 @@ def main():
     include = ["-I" + str(home / suffix) for suffix in
                ("asc", "asc/include", "asc/include/basic_api", "aarch64-linux/ascendc/include/highlevel_api")]
     specs = {c["key"]: c for c in read_cases()["cases"]}
+    if a.keys:
+        unknown = [k for k in a.keys if k not in specs]
+        if unknown:
+            p.error(f"unknown --keys: {unknown}")
+        specs = {k: specs[k] for k in a.keys}
     tasks = []
     for key, case in specs.items():
         for mode in a.modes:
