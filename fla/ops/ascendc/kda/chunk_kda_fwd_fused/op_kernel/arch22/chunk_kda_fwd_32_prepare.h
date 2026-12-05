@@ -15,6 +15,15 @@
 #define KDA_C32_SCORE_ORDER 0
 #endif
 
+// Diagnostic only: the q/k GM read is one strided DMA of 16 x 256 B blocks.
+// KDA_C32_ABLATE_QK_LOAD replaces it with a UB fill so its cost can be priced.
+#if defined(KDA_C32_ABLATE_QK_LOAD)
+#define QK_LOAD(dst, src, offset, params) \
+    AscendC::Duplicate(dst, static_cast<bfloat16_t>(0.01F), 2048)
+#else
+#define QK_LOAD(dst, src, offset, params) AscendC::DataCopy(dst, src[offset], params)
+#endif
+
 namespace KdaForward::Arch22::Chunk32 {
 static_assert(KDA_C32_SCORE_ORDER>=0 && KDA_C32_SCORE_ORDER<=2);
 
@@ -42,6 +51,14 @@ __aicore__ inline void PrepareGatePrefix32(
     auto gamma = ub.GetWithOffset<float>(KeyDim, metaOffset + 128);
     auto last = ub.GetWithOffset<float>(KeyDim, metaOffset + 640);
     auto anchor = ub.GetWithOffset<float>(KeyDim, metaOffset + 1152);
+#if defined(KDA_C32_ABLATE_GATE_STAGE)
+    // Diagnostic only: skips the whole gate stage (its strided GM load included)
+    // so its cost can be isolated. Metadata is zeroed; results are wrong.
+    AscendC::Duplicate(beta, 1.0F, Chunk);
+    AscendC::Duplicate(gamma, 1.0F, KeyDim);
+    AscendC::Duplicate(last, 0.0F, KeyDim);
+    AscendC::Duplicate(anchor, 0.0F, KeyDim);
+#else
     AscendC::DataCopy(betaRaw, betaInput[uint64_t(token) * heads],Chunk * heads);
     AscendC::DataCopyParams gateRows{
         static_cast<uint16_t>(Chunk),16,
@@ -61,6 +78,7 @@ __aicore__ inline void PrepareGatePrefix32(
                              lowerBound, true);
     BuildGateMetadata32(last, anchor, gamma, gate);
     ActivateBeta32(beta, betaScratch);
+#endif
 }
 
 // One of the two AIV lanes of S0. Input q/k/g is BSND, beta is [T,H],
@@ -124,7 +142,7 @@ __aicore__ inline void PrepareFactors32(
         static_cast<uint16_t>(Chunk/2),8,
         static_cast<uint16_t>((heads-1)*8),0};
     uint64_t qkOffset=(uint64_t(token+lane*16)*heads+head)*KeyDim;
-    AscendC::DataCopy(raw,q[qkOffset],qkRows);
+    QK_LOAD(raw, q, qkOffset, qkRows);
     if constexpr (KDA_C32_PREPARE_QK_BATCH) {
         // Distinct adjacent raw tiles: no Vector->MTE2 release edge between
         // Q and K. Neither source is read until both DMA operations retire.
@@ -141,7 +159,7 @@ __aicore__ inline void PrepareFactors32(
     // MTE2 from overwriting Q before the last vector read has retired.
     AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(0);
     AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(0);
-    AscendC::DataCopy(raw,k[qkOffset],qkRows);
+    QK_LOAD(raw, k, qkOffset, qkRows);
     AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
     NormalizeQkRows16(kNorm, raw, squares, rstd, ones, blocks, 1.0e-6F);
