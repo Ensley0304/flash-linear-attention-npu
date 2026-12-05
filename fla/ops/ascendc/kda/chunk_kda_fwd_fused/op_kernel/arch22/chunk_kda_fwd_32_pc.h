@@ -183,7 +183,9 @@ __aicore__ inline void PcPrepareOwnedFactors(
     AscendC::WriteGmBypassDCache<int32_t>(
         PcFactorEpochPtr(flagBase,aivCount,slot,producerIndex^1U),
         int32_t(factorEpoch));
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
     }
 #if defined(KDA_SUPPLY_TRACE)
     if(supply)supply->Mark(22);
@@ -206,7 +208,9 @@ __aicore__ inline void PcG4FinishPending(
     AscendC::WriteGmBypassDCache<int32_t>(
         PcFactorEpochPtr(flagBase,aivCount,slot,producerIndex^1U),
         int32_t(factorEpoch));
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
 }
 #if defined(KDA_G4_SCORE_DUMP)
 // Untimed validation only: every real score operand and FP32 S1 result, full T.
@@ -369,7 +373,9 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::WriteGmBypassDCache<int32_t>(
                     PcFreeEpochPtr(flagBase,aivCount,slot,
                         quartet ? index : index-2),0);
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
             AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
         } else {
             for(uint32_t slot=0;slot<PcSlots;++slot) {
                 if(!chunkOwner ||
@@ -383,7 +389,9 @@ __aicore__ inline void RunProducerConsumer(
                 AscendC::WriteGmBypassDCache<int32_t>(
                     PcSolveEpochPtr(flagBase,aivCount,slot,index),0);
             }
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
             AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
         }
     }
 #endif
@@ -448,7 +456,9 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcFreeEpochPtr(flagBase,aivCount,freeSlot,
                             quartet ? index : index-2),0);
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
                 AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
             } else {
                 for(uint32_t factorSlot=0;factorSlot<PcSlots;++factorSlot) {
                     if(!chunkOwner ||
@@ -463,7 +473,9 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcSolveEpochPtr(flagBase,aivCount,factorSlot,index),0);
                 }
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
                 AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
             }
         } else if(!Replay && ReplayMode!=4 && role==0 && step>0) {
             // The consumer's final S7 has released the pair's record ring.
@@ -748,7 +760,9 @@ __aicore__ inline void RunProducerConsumer(
                     if constexpr (!Replay) ready=AscendC::ReadGmBypassDCache<int32_t>(
                         PcSolveEpochPtr(flagBase,uint32_t(td->blockNum)*2,slot,maOwner))>=int32_t(maExpected);
                     if(ready) {
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
                         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
                         AscendC::DataCopy(nz[ML1/2+mb],ma,small);
                         if constexpr (Output) AscendC::DataCopy(nz[AL1/2+mb],ma[Chunk*Chunk],small);
                         maLoaded=true;
@@ -795,7 +809,9 @@ __aicore__ inline void RunProducerConsumer(
                     if(!maLoaded) {
                         if constexpr (!Replay) PcWaitEpoch(PcSolveEpochPtr(
                             flagBase,uint32_t(td->blockNum)*2,slot,maOwner),maExpected);
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
                         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
                         AscendC::DataCopy(nz[ML1/2+mb],ma,small);
                         if constexpr (Output) AscendC::DataCopy(nz[AL1/2+mb],ma[Chunk*Chunk],small);
                     }
@@ -1114,7 +1130,9 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcFactorEpochPtr(flagBase,aivCount,slot,index),
                         int32_t(factorEpochBase+chunk/PcSlots+1));
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
                     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
                 }
 #if defined(KDA_PC_TRACE)
                 tracePrepare+=AscendC::GetSystemCycle()-traceAt;
@@ -1166,7 +1184,9 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcFactorEpochPtr(flagBase,aivCount,nextSlot,index),
                         int32_t(factorEpochBase+(chunk+1)/PcSlots+1));
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
                     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
                 }
 #if defined(KDA_PC_TRACE)
                 traceLookahead+=AscendC::GetSystemCycle()-traceAt;
@@ -1262,7 +1282,9 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::WriteGmBypassDCache<int32_t>(
                         PcSolveEpochPtr(flagBase,aivCount,slot,index),
                         int32_t(solveEpochBase+chunk/PcSlots+1));
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
                     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
 #if defined(KDA_G4_TRACE)
                     g4Phase.Mark(36);
 #endif
@@ -1450,7 +1472,9 @@ __aicore__ inline void RunProducerConsumer(
                         PcFreeEpochPtr(flagBase,aivCount,released%PcSlots,
                             quartet ? index : peer),
                         int32_t(freeEpochBase+released/PcSlots+1));
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
                     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
                 }
 #if defined(KDA_PC_TRACE)
                 traceS7FreePublish+=AscendC::GetSystemCycle()-freePublishAt;
@@ -1684,7 +1708,9 @@ __aicore__ inline void RunProducerConsumer(
         cubeTrace.SetValue(cubeRow+11,static_cast<int64_t>(pair));
         cubeTrace.SetValue(cubeRow+12,cubeS8b);
 #if defined(KDA_PC_TRACE_SAFE)
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
 #endif
         }
 #endif
@@ -1725,7 +1751,9 @@ __aicore__ inline void RunProducerConsumer(
         trace.SetValue(row+20,traceS7StatePublish);
         trace.SetValue(row+21,traceS7FreePublish);
 #if defined(KDA_PC_TRACE_SAFE)
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
 #endif
         }
 
