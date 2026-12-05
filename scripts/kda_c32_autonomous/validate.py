@@ -31,6 +31,9 @@ def main():
     p.add_argument("--repeat", type=int, default=5)
     p.add_argument("--c64", action="store_true", help="also run installed public C64 P/H/F; inspect loaded OPP separately")
     p.add_argument("--skip-fp64", action="store_true", help="profiling only; no original-precision pass claim")
+    p.add_argument("--allow-soc", default="", metavar="SOC",
+                   help="accept this SoC name instead of the A3 target Ascend910_9362; "
+                        "a non-A3 result must never be reported as an A3 ratio")
     a = p.parse_args()
     if a.warmup < 0 or a.repeat < 1:
         p.error("invalid warmup/repeat")
@@ -42,8 +45,9 @@ def main():
     import torch_npu  # noqa: F401
     torch.npu.set_device(a.device)
     soc = torch.npu.get_device_name(a.device)
-    if soc != "Ascend910_9362":
-        raise RuntimeError(f"A3 target guard: found {soc}; validate a different platform separately")
+    accepted = {"Ascend910_9362"} | ({a.allow_soc} if a.allow_soc else set())
+    if soc not in accepted:
+        raise RuntimeError(f"target guard: found {soc}; pass --allow-soc {soc} to measure it explicitly")
     build = a.build.resolve()
     receipt = json.loads((build / "selected-build.json").read_text(encoding="utf-8"))
     if sha(build / receipt["shim"]["file"]) != receipt["shim"]["sha256"]:

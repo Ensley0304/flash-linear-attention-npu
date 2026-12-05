@@ -112,6 +112,8 @@ def main():
                    help="decode KDA_REPLAY_SPARSE_TRACE records from the factors buffer")
     p.add_argument("--dump-cycles", action="store_true",
                    help="decode KDA_PC_TRACE aggregate per-task counters from finalState")
+    p.add_argument("--allow-soc", default="", metavar="SOC",
+                   help="accept this SoC name instead of Ascend910_9362")
     a = p.parse_args()
 
     cases = [c for c in read_cases()["cases"] if c["id"] == a.case]
@@ -123,8 +125,9 @@ def main():
     import torch_npu  # noqa: F401
     torch.npu.set_device(a.device)
     soc = torch.npu.get_device_name(a.device)
-    if soc != "Ascend910_9362":
-        raise RuntimeError(f"A3 guard: found {soc}")
+    accepted = {"Ascend910_9362"} | ({a.allow_soc} if a.allow_soc else set())
+    if soc not in accepted:
+        raise RuntimeError(f"target guard: found {soc}; pass --allow-soc {soc}")
 
     if a.shim:
         shim = a.shim
