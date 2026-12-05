@@ -658,10 +658,13 @@ __aicore__ inline void RunProducerConsumer(
                 // Previous slot's lag fields: both publishing lanes must
                 // have added. pair == 2*head+valuePart on both cores, so the
                 // counter is keyed by the record and needs no lane mapping.
-                if(chunk>0)
+                if(chunk>0) {
+                    const uint32_t lagWant=lagEpochBase+(chunk-1)/PcSlots+1U;
                     PcWaitEpoch(PcLagEpochPtr(flagBase,uint32_t(td->blockNum)*2,
-                        (chunk-1)%PcSlots,pair),
-                        lagEpochBase+2U*((chunk-1)/PcSlots+1U));
+                        (chunk-1)%PcSlots,2*pair),lagWant);
+                    PcWaitEpoch(PcLagEpochPtr(flagBase,uint32_t(td->blockNum)*2,
+                        (chunk-1)%PcSlots,2*pair+1U),lagWant);
+                }
 #endif
 #endif
 #if defined(KDA_FIXED_PREPARE_TRACE)
@@ -1669,13 +1672,12 @@ __aicore__ inline void RunProducerConsumer(
                 }
 #endif
 #if defined(KDA_C32_STATE_LAG) && defined(KDA_C32_LAG_EPOCH)
-                // Both AIV lanes of a record publish their own K half, so the counter is
-                // keyed by the record (pair) and each lane adds one; the consumer waits
-                // for both. pair == 2*head+valuePart on both cores, so no lane mapping.
-                AscendC::SetAtomicAdd<int32_t>();
+                // Each AIV lane owns its own counter (2*pair+lane, which is exactly this
+                // lane's index space); the consumer waits on both. A scalar bypass write
+                // does not take part in atomics, so no read-modify-write is used.
                 AscendC::WriteGmBypassDCache<int32_t>(
-                    PcLagEpochPtr(flagBase,aivCount,slot,pair),1);
-                AscendC::SetAtomicNone();
+                    PcLagEpochPtr(flagBase,aivCount,slot,2*pair+lane),
+                    int32_t(lagEpochBase+chunk/PcSlots+1));
 #if !defined(KDA_C32_ABLATE_DDR_BARRIER)
                 AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
 #endif
@@ -1920,7 +1922,7 @@ __aicore__ inline void RunProducerConsumer(
         factorEpochBase+=chunks/PcSlots;
         solveEpochBase+=chunks/PcSlots;
 #if defined(KDA_C32_STATE_LAG) && defined(KDA_C32_LAG_EPOCH)
-        lagEpochBase+=2U*(chunks/PcSlots);
+        lagEpochBase+=chunks/PcSlots;
 #endif
 #if defined(__DAV_C220_CUBE__)
         if(!Replay && ReplayMode!=4 && balancedVarlen && role==1 && step+1<pairTasks) {
