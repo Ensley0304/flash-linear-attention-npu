@@ -629,3 +629,62 @@ A3 `msprof --aic-metrics=PipeUtilization`（warmup2/repeat5，取最后 5 次）
   若能减半，生产者链（H8/varlen 的墙）约降 3–7%。
 - 这些是"小而真实"的累积项，不是量级项；要跨 1.5× 仍需第 28 节第 2 点所说的
   记录布局扩展 + 协议重写（且其算术上限约 1.44）。
+
+## 32. 第 7 轮：把交付证据钉死在"实际出货对象"上
+
+**(a) 出货对象（`build/a3-sel4`）的八项原 CPU FP64 + 原 mixed —— 8/8 通过，且是逐例直接跑出来的，
+不再靠"与旧对象逐 bit 等价"的推断：**
+
+| case | 实际出货 entry | precision_pass |
+|---|---|---|
+| h4-t16384-dense | `chunk_kda_c32_g5_gl_ab_on_o0_s1_p0_full` | true |
+| h4-t16384-varlen | `chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full` | true |
+| h4-t131072-dense | `chunk_kda_c32_g5_dgl_ab_on_o1_s1_p0_full` | true |
+| h4-t131072-varlen | `chunk_kda_c32_g5_old_ab_on_o1_s1_p0_full` | true |
+| h8-t16384-dense | `chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full` | true |
+| h8-t16384-varlen | `chunk_kda_c32_g5_l_ab_on_o1_s1_p0_full` | true |
+| h8-t131072-dense | `chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full` | true |
+| h8-t131072-varlen | `chunk_kda_c32_g5_old_ab_on_o0_s1_p2_full` | true |
+
+`summary.json` → `cases=8, precision_pass=true, formal_atk_runner=false`（后者如实标注：仓库内
+Python 直接比较器，不是 ATK task 双标杆）。辅助 FP32 末态导出仍是单列已知失败，未计入。
+
+**(b) 三轮独立 pass 的八项 Task Duration（同口径，取中位并给出波动度）**
+
+`spread% = (max-min)/median`，用来诚实界定本机噪声：
+
+| # | case | C32 med (µs) | C64 med (µs) | × | spread% | 达1.5需≤ | 达1.8需≤ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | h4-t16384-dense | 1944.4 | 2415.7 | 1.242 | 1.5 | 1610.5 | 1342.1 |
+| 2 | h4-t16384-varlen | 1573.4 | 2052.3 | 1.304 | 0.9 | 1368.2 | 1140.2 |
+| 3 | h4-t131072-dense | 15254.5 | 19899.7 | 1.305 | 1.0 | 13266.5 | 11055.4 |
+| 4 | h4-t131072-varlen | 12714.8 | 16861.3 | **1.326** | 0.4 | 11240.9 | 9367.4 |
+| 5 | h8-t16384-dense | 2549.9 | 3053.0 | 1.197 | 0.2 | 2035.3 | 1696.1 |
+| 6 | h8-t16384-varlen | 2220.6 | 2831.7 | 1.275 | 0.3 | 1887.8 | 1573.2 |
+| 7 | h8-t131072-dense | 20300.4 | 24202.1 | 1.192 | 1.9 | 16134.7 | 13445.6 |
+| 8 | h8-t131072-varlen | 18265.1 | 22190.0 | 1.215 | 0.1 | 14793.3 | 12327.8 |
+
+**八项 1.192–1.326；0/8 达 1.5×，0/8 达 1.8×。** 噪声界：多数 case 0.1–1.0%，
+最差 1.9%（`h8-t131072-dense`，该 case 的 C64 三轮里有一轮偏高）。因此本文档只把 >2% 当真实收益的规则
+是稳妥的。
+
+**(c) 已排除（续）：每 chunk 的 DDR barrier 约 1.1%，不值得冒险**
+
+硬件证据显示 AIC 只有 58% 的流水忙、却 99.8% 常驻，说明在等 flag；每 chunk 有 3–4 处
+`DataSyncBarrier<MemDsbT::DDR>`。加 `KDA_C32_ABLATE_DDR_BARRIER` 做计时消融
+（**仅计时，不作正确性证据**）：`h8-t131072-varlen` 去掉 fence 后 C32 18122.0 µs，
+保留 18315.3 µs，差 **1.1%**（该 case 三轮波动只有 0.1%，所以这个差可能真实）。
+但去掉 fence 会让对端可能读到过期 credit（有挂死/错值风险），换来 1.1% 不划算，
+因此**不采纳**，宏保留为 opt-in 诊断，默认路径不变。
+
+## 33. 第 7 轮结论
+
+- 本轮没有性能改动；八项维持 1.192–1.326。
+- 交付证据升级为"出货对象直测"：性能三轮中位 + 波动度、精度 8/8 直测、硬件流水分解、
+  峰值 workspace、逐项 1.5/1.8 状态、准确回退点。
+- 剩余可选方向只剩两类，都不改变结论：
+  (i) 每 chunk 约 130 条标量写（identity 对角线、`baseIndex`、beta 散射）减半，估 1–4%，
+  接近噪声下限，且受 UB 只有 4 KiB 余量的限制；
+  (ii) 记录布局扩展 + 两 chunk 合批协议重写，算术上限约 1.44 且对 H8 无收益。
+- 因此"八项各 1.8×"在单次完整 MIX launch、Prepare 计入计时、当前精度合同下**没有已知路径**；
+  要达成需要放宽外部约束（见第 28 节第 1 点）。
