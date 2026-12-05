@@ -94,7 +94,27 @@ ssh server-247 "docker exec cann /bin/bash -lc '<容器内命令>'"
 4. 新窗口与另外两条开发路线隔离source/build/venv/OPP/日志和物理chip。历史空闲记录不等于现在可用。未知PID不杀，不重置卡、驱动或服务，不做系统级安装。
 5. A5代码是本任务参考，不因本清单自动授权使用共享A5账号；其他仅见于本机SSH config但未能确认用途的地址，也不自动归类A2/A3或使用。BMC不访问。
 
-## 6. 清单来源
+## 6. 本窗口（deepseek）实测的可用性备注，2026-12-05 17:00
+
+用户 2026-12-05 追加明确授权：`179.183.2.2` / `179.162.5.2` / `179.166.1.3` 三台 A2 全部作为备选。
+使用约束不变：**若在 A2 上取 C32 性能，C64 必须在同一台 A2、同一 session、同一输入上配对测量**，
+不跨机器求倍率；A3 的 1.8× 目标仍只在 `199.211.3.2` 上用 A3 配对成立。
+
+现场探测结果（只读探测，未构建、未占用设备）：
+
+| 入口 | 连接 | 现场状态 |
+|---|---|---|
+| `chenlinxin@179.166.1.3` | 公钥可登 | 8×`Ascend910B3`；CANN `9.2.0` 与 `9.3.0.P008` 均在 `/usr/local/Ascend/`；`/usr/local/Ascend/cann-9.2.0/bin/msprof` 存在。`/home/chenlinxin/codex-kda-c32-a3-*/venv` 为 Python 3.10.12 + torch 2.7.1 + torch_npu 2.7.1.post6 + ATK 26.9.24；**必须先 `source /usr/local/Ascend/cann-9.2.0/set_env.sh`**，否则 `torch_npu` 后端起不来。根盘 2.5T 可用。 |
+| `wys@179.162.5.2` | 公钥可登 | 8×`Ascend910B3`；无 `/usr/local/Ascend/cann-*`（CANN 走 `~/ascend` 或镜像内），`msprof` 不在默认 PATH。`/home/wys/kda-c64-fwdh-k256-20261127/venv/bin/python` 存在（历史 C64 环境）。`/home` 5.3T 可用，根盘仅 39G。NPU 2/3/5/7 有 ~38GB 历史占用，NPU6 有多个进程，需重查。 |
+| `wys@179.183.2.2` | 公钥可登 | 8×`Ascend910B3`；`msprof` 不在默认 PATH；`/data` 独立 3.5T（1.7T 可用）。NPU4/6/7 有进程，其余空闲。 |
+
+**关键发现：`179.166.1.3` 上 `msprof --task-time=l0` 可用**（最小 `torch_npu` 矩阵乘即产出
+`mindstudio_profiler_output/op_summary_*.csv`），而 `199.211.3.2` 当前对任何应用都采不到数据
+（详见 `deepseek-progress.md` 第 1 节）。因此本窗口把 A2 `179.166.1.3` 作为
+**Task Duration 的替代测量平台**，并按要求在同一台 A2 上配对 C64；A3 侧继续用配对 wall +
+kernel 内计数推进，并在 msprof 恢复后补 A3 正式口径。
+
+## 7. 清单来源
 
 - 当前用户最新纠正（2026-12-05）：旧`a2-server`不可用；此条覆盖停用入口的旧路由。
 - 用户AGENTS：blue-910b3-server/admin123、246个人容器、247共享容器和持久目录规则。
