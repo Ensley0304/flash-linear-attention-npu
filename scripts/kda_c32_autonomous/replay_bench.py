@@ -41,7 +41,7 @@ def decode_cycles(final):
     AIV lane: block group, lane l -> offset (group*3+1+l)*256, header 0x50435452.
     """
     import numpy as np
-    raw = final.cpu().numpy().view(np.uint8)
+    raw = final.cpu().numpy().reshape(-1).view(np.uint8)
     words = raw.view(np.int64)
     out = dict(not_applicable=False, cube=[], vec=[])
     for slot in range(len(raw) // 256):
@@ -67,7 +67,7 @@ def decode_trace(factors, heads, blocks):
     only touch the first 32 B of each 128 B segment.
     """
     import numpy as np
-    raw = factors.cpu().numpy().view(np.uint8)
+    raw = factors.cpu().numpy().reshape(-1).view(np.uint8)
     words = raw.view(np.uint32)
     magic = 0x52504C59
     hits = []
