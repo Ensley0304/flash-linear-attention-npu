@@ -143,9 +143,8 @@ def main():
         got = simulate(q, k, v, gc, beta, mode)
         outs[mode] = got
         r = compare(got, expected, "attn_out")
-        results[mode] = dict(result=bool(r["result"]), max_abs_diff=r["max_abs_diff"],
-                             error_balance=r["error_balance"])
-        print(mode, json.dumps(results[mode]), flush=True)
+        results[mode] = dict(result=bool(r.get("result")), detail=r)
+        print(mode, json.dumps({k: v for k, v in r.items()}, default=str), flush=True)
     old_out, new_out = outs["old"], outs["new"]
     d = (new_out.float() - old_out.float()).abs()
     print("old-vs-new: max_abs=%.3e  mean_abs=%.3e  bf16_identical_frac=%.6f" % (
