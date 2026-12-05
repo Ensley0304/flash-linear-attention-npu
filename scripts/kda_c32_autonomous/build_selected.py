@@ -33,6 +33,8 @@ def main():
                    help="restrict to these unique config keys (default: all)")
     p.add_argument("--extra-defines", nargs="*", default=[],
                    help="extra -DNAME[=VALUE] entries for diagnostic builds only")
+    p.add_argument("--set", nargs="*", default=[], metavar="NAME=VALUE",
+                   help="override one computed build option, e.g. KDA_D_BRIDGE_BF16=true")
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
     if a.jobs < 1:
@@ -47,6 +49,12 @@ def main():
     include = ["-I" + str(home / suffix) for suffix in
                ("asc", "asc/include", "asc/include/basic_api", "aarch64-linux/ascendc/include/highlevel_api")]
     specs = {c["key"]: c for c in read_cases()["cases"]}
+    overrides = {}
+    for item in a.set:
+        name, sep, value = item.partition("=")
+        if not sep:
+            p.error(f"--set needs NAME=VALUE, got {item!r}")
+        overrides[name] = value
     if a.keys:
         unknown = [k for k in a.keys if k not in specs]
         if unknown:
@@ -58,6 +66,10 @@ def main():
             destination = output / key / (mode + ".o")
             entry = f"chunk_kda_c32_g5_{key}_{mode}"
             defines = dict(build_options(case), REPLAY_MODE=("full", "capture", "ho", "h", "prepare").index(mode), REPLAY_ENTRY=entry)
+            for name, value in overrides.items():
+                if name not in defines:
+                    raise SystemExit(f"--set {name}: not a computed option")
+                defines[name] = value
             command = ["bisheng", "-xcce", "-std=c++17", "-O2", "--cce-aicore-arch=dav-c220", "--cce-aicore-only"] + include
             command += [f"-D{k}={str(v).lower() if isinstance(v, bool) else v}" for k, v in defines.items()]
             command += [f"-D{d}" for d in a.extra_defines]
