@@ -566,3 +566,66 @@ A3 私有目录 `/data/deepseek-kda-c32-20261205/`；A2 备用 `/home/chenlinxin
 **下次恢复**：`docs/kda-c32-autonomous/deepseek-progress.md` 全文 + `cases.json` +
 `build/a3-sel4/selected-build.json`；先跑第 15 节的 A2 口径或第 16 节的 A3 口径复现，
 再看第 27 节为什么离线判据不成立。
+
+## 29. 第 6 轮：硬件 PipeUtilization 证据 —— 瓶颈是 scalar 流水，不是矩阵乘
+
+A3 `msprof --aic-metrics=PipeUtilization`（warmup2/repeat5，取最后 5 次）读 `op_summary` 的
+`aic_*/aiv_*` 列，提取脚本 `scripts/kda_c32_autonomous/pipe_evidence.py`，原始 CSV 在
+`accuracy/pipe-<case>-op.csv`。这是**独立于** kernel 内计数的硬件口径。
+
+`h4-t16384-dense`（Task Duration 1939.8 µs）
+
+| 单元/流水 | µs | 占 Task |
+|---|---:|---:|
+| AIC `mac`（真矩阵乘） | 73.7 | **3.8%** |
+| AIC `mte1` | 78.2 | 4.0% |
+| AIC `mte2` | 248 | 12.8% |
+| AIC `fixpipe` | 205 | 10.6% |
+| AIC `scalar` | 535 | **27.6%** |
+| AIV `vec` | 514 | 26.5% |
+| AIV `scalar` | 790 | **40.7%** |
+| AIV `mte2` / `mte3` | 189 / 149 | 9.8% / 7.7% |
+
+`h8-t131072-varlen`（Task Duration 18239.8 µs）
+
+| 单元/流水 | µs | 占 Task |
+|---|---:|---:|
+| AIC `mac` | 821 | **4.5%** |
+| AIC `mte1` / `mte2` / `fixpipe` | 789 / 2048 / 2227 | 4.3% / 11.2% / 12.2% |
+| AIC `scalar` | 5304 | **29.1%** |
+| AIV `vec` | 6267 | 34.4% |
+| AIV `scalar` | 5191 | **28.5%** |
+| AIV `mte2` / `mte3` | 2250 / 1549 | 12.3% / 8.5% |
+
+结论（与第 4 节的 kernel 内计数、第 11 节的消融互相印证）：
+- **真正的矩阵乘只占 3.8–4.5%**，所以这个 kernel 完全是延迟/控制受限，不是算力受限；
+- **scalar 流水是负载最高的引擎**（AIC 27.6–29.1%，AIV 28.5–40.7%），
+  也就是每 chunk 的地址运算、循环控制、`SetValue/GetValue` 标量写、跨核 flag 记账、epoch 轮询；
+- Fixpipe+MTE2+MTE3 合计约 30–32%，是 GM 往返搬运；
+- 因此"再优化 Cube 布局"或"再减 Matmul tile"对本指标没有意义。
+
+## 30. 已排除（续）：epoch 轮询的 back-off 不是杠杆
+
+`PcWaitEpoch` 是一个"GM 标量读 + 固定空转"的紧凑轮询。既然 scalar 是最忙的流水，
+就把 back-off 从 4 变成可测的 knob（`KDA_C32_EPOCH_BACKOFF`）扫了 4/32/128/512：
+
+| case | 4 | 32 | 128 | 512 |
+|---|---:|---:|---:|---:|
+| h4-t16384-dense | 1931.5 | 1938.8 | 1909.6 | 1950.6 |
+| h8-t131072-varlen | 18257.0 | 18295.1 | 18204.3 | 18279.3 |
+
+**没有单调关系**（h4 的 128 最好但 512 最差；h8 同样），全部落在 ±1% 噪声内。
+说明 scalar 忙不是这段轮询的密度造成的，而是每 chunk 固有的标量工作量；
+也让"调轮询"这条路关闭。该 knob 已回退（提交 `e8b77f24`），默认路径恢复原样。
+
+## 31. 第 6 轮结论与下一步
+
+- 本轮无性能改动；八项维持第 25 节（1.192–1.321，0/8 达 1.5×、0/8 达 1.8×）。
+- 新增的**交付级证据**：硬件流水口径证明 matmul 只占 4%，scalar 占 28–41%，
+  这是后续唯一还值得动的方向（削减每 chunk 的标量指令数），
+  候选有：`SolveScore32` 里 `inverse.SetValue(32 次)` + `baseIndex.SetValue(32 次)`、
+  `PrepareGatePrefix32` 里 beta 的 32 次 `GetValue/SetValue` 散射、
+  以及逐行地址计算。粗估每 chunk 约 130 条标量写 ≈ 0.3–0.6 µs，
+  若能减半，生产者链（H8/varlen 的墙）约降 3–7%。
+- 这些是"小而真实"的累积项，不是量级项；要跨 1.5× 仍需第 28 节第 2 点所说的
+  记录布局扩展 + 协议重写（且其算术上限约 1.44）。
