@@ -654,10 +654,14 @@ __aicore__ inline void RunProducerConsumer(
                 // DISABLED: the AIC cannot name the publishing AIV lane without the
                 // head/pair/bank->AIV index mapping, so this waited on an epoch nobody
                 // wrote and deadlocked. Needs that mapping before it can be enabled.
-#if 0
+#if defined(KDA_C32_STATE_LAG) && defined(KDA_C32_LAG_EPOCH)
+                // Previous slot's lag fields: both publishing lanes must
+                // have added. pair == 2*head+valuePart on both cores, so the
+                // counter is keyed by the record and needs no lane mapping.
                 if(chunk>0)
                     PcWaitEpoch(PcLagEpochPtr(flagBase,uint32_t(td->blockNum)*2,
-                        (chunk-1)%PcSlots,index),lagEpochBase+chunk/PcSlots);
+                        (chunk-1)%PcSlots,pair),
+                        lagEpochBase+2U*((chunk-1)/PcSlots+1U));
 #endif
 #endif
 #if defined(KDA_FIXED_PREPARE_TRACE)
@@ -1665,9 +1669,13 @@ __aicore__ inline void RunProducerConsumer(
                 }
 #endif
 #if defined(KDA_C32_STATE_LAG) && defined(KDA_C32_LAG_EPOCH)
+                // Both AIV lanes of a record publish their own K half, so the counter is
+                // keyed by the record (pair) and each lane adds one; the consumer waits
+                // for both. pair == 2*head+valuePart on both cores, so no lane mapping.
+                AscendC::SetAtomicAdd<int32_t>();
                 AscendC::WriteGmBypassDCache<int32_t>(
-                    PcLagEpochPtr(flagBase,aivCount,slot,index),
-                    int32_t(lagEpochBase+chunk/PcSlots+1));
+                    PcLagEpochPtr(flagBase,aivCount,slot,pair),1);
+                AscendC::SetAtomicNone();
 #if !defined(KDA_C32_ABLATE_DDR_BARRIER)
                 AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
 #endif
@@ -1912,7 +1920,7 @@ __aicore__ inline void RunProducerConsumer(
         factorEpochBase+=chunks/PcSlots;
         solveEpochBase+=chunks/PcSlots;
 #if defined(KDA_C32_STATE_LAG) && defined(KDA_C32_LAG_EPOCH)
-        lagEpochBase+=chunks/PcSlots;
+        lagEpochBase+=2U*(chunks/PcSlots);
 #endif
 #if defined(__DAV_C220_CUBE__)
         if(!Replay && ReplayMode!=4 && balancedVarlen && role==1 && step+1<pairTasks) {
