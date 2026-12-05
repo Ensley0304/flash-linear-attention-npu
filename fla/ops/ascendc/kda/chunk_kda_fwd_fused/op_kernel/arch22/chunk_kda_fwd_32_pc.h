@@ -697,7 +697,11 @@ __aicore__ inline void RunProducerConsumer(
                 }
                 REPLAY_MARK(3);
                 if(quartet) {
+#if !(defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA)
+                    // Under the state-lag path StateL1 is filled from StateScaled instead;
+                    // loading both into the same L1 region raced and produced garbage.
                     LoadProjectState128<64>(nz[StateL1/2+sb],state);
+#endif
                     if constexpr (SlotPipeline) {
                         stages.LoadD<64>(nz[KplusL1/2+pb],nz[StateL1/2+sb]);
                         stages.IssueD<64,Output>(d);
