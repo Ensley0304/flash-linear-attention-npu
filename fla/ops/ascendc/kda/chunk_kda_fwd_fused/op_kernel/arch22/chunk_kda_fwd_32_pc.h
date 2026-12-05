@@ -1964,14 +1964,14 @@ __aicore__ inline void RunProducerConsumer(
         lagEpochBase+=chunks/PcSlots;
 #endif
 #if defined(__DAV_C220_CUBE__)
-        if(!Replay && ReplayMode!=4 && balancedVarlen && role==1 && step+1<pairTasks) {
+        if(!Replay && ReplayMode!=4 && balancedVarlen && role==1 && step+1<balanceTasks) {
             // The last StateReady wait has retired; AIC no longer references
             // any record in this task. Flag 6 is pair-local and reserved for
             // this boundary, separate from the per-chunk flags 0..5.
             AscendC::CrossCoreSetFlag<0x2,PIPE_MTE2>(6);
         }
 #elif defined(__DAV_C220_VEC__)
-        if(!Replay && ReplayMode!=4 && balancedVarlen && role==1 && step+1<pairTasks) {
+        if(!Replay && ReplayMode!=4 && balancedVarlen && role==1 && step+1<balanceTasks) {
             AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE3>(6);
             // Both AIV lanes have finished S7 and AIC has consumed the last
             // state notification. This pair's ring is now reusable.
