@@ -228,12 +228,21 @@ __aicore__ inline void ProjectState32ConcatK(
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     AscendC::LoadData2DParams left{};
     left.repeatTimes = 1;
+    // Diagnostic: KDA_C32_STATE_LAG_CONCAT_K128 keeps only the first term so the
+    // loading scheme can be checked independently of a 256-deep MMAD.
+#if defined(KDA_C32_STATE_LAG_CONCAT_K128)
+    constexpr uint32_t EffK = K;
+#else
+    constexpr uint32_t EffK = 2 * K;
+#endif
     for (uint32_t rowBand = 0; rowBand < Chunk / 16; ++rowBand)
         for (uint32_t kBand = 0; kBand < K / 16; ++kBand) {
-            AscendC::LoadData(l0a[rowBand * 2 * K * 16 + kBand * 16 * 16],
+            AscendC::LoadData(l0a[rowBand * EffK * 16 + kBand * 16 * 16],
                               leftL1[kBand * Chunk * 16 + rowBand * 16 * 16], left);
-            AscendC::LoadData(l0a[rowBand * 2 * K * 16 + (kBand + K / 16) * 16 * 16],
+#if !defined(KDA_C32_STATE_LAG_CONCAT_K128)
+            AscendC::LoadData(l0a[rowBand * EffK * 16 + (kBand + K / 16) * 16 * 16],
                               leftL1[kBand * Chunk * 16 + rowBand * 16 * 16], left);
+#endif
         }
     AscendC::LoadData2dTransposeParams right{};
     right.repeatTimes = 1;
@@ -242,14 +251,16 @@ __aicore__ inline void ProjectState32ConcatK(
         for (uint32_t kBand = 0; kBand < K / 16; ++kBand) {
             AscendC::LoadDataWithTranspose(l0b[kBand * Columns * 16 + colBand * 16 * 16],
                                            stateL1[colBand * K * 16 + kBand * 16 * 16], right);
+#if !defined(KDA_C32_STATE_LAG_CONCAT_K128)
             AscendC::LoadDataWithTranspose(
                 l0b[(kBand + K / 16) * Columns * 16 + colBand * 16 * 16],
                 deltaL1[colBand * K * 16 + kBand * 16 * 16], right);
+#endif
         }
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::MmadParams mm{};
-    mm.m = Chunk; mm.n = Columns; mm.k = 2 * K; mm.cmatrixInitVal = true;
+    mm.m = Chunk; mm.n = Columns; mm.k = EffK; mm.cmatrixInitVal = true;
     AscendC::Mmad(l0c, l0a, l0b, mm);
     AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
