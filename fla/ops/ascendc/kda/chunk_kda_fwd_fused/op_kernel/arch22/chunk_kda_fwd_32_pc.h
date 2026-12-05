@@ -1120,59 +1120,6 @@ __aicore__ inline void RunProducerConsumer(
                 tracePrepare+=AscendC::GetSystemCycle()-traceAt;
                 traceAt=AscendC::GetSystemCycle();
 #endif
-                // The next gate prefix is independent of the current score
-                // and solve. Use the other metadata bank while S1 runs.
-                if(chunk+1<chunks)
-                    PrepareGatePrefix32(ub,gGm,bGm,aGm,dtGm,
-                        firstToken+(chunk+1)*Chunk,head,heads,
-                        bank^1,lowerBits.value);
-                const bool prefetchNext=chunk+1<chunks;
-                if(prefetchNext) {
-                    const uint32_t nextSlot=(chunk+1)%PcSlots;
-                    const uint32_t nextBank=bank^1;
-                    if(chunk+1>=PcSlots) {
-#if defined(KDA_PC_TRACE)
-                        const int64_t waitAt=AscendC::GetSystemCycle();
-#endif
-                        if constexpr (ReplayMode!=4) PcWaitEpoch(
-                            PcFreeEpochPtr(flagBase,aivCount,nextSlot,index),
-                            freeEpochBase+(chunk+1)/PcSlots);
-#if defined(KDA_PC_TRACE)
-                        traceFree+=AscendC::GetSystemCycle()-waitAt;
-#endif
-                    }
-                    GM_ADDR nextRec=recordBase+nextSlot*RecordBytes;
-                    p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(nextRec));
-                    metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
-                        metadataBase+nextSlot*PcMetadataBytes));
-                    // Publish the score half as soon as its GM write retires.
-                    // The other lane does likewise; AIC may run S1(j+1)
-                    // while this lane subsequently waits for and solves j.
-                    const uint32_t nextOrdinal=balancedVarlen
-                        ? flagChunkBase+chunk+1 : chunk+1;
-                    PrepareFactors32<true,true>(ub,qGm,kGm,gGm,bGm,aGm,dtGm,p,
-                        firstToken+(chunk+1)*Chunk,head,heads,lane,nextBank,
-                        scaleBits.value,lowerBits.value,VecReadyFlag(nextOrdinal,0));
-                    auto nextBetas=ub.GetWithOffset<float>(Chunk,
-                        MetadataUb+nextBank*2*KiB);
-                    auto nextGamma=ub.GetWithOffset<float>(KeyDim,
-                        MetadataUb+nextBank*2*KiB+128);
-                    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
-                    AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
-                    AscendC::DataCopy(metadata[lane*16],nextBetas[lane*16],16);
-                    AscendC::DataCopy(metadata[32+lane*64],nextGamma[lane*64],64);
-                    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
-                    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-                    AscendC::WriteGmBypassDCache<int32_t>(
-                        PcFactorEpochPtr(flagBase,aivCount,nextSlot,index),
-                        int32_t(factorEpochBase+(chunk+1)/PcSlots+1));
-                    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-                }
-#if defined(KDA_PC_TRACE)
-                traceLookahead+=AscendC::GetSystemCycle()-traceAt;
-                traceAt=AscendC::GetSystemCycle();
-#endif
-                }
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(flagOrdinal,0));
 #if defined(KDA_PC_TRACE)
                 traceScoreWait+=AscendC::GetSystemCycle()-traceAt;
@@ -1316,6 +1263,59 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE)
                 traceSolve+=AscendC::GetSystemCycle()-traceAt;
 #endif
+                // The next gate prefix is independent of the current score
+                // and solve. Use the other metadata bank while S1 runs.
+                if(chunk+1<chunks)
+                    PrepareGatePrefix32(ub,gGm,bGm,aGm,dtGm,
+                        firstToken+(chunk+1)*Chunk,head,heads,
+                        bank^1,lowerBits.value);
+                const bool prefetchNext=chunk+1<chunks;
+                if(prefetchNext) {
+                    const uint32_t nextSlot=(chunk+1)%PcSlots;
+                    const uint32_t nextBank=bank^1;
+                    if(chunk+1>=PcSlots) {
+#if defined(KDA_PC_TRACE)
+                        const int64_t waitAt=AscendC::GetSystemCycle();
+#endif
+                        if constexpr (ReplayMode!=4) PcWaitEpoch(
+                            PcFreeEpochPtr(flagBase,aivCount,nextSlot,index),
+                            freeEpochBase+(chunk+1)/PcSlots);
+#if defined(KDA_PC_TRACE)
+                        traceFree+=AscendC::GetSystemCycle()-waitAt;
+#endif
+                    }
+                    GM_ADDR nextRec=recordBase+nextSlot*RecordBytes;
+                    p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(nextRec));
+                    metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(
+                        metadataBase+nextSlot*PcMetadataBytes));
+                    // Publish the score half as soon as its GM write retires.
+                    // The other lane does likewise; AIC may run S1(j+1)
+                    // while this lane subsequently waits for and solves j.
+                    const uint32_t nextOrdinal=balancedVarlen
+                        ? flagChunkBase+chunk+1 : chunk+1;
+                    PrepareFactors32<true,true>(ub,qGm,kGm,gGm,bGm,aGm,dtGm,p,
+                        firstToken+(chunk+1)*Chunk,head,heads,lane,nextBank,
+                        scaleBits.value,lowerBits.value,VecReadyFlag(nextOrdinal,0));
+                    auto nextBetas=ub.GetWithOffset<float>(Chunk,
+                        MetadataUb+nextBank*2*KiB);
+                    auto nextGamma=ub.GetWithOffset<float>(KeyDim,
+                        MetadataUb+nextBank*2*KiB+128);
+                    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+                    AscendC::DataCopy(metadata[lane*16],nextBetas[lane*16],16);
+                    AscendC::DataCopy(metadata[32+lane*64],nextGamma[lane*64],64);
+                    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+                    AscendC::WriteGmBypassDCache<int32_t>(
+                        PcFactorEpochPtr(flagBase,aivCount,nextSlot,index),
+                        int32_t(factorEpochBase+(chunk+1)/PcSlots+1));
+                    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+                }
+#if defined(KDA_PC_TRACE)
+                traceLookahead+=AscendC::GetSystemCycle()-traceAt;
+                traceAt=AscendC::GetSystemCycle();
+#endif
+                }
             } else {
 #if defined(KDA_PC_TRACE)
                 int64_t traceAt=AscendC::GetSystemCycle();
