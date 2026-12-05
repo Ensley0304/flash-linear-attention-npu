@@ -16,6 +16,14 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def git(*args):
+    """Best-effort identity. Plain source trees (no .git) fall back to KDA_SOURCE_REV."""
+    try:
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+    except Exception:
+        return os.environ.get("KDA_SOURCE_REV", "unknown")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, required=True)
@@ -77,8 +85,8 @@ def main():
     headers = ROOT / "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22"
     paths = sorted(headers.glob("*.h")) + [ROOT / "tests/compile/chunk_kda_c32_replay.cpp", ROOT / "tests/compile/c32_replay_acl.cpp"]
     receipt = dict(schema=1, baseline="f04af582e3dbf3c8b7f70ff913a67990cf4817f2",
-                   actual_head=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
-                   git_status=subprocess.check_output(["git", "status", "--short"], cwd=ROOT, text=True),
+                   actual_head=git("rev-parse", "HEAD"),
+                   git_status=git("status", "--short"),
                    sources={x.relative_to(ROOT).as_posix(): sha(x) for x in paths}, objects=rows,
                    shim=dict(file="libreplay_acl.so", sha256=sha(output / "libreplay_acl.so"), command=host),
                    note="Fresh source build; equality to historical loaded binaries is NOT assumed.")
