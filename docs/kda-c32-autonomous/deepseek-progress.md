@@ -518,3 +518,51 @@ INDEPENDENT_Y_INPUTS / D_BRIDGE_BF16 / DELTA_BRIDGE_BF16`。
 - 下一步只能在 kernel 内做：加一个 opt-in 宏，让 `D(j)`/`E(j)` 改用
   `BF16(Kplus⊙gamma_{j-1})@BF16(H_{j-1}) + Kplus@BF16(Delta_{j-1})`，先只求"能编译、不非有限、
   能过原 mixed"，性能其次；过不了就回退并宣告该方向关闭。
+
+## 28. 交付状态（本分支当前最优，可复现/可回退）
+
+**分支**：`deepseek/kda-c32-autonomous-a3`（从 `codex/kda-c32-autonomous-a3` 的 `a8e6783` 拉出），
+远端 `ensley-fork`。工作树 `flan/kda-c32-autonomous-a3-deepseek`。
+A3 私有目录 `/data/deepseek-kda-c32-20261205/`；A2 备用 `/home/chenlinxin/dsh-kda-c32-20261205/`。
+
+**当前最优选择**（8 个 case 各自的 key 在 `cases.json`，对象 receipt 在 `build/a3-sel4/selected-build.json`）：
+`h4-t16384-dense=gl_ab_on_o0_s1_p0`、`h4-t16384-varlen=g_ab_on_o1_s1_p1`、
+`h4-t131072-dense=dgl_ab_on_o1_s1_p0`、`h4-t131072-varlen=old_ab_on_o1_s1_p0`、
+`h8-t16384-dense=h8-t131072-dense=dgl_ab_off_o1_s1_p0`、`h8-t16384-varlen=l_ab_on_o1_s1_p0`、
+`h8-t131072-varlen=old_ab_on_o0_s1_p2`。
+
+**性能（A3 正式口径，第 25 节）**：1.192–1.321；0/8 达 1.5×、0/8 达 1.8×。
+
+**精度**：8/8 原 CPU FP64 + 原 mixed 通过（第 19 节）。第 3、4 轮采用的三处改动
+（qk 批处理对、`EARLY_GAMMA`、`SCORE_ORDER`）都与改动前对象**逐 bit 等价**（`output_sha` 相等），
+所以该 8/8 结论对当前选择原样成立。辅助 FP32 末态导出接口的旧 strict-mixed 失败单列、未谎报。
+
+**峰值空间**：
+- kernel `workspace`：`pairs*4*181 KiB + 128 + (9*32+12*128)*blocks*2`。
+  h4-t16384-dense（pairs=4, blocks=16）= **3,024,000 B ≈ 2.88 MiB**（与实测 dump 尺寸一致）；
+  h8-t131072-varlen（pairs=10, blocks=20）= **7,486,848 B ≈ 7.14 MiB**。
+- 验证 harness 另按 `T/32*H*29 KiB` 分配 factors 缓冲（FULL 不读它，仅为保持旧分配契约）：
+  h4-t16384-dense 60.8 MB、h8-t131072-varlen 973 MB。这是 harness 成本，不是 kernel 成本。
+- 单对象编译约 25–40 s（`bisheng -O2 --cce-aicore-only`），7 个对象 `--jobs 8` 约 2–3 min。
+
+**已知限制（如实）**：
+1. 1.8× 未达，且**不是"还差一点调参"**。生产者固定协议成本经消融实测为每 head-chunk
+   5–6.4 µs、且分散（gate 14%、q/k 载入 3%、`Exp` 1%、其余是归一化/因子构造/6 次 4 KiB 回写/
+   `SetFlag-WaitFlag`/`MTE3_S` 栅栏/`DDR` barrier）。消费者 AIC 真实 Cube 工作只有 950/1250 µs，
+   其余是四跳往返。
+2. 即使把四跳减半（两 chunk 合批），H4-dense 也只会到 2384/1654 ≈ **1.44**，
+   H8 因为生产者 4.9 µs/chunk 那条链不变而**几乎没有收益**。所以 1.8 八项在当前精度合同与
+   "单次完整 MIX launch、不把 Prepare 移出计时"的约束下没有已知路径。
+3. 历史 W/U 代数路线在同一舍入点失败（RMSE 0.4655），本轮没有再走。
+4. msprof 在 A3 于 2026-12-05 17:52 恢复；期间用 A2 `179.166.1.3` 做过替代平台，
+   A2 数据一律不与 A3 相除。
+
+**准确回退**：`cases.json` 的三处 per-case 覆盖（`early_gamma`、`qk_batch`、`independent_y_inputs`）
+与 `h8-t16384-varlen` 的 `g4_order` 就是全部改动面；把这几项删掉即回到本会话起点（1.067–1.312）。
+所有诊断宏（`KDA_C32_ABLATE_*`、`KDA_C32_SCAN_NO_BARRIER`、`KDA_PC_TRACE_SAFE`、
+`KDA_REPLAY_SPARSE_TRACE`）默认关闭，默认路径与冻结基线对象逐 bit 相同
+（`full.o` sha256 `03f3fcad…`）。
+
+**下次恢复**：`docs/kda-c32-autonomous/deepseek-progress.md` 全文 + `cases.json` +
+`build/a3-sel4/selected-build.json`；先跑第 15 节的 A2 口径或第 16 节的 A3 口径复现，
+再看第 27 节为什么离线判据不成立。
