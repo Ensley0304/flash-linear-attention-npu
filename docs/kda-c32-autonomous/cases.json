@@ -105,18 +105,18 @@
       "varlen": true,
       "quartet": false,
       "config": "l_ab_on",
-      "g4_order": 0,
+      "g4_order": 1,
       "slots": true,
       "policy": 0,
-      "key": "l_ab_on_o0_s1_p0",
-      "entry": "chunk_kda_c32_g5_l_ab_on_o0_s1_p0_full",
+      "key": "l_ab_on_o1_s1_p0",
+      "entry": "chunk_kda_c32_g5_l_ab_on_o1_s1_p0_full",
       "historical_object": {
         "path": "/data/codex-kda-c32-g3-20261205/g3-v1/l_ab/full.o",
         "sha256": "3e324aa1857713212224037ebc6494d46b42f30a4079052609fa2d3ce49fbdb5",
         "entry": "chunk_kda_c32_g3_l_ab_full"
       },
       "early_gamma": true,
-      "selection_note": "2026-12-05: EARLY_GAMMA enabled after A3 Task-Duration re-measurement."
+      "selection_note": "2026-12-05: EARLY_GAMMA enabled after A3 Task-Duration re-measurement. 2026-12-05: SCORE_ORDER 0->1 measured -3.1% on A3 Task Duration."
     },
     {
       "id": "h8-t131072-dense",
@@ -163,6 +163,7 @@
     "Private FULL consumes raw inputs; capture/HO/H are diagnostics only.",
     "Historical 1.06-1.32 range is not a newly measured claim.",
     "2026-12-05 deepseek: three cases moved to the *_ab_* variant after a per-case A3 Task-Duration re-measurement (h4-t16384-dense -2.4%, h4-t131072-varlen -8.0%, h8-t131072-varlen -6.6%). Objects must be rebuilt; historical_object is the pre-change identity, not the current one.",
-    "2026-12-05 deepseek: three varlen cases set early_gamma=true explicitly (h4-t131072-varlen -4.6%, h8-t131072-varlen -5.3%, h8-t16384-varlen -2.5%). KDA_C32_INDEPENDENT_Y_INPUTS was measured on dgl_ab_off and regressed 1.1-1.2%, so it stays off."
+    "2026-12-05 deepseek: three varlen cases set early_gamma=true explicitly (h4-t131072-varlen -4.6%, h8-t131072-varlen -5.3%, h8-t16384-varlen -2.5%). KDA_C32_INDEPENDENT_Y_INPUTS was measured on dgl_ab_off and regressed 1.1-1.2%, so it stays off.",
+    "2026-12-05 deepseek: h8-t16384-varlen moved to g4_order=1 (-3.1%). D_BRIDGE_BF16=true helped h4-t16384-varlen only -0.7% (noise) and regressed two other keys, so it stays off. DELTA_BRIDGE_BF16=false regressed h8-t131072-dense +3.7%, so it stays on. BULK_COPY for the old route was -1.4%/-0.3% (noise) and is not adopted."
   ]
 }
