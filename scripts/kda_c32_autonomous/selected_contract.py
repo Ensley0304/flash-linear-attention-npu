@@ -23,7 +23,8 @@ CASES = ROOT / "docs/kda-c32-autonomous/cases.json"
 
 def read_cases(path=CASES):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
-    assert len(data["cases"]) == 8
+    # dbg-* cases exist for minimal repros and are never part of the acceptance set.
+    assert len([c for c in data["cases"] if not c["id"].startswith("dbg-")]) == 8
     return data
 
 
