@@ -113,13 +113,19 @@ def main():
 
     results = []
     for spec in specs:
+        # ReplayMode 3 (h) and 4 (prepare) intentionally skip the attention output.
+        writes_output = not (spec["entry"].endswith("_h") or spec["entry"].endswith("_prepare"))
+        spec["writes_output"] = writes_output
         out.fill_(float("nan"))
         launch(spec["function"])
         torch.npu.synchronize()
         value = out.cpu().clone()
-        if int((~torch.isfinite(value.float())).sum()):
+        finite = not int((~torch.isfinite(value.float())).sum())
+        if writes_output and not finite:
             raise RuntimeError(f"nonfinite output for {spec['entry']}")
-        spec["output_sha"] = hashlib.sha256(value.view(torch.uint8).numpy().tobytes()).hexdigest()
+        spec["output_finite"] = finite
+        spec["output_sha"] = (hashlib.sha256(value.view(torch.uint8).numpy().tobytes()).hexdigest()
+                              if finite else None)
         for _ in range(a.warmup):
             launch(spec["function"])
         spec["wall_us"] = []
@@ -138,6 +144,8 @@ def main():
                                  wall_us=r["wall_us"],
                                  median_us=statistics.median(r["wall_us"]),
                                  min_us=min(r["wall_us"]), max_us=max(r["wall_us"]),
+                                 writes_output=r["writes_output"],
+                                 output_finite=r["output_finite"],
                                  output_sha=r["output_sha"]) for r in results])
     if a.fp64:
         sys.path.insert(0, str(ROOT / "tests/atk/chunk_kda_fwd"))
