@@ -343,3 +343,83 @@ gate 微优化（整段只占 14%）、q/k 跨步载入（3%）、D/Delta 的 BF
 用 `(Kplus⊙gamma_j)@H(j) + Kplus@BF16(Delta(j))` 从 H(j) 与 L0C 里的 Delta 直接算），
 以及把两 chunk 的 Ccorr/Delta 合进一轮跨核往返。两者都是调度重写，
 上次纯顺序调整就已经死锁，因此必须先做数值判据、再动协议。
+
+## 19. 八项 fresh 原 CPU FP64 + 原 mixed：8/8 通过（交付要求项）
+
+`validate.py --case all`（`build/a3-final`，A3 phy-14，nohup 长跑）结果：
+
+`summary.json` → `{"cases": 8, "precision_pass": true, "formal_atk_runner": false,
+"performance_target_verified": false}`
+
+逐例都 `output_mixed.result = true`。抽样细节：
+
+| case | mixed result | error_balance | max_abs_diff | FP64 NRMSE | 末态辅助 strict mixed |
+|---|---|---:|---:|---:|---|
+| h4-t16384-dense | true | 9.20e-11 | 3.17e-05 | 0.0041943 | false（既有已知项，单列） |
+| h8-t131072-varlen | true | −6.68e-11 | 5.40e-05 | 0.0041404 | false（同上） |
+
+`state_mixed_auxiliary=false` 与交接文档一致：那是辅助 FP32 末态导出接口的旧失败，
+不属于原 attention 八项，也没有被谎报为通过。`formal_atk_runner=false` 如实标注：
+这是仓库内 Python 直接比较器，不是 ATK task / ct.dual 双标杆。
+
+## 20. 本轮真实收益：两个"从未逐 case 重测"的编译开关
+
+发现路径：第 17 节把 `SCORE_ORDER / NEXT_INPUT_POLICY / BULK_COPY / SLOT_PIPELINE` 扫完之后，
+剩下 `PREPARE_QK_BATCH + FACTOR_SUB_BATCH`（q/k 批处理对）和 `EARLY_GAMMA` 这两个开关
+在 selected 里对部分 case 是关的，**但从来没有在 A3 的 Task Duration 口径下逐 case 重测过**。
+
+**(a) q/k 批处理对**（`--set KDA_C32_PREPARE_QK_BATCH=true KDA_C32_FACTOR_SUB_BATCH=true`）：
+
+| case | 关（µs） | 开（µs） | Δ |
+|---|---:|---:|---:|
+| h4-t16384-dense | 1966.6 | 1920.0 | −2.4% |
+| h4-t131072-varlen | 14640.7 | 13471.4 | −8.0% |
+| h8-t131072-varlen | 20617.1 | 19263.4 | −6.6% |
+| h8-t16384-dense（该 key 本就是 ab，属 no-op） | 2540.7 | 2537.0 | 噪声 |
+
+**(b) `EARLY_GAMMA`**（三个原本关着的 key）：
+
+| case | 关（µs） | 开（µs） | Δ |
+|---|---:|---:|---:|
+| h4-t131072-varlen | 13183.6 | 12580.0 | −4.6% |
+| h8-t131072-varlen | 19217.7 | 18204.4 | −5.3% |
+| h8-t16384-varlen | 2334.4 | 2276.5 | −2.5% |
+| h8-t16384-dense / h8-t131072-dense（`INDEPENDENT_Y_INPUTS=true` 反向验证） | 2549.0 / 20255.9 | 2575.9 / 20491.8 | +1.1% / +1.2%（回退，故保持关闭） |
+
+**两项改动都是逐 bit 等价的**，因此第 19 节的 8/8 精度结论**原样沿用**，不需要重跑 mixed：
+用 `replay_bench.py` 在同一 case 上比较改动前后对象的 `output_sha`，
+h4-t16384-dense（qk 批）、h4-t131072-varlen、h8-t131072-varlen、h8-t16384-varlen（gamma）
+五个对照全部 `identical=True`。原因是这两项只改指令批处理/计算时机，不改算术与舍入点。
+
+实现方式：`cases.json` 增加显式 per-case 覆盖字段（`early_gamma`、`qk_batch`、
+`independent_y_inputs`），`selected_contract.build_options` 在派生默认值之上应用覆盖；
+`historical_object` 保持改动前的历史身份，并加 `selection_note` 说明。构建 receipt
+（每个对象的真实 `-D` 列表）仍是权威来源。
+
+## 21. 采用后的 A3 正式八项（同口径单轮重测）
+
+| # | case | C32 TD (µs) | C64 TD (µs) | 现状 × | 改动前 × | 达 1.5 需 ≤ | 达 1.8 需 ≤ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 1 | h4-t16384-dense | 1920.3 | 2384.3 | 1.242 | 1.235 | 1589.5 | 1324.6 |
+| 2 | h4-t16384-varlen | 1581.0 | 2025.8 | 1.281 | 1.312 | 1350.5 | 1125.4 |
+| 3 | h4-t131072-dense | 15047.3 | 19692.7 | 1.309 | 1.296 | 13128.5 | 10940.4 |
+| 4 | h4-t131072-varlen | 12806.3 | 16745.7 | **1.308** | 1.143 | 11163.8 | 9303.2 |
+| 5 | h8-t16384-dense | 2550.1 | 3017.2 | 1.183 | 1.202 | 2011.5 | 1676.2 |
+| 6 | h8-t16384-varlen | 2291.1 | 2794.2 | 1.220 | 1.236 | 1862.8 | 1552.3 |
+| 7 | h8-t131072-dense | 20232.5 | 24108.7 | 1.192 | 1.185 | 16072.5 | 13393.7 |
+| 8 | h8-t131072-varlen | 18222.6 | 22480.1 | **1.234** | 1.067 | 14986.7 | 12489.0 |
+
+八项范围从 **1.067–1.312 提升到 1.183–1.309**；两个长 varlen case 分别提升 **+14.4%** 与
+**+15.7%**，h4-t131072-dense 也到了 1.309。仍未有一项达到 1.5×（最接近的
+h4-t131072-varlen 与 h4-t131072-dense 各还差约 14.6%），**1.8× 仍 0/8**。
+
+## 22. 未遂：CPU 侧的状态滞后数值判据
+
+为给"状态回传延后一代"的调度重写做前置判据，写了一个 CPU 仿真
+（`gate_state_lag.py`，按 kernel 的 BF16 舍入点模拟 old/new 两种 D 计算）并跑在 A3 CPU 上。
+结果 **old 与 new 两种模式都出 NaN**，即仿真本身不忠实（对 factor 指数族的量级处理与 kernel
+不一致，FP32 下溢出），因此**不能作为任何证据**。该脚本已从分支删除（提交 `838bea1c`），
+避免留下会误导的"判据"。结论：这个判据必须在 kernel 内跑（同一份代码只换 D 的计算方式，
+比较原 mixed），CPU 仿真不可替代。
+
+## 23. 清单来源
