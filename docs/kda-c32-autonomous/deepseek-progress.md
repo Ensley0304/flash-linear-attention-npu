@@ -839,3 +839,59 @@ DDR barrier、交错 A/B 的 cached Gather、`INDEPENDENT_Y_INPUTS`、`BULK_COPY
 - **(B) 允许 C32 也用三 kernel（Prepare/Fused/Finalize）计时**；
 - **(C) 换更高 AIC/AIV 配比或更多核**（当前 20 AIC/40 AIV 已被 quartet/varlen 映射用满）；
 - **(D) 把目标从"八项各 1.8×"改为按 case 的现实目标（当前 1.18–1.32，H4 可到约 1.44）**。
+
+## 41. 路线 D 启动：第 1 步（record 容量，数值惰性）已完成
+
+用户选定 D（H4 协议重写）。第 1 步先把"状态滞后"需要的容量做出来，保持数值与性能完全不变：
+
+- `chunk_kda_fwd_32_layout.h` 新增 `DeltaBf16 = 180 KiB`，`RecordBytes` 180 → **212 KiB**；
+  `State`(148..180) 之后新增 32 KiB 的 Delta 的 BF16 副本槽位。默认路径**不写也不用**这个槽。
+- `selected_contract.tiling_words` 的 workspace 公式由 `pairs*4*181KiB` 改为按
+  `HEAD_BYTES = PC_SLOTS*(RECORD_BYTES+METADATA_BYTES)` 计算（不再写死 181）。
+
+**验证（A3）**：
+- 与 `a3-sel6` 对象**逐 bit 相同**（h4-t16384-dense、h4-t131072-dense、h4-t131072-varlen、
+  h8-t131072-varlen 四个 case 全部 `identical=True`）——说明布局扩展是数值惰性的；
+- msprof：`h4-t16384-dense` C32 **1911.5 µs**、× **1.267**（与第 36 节的 1914.9 / 1.258 在噪声内一致）；
+- 原 CPU FP64 + 原 mixed：`precision_pass=true`。
+
+**顺带修掉一个真实的耦合缺陷**：`validate.py` 的末态快照里把 `181/180/148 KiB` 写死了，
+record 一变大就越界崩溃（3 次 msprof 全部无 CSV）。现已把 record 布局常量集中到
+`selected_contract.py`（`RECORD_BYTES / HEAD_BYTES / STATE_OFFSET / …`）并由 validate 引用，
+单一来源。
+
+## 42. 路线 D 的设计（比原计划更小：不需要第 7 个因子）
+
+原本以为要给 record 再加一个 `BF16(Kplus⊙gamma)` 因子。重新推导后不需要，因为
+
+```
+D(j) = Kplus(j) @ H(j)
+H(j) = gamma_{j-1} ⊙ H(j-1) + Delta(j-1)
+⇒ D(j) = Kplus(j) @ BF16(gamma_{j-1} ⊙ H(j-1))  +  Kplus(j) @ BF16(Delta(j-1))
+```
+
+关键在**发布时机**：`gamma_{j-1} ⊙ H(j-1)` 只依赖上一 chunk 的状态与 gamma，
+**不依赖 Delta(j-1)**；而 `H(j)`（今天的写法）必须等 AIC 的 S6 把 Delta 交回来。
+所以让 AIV 分两次发布：
+
+1. 一拿到 `gamma` 与 `H_prev` 就写 `BF16(gamma ⊙ H_prev)`（比现在早整整一个 AIC-S6）；
+2. S6 之后再写 `BF16(Delta)` 到新加的 32 KiB 槽。
+
+AIC 的 S3/S8a 各变成两个 MMAD（`Kplus@U` + `Kplus@DeltaBf16`），不再等"合起来的 state"。
+额外代价：每 chunk 多 2 个 32×128×64 的 MMAD ≈ **+1.05 MMAC**（原 1.96M，+54%），
+但硬件实测 `mac_time` 只占 Task 的 3.8%，所以时间代价约 **+2%**；
+换来的是 `wait_state`（H4 527 µs、H8 697 µs）的大部分不再卡关键链。
+
+**精度风险**：把"先把两者相加再舍入到 BF16"改成"两个加数各自舍入到 BF16"。
+`KDA_DELTA_BRIDGE_BF16` 在本仓既有配置里已经启用并通过原 mixed，所以这是同一类可接受桥，
+但**必须重跑原 CPU FP64 + 原 mixed**（此步不可能逐 bit 等价）。
+
+**实施顺序（每步单独验证）**：
+- M2a：AIV 增加第 1 次发布（`gamma⊙H_prev`）与第 2 次发布（`DeltaBf16`），AIC 仍用旧路径 → 只验证不崩、不变慢；
+- M2b：AIC 的 S3 切到两 MMAD 形式（只切 D，E 保持旧路径）→ 跑原 mixed + 测时；
+- M2c：E 也切过去 → 跑原 mixed + 测时；
+- M3：两 chunk 合批（真正的四跳减半），只有 M2 全部通过且净收益为正才做。
+
+**风险控制**：上一个纯顺序改动死锁过（error 507014）。所以这里只做**加法**：
+先新增发布与新增等待，确认不挂；再删掉旧的等待关系。任何一步出现 hang 或 mixed 失败立即回退到
+`a3-sel6`（对应 commit `5ccb09fd3`）。
