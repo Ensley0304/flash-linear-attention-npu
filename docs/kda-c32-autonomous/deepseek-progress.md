@@ -212,3 +212,29 @@ S1(score)+S2(solve) 只在 chunk j 自己的时间窗内生产，而 j+1 的因�
 这属于多轮工作量的重写，不是本轮能收口的调参。
 
 ## 13. 复现 A2 口径
+
+## 13. 另外两条已验证的结论（同轮）
+
+**(a) 默认路径未被消融宏扰动。** 用 `build_selected.py --keys gl_base_on_o0_s1_p0` 在 A2 重编，
+`full.o` 的 sha256 与冻结基线对象**完全相同**（`03f3fcad3fe516a98d17a7e27d1f3e3deb7d2d8f743342d5091f22f0b0c5c7e6`），
+说明第 11 节那些 opt-in 宏默认全关时代码生成零变化，基线数字仍可比。
+
+**(b) D/Delta 的 BF16 桥几乎没有收益。** 对 `gl_base_on_o0_s1_p0` 同时打开
+`KDA_D_BRIDGE_BF16=true` 与 `KDA_DELTA_BRIDGE_BF16=true`（`--set`），
+A2 msprof：C32 **1841.1 µs** vs 基线 1852.9 µs（**−0.6%，噪声内**），C64 2222.7 µs，×1.207 vs 1.197；
+原 CPU FP64 + 原 mixed **通过**（`precision_pass=true`）。
+即跨核跳的成本是**往返延迟**，不是搬运字节数，砍半字节体积无效。
+
+## 14. 下一步的可行性判据（在两 chunk 合批重写之前必须先验）
+
+两 chunk 合批的精度风险其实比历史 W/U 路线**小**，因为
+`Ccorr(j+1) = BF16(beta*(V-D(j+1)))` 这个舍入点**完全不变**——变的只是 `D(j+1)` 的算法：
+
+- 现在：`D(j+1) = Kplus(j+1) @ BF16(H(j+1))`（状态每 chunk 舍入一次到 BF16）
+- 提案：`D(j+1) = BF16(Kplus(j+1)⊙gamma_j) @ BF16(H(j)) + Kplus(j+1) @ BF16(Delta(j))`
+
+两者都是 BF16 输入、FP32 累加的 MMAD，差别只是"把 Delta 舍入到 BF16"取代"把状态舍入到 BF16"；
+而 BF16 Delta 已经是既有 `KDA_DELTA_BRIDGE_BF16` 选项且能过原 mixed。
+所以先做一个**有界数值可行性实验**（不重写调度）：
+在私有诊断构建里同时算出 `D_old` 与 `D_new`，逐 chunk 比较 FP32 差与最终 attention 输出的原 mixed，
+确认可行再动协议。若该判据不通过，则 1.8× 在当前精度合同下没有已知路径，需要用户改约束。
