@@ -692,7 +692,9 @@ __aicore__ inline void RunProducerConsumer(
                     } else {
 #if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
                     // Two-term D: the state arrives as BF16(gamma*H_prev) + BF16(Delta).
+#if !defined(KDA_C32_STATE_LAG_NO_TERM2)
                     LoadProjectState128<64>(nz[StateDeltaL1/2+sb],deltaBf16);
+#endif
                     ProjectState32TwoTerm<false,64,BulkCopy>(nz[KplusL1/2+pb],
                         nz[StateL1/2+sb],nz[StateDeltaL1/2+sb],
                         aa,bb,cc[Short0L0C/4],d);

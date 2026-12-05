@@ -165,6 +165,7 @@ __aicore__ inline void ProjectState32TwoTerm(
     AscendC::Mmad(l0c,l0a,l0b,mm);
     AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
+#if !defined(KDA_C32_STATE_LAG_NO_TERM2)
     // Second term: same L0A, L0B refilled from the delta piece, accumulate into L0C.
     // Always use the explicit transpose loads here: BulkRight's descriptor is tuned
     // for the first-term source buffer and reusing it aborted on device.
@@ -185,6 +186,7 @@ __aicore__ inline void ProjectState32TwoTerm(
     AscendC::Mmad(l0c,l0a,l0b,mm2);
     AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
+#endif
     if constexpr (!KeepL0C) {
         AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
         AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
