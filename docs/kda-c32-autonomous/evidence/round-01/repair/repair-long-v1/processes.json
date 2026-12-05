@@ -1,0 +1,20 @@
+[
+  {
+    "pid": 1391339,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 scripts/kda_c32_autonomous/validate_repair.py --build /data/codex-kda-c32-autonomous-a3-20261205/repair-long-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --case h4-t131072-dense --output /data/codex-kda-c32-autonomous-a3-20261205/repair-long-v1-perf --skip-fp64 --c64 ",
+    "observed_monotonic": 359562.61217384
+  },
+  {
+    "pid": 1391339,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 scripts/kda_c32_autonomous/validate_repair.py --build /data/codex-kda-c32-autonomous-a3-20261205/repair-long-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --case h4-t131072-dense --output /data/codex-kda-c32-autonomous-a3-20261205/repair-long-v1-perf --skip-fp64 --c64 ",
+    "observed_monotonic": 359565.16228984
+  },
+  {
+    "pid": 1391339,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 scripts/kda_c32_autonomous/validate_repair.py --build /data/codex-kda-c32-autonomous-a3-20261205/repair-long-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --case h4-t131072-dense --output /data/codex-kda-c32-autonomous-a3-20261205/repair-long-v1-perf --skip-fp64 --c64 ",
+    "observed_monotonic": 359567.71889832
+  }
+]

@@ -1,5 +1,10 @@
 # A3 KDA C32 自主优化起点
 
+本窗口迭代状态见 [ITERATIONS.md](ITERATIONS.md)，分段精确修复设计见
+[EXACT-REPAIR-DESIGN.md](EXACT-REPAIR-DESIGN.md)。目标仍为八项各自完整1.8×，未完成。
+首轮原始任务CSV、精度JSON、PID归属和构建清单在
+[`evidence/round-01/manifest.json`](evidence/round-01/manifest.json)。
+
 本分支从历史准确快路径 `f04af582e3dbf3c8b7f70ff913a67990cf4817f2` 建立。生产算子源码保持该提交；新增加的是明确的八项策略选择、可重建的私有入口、验证/统计工具和自主优化提示词。历史完整倍率约1.06–1.32×，不是本次重新测量的数字，也不是默认公开路由自动选中的统一配置。
 
 - [完整新窗口提示词](PROMPT.md)：可直接复制，允许自主设计/自审/实测/迭代，不经过主协调逐项批准。

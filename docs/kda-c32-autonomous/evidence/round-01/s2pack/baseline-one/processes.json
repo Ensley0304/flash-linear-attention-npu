@@ -1,0 +1,8 @@
+[
+  {
+    "pid": 1286878,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 scripts/kda_c32_autonomous/validate.py --build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --case h4-t16384-dense --output /data/codex-kda-c32-autonomous-a3-20261205/baseline-tmp-prof-json --c64 --skip-fp64 ",
+    "observed_monotonic": 358673.36313245
+  }
+]

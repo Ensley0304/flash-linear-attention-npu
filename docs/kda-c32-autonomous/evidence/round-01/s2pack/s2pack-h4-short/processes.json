@@ -1,0 +1,14 @@
+[
+  {
+    "pid": 1307821,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate.py --build /data/codex-kda-c32-autonomous-a3-20261205/s2pack-build --case h4-t16384-dense --output /data/codex-kda-c32-autonomous-a3-20261205/perf-s2pack-h4-short --c64 --skip-fp64 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 358845.98240173
+  },
+  {
+    "pid": 1307821,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate.py --build /data/codex-kda-c32-autonomous-a3-20261205/s2pack-build --case h4-t16384-dense --output /data/codex-kda-c32-autonomous-a3-20261205/perf-s2pack-h4-short --c64 --skip-fp64 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 358848.53912761
+  }
+]

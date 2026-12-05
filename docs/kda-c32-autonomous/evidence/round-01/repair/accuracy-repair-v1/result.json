@@ -1,0 +1,353 @@
+{
+  "case": "h4-t16384-dense",
+  "weak": false,
+  "loaded": {
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_repair_gl_base_on_o0_s1_p0",
+    "file": "gl_base_on_o0_s1_p0.o",
+    "sha256": "f1b15909d64b984df6cd3b39914b915a7eed1c8d264f4ca1d54213bcf3cfb30a",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DREPAIR_ENTRY=chunk_kda_c32_repair_gl_base_on_o0_s1_p0",
+      "-DREPAIR_D_BF16=false",
+      "-DREPAIR_DELTA_BF16=true",
+      "-DREPAIR_EARLY_GAMMA=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_repair.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/repair-v1/gl_base_on_o0_s1_p0.o"
+    ]
+  },
+  "baseline": {
+    "key": "gl_base_on_o0_s1_p0",
+    "mode": "full",
+    "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+    "file": "gl_base_on_o0_s1_p0/full.o",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DREPLAY_MODE=0",
+      "-DREPLAY_ENTRY=chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+      "-c",
+      "tests/compile/chunk_kda_c32_replay.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/gl_base_on_o0_s1_p0/full.o"
+    ],
+    "sha256": "ccc3b1b7fa1d9efadc2ec1803a3079b35f0fda5cc23ff90fea0561732de178b4"
+  },
+  "output_uint8_equal": true,
+  "state_uint8_equal": true,
+  "finite": true,
+  "poison_equal": true,
+  "workspace_bytes": 41663360,
+  "factor_bytes": 60817408,
+  "jobs": [
+    [
+      0,
+      0,
+      102,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      102,
+      204,
+      0,
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      204,
+      307,
+      0,
+      1,
+      2,
+      2,
+      0
+    ],
+    [
+      0,
+      307,
+      409,
+      0,
+      2,
+      3,
+      3,
+      0
+    ],
+    [
+      0,
+      409,
+      512,
+      0,
+      3,
+      4,
+      4,
+      0
+    ],
+    [
+      1,
+      0,
+      102,
+      1,
+      0,
+      0,
+      5,
+      0
+    ],
+    [
+      1,
+      102,
+      204,
+      0,
+      5,
+      1,
+      6,
+      0
+    ],
+    [
+      1,
+      204,
+      307,
+      0,
+      6,
+      2,
+      7,
+      0
+    ],
+    [
+      1,
+      307,
+      409,
+      0,
+      7,
+      3,
+      8,
+      0
+    ],
+    [
+      1,
+      409,
+      512,
+      0,
+      8,
+      4,
+      9,
+      0
+    ],
+    [
+      2,
+      0,
+      102,
+      1,
+      0,
+      0,
+      10,
+      0
+    ],
+    [
+      2,
+      102,
+      204,
+      0,
+      10,
+      1,
+      11,
+      0
+    ],
+    [
+      2,
+      204,
+      307,
+      0,
+      11,
+      2,
+      12,
+      0
+    ],
+    [
+      2,
+      307,
+      409,
+      0,
+      12,
+      3,
+      13,
+      0
+    ],
+    [
+      2,
+      409,
+      512,
+      0,
+      13,
+      4,
+      14,
+      0
+    ],
+    [
+      3,
+      0,
+      102,
+      1,
+      0,
+      0,
+      15,
+      0
+    ],
+    [
+      3,
+      102,
+      204,
+      0,
+      15,
+      1,
+      16,
+      0
+    ],
+    [
+      3,
+      204,
+      307,
+      0,
+      16,
+      2,
+      17,
+      0
+    ],
+    [
+      3,
+      307,
+      409,
+      0,
+      17,
+      3,
+      18,
+      0
+    ],
+    [
+      3,
+      409,
+      512,
+      0,
+      18,
+      4,
+      19,
+      0
+    ]
+  ],
+  "repair_stops": [
+    1515870810,
+    32,
+    32,
+    32,
+    32,
+    1515870810,
+    64,
+    64,
+    64,
+    -1,
+    1515870810,
+    16,
+    16,
+    16,
+    32,
+    1515870810,
+    32,
+    32,
+    32,
+    32
+  ],
+  "wall_us": [
+    3111.9200284592807,
+    3130.559984128922,
+    3118.070017080754,
+    3113.8400081545115,
+    3113.790007773787
+  ],
+  "precision_pass": true,
+  "mixed_rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  },
+  "output_mixed": {
+    "filename": "attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": 9.202086315163172e-11,
+    "max_abs_diff": 3.169686533510685e-05,
+    "max_abs_idx": 7332257,
+    "max_rel_diff": 0.0
+  },
+  "state_mixed_auxiliary": {
+    "filename": "final_state_auxiliary",
+    "result": false,
+    "error_info": "\u5c0f\u503c\u57df\u6700\u5927\u7edd\u5bf9\u8bef\u5dee\u4e3a0.00029857829213142395, \u8d85\u8fc7\u9608\u503c6.103515625e-05.\n",
+    "error_balance": 1.3444514479488134e-07,
+    "max_abs_diff": 0.00029857829213142395,
+    "max_abs_idx": 20062,
+    "max_rel_diff": 0.0
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "case": "h8-t16384-dense",
+  "soc": "Ascend910_9362",
+  "physical_selector": "12",
+  "logical_device": 0,
+  "blocks": 16,
+  "mix_blocks": 32,
+  "seed": 20261201,
+  "loaded": {
+    "path": "/data/codex-kda-c32-autonomous-a3-20261205/s2pack-build/dgl_ab_off_o1_s1_p0/full.o",
+    "entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_s2pack_full",
+    "sha256": "264c5f52de304eb2dbc9641d184aa0071ca58aaf82f08a2e01ad31e82a707c10"
+  },
+  "all_input_pointers_raw": true,
+  "timing_final_state": false,
+  "finite_output_state": true,
+  "poisoned_repeat_uint8_equal": true,
+  "wall_us": [
+    2634.5,
+    2643.66,
+    2630.5,
+    2611.63,
+    2635.04
+  ],
+  "c32_timing_window": {
+    "begin_monotonic": 358882.89698488,
+    "end_monotonic": 358882.91020792
+  },
+  "precision_pass": true,
+  "auxiliary_state_required_for_model": false,
+  "baseline_loaded": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "mode": "full",
+    "entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+    "file": "dgl_ab_off_o1_s1_p0/full.o",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DREPLAY_MODE=0",
+      "-DREPLAY_ENTRY=chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+      "-c",
+      "tests/compile/chunk_kda_c32_replay.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/dgl_ab_off_o1_s1_p0/full.o"
+    ],
+    "sha256": "e6a98582cbd410beeeef1d234c65de5841a66c8237e75d1a571950fd96e70961"
+  },
+  "baseline_wall_us": [
+    2619.77,
+    2637.65,
+    2619.06,
+    2628.28,
+    2628.48
+  ],
+  "baseline_bracket_wall_us": [
+    2624.76,
+    2611.91,
+    2628.82,
+    2616.09,
+    2628.74
+  ],
+  "baseline_uint8_equal": true,
+  "output_fp64": {
+    "nonfinite_actual": 0,
+    "nonfinite_reference": 0,
+    "max_abs": 4.2711128856866114e-05,
+    "nrmse": 0.004310715980426463
+  },
+  "state_fp64": {
+    "nonfinite_actual": 0,
+    "nonfinite_reference": 0,
+    "max_abs": 0.00042244088645636627,
+    "nrmse": 0.00382790069543872
+  },
+  "mixed_rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  },
+  "output_mixed": {
+    "filename": "attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": -7.428554993360592e-10,
+    "max_abs_diff": 4.271091893315315e-05,
+    "max_abs_idx": 12543096,
+    "max_rel_diff": 0.0
+  },
+  "state_mixed_auxiliary": {
+    "filename": "final_state_auxiliary",
+    "result": false,
+    "error_info": "小值域最大绝对误差为0.00042244093492627144, 超过阈值6.103515625e-05.\n",
+    "error_balance": -1.62225333610877e-07,
+    "max_abs_diff": 0.00042244093492627144,
+    "max_abs_idx": 80886,
+    "max_rel_diff": 0.0
+  }
+}

@@ -3,6 +3,9 @@
 
 #include "kernel_operator.h"
 #include "chunk_kda_fwd_32_inverse.h"
+#ifndef KDA_C32_SOLVE_PACK_BATCH
+#define KDA_C32_SOLVE_PACK_BATCH false
+#endif
 
 namespace KdaForward::Arch22::Chunk32 {
 
@@ -38,8 +41,13 @@ __aicore__ inline void SolveScore32(
         // Gather reads the entire first score matrix, so initialize its
         // unused strict upper triangle before the batched transfer.
         uint64_t upperMask[2]={0xffffffffULL & ~((uint64_t(1)<<(row+1))-1),0};
-        AscendC::Duplicate(score[row*Chunk],0.0F,upperMask,1,1,1);
-        AscendC::Duplicate(score[Chunk*Chunk+row*Chunk],0.0F,upperMask,1,1,1);
+        if constexpr (KDA_C32_SOLVE_PACK_BATCH) {
+            // Same row mask in B and Araw, separated by 128 32-byte blocks.
+            AscendC::Duplicate(score[row*Chunk],0.0F,upperMask,2,1,128);
+        } else {
+            AscendC::Duplicate(score[row*Chunk],0.0F,upperMask,1,1,1);
+            AscendC::Duplicate(score[Chunk*Chunk+row*Chunk],0.0F,upperMask,1,1,1);
+        }
     }
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::SetFlag<AscendC::HardEvent::V_S>(0);
@@ -58,8 +66,15 @@ __aicore__ inline void SolveScore32(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Gather(gathered,score,gatherIndex.ReinterpretCast<uint32_t>(),0,Chunk*Chunk);
     AscendC::PipeBarrier<PIPE_V>();
-    for (uint32_t col=0;col<Chunk;++col)
-        AscendC::Mul(negativeLowerByColumn[col*Chunk],gathered[col*Chunk],negativeBeta,Chunk);
+    if constexpr (KDA_C32_SOLVE_PACK_BATCH) {
+        // Each repeat processes one contiguous column of the transposed B.
+        // negativeBeta is shared; the FP32 multiply operands/order are unchanged.
+        AscendC::Mul(negativeLowerByColumn,gathered,negativeBeta,Chunk,Chunk,
+                     {1,1,1,4,4,0});
+    } else {
+        for (uint32_t col=0;col<Chunk;++col)
+            AscendC::Mul(negativeLowerByColumn[col*Chunk],gathered[col*Chunk],negativeBeta,Chunk);
+    }
     AscendC::PipeBarrier<PIPE_V>();
     for (uint32_t col=0;col<Chunk;++col) {
         // A row r contributes only when r > col.

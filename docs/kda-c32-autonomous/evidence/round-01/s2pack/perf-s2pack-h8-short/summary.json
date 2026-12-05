@@ -1,0 +1,7 @@
+{
+  "cases": 1,
+  "precision_pass": null,
+  "formal_atk_runner": false,
+  "performance_target_verified": false,
+  "note": "Use msprof ordered task sums for performance; optional FP32 state strict mixed is separate."
+}

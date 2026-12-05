@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -22,9 +23,13 @@ def main():
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--modes", nargs="+", choices=("full", "capture", "ho", "h", "prepare"), default=["full"])
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--solve-pack-batch", action="store_true", help="experimental exact S2 packing; separate build required")
+    p.add_argument("--variant-tag", default="", help="distinct profiler entry suffix for a private candidate")
     a = p.parse_args()
     if a.jobs < 1:
         p.error("--jobs must be positive")
+    if a.variant_tag and not re.fullmatch(r"[a-z0-9_]+", a.variant_tag):
+        p.error("--variant-tag must contain lowercase letters, digits or underscores")
     home = os.getenv("ASCEND_HOME_PATH")
     if not home and not a.dry_run:
         p.error("source the target CANN set_env.sh; ASCEND_HOME_PATH is missing")
@@ -39,8 +44,10 @@ def main():
     for key, case in specs.items():
         for mode in a.modes:
             destination = output / key / (mode + ".o")
-            entry = f"chunk_kda_c32_g5_{key}_{mode}"
+            entry = f"chunk_kda_c32_g5_{key}" + (f"_{a.variant_tag}" if a.variant_tag else "") + f"_{mode}"
             defines = dict(build_options(case), REPLAY_MODE=("full", "capture", "ho", "h", "prepare").index(mode), REPLAY_ENTRY=entry)
+            if a.solve_pack_batch:
+                defines["KDA_C32_SOLVE_PACK_BATCH"] = True
             command = ["bisheng", "-xcce", "-std=c++17", "-O2", "--cce-aicore-arch=dav-c220", "--cce-aicore-only"] + include
             command += [f"-D{k}={str(v).lower() if isinstance(v, bool) else v}" for k, v in defines.items()]
             command += ["-c", "tests/compile/chunk_kda_c32_replay.cpp", "-o", str(destination)]
@@ -66,7 +73,7 @@ def main():
     subprocess.run(host, cwd=ROOT, check=True)
     headers = ROOT / "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22"
     paths = sorted(headers.glob("*.h")) + [ROOT / "tests/compile/chunk_kda_c32_replay.cpp", ROOT / "tests/compile/c32_replay_acl.cpp"]
-    receipt = dict(schema=1, baseline="f04af582e3dbf3c8b7f70ff913a67990cf4817f2",
+    receipt = dict(schema=1, baseline="f04af582e3dbf3c8b7f70ff913a67990cf4817f2", variant_tag=a.variant_tag,
                    actual_head=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                    git_status=subprocess.check_output(["git", "status", "--short"], cwd=ROOT, text=True),
                    sources={x.relative_to(ROOT).as_posix(): sha(x) for x in paths}, objects=rows,

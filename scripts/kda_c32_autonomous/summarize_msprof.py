@@ -20,13 +20,16 @@ def main():
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--warmup", type=int, default=2)
     p.add_argument("--repeat", type=int, default=5)
+    p.add_argument("--variant-tag", default="")
+    p.add_argument("--bracket-baseline", action="store_true")
     a = p.parse_args()
     if a.warmup < 0 or a.repeat < 1:
         p.error("invalid warmup/repeat")
     case = next(c for c in read_cases()["cases"] if c["id"] == a.case)
     with a.csv.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    c32 = [r for r in rows if r["Op Name"] == case["entry"]]
+    entry = case["entry"][:-5] + ("_" + a.variant_tag if a.variant_tag else "") + "_full"
+    c32 = [r for r in rows if r["Op Name"] == entry]
     count = a.warmup + a.repeat
     assert len(c32) == 2 + count, ("expected two correctness launches plus timed sequence", len(c32))
     stages = ("ChunkKdaFwdPrepare", "ChunkFwdH", "ChunkKdaFwdFinalize")
@@ -46,6 +49,16 @@ def main():
                C64_over_C32=statistics.median(c64_samples) / statistics.median(c32_samples), mapping=list(next(iter(mapping))),
                occupancy_verified=False, original_precision_verified=False, target_accepted=False,
                note="Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.")
+    if a.bracket_baseline:
+        assert a.variant_tag, "bracket requires distinct candidate entry"
+        baseline = [r for r in rows if r["Op Name"] == case["entry"]]
+        assert len(baseline) == 1 + 2 * count, ("one correctness plus A/B/A", len(baseline))
+        assert {(r["Device_id"], r["Block Num"], r["Mix Block Num"]) for r in baseline} == mapping
+        first = [float(r["Task Duration(us)"]) for r in baseline[1+a.warmup:1+count]]
+        last = [float(r["Task Duration(us)"]) for r in baseline[-a.repeat:]]
+        out.update(baseline_before=stats(first), baseline_after=stats(last),
+                   before_over_candidate=statistics.median(first) / statistics.median(c32_samples),
+                   after_over_candidate=statistics.median(last) / statistics.median(c32_samples))
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(out))
