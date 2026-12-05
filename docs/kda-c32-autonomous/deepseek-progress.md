@@ -260,3 +260,32 @@ python scripts/kda_c32_autonomous/build_selected.py --output ../build/br --jobs 
 注意：A2 无 GitHub/A3 出口，同步走本机 `tar` + `scp`；`build_selected.py` 在没有 `.git`
 的平铺源码树下会用 `KDA_SOURCE_REV` 记录身份。
 
+## 16. A3 目标机的正式 Task Duration 八项基线（2026-12-05，msprof 恢复后）
+
+`199.211.3.2` 的 `msprof` 在 17:52 之后恢复可用（最小 `torch_npu` 应用即产出 `op_summary`），
+16 个 die 全部空闲。于是按合同口径补做了**目标机正式的八项基线**：
+
+- `build_selected.py --jobs 8` 重编 7 个唯一 FULL 对象（源 `cc705e217`，receipt 在 `build/a3-final/selected-build.json`）；
+- `msprof --task-time=l0`，warmup2/repeat5，同一设备同一 session；
+- C32 一次调用一条 `ChunkKdaFwdFused`；C64 每次三条 Prepare/FwdH/Finalize **先求和再取中位**；
+- phy-12，独占（跑前跑后都核过无他人进程）。
+
+| # | case | C32 TD (µs) | C64 TD (µs) | 现状 × | 达 1.8 需 C32 ≤ |
+|---|---|---:|---:|---:|---:|
+| 1 | h4-t16384-dense | 1962.4 | 2422.8 | 1.235 | 1346.0 |
+| 2 | h4-t131072-dense | 15153.9 | 19645.9 | 1.296 | 10914.4 |
+| 3 | h8-t16384-dense | 2533.5 | 3045.2 | 1.202 | 1691.8 |
+| 4 | h8-t131072-dense | 20291.2 | 24049.6 | 1.185 | 13360.9 |
+| 5 | h4-t16384-varlen | 1565.1 | 2053.2 | 1.312 | 1140.7 |
+| 6 | h4-t131072-varlen | 14616.5 | 16710.8 | 1.143 | 9283.8 |
+| 7 | h8-t16384-varlen | 2283.6 | 2822.9 | 1.236 | 1568.3 |
+| 8 | h8-t131072-varlen | 20683.8 | 22067.7 | 1.067 | 12259.8 |
+
+八项范围 **1.067–1.312**，与历史 `historical-matched-eight.json` 的 1.060–1.319 一致
+（同一台 A3、同一 chip、同一输入、同一 session 配对，不是旧账抄写；对象是本次重编，
+sha 记录在构建 receipt 里）。这是本分支目前**唯一的正式性能口径**；
+A2 的表（第 7 节）只用于替代平台的机制/迭代，不与 A3 相除。
+
+结论性差距：每项还需要再降 **22.6%–40.7%**（最差的是 h8-t131072-varlen −40.7%，
+最好的是 h4-t16384-varlen −27.1%）。这与第 4 节/第 11 节的瓶颈账吻合：
+消费者的四跳往返延迟 + 生产者的固定协议成本，两者都已在 1.2–1.3× 附近封顶。
