@@ -24,6 +24,7 @@ def main():
     p.add_argument("--modes", nargs="+", choices=("full", "capture", "ho", "h", "prepare"), default=["full"])
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--solve-pack-batch", action="store_true", help="experimental exact S2 packing; separate build required")
+    p.add_argument("--gate-input-batch", action="store_true", help="exact S0 beta extraction/dt-bias broadcast batching")
     p.add_argument("--variant-tag", default="", help="distinct profiler entry suffix for a private candidate")
     a = p.parse_args()
     if a.jobs < 1:
@@ -48,6 +49,8 @@ def main():
             defines = dict(build_options(case), REPLAY_MODE=("full", "capture", "ho", "h", "prepare").index(mode), REPLAY_ENTRY=entry)
             if a.solve_pack_batch:
                 defines["KDA_C32_SOLVE_PACK_BATCH"] = True
+            if a.gate_input_batch:
+                defines["KDA_C32_GATE_INPUT_BATCH"] = True
             command = ["bisheng", "-xcce", "-std=c++17", "-O2", "--cce-aicore-arch=dav-c220", "--cce-aicore-only"] + include
             command += [f"-D{k}={str(v).lower() if isinstance(v, bool) else v}" for k, v in defines.items()]
             command += ["-c", "tests/compile/chunk_kda_c32_replay.cpp", "-o", str(destination)]

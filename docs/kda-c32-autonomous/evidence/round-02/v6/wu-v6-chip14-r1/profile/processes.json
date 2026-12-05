@@ -1,0 +1,26 @@
+[
+  {
+    "pid": 3289575,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate.py --build /data/codex-kda-c32-autonomous-a3-20261205/wu-p12-b32-async-v6 --case h8-t16384-dense --output /data/codex-kda-c32-autonomous-a3-20261205/wu-v6-chip14-r1/profile --c64 --skip-fp64 --wait-idle-seconds 600 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/wu-p12-async-v4 --numerical-candidate ",
+    "observed_monotonic": 4117.90288189
+  },
+  {
+    "pid": 3214316,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 4117.90326414
+  },
+  {
+    "pid": 3289575,
+    "own": true,
+    "command": "",
+    "observed_monotonic": 4120.46231411
+  },
+  {
+    "pid": 3214316,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 4120.46264462
+  }
+]

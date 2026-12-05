@@ -2,10 +2,13 @@
 
 本窗口迭代状态见 [ITERATIONS.md](ITERATIONS.md)，分段精确修复设计见
 [EXACT-REPAIR-DESIGN.md](EXACT-REPAIR-DESIGN.md)。目标仍为八项各自完整1.8×，未完成。
-首轮原始任务CSV、精度JSON、PID归属和构建清单在
-[`evidence/round-01/manifest.json`](evidence/round-01/manifest.json)。
+原始任务CSV、精度JSON、PID归属和构建清单在
+[`evidence/round-01/manifest.json`](evidence/round-01/manifest.json)与
+[`evidence/round-02/manifest.json`](evidence/round-02/manifest.json)。第二轮真实W/U数值链已
+通过H8短dense原CPU/mixed，但FULL慢于P12，未采用。独立S0候选仅一项约2.2%改善，
+尚未切换选择表。双摘要CPU可行性与下一实现契约见[CP-ACTUAL-DESIGN.md](CP-ACTUAL-DESIGN.md)。
 
-本分支从历史准确快路径 `f04af582e3dbf3c8b7f70ff913a67990cf4817f2` 建立。生产算子源码保持该提交；新增加的是明确的八项策略选择、可重建的私有入口、验证/统计工具和自主优化提示词。历史完整倍率约1.06–1.32×，不是本次重新测量的数字，也不是默认公开路由自动选中的统一配置。
+本分支从历史准确快路径 `f04af582e3dbf3c8b7f70ff913a67990cf4817f2` 建立。默认数学和选择表保持原基线；新增候选均默认关闭或独立私有entry。历史完整倍率约1.06–1.32×，不是本次重新测量的数字，也不是默认公开路由自动选中的统一配置。
 
 - [完整新窗口提示词](PROMPT.md)：可直接复制，允许自主设计/自审/实测/迭代，不经过主协调逐项批准。
 - [A2/A3服务器完整交接](SERVERS.md)：账号、地址、历史环境和容器约束；旧`a2-server`/`gdn-group`/`192.168.9.221`停用。
@@ -32,7 +35,7 @@ ASCEND_RT_VISIBLE_DEVICES=<idle-phy-id> python scripts/kda_c32_autonomous/valida
 
 `--skip-fp64`只用于采时，`wall_us`不是msprof Task Duration。单case`--c64`采完整C64三任务后，用`summarize_msprof.py`逐调用求和；设备归属、加载的C64库/OPP、精度及反向A/B/A仍须另核。详见PROMPT。
 
-## 交付校验范围
+## 初始交接提交a8e6783的校验范围（后续实测见ITERATIONS）
 
 本交付没有新优化kernel/新性能宣称。原G5已有NPU证据沿历史回执；新增快捷工具在交付时做Python编译/帮助/manifest与原tiling和宏对照、原始CSV统计的正负夹具验证，**没有在此次分支发布中重跑八项NPU**。新窗口应先重建并复现一个代表基线，再做候选。这个区别也记录在`delivery-checks.json`。
 

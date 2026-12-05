@@ -1,0 +1,175 @@
+{
+  "case": "h8-t16384-dense",
+  "soc": "Ascend910_9362",
+  "physical_selector": "14",
+  "logical_device": 0,
+  "blocks": 20,
+  "mix_blocks": 40,
+  "seed": 20261201,
+  "loaded": {
+    "path": "/data/codex-kda-c32-autonomous-a3-20261205/wu-p12-b32-async-v6/full.o",
+    "entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_wu_p12_async_b32_full",
+    "sha256": "cf7ea04c894aefe8fe938fdbe289b612e5485dae528308a520aa49deeb1e1024"
+  },
+  "all_input_pointers_raw": true,
+  "timing_final_state": false,
+  "finite_output_state": true,
+  "poisoned_repeat_uint8_equal": true,
+  "wall_us": [
+    2830.67,
+    2827.67,
+    2838.08,
+    2836.86,
+    2829.39
+  ],
+  "c32_timing_window": {
+    "begin_monotonic": 4073.92811205,
+    "end_monotonic": 4073.94238435
+  },
+  "precision_pass": true,
+  "auxiliary_state_required_for_model": false,
+  "workspace_bytes": 6790528,
+  "unused_harness_factor_bytes": 121634816,
+  "setup_before_correctness_us": 854267.66,
+  "candidate_setup_peak_allocated": 331343360,
+  "route_family": "wu_pool",
+  "strategy": {
+    "score_order": 1,
+    "gate_input_batch": false,
+    "aic_ready": true,
+    "beta_batch": true,
+    "qk_batch": true,
+    "factor_sub_batch": true,
+    "d_bridge_dtype": "fp32",
+    "state_dtype": "bf16",
+    "delta_dtype": "bf16"
+  },
+  "producer_count": 12,
+  "model_case": true,
+  "diagnostic_tokens": null,
+  "diagnostic_initial": false,
+  "baseline_loaded": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "mode": "full",
+    "entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_wu_p12_async_full",
+    "file": "full.o",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DKDA_WU_AIC_READY=true",
+      "-DREPLAY_ENTRY=chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_wu_p12_async_full",
+      "-DWU_POOL_PRODUCERS=12",
+      "-c",
+      "tests/compile/chunk_kda_c32_wu_pool.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/wu-p12-async-v4/full.o"
+    ],
+    "sha256": "60b5dc6e7b9e565c416e0374b6627ab20dc11070e393bc779bd61690c917fc50"
+  },
+  "baseline_wall_us": [
+    3000.95,
+    2995.75,
+    2998.54,
+    2998.72,
+    2983.32
+  ],
+  "baseline_bracket_wall_us": [
+    2984.69,
+    2984.58,
+    2976.79,
+    2978.45,
+    2986.13
+  ],
+  "baseline_uint8_equal": true,
+  "baseline_numeric": {
+    "output": {
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0,
+      "nrmse": 0.0
+    },
+    "state": {
+      "nonfinite_actual": 0,
+      "nonfinite_reference": 0,
+      "max_abs": 0.0,
+      "nrmse": 0.0
+    }
+  },
+  "changed_numerics": true,
+  "measurement_windows": [
+    {
+      "scope": "all timed brackets, warmups and optional C64",
+      "begin_monotonic": 4073.9010863,
+      "end_monotonic": 4073.9982955
+    }
+  ],
+  "output_fp64": {
+    "nonfinite_actual": 0,
+    "nonfinite_reference": 0,
+    "max_abs": 3.3721711718063836e-05,
+    "nrmse": 0.004322354541262414
+  },
+  "state_fp64": {
+    "nonfinite_actual": 0,
+    "nonfinite_reference": 0,
+    "max_abs": 0.0005667331265714545,
+    "nrmse": 0.0038103630602246805
+  },
+  "mixed_rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  },
+  "output_mixed": {
+    "filename": "attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": -1.9927931527163878e-10,
+    "max_abs_diff": 3.3721793442964554e-05,
+    "max_abs_idx": 15525094,
+    "max_rel_diff": 0.0
+  },
+  "state_mixed_auxiliary": {
+    "filename": "final_state_auxiliary",
+    "result": false,
+    "error_info": "小值域最大绝对误差为0.0005667340010404587, 超过阈值6.103515625e-05.\n",
+    "error_balance": -1.5332767588915885e-07,
+    "max_abs_diff": 0.0005667340010404587,
+    "max_abs_idx": 80802,
+    "max_rel_diff": 0.0
+  }
+}

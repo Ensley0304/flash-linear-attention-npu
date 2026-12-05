@@ -53,10 +53,22 @@ __aicore__ inline void PrepareGatePrefix32(
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
     AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
-    for (uint32_t row = 0; row < Chunk; ++row)
-        beta.SetValue(row,betaRaw.GetValue(row * heads + head));
+    auto betaIndices=ub.GetWithOffset<uint32_t>(Chunk,W+16*KiB);
+    if constexpr(KDA_C32_GATE_INPUT_BATCH) {
+        // gateScratch is not live until activation below. Retire Gather
+        // before that scratch alias is written by gate activation.
+        for(uint32_t row=0;row<Chunk;++row)
+            betaIndices.SetValue(row,(row*heads+head)*sizeof(float));
+    } else {
+        for (uint32_t row = 0; row < Chunk; ++row)
+            beta.SetValue(row,betaRaw.GetValue(row * heads + head));
+    }
     AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
     AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+    if constexpr(KDA_C32_GATE_INPUT_BATCH) {
+        AscendC::Gather(beta,betaRaw,betaIndices,0,Chunk);
+        AscendC::PipeBarrier<PIPE_V>();
+    }
     ActivateSafeGatePrefix32(gate, dtBias, aLog, gateScratch,
                              lowerBound, true);
     BuildGateMetadata32(last, anchor, gamma, gate);

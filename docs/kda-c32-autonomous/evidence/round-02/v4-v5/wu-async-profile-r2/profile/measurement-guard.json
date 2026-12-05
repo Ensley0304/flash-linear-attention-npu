@@ -1,0 +1,26 @@
+{
+  "windows": [
+    {
+      "scope": "all timed brackets, warmups and optional C64",
+      "begin_monotonic": 3386.57412446,
+      "end_monotonic": 3386.7419982
+    }
+  ],
+  "policy": "c32_profile_guard.interference; two-second padding",
+  "foreign_observed_total": 2,
+  "foreign_in_padded_windows": [
+    {
+      "pid": 562285,
+      "own": false,
+      "command": "/root/a3_fla/bin/python3.12 scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case h4-t16384-dense --output /data/deepseek-kda-c32-20261205/accuracy/a3-eight/prof-h4-t16384-dense --c64 --skip-fp64 ",
+      "observed_monotonic": 3385.51930954
+    },
+    {
+      "pid": 562285,
+      "own": false,
+      "command": "",
+      "observed_monotonic": 3388.06431603
+    }
+  ],
+  "no_foreign_observed_in_padded_windows": false
+}

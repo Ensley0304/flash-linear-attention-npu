@@ -3,6 +3,9 @@
 
 #include "kernel_operator.h"
 #include "chunk_kda_fwd_32_layout.h"
+#ifndef KDA_C32_GATE_INPUT_BATCH
+#define KDA_C32_GATE_INPUT_BATCH false
+#endif
 
 namespace KdaForward::Arch22::Chunk32 {
 // S0 safe-gate activation and one complete 32-row prefix for one value head.
@@ -27,8 +30,13 @@ __aicore__ inline void ActivateSafeGatePrefix32(
     AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
     AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
     if (hasDtBias) {
+        if constexpr(KDA_C32_GATE_INPUT_BATCH) {
+            AscendC::Add(gate,gate,dtBias,64,Chunk,{1,1,1,16,16,0});
+            AscendC::Add(gate[64],gate[64],dtBias[64],64,Chunk,{1,1,1,16,16,0});
+        } else {
         for (uint32_t row = 0; row < Chunk; ++row) {
             AscendC::Add(gate[row * KeyDim], gate[row * KeyDim], dtBias, KeyDim);
+        }
         }
         AscendC::PipeBarrier<PIPE_V>();
     }

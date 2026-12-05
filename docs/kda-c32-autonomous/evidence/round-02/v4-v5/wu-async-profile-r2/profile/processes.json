@@ -1,0 +1,26 @@
+[
+  {
+    "pid": 562285,
+    "own": false,
+    "command": "/root/a3_fla/bin/python3.12 scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case h4-t16384-dense --output /data/deepseek-kda-c32-20261205/accuracy/a3-eight/prof-h4-t16384-dense --c64 --skip-fp64 ",
+    "observed_monotonic": 3385.51930954
+  },
+  {
+    "pid": 572065,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate.py --build /data/codex-kda-c32-autonomous-a3-20261205/wu-p12-async-v4 --case h8-t16384-dense --output /data/codex-kda-c32-autonomous-a3-20261205/wu-async-profile-r2/profile --c64 --skip-fp64 --wait-idle-seconds 600 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/wu-p12-v3 --numerical-candidate ",
+    "observed_monotonic": 3385.51967783
+  },
+  {
+    "pid": 562285,
+    "own": false,
+    "command": "",
+    "observed_monotonic": 3388.06431603
+  },
+  {
+    "pid": 572065,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate.py --build /data/codex-kda-c32-autonomous-a3-20261205/wu-p12-async-v4 --case h8-t16384-dense --output /data/codex-kda-c32-autonomous-a3-20261205/wu-async-profile-r2/profile --c64 --skip-fp64 --wait-idle-seconds 600 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/wu-p12-v3 --numerical-candidate ",
+    "observed_monotonic": 3388.06462594
+  }
+]

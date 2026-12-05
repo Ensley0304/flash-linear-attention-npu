@@ -1,0 +1,116 @@
+{
+  "scope": "CPU actual-factor feasibility only; not NPU precision/performance",
+  "case": {
+    "id": "h4-t131072-dense",
+    "heads": 4,
+    "tokens": 131072,
+    "varlen": false,
+    "quartet": true,
+    "config": "dgl_ab_on",
+    "g4_order": 1,
+    "slots": true,
+    "policy": 0,
+    "key": "dgl_ab_on_o1_s1_p0",
+    "entry": "chunk_kda_c32_g5_dgl_ab_on_o1_s1_p0_full",
+    "historical_object": {
+      "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_on/full.o",
+      "sha256": "15a79c96dcd9a9afe976600f475b81a22d0da3c50ef3ca71b0e11e3b39697e6a",
+      "entry": "chunk_kda_c32_g4_dgl_ab_on_full"
+    }
+  },
+  "segments": 6,
+  "bounds": [
+    0,
+    682,
+    1365,
+    2048,
+    2730,
+    3413,
+    4096
+  ],
+  "seed_errors": [
+    {
+      "segment": 0,
+      "seed": {
+        "nrmse": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "segment": 1,
+      "seed": {
+        "nrmse": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "segment": 2,
+      "seed": {
+        "nrmse": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "segment": 3,
+      "seed": {
+        "nrmse": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "segment": 4,
+      "seed": {
+        "nrmse": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "segment": 5,
+      "seed": {
+        "nrmse": 0.0,
+        "max_abs": 0.0
+      }
+    }
+  ],
+  "baseline_to_npu": {
+    "nrmse": 0.00026644788638089854,
+    "max_abs": 3.0517578125e-05
+  },
+  "replay_to_baseline": {
+    "nrmse": 0.0,
+    "max_abs": 0.0
+  },
+  "replay_to_fp64": {
+    "nrmse": 0.004338322088356082,
+    "max_abs": 4.192095782648737e-05
+  },
+  "mixed": {
+    "filename": "attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": 4.1732056699217424e-10,
+    "max_abs_diff": 4.192115738987923e-05,
+    "max_abs_idx": 62874135,
+    "max_rel_diff": 0.0
+  },
+  "rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "windows": [
+    {
+      "scope": "all timed brackets, warmups and optional C64",
+      "begin_monotonic": 3943.94988051,
+      "end_monotonic": 3944.11538713
+    }
+  ],
+  "policy": "c32_profile_guard.interference; two-second padding",
+  "foreign_observed_total": 72,
+  "foreign_in_padded_windows": [],
+  "no_foreign_observed_in_padded_windows": true
+}

@@ -22,6 +22,9 @@ def main():
     p.add_argument("--repeat", type=int, default=5)
     p.add_argument("--variant-tag", default="")
     p.add_argument("--bracket-baseline", action="store_true")
+    p.add_argument("--candidate-blocks", type=int, choices=(16,20))
+    p.add_argument("--baseline-blocks", type=int, choices=(16,20))
+    p.add_argument("--baseline-variant-tag",default="")
     a = p.parse_args()
     if a.warmup < 0 or a.repeat < 1:
         p.error("invalid warmup/repeat")
@@ -39,7 +42,8 @@ def main():
     mapping = {(r["Device_id"], r["Block Num"], r["Mix Block Num"]) for r in c32}
     assert len(mapping) == 1
     device, blocks, mix = next(iter(mapping))
-    assert (blocks, mix) == (("20", "40") if case["heads"] == 8 and case["varlen"] else ("16", "32"))
+    expected_blocks=a.candidate_blocks or (20 if case["heads"]==8 and case["varlen"] else 16)
+    assert (blocks, mix) == (str(expected_blocks),str(2*expected_blocks))
     assert {r["Device_id"] for r in c64} == {device}
     c32_samples = [float(r["Task Duration(us)"]) for r in c32[-a.repeat:]]
     # Sum corresponding P/H/F within each call BEFORE taking a median.
@@ -50,10 +54,12 @@ def main():
                occupancy_verified=False, original_precision_verified=False, target_accepted=False,
                note="Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.")
     if a.bracket_baseline:
-        assert a.variant_tag, "bracket requires distinct candidate entry"
-        baseline = [r for r in rows if r["Op Name"] == case["entry"]]
+        assert a.variant_tag!=a.baseline_variant_tag, "bracket requires distinct entries"
+        baseline_entry=case["entry"][:-5]+("_"+a.baseline_variant_tag if a.baseline_variant_tag else "")+"_full"
+        baseline = [r for r in rows if r["Op Name"] == baseline_entry]
         assert len(baseline) == 1 + 2 * count, ("one correctness plus A/B/A", len(baseline))
-        assert {(r["Device_id"], r["Block Num"], r["Mix Block Num"]) for r in baseline} == mapping
+        baseline_blocks=a.baseline_blocks or (20 if case["heads"]==8 and case["varlen"] else 16)
+        assert {(r["Device_id"], r["Block Num"], r["Mix Block Num"]) for r in baseline} == {(device,str(baseline_blocks),str(2*baseline_blocks))}
         first = [float(r["Task Duration(us)"]) for r in baseline[1+a.warmup:1+count]]
         last = [float(r["Task Duration(us)"]) for r in baseline[-a.repeat:]]
         out.update(baseline_before=stats(first), baseline_after=stats(last),

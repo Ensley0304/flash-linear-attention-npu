@@ -1,0 +1,14 @@
+[
+  {
+    "pid": 286296,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate.py --build /data/codex-kda-c32-autonomous-a3-20261205/wu-p12-v3 --case h8-t16384-dense --output /data/codex-kda-c32-autonomous-a3-20261205/wu-profile-round-v3/wu-v3-profile --c64 --skip-fp64 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/p12-control-v1 --numerical-candidate ",
+    "observed_monotonic": 2084.50735732
+  },
+  {
+    "pid": 286296,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate.py --build /data/codex-kda-c32-autonomous-a3-20261205/wu-p12-v3 --case h8-t16384-dense --output /data/codex-kda-c32-autonomous-a3-20261205/wu-profile-round-v3/wu-v3-profile --c64 --skip-fp64 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/p12-control-v1 --numerical-candidate ",
+    "observed_monotonic": 2087.04223298
+  }
+]

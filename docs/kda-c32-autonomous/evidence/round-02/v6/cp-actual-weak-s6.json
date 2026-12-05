@@ -1,0 +1,180 @@
+{
+  "scope": "CPU actual-factor feasibility only; not NPU precision/performance",
+  "case": {
+    "id": "h4-t16384-dense",
+    "heads": 4,
+    "tokens": 16384,
+    "varlen": false,
+    "quartet": true,
+    "config": "gl_base_on",
+    "g4_order": 0,
+    "slots": true,
+    "policy": 0,
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+    "historical_object": {
+      "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
+      "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
+      "entry": "chunk_kda_c32_g3_gl_base_full"
+    }
+  },
+  "model_case": false,
+  "weak_gate_stress": true,
+  "segments": 6,
+  "bounds": [
+    0,
+    85,
+    170,
+    256,
+    341,
+    426,
+    512
+  ],
+  "seed_errors": [
+    {
+      "segment": 0,
+      "seed": {
+        "nrmse": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "segment": 1,
+      "seed": {
+        "nrmse": 0.0,
+        "max_abs": 0.0
+      }
+    },
+    {
+      "segment": 2,
+      "seed": {
+        "nrmse": 0.0061870511963357765,
+        "max_abs": 0.00146484375
+      }
+    },
+    {
+      "segment": 3,
+      "seed": {
+        "nrmse": 0.006177210751947082,
+        "max_abs": 0.00146484375
+      }
+    },
+    {
+      "segment": 4,
+      "seed": {
+        "nrmse": 0.006244517351020471,
+        "max_abs": 0.0009765625
+      }
+    },
+    {
+      "segment": 5,
+      "seed": {
+        "nrmse": 0.006210378380446197,
+        "max_abs": 0.00101470947265625
+      }
+    }
+  ],
+  "baseline_to_npu": {
+    "nrmse": 0.0022403084261564663,
+    "max_abs": 0.0001220703125
+  },
+  "summary_f": [
+    {
+      "segment": 1,
+      "max_abs_per_head": [
+        1.1101365089416504e-06,
+        7.927417755126953e-06,
+        3.1739473342895508e-06,
+        1.1399388313293457e-06
+      ],
+      "nonzero_per_head": [
+        16384,
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "segment": 2,
+      "max_abs_per_head": [
+        1.259148120880127e-06,
+        6.288290023803711e-06,
+        2.4139881134033203e-06,
+        7.189810276031494e-07
+      ],
+      "nonzero_per_head": [
+        16384,
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "segment": 3,
+      "max_abs_per_head": [
+        1.6093254089355469e-06,
+        6.8247318267822266e-06,
+        2.4139881134033203e-06,
+        8.419156074523926e-07
+      ],
+      "nonzero_per_head": [
+        16384,
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "segment": 4,
+      "max_abs_per_head": [
+        9.98377799987793e-07,
+        6.586313247680664e-06,
+        2.2202730178833008e-06,
+        1.0132789611816406e-06
+      ],
+      "nonzero_per_head": [
+        16384,
+        16384,
+        16384,
+        16384
+      ]
+    }
+  ],
+  "replay_to_baseline": {
+    "nrmse": 0.005215521892112347,
+    "max_abs": 0.0001239776611328125
+  },
+  "replay_to_fp64": {
+    "nrmse": 0.0059440791430241365,
+    "max_abs": 0.0001106380901679787
+  },
+  "mixed": {
+    "filename": "attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": -1.9727619537945884e-10,
+    "max_abs_diff": 0.000110638327896595,
+    "max_abs_idx": 7086213,
+    "max_rel_diff": 0.0
+  },
+  "rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  }
+}

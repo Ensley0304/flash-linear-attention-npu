@@ -1,0 +1,452 @@
+[
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3806.60805446
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3809.16128411
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3811.70980455
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3814.25452116
+  },
+  {
+    "pid": 657869,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3816.81371647
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3816.81403742
+  },
+  {
+    "pid": 657869,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3819.35817067
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3819.3585102
+  },
+  {
+    "pid": 657869,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3821.91790345
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3821.91824494
+  },
+  {
+    "pid": 657869,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3824.57176534
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3824.57215445
+  },
+  {
+    "pid": 657869,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3827.11353342
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3827.11383887
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3829.66418209
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3832.21114098
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3834.78966143
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3837.36518107
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3837.36555701
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3839.92281918
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3839.92341343
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3843.61508651
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3843.61558294
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3846.19662093
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3846.19720976
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3849.16366997
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3849.16424484
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3852.74767319
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3852.74833182
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3855.3786265
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3855.37928907
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3857.95158653
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3857.95227106
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3860.50148153
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3860.5022283
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3863.05618795
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3863.0569342
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3865.61318848
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3865.6138173
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3868.17452806
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3868.17498802
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3870.74804042
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3870.74940484
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3873.31395543
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3873.3144213
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3875.8903139
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3875.89083037
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3878.44779184
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3878.44851575
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3880.99593759
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3880.99646832
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3883.55335747
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3883.55395576
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3886.11672219
+  },
+  {
+    "pid": 663974,
+    "own": false,
+    "command": "/root/miniforge3/envs/ly/bin/python -c import sys; from multiprocessing.forkserver import main; main(83, 84, ['__main__'], sys_argv=sys.argv[1:], **{'sys_path': ['/home/ly/ep_test_mega_moe_T/core', '/usr/local/Ascend/cann-9.2.0/python/site-packages', '/usr/local/Ascend/cann-9.2.0/opp/built-in/op_impl/ai_core/tbe', '/usr/local/Ascend/ascend-toolkit/latest/python/site-packages', '/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe', '/home/ly/ep_test_mega_moe_T', '/root/miniforge3/envs/ly/lib/python313.zip', '/root/miniforge3/envs/ly/lib/python3.13', '/root/miniforge3/envs/ly/lib/python3.13/lib-dynload', '/root/miniforge3/envs/ly/lib/python3.13/site-packages']}) core -f cases/perf_ep16_bs2048_int8.csv -m 172.17.0.4 -o mega_moe -i 0 --data 1 --data_path /home/ly/mega_moe_perf_data --config config_mega_moe.yaml ",
+    "observed_monotonic": 3886.11745498
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3888.77588681
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3891.3223988
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3893.89259216
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3896.43703446
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3898.98652862
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3901.53301952
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3904.08328921
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3906.63536861
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3909.18563427
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3911.73247947
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3914.27226673
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3916.83177884
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3919.3856246
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3921.9276839
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3924.47709586
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3927.10572836
+  },
+  {
+    "pid": 657757,
+    "own": false,
+    "command": "/data/deepseek-kda-c32-20261205/venv/bin/python scripts/kda_c32_autonomous/validate.py --build /data/deepseek-kda-c32-20261205/build/a3-final --case all --output /data/deepseek-kda-c32-20261205/accuracy/eight-mixed ",
+    "observed_monotonic": 3929.65100928
+  },
+  {
+    "pid": 657912,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate.py --build /data/codex-kda-c32-autonomous-a3-20261205/wu-p12-order0-async-v5 --case h8-t16384-dense --output /data/codex-kda-c32-autonomous-a3-20261205/wu-v5-chip14-r1/profile --c64 --skip-fp64 --wait-idle-seconds 600 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/p12-order0-v1 --numerical-candidate ",
+    "observed_monotonic": 3942.76345553
+  },
+  {
+    "pid": 657912,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate.py --build /data/codex-kda-c32-autonomous-a3-20261205/wu-p12-order0-async-v5 --case h8-t16384-dense --output /data/codex-kda-c32-autonomous-a3-20261205/wu-v5-chip14-r1/profile --c64 --skip-fp64 --wait-idle-seconds 600 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/p12-order0-v1 --numerical-candidate ",
+    "observed_monotonic": 3945.31481598
+  },
+  {
+    "pid": 657912,
+    "own": true,
+    "command": "",
+    "observed_monotonic": 3947.8757929
+  }
+]

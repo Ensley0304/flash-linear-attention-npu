@@ -14,3 +14,5 @@ torch_custom/fla_npu/csrc/include/torch_stable_abi/** -text
 
 # Measured evidence is hashed byte-for-byte, including profiler CRLF records.
 docs/kda-c32-autonomous/evidence/** -text whitespace=cr-at-eol
+# Raw profiler timestamps contain trailing TAB bytes; preserve their hashes.
+docs/kda-c32-autonomous/evidence/**/task_time_*.csv -whitespace

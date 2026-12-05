@@ -1,0 +1,8 @@
+[
+  {
+    "pid": 653409,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate.py --build /data/codex-kda-c32-autonomous-a3-20261205/wu-p12-async-v4 --case h8-t16384-dense --output /data/codex-kda-c32-autonomous-a3-20261205/wu-v4-chip14-r1/profile --c64 --skip-fp64 --wait-idle-seconds 600 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/p12-control-v1 --numerical-candidate ",
+    "observed_monotonic": 3791.92355056
+  }
+]

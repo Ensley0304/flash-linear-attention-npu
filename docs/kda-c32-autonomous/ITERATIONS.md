@@ -86,3 +86,54 @@ H4短dense：BF16 W/U重排的原FP64 NRMSE0.0042066，FP32 W0.0038637，双BF16
 跳过旧有问题的L1→L0C初值装载；证明beta metadata生命周期与W符号/布局后，
 再整合在线FULL、原CPU/mixed和完整性能。不要从旧错误实现继续堆优化。
 阶段03需先登记新的Ccorr舍入变化与FP32/双BF16 W候选；旧生产路线始终可回退。
+
+## 第二轮：W/U数值链已修复，FULL供给成本尚不合算
+
+详细同步、数值与生命周期见WU-REVISIT-DESIGN.md。真实U/W/非零态投影probe的
+zero/random/basis各640 job通过；全FP32 dot标准误差上界及BF16边界检查均通过。
+在线P12 W/U V3通过七个短边界、poison、非零态及H8短dense原CPU FP64/mixed，
+FP64 NRMSE=0.00432235454。旧0.465失败确属实现问题，不能概括为数学不可能。
+但完整单launch为2977.920µs，原P12控制前后2424.148/2422.268µs，**不采用**。
+
+V3曾修复跨核通知复用错误：未来score dummy提前满足WU输入join，2-chunk即暴露。
+独立6/7输入及8/9结果域修复；非owner在等待未来FREE前先发布当前dummy信用。
+V4 AIC显式FIX_S退休后发布完成epoch，AIV无需等待WU结果，七边界和原模型重新通过。
+physical12两次性能因外部任务拒绝；未从作废数据取收益。
+physical14同session/输入/context空卡A/B/A：V4=2931.262µs，控制2461.791/2463.911µs，
+C64完整3019.060µs。V5只改score-order0，原精度和对V4逐uint8通过，
+FULL2991.660µs，控制2509.270/2508.890µs。都慢于控制，不修改cases.json。
+V5导入阶段外部任务结束后才计量，完整测量窗及±2s无foreign；明细guard保留。
+
+S0独立精确批处理通过H8短dense原FP64/mixed及相对G5输出/末态uint8。
+Task中位G5前/候选/G5后=2544.631/2490.309/2548.231µs，约2.2%收益；
+C64完整3032.080µs，倍率1.21755。仅一项/一个方向，尚不采用，八项目标仍未达到。
+
+计量工具补充：导入torch后、打开NPU context前再次实时检查占用，允许有界空卡等待。
+记录全部warmup、baseline前后、candidate及C64在同一完整measurement_windows，
+依已有guard的±2s规则判干扰；新采集目录不得含既有CSV。数学输入/FP64/原mixed未改变。
+纯性能skip-fp64结果始终precision_pass=null，不冒充精度通过。
+
+原始摘要、对象SHA、CSV与PID见evidence/round-02/manifest.json。
+完整source snapshots/对象在本地ignored outputs/round-wu-v3及round-wu-v4-v5归档；
+后者归档SHA256=54cb8e13bd4cc944f24c4b5cacb2ff2b56dc289426225e8f16949a2080ed2070。
+三个V4/V5构建的source snapshots和对象SHA已全部复核。未执行正式ATK或八项最终验收。
+
+## 双摘要实际因子CPU可行性重检
+
+新增analyze_cp.py保留原NPU因子及相应D/Delta BF16边界。PR1493式首段真输出给seed1，
+中间段从I/0分别跑F/G两摘要，串行合并seed，后段replay；不做固定长度截断或因子替换。
+H4/T16384六段，seed及replay相对顺序CPU模拟逐bit一致，原FP64/mixed通过，
+NRMSE0.00419428946；顺序模拟对NPU NRMSE3.90e-5。
+这是CPU模型证据，非NPU候选、非性能证据。下一步检查本窗口真实长例弱遗忘head，
+再决定完整单launch构建；不能从强遗忘短例外推正确性或倍率。
+
+随后补做本窗口真实H4/T131072六段：对顺序CPU seed/replay仍逐bit一致，
+原FP64 NRMSE0.00433832209/mixed通过；顺序CPU对NPU NRMSE0.0002664479。
+额外H4短dense g-=8弱gate明确model_case=false，seed NRMSE约0.0062，
+replay对原FP64约0.00594407914，原mixed仍通过。弱例非逐bit等价，不隐去误差。
+CP-ACTUAL-DESIGN.md登记完整NPU实现的资源/phase/数值/回退；当前尚无NPU CP结果。
+
+V6整块beta搬运七边界和H8原模型均对V4逐uint8并fresh原mixed通过；
+性能因EP16 foreign落入measurement_windows±2s拒绝。完整V6归档SHA256
+f205d7b21746c575980fed54eb0ae94e4d74c86776c82d2b299e0994ca681888。
+本轮所有候选仍opt-in，默认选择表和原CPU/mixed规则未改。

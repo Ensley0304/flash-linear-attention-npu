@@ -34,11 +34,22 @@ def main():
     p.add_argument("--c64",action="store_true")
     p.add_argument("--trace",action="store_true",help="phase endpoints only; exclude from accepted performance")
     p.add_argument("--dump-context",type=Path,help="untimed real-factor/math diagnosis only")
+    p.add_argument("--wait-idle-seconds",type=int,default=0)
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     check=subprocess.run(["npu-smi","info","-t","proc-mem","-i",str(a.card),"-c",str(a.chip)],capture_output=True,text=True,check=True)
-    assert not re.search(r"Process id:\s*\d+",check.stdout),"target chip occupied; context not opened"
+    assert a.wait_idle_seconds or not re.search(r"Process id:\s*\d+",check.stdout),"target chip occupied; context not opened"
     import torch
     import torch_npu
+    # Imports can take seconds while another user starts a job.
+    idle_start=time.monotonic();last_foreign=None
+    while True:
+        check=subprocess.run(["npu-smi","info","-t","proc-mem","-i",str(a.card),"-c",str(a.chip)],capture_output=True,text=True,check=True)
+        now=time.monotonic();occupied=bool(re.search(r"Process id:\s*\d+",check.stdout))
+        if occupied:last_foreign=now
+        if not occupied and (last_foreign is None or now-last_foreign>2):break
+        if not a.wait_idle_seconds or now-idle_start>a.wait_idle_seconds:
+            raise RuntimeError("target chip occupied after imports; no NPU context opened")
+        time.sleep(.5)
     torch.set_num_threads(1);torch.npu.set_device(0)
     assert torch.npu.get_device_name(0)=="Ascend910_9362"
     case=next(c for c in read_cases()["cases"] if c["id"]==a.case)
@@ -117,7 +128,7 @@ def main():
     output_equal=equal(actual,base_out.cpu());state_equal=equal(state,base_state)
     if a.dump_context:
         a.dump_context.parent.mkdir(parents=True,exist_ok=True)
-        torch.save(dict(case=case,inputs=[z.cpu() for z in x],factors=factors.cpu(),
+        torch.save(dict(case=case,weak=a.weak,model_case=not a.weak,inputs=[z.cpu() for z in x],factors=factors.cpu(),
             baseline_output=base_out.cpu(),baseline_state=base_state),a.dump_context)
     result=dict(case=a.case,weak=a.weak,loaded=identity,baseline=base_identity,
         output_uint8_equal=output_equal,state_uint8_equal=state_equal,finite=True,poison_equal=True,
