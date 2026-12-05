@@ -634,13 +634,13 @@ __aicore__ inline void RunProducerConsumer(
 #endif
                 REPLAY_MARK(1);
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,0));
-#if defined(KDA_C32_STATE_LAG)
-                // The lag fields of the previous slot are published before that slot's
-                // StateReadyFlag is set, so waiting on it is a sufficient (if
-                // conservative) ordering. Chunk 0 reads the zeroed slot instead.
+#if defined(KDA_C32_STATE_LAG) && defined(KDA_C32_LAG_EPOCH)
+                // Ordering for the lag fields is a GM epoch (see PcLagEpochPtr): the
+                // cross-core hardware flags have only six usable ids and both spare
+                // candidates deadlocked (6/7 unsupported, stage 2 aliases stage 0).
                 if(chunk>0)
-                    AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(
-                        VecReadyFlag(flagOrdinal-1,2));
+                    PcWaitEpoch(PcLagEpochPtr(flagBase,aivCount,
+                        (chunk-1)%PcSlots,index),lagEpochBase+chunk/PcSlots);
 #endif
 #if defined(KDA_FIXED_PREPARE_TRACE)
                 if(replayTrace.sample<4) {
@@ -1646,10 +1646,13 @@ __aicore__ inline void RunProducerConsumer(
 #endif
                 }
 #endif
-#if defined(KDA_C32_STATE_LAG)
-                // Both lag fields for this slot are now in GM; publish that fact so the
-                // consumer core can read them for the next chunk without a full barrier.
-                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,2));
+#if defined(KDA_C32_STATE_LAG) && defined(KDA_C32_LAG_EPOCH)
+                AscendC::WriteGmBypassDCache<int32_t>(
+                    PcLagEpochPtr(flagBase,aivCount,slot,index),
+                    int32_t(lagEpochBase+chunk/PcSlots+1));
+#if !defined(KDA_C32_ABLATE_DDR_BARRIER)
+                AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+#endif
 #endif
                 REPLAY_MARK(9);
 #if defined(KDA_PC_STATE_TRACE)
