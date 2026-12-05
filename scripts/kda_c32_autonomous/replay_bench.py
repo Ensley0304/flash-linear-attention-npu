@@ -114,6 +114,8 @@ def main():
                    help="decode KDA_PC_TRACE aggregate per-task counters from finalState")
     p.add_argument("--allow-soc", default="", metavar="SOC",
                    help="accept this SoC name instead of Ascend910_9362")
+    p.add_argument("--dump-ring", type=Path,
+                   help="write the workspace record ring to this .npy for offline analysis")
     a = p.parse_args()
 
     cases = [c for c in read_cases()["cases"] if c["id"] == a.case]
@@ -254,6 +256,12 @@ def main():
     if a.output:
         a.output.parent.mkdir(parents=True, exist_ok=True)
         a.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if a.dump_ring:
+        import numpy as np
+        a.dump_ring.parent.mkdir(parents=True, exist_ok=True)
+        np.save(a.dump_ring, workspace.cpu().numpy())
+        report["ring_dump"] = dict(path=str(a.dump_ring), bytes=int(workspace.numel()))
+        print(json.dumps(report["ring_dump"]), flush=True)
     if a.dump_trace:
         report["trace"] = decode_trace(factors, h, blocks)
         if a.output:
