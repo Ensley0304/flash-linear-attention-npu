@@ -640,7 +640,7 @@ __aicore__ inline void RunProducerConsumer(
                 // conservative) ordering. Chunk 0 reads the zeroed slot instead.
                 if(chunk>0)
                     AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(
-                        LagReadyFlag(flagOrdinal-1));
+                        VecReadyFlag(flagOrdinal-1,2));
 #endif
 #if defined(KDA_FIXED_PREPARE_TRACE)
                 if(replayTrace.sample<4) {
@@ -1649,7 +1649,7 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_C32_STATE_LAG)
                 // Both lag fields for this slot are now in GM; publish that fact so the
                 // consumer core can read them for the next chunk without a full barrier.
-                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(LagReadyFlag(flagOrdinal));
+                AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(flagOrdinal,2));
 #endif
                 REPLAY_MARK(9);
 #if defined(KDA_PC_STATE_TRACE)
