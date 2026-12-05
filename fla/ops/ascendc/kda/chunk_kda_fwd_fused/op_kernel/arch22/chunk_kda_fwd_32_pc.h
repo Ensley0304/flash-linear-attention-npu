@@ -1955,7 +1955,8 @@ __aicore__ inline void RunProducerConsumer(
 #else
         const uint32_t unit=static_cast<uint32_t>(td->blockNum)+index;
 #endif
-        AscendC::WriteGmBypassDCache<int32_t>(factorStream+uint64_t(unit)*16,busy);
+        AscendC::WriteGmBypassDCache<int32_t>(
+            reinterpret_cast<__gm__ int32_t *>(factorStream+uint64_t(unit)*16),busy);
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
 #endif
