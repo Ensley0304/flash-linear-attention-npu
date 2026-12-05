@@ -26,8 +26,7 @@ __aicore__ inline void SolveScore32(
     AscendC::LocalTensor<float> negativeBeta,
     AscendC::LocalTensor<bfloat16_t> mOut,
     AscendC::LocalTensor<bfloat16_t> aOut)
-{
-    // S1's GM writes and both GM->UB reads must retire before scalar reads.
+{    // S1's GM writes and both GM->UB reads must retire before scalar reads.
     AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
     AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
@@ -44,18 +43,24 @@ __aicore__ inline void SolveScore32(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::SetFlag<AscendC::HardEvent::V_S>(0);
     AscendC::WaitFlag<AscendC::HardEvent::V_S>(0);
-    for (uint32_t row=0;row<Chunk;++row) {
+    for (uint32_t row=0;row<Chunk;++row)
         inverse.SetValue(row*Chunk+row,1.0F);
-        // Gather consumes byte offsets. The 32 row bases are expanded into
-        // one 32x32 column-major offset table below.
+    AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+#if defined(KDA_C32_CACHED_GATHER)
+    // gatherIndex is chunk-invariant (128*r + 4*c) and is primed once per task by
+    // the caller, so the 32 scalar base writes and 32 Add issues are skipped here.
+    (void)baseIndex;
+#else
+    for (uint32_t row=0;row<Chunk;++row)
         baseIndex.SetValue(row,static_cast<int32_t>(row*Chunk*sizeof(float)));
-    }
     AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
     AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
     for (uint32_t col=0;col<Chunk;++col)
         AscendC::Adds(gatherIndex[col*Chunk],baseIndex,
                       static_cast<int32_t>(col*sizeof(float)),Chunk);
     AscendC::PipeBarrier<PIPE_V>();
+#endif
     AscendC::Gather(gathered,score,gatherIndex.ReinterpretCast<uint32_t>(),0,Chunk*Chunk);
     AscendC::PipeBarrier<PIPE_V>();
     for (uint32_t col=0;col<Chunk;++col)
