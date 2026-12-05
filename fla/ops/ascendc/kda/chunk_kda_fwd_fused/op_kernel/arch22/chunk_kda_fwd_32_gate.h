@@ -30,22 +30,27 @@ __aicore__ inline void ActivateSafeGatePrefix32(
         for (uint32_t row = 0; row < Chunk; ++row) {
             AscendC::Add(gate[row * KeyDim], gate[row * KeyDim], dtBias, KeyDim);
         }
-        KDA_VS;
+        AscendC::PipeBarrier<PIPE_V>();
     }
     AscendC::Muls(scratch, gate, -eig, count);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Exp(scratch, scratch, count);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Adds(scratch, scratch, 1.0F, count);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Duplicate(gate, lowerBound, count);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Div(gate, gate, scratch, count);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
+    // The 32-row prefix is 31 dependent plain Adds. Removing the in-loop
+    // barrier is only correct if PIPE_V keeps issue order for plain vector
+    // adds; that is exactly what this opt-in diagnostic tests.
     for (uint32_t row = 1; row < Chunk; ++row) {
         AscendC::Add(gate[row * KeyDim], gate[row * KeyDim],
                      gate[(row - 1) * KeyDim], KeyDim);
-        KDA_VS;
+#if !defined(KDA_C32_SCAN_NO_BARRIER)
+        AscendC::PipeBarrier<PIPE_V>();
+#endif
     }
 }
 
@@ -56,10 +61,10 @@ __aicore__ inline void BuildGateMetadata32(
     AscendC::LocalTensor<float> fullPrefix)
 {
     AscendC::Adds(lastPrefix, fullPrefix[(Chunk - 1) * KeyDim], 0.0F, KeyDim);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Muls(anchor, lastPrefix, 0.5F, KeyDim);
     AscendC::Exp(gamma, lastPrefix, KeyDim);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
 }
 
 // S0 beta metadata: sigmoid(rawBeta) in FP32, shared by the S2 and S4
@@ -69,14 +74,14 @@ __aicore__ inline void ActivateBeta32(
     AscendC::LocalTensor<float> scratch)
 {
     AscendC::Muls(scratch, beta, -1.0F, Chunk);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Exp(scratch, scratch, Chunk);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Adds(scratch, scratch, 1.0F, Chunk);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Duplicate(beta, 1.0F, Chunk);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Div(beta, beta, scratch, Chunk);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
 }
 } // namespace KdaForward::Arch22::Chunk32

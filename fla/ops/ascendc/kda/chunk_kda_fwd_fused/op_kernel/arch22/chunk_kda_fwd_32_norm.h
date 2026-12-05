@@ -22,28 +22,28 @@ __aicore__ inline void NormalizeQkRows16(
     constexpr uint32_t rows = Chunk / 2;
     constexpr uint32_t elems = rows * KeyDim;
     AscendC::Cast(normalized, raw, AscendC::RoundMode::CAST_NONE, elems);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Mul(squares, normalized, normalized, elems);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::BinaryRepeatParams pairs{1, 1, 1, 16, 16, 16};
     AscendC::Add(squares, squares, squares[64], 64, rows, pairs);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::WholeReduceSum(rstd, squares, 64, rows, 1, 1, 16);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Adds(rstd, rstd, epsilon, rows);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Sqrt(rstd, rstd, rows);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Duplicate(ones, 1.0F, 64);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Div(rstd, ones, rstd, rows);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Brcb(blocks, rstd, 2, {1, 8});
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::BinaryRepeatParams scale{1, 1, 0, 16, 16, 1};
     AscendC::Mul(normalized, normalized, blocks, 64, rows, scale);
     AscendC::Mul(normalized[64], normalized[64], blocks, 64, rows, scale);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
 }
 
 // Q then K, sixteen rows each, in adjacent raw/output ranges. Every row
@@ -59,27 +59,27 @@ __aicore__ inline void NormalizeQkRows32(
 {
     constexpr uint32_t rows=32,elems=rows*KeyDim;
     AscendC::Cast(normalized,raw,AscendC::RoundMode::CAST_NONE,elems);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Mul(squares,normalized,normalized,elems);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::BinaryRepeatParams pairs{1,1,1,16,16,16};
     AscendC::Add(squares,squares,squares[64],64,rows,pairs);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::WholeReduceSum(rstd,squares,64,rows,1,1,16);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Adds(rstd,rstd,epsilon,rows);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Sqrt(rstd,rstd,rows);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Duplicate(ones,1.0F,64);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Div(rstd,ones,rstd,rows);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::Brcb(blocks,rstd,4,{1,8});
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
     AscendC::BinaryRepeatParams scale{1,1,0,16,16,1};
     AscendC::Mul(normalized,normalized,blocks,64,rows,scale);
     AscendC::Mul(normalized[64],normalized[64],blocks,64,rows,scale);
-    KDA_VS;
+    AscendC::PipeBarrier<PIPE_V>();
 }
 } // namespace KdaForward::Arch22::Chunk32
