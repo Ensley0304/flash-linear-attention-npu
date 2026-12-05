@@ -136,6 +136,12 @@ def main():
     final = torch.empty((ns, h, 128, 128), dtype=torch.float32, device="npu")
     tiling = torch.tensor(words, dtype=torch.uint64).view(torch.uint8).to("npu")
     factors = torch.empty(t // 32 * h * 29 * 1024, dtype=torch.uint8, device="npu")
+    if a.dump_trace:
+        # KDA_REPLAY_SPARSE_TRACE writes its records after the replay stream:
+        # (seqLen/Chunk)*heads*PcReplayBytes, one 1 KiB record per
+        # (seq, head, block, lane, sample). Give it its own tail.
+        tail = ns * h * blocks * 3 * 5 * 1024 + 4 * 1024 * 1024
+        factors = torch.zeros(t // 32 * h * 29 * 1024 + tail, dtype=torch.uint8, device="npu")
     tensors = [q, k, v, g, beta, alog, dt, initial, workspace, out, final, tiling, factors]
     args = (ct.c_void_p * 14)(*[x.data_ptr() for x in tensors], sync.value)
     stream = torch.npu.current_stream().npu_stream
