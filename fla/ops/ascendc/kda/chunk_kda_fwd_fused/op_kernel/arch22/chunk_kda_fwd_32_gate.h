@@ -34,7 +34,13 @@ __aicore__ inline void ActivateSafeGatePrefix32(
     }
     AscendC::Muls(scratch, gate, -eig, count);
     AscendC::PipeBarrier<PIPE_V>();
+#if defined(KDA_C32_ABLATE_GATE_EXP)
+    // Diagnostic only: removes the activation Exp so its cost can be isolated.
+    // Output is wrong by construction and must never be used as a candidate.
+    AscendC::Muls(scratch, scratch, 1.0F, count);
+#else
     AscendC::Exp(scratch, scratch, count);
+#endif
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Adds(scratch, scratch, 1.0F, count);
     AscendC::PipeBarrier<PIPE_V>();

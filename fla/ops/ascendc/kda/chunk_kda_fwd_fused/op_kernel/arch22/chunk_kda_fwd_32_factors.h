@@ -8,6 +8,13 @@
 #endif
 
 namespace KdaForward::Arch22::Chunk32 {
+// Diagnostic only: swaps the factor-building Exp for a multiply so the Exp cost
+// can be isolated. Results are wrong by construction, never a candidate.
+#if defined(KDA_C32_ABLATE_FACTOR_EXP)
+#define KDA_FACTOR_EXP(dst, src, count) AscendC::Muls(dst, src, 1.0F, count)
+#else
+#define KDA_FACTOR_EXP(dst, src, count) AscendC::Exp(dst, src, count)
+#endif
 // S0's factor construction for one AIV's 16 consecutive rows. q and k have
 // already passed the operator's normalization in FP32; prefix is the cumulative gate
 // in natural-log units. lastPrefix is row 31 and anchor=lastPrefix/2, both
@@ -64,7 +71,7 @@ __aicore__ inline void BuildCenteredScoreFactors16(
     constexpr uint32_t elems = rows * KeyDim;
     RowVectorSub16<false>(exponent,prefix,anchor);
     AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Exp(exponent, exponent, elems);
+    KDA_FACTOR_EXP(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Mul(product, q, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -81,7 +88,7 @@ __aicore__ inline void BuildCenteredScoreFactors16(
 
     AscendC::Adds(exponent, prefix, 0.0F, elems);
     AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Exp(exponent, exponent, elems);
+    KDA_FACTOR_EXP(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Mul(product, q, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -97,7 +104,7 @@ __aicore__ inline void BuildCenteredScoreFactors16(
 
     RowVectorSub16<true>(exponent,prefix,anchor);
     AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Exp(exponent, exponent, elems);
+    KDA_FACTOR_EXP(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Mul(product, k, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -106,7 +113,7 @@ __aicore__ inline void BuildCenteredScoreFactors16(
 
     RowVectorSub16<true>(exponent,prefix,lastPrefix);
     AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Exp(exponent, exponent, elems);
+    KDA_FACTOR_EXP(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Mul(product, k, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -129,7 +136,7 @@ __aicore__ inline void BuildScoreOperandsFirst16(
     constexpr uint32_t elems = (Chunk / 2) * KeyDim;
     RowVectorSub16<false>(exponent,prefix,anchor);
     AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Exp(exponent, exponent, elems);
+    KDA_FACTOR_EXP(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Mul(product, q, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -143,7 +150,7 @@ __aicore__ inline void BuildScoreOperandsFirst16(
     AscendC::PipeBarrier<PIPE_V>();
     RowVectorSub16<true>(exponent,prefix,anchor);
     AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Exp(exponent, exponent, elems);
+    KDA_FACTOR_EXP(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Mul(product, k, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -164,7 +171,7 @@ __aicore__ inline void BuildProjectionOperandsAfterScore16(
     constexpr uint32_t elems = (Chunk / 2) * KeyDim;
     AscendC::Adds(exponent, prefix, 0.0F, elems);
     AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Exp(exponent, exponent, elems);
+    KDA_FACTOR_EXP(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Mul(product, q, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
@@ -178,7 +185,7 @@ __aicore__ inline void BuildProjectionOperandsAfterScore16(
     AscendC::PipeBarrier<PIPE_V>();
     RowVectorSub16<true>(exponent,prefix,lastPrefix);
     AscendC::PipeBarrier<PIPE_V>();
-    AscendC::Exp(exponent, exponent, elems);
+    KDA_FACTOR_EXP(exponent, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Mul(product, k, exponent, elems);
     AscendC::PipeBarrier<PIPE_V>();
