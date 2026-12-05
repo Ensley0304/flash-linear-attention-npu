@@ -14,7 +14,8 @@ from pathlib import Path
 import sys
 import time
 
-from selected_contract import ROOT, read_cases, tiling_words
+from selected_contract import (ROOT, read_cases, tiling_words, HEAD_BYTES,
+                              RECORD_BYTES, STATE_OFFSET)
 
 
 def sha(path):
@@ -122,7 +123,8 @@ def main():
             ring = workspace.cpu()
             parts = []
             for head in range(h):
-                begin = head * 4 * 181 * 1024 + (t // 32 - 1) % 4 * 180 * 1024 + 148 * 1024
+                begin = (head * HEAD_BYTES
+                         + ((t // 32 - 1) % 4) * RECORD_BYTES + STATE_OFFSET)
                 parts.append(ring[begin:begin + 32 * 1024].view(torch.bfloat16).clone())
             return torch.stack(parts).reshape(h, 2, 128, 64).permute(0, 2, 1, 3).contiguous().reshape(1, h, 128, 128)
 

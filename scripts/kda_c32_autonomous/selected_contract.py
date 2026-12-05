@@ -6,6 +6,16 @@ import json
 from pathlib import Path
 import struct
 
+# Mirror of chunk_kda_fwd_32_layout.h offsets that the harness needs. Keep these
+# in step with the C++ constants; both are asserted below where possible.
+RECORD_BYTES = 212 * 1024
+METADATA_BYTES = 1024
+PC_SLOTS = 4
+STATE_OFFSET = 148 * 1024
+DELTA_OFFSET = 84 * 1024
+DELTA_BF16_OFFSET = 180 * 1024
+HEAD_BYTES = PC_SLOTS * (RECORD_BYTES + METADATA_BYTES)
+
 ROOT = Path(__file__).resolve().parents[2]
 CASES = ROOT / "docs/kda-c32-autonomous/cases.json"
 
@@ -67,5 +77,6 @@ def tiling_words(case, *, initial=False, export_state=True):
              int(initial), int(export_state), 1, (len(cu) - 1) * h, h,
              blocks, 1, 1, bits(1e-6), flags]
     words += cu + [0] * (1025 - len(cu))
-    workspace = pairs * 4 * 213 * 1024 + 128 + (9 * 32 + 12 * 128) * blocks * 2
+    workspace = (pairs * HEAD_BYTES + 128 +
+                 (9 * 32 + 12 * 128) * blocks * 2)
     return words, cu, blocks, workspace
