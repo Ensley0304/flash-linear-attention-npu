@@ -158,18 +158,57 @@ Python 3.10.12 / torch 2.7.1 / torch_npu 2.7.1.post6 / ATK 26.9.24；`fla_npu` �
 4. 生产者 gate 的 2× 冗余：两个 AIV lane 各自算完整 32 行 gate；按 T 半区拆分并交换 128 个通道 base
    可省约 0.3–0.5 µs/head-chunk，但需跨 lane 握手，收益小、风险中，排最后。
 
-## 10. 复现 A2 口径
+## 10. 已排除（续）：生产者「先出 M/A 再预取下一 chunk 因子」会死锁
 
-```bash
-cd /home/chenlinxin/dsh-kda-c32-20261205/source
-source /usr/local/Ascend/cann-9.2.0/set_env.sh
-export ASCEND_RT_VISIBLE_DEVICES=7
-python scripts/kda_c32_autonomous/build_selected.py --output ../build/selected-build --jobs 8
-msprof --task-time=l0 --output=../profile/<case> \
-  --application="<venv>/bin/python scripts/kda_c32_autonomous/validate.py \
-   --build ../build/selected-build --case <case> --output ../accuracy/prof-<case> \
-   --c64 --skip-fp64 --allow-soc Ascend910B3"
-python scripts/kda_c32_autonomous/summarize_msprof.py --csv <PROF>/mindstudio_profiler_output/op_summary_*.csv \
-  --case <case> --output ../accuracy/eight/<case>.json
-```
+假设：消费者 AIC 的 `wait_MA`（H4 759 µs / H8 1110 µs，占其总时长 38–43%）源于
+S1(score)+S2(solve) 只在 chunk j 自己的时间窗内生产，而 j+1 的因子本已预取。
+做法（提交 `23ddd2c1`）：只改顺序，把生产者 AIV 的「等 score(j) → S2 求解 → 发布 M/A(j)」
+整块（143 行）移到「预取 j+1 gate/因子」之前，不动任何缓冲、flag 与算术。
 
+结果：`h4-t16384-dense` 正确性运行报
+`error code 507014 ... The aicore execution times out` —— **死锁**。
+静态上没找到环（AIC 只需 factors(j) 即可出 score(j)，而 factors(j) 来自上一迭代），
+实测说明该迭代里的跨核/GM epoch 依赖比表面更多，顺序不能这样换。
+已用 `git checkout HEAD~1 -- chunk_kda_fwd_32_pc.h` 回退，工作树回到基线顺序。
+
+## 11. 生产者成分实测（`prepare` 模式，h4-t16384-dense，512 chunk slot，host wall）
+
+用 opt-in 消融宏逐项定价（提交 `75572e30` … `b2a09ddb` 系列；默认路径不变、宏默认全关）：
+
+| 消融项 | 宏 | 时长 µs | 相对基线 |
+|---|---|---|---|
+| 基线 | — | 1630.6 | — |
+| 去掉 gate 整段（16 KiB 跨步 g 载入 + 激活 + 扫描 + metadata + beta） | `KDA_C32_ABLATE_GATE_STAGE` | 1399.5 | **−231.1 (14.2%)** |
+| 去掉 q/k 跨步 GM 载入 | `KDA_C32_ABLATE_QK_LOAD` | 1584.9 | −45.6 (2.8%) |
+| 两者同时 | — | 1328.2 | −302.4 (18.5%) |
+| 去掉 31 步前缀扫描 | `KDA_C32_ABLATE_GATE_SCAN` | 1570.3 | −62.9 (3.9%) |
+| 去掉 gate 激活主体（含 Exp 与 Div） | `KDA_C32_ABLATE_GATE_BODY` | 1521.1 | −112.0 (6.9%) |
+| gate 的 FP32 向量除改成乘 | `KDA_C32_ABLATE_GATE_DIV` | 1618.1 | −15.0 (0.9%) |
+| 去掉 gate 激活的 Exp | `KDA_C32_ABLATE_GATE_EXP` | 1636.5 | +3.2（噪声） |
+| 去掉因子构造的 4×`Exp(2048)` | `KDA_C32_ABLATE_FACTOR_EXP` | 1616.0 | −17.3 (1.1%) |
+
+结论（推翻了我最初的判断）：
+- **`Exp` 几乎免费**：gate 的 Exp ≈ 0，因子构造的 4 次 `Exp(2048)` 只占 1.1%。"减少 Exp"不是优化点。
+- 整个 gate 阶段只占 14%，其中约 7% 是计算，其余是跨步 g 载入 + beta 散射 + metadata 回写。
+- q/k 跨步载入只占 3%。
+- **生产者 81% 的时间不在这些可命名的算术上**，而在归一化、因子构造、6 次 4 KiB 回写，
+  以及大量 `SetFlag/WaitFlag`、`MTE3_S` 完成栅栏、`DataSyncBarrier<DDR>` 造成的串行化上 ——
+  也就是每个 chunk 必须走完的固定协议成本，不存在一个大算子可以砍掉。
+
+## 12. 剩余路径判断
+
+综合第 4 节（跨核账）与第 12 节（生产者账）：
+- 消费者 AIC 的真实 Cube 工作只有 ~950 µs（H4）/ ~1250 µs（H8），其余都在等
+  `wait_MA` + `wait_state`；
+- 生产者每 head-chunk 约 5–6.4 µs，成分分散，没有单点能砍掉 40%；
+- 因此**单纯调顺序或减算子无法把八项推到 1.8×**：H4-dense 受消费链限制，H8/varlen 受生产链限制，
+  两者都在 1.2–1.5× 量级封顶。
+
+唯一还有量级空间的结构是**把两个 chunk 合进一轮协议**：用
+`D(j+1) = (Kplus⊙gamma_j) @ H(j) + Kplus(j+1) @ Delta(j)`（第二项只需 L0C→L1 的 BF16 Delta）
+让 AIC 连续算出 D(j)、D(j+1)，一次跨核把两段 Ccorr/Delta 批量往返、状态更新两 chunk 一次，
+把每 chunk 的四跳减半。代价是每 chunk 约 +1 MMAC，以及 Delta 与 `BF16(beta*(V-D))`
+舍入点的变化 —— 后者正是历史 W/U 全链路失败的位置，必须先单独验证这一舍入点能否过原 mixed。
+这属于多轮工作量的重写，不是本轮能收口的调参。
+
+## 13. 复现 A2 口径
