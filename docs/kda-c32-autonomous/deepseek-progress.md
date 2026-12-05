@@ -1491,3 +1491,52 @@ qk 批处理、`EARLY_GAMMA`、`SCORE_ORDER`、`LagOutput`、`SLOT_PIPELINE=fals
   当前配置是这些证据下最好的选择。
 - 要继续提升只剩外部条件：更多核 / 更高 AIC:AIV 配比。kernel 内部按第 28 节的硬件计数是
   **延迟与协议受限**，没有剩余的大块空间。
+
+## 71. 第 23 轮：核间负载不均衡确实存在，varlen 上高达 40%
+
+按用户提示，加了一个 per-unit 忙等探针（`KDA_C32_PAIR_STATS`）：循环前记录 `GetSystemCycle()`，
+循环后把 `busy` 写到 `factors` 流（FULL 模式下这个缓冲不参与计算），Python 侧 dump。
+时间单位 20 ns/tick，与实测 Task Duration 自洽。
+
+**A3 实测**：
+
+| case | 单元数 | min ticks | max ticks | **imbalance** | 换算 |
+|---|---:|---:|---:|---:|---|
+| h4-t16384-dense | 12 | 92488 | 92662 | **0.2%** | 1.850 ms，与 1907 µs 自洽 |
+| **h4-t131072-varlen** | 12 | 382370 | 636968 | **40.0%** | 最长 12.74 ms = 实测 12710 µs |
+| h8-t131072-dense | 12 | 1016537 | 1016725 | **0.0%** | 20.3 ms，与 20360 µs 自洽 |
+
+**结论**：
+- **dense 三个 case 的核间是均衡的**（0.0–0.2%），没有可挖的。
+- **varlen 严重不均衡：一半的核跑到 12.7 ms，另一半 7.6 ms 就收工了**，差 40%。
+  最长的那条正好等于 kernel 时间——**kernel 时间由最慢的核决定**。
+- 如果把这个 case 拉平，C32 有望从 12.7 ms 降到约 7.6–9 ms，
+  `h4-t131072-varlen` 的倍率会从 **1.324 抬到 1.8–2.2** 区间。
+
+这与 `balancedVarlen` 的映射代码吻合：`heads==4` 时 `pair<4 → seq=2`、`pair>=4 → seq=step`，
+这套"偏移起点"的分法假设各 sequence 长度相近，但 T=131072 的 varlen 各段长度差异大，
+于是有的 pair 分到的 token 多得多。
+
+**下一步（下轮）**：
+1. 先把探针的单元编号修正（现在 `factorStream` 里只有 12 个非零槽，编号被覆写过），
+   以便看到**每个 pair 的 token 数**而不是只有 12 个聚合值；
+2. 按 fwd_h 的思路把 varlen 的任务分配改成**按 token 数动态均衡**：
+   fwd_h 是 `for(task=coreIdx; task<batch*heads; task+=coreNum)` 的跨步分配，
+   对 varlen 应该改成"按 cu_len 前缀和把 token 区间切成 pairCount 份等长段"，
+   而不是固定 `seq`/`step` 偏移；
+3. 只改这一个结构变量，用 `dbg-h4-t128` 快验正确性，再跑原 CPU FP64 + 原 mixed 与计时。
+
+## 72. 关于 fwd_h 的核内切分（已核对，供后续参考）
+
+`chunk_kda_fwd_fwd_h.h`：`KDA_FWD_H_CHUNK=64`、`DIM=128`、
+**`SUB_CHUNK=32`、`SUB_DIM=64`**、`STATE_SUB_ELEMS=64*128`、`TOKEN_SUB_ELEMS=32*128`。
+
+即 C64 的 H 阶段在一个 core 内把工作切成 **2×2 = (64 行状态) × (32 token)**，
+两条 AIV 各拿一半状态行、一半 token；状态/K/V 都有 `subBlockIdx` 索引的独立 flag
+（`statePublishCount_[subBlockIdx]`、`vnewPublishCount_[subBlockIdx]`），
+任务则按 `coreIdx = GetBlockIdx()/subBlockNum` **跨步分配**。
+
+C32 现在的核内切分只切 K 行（`stateElems=64*Columns`，两条 AIV 各 64 行），**不切 token**；
+核间切分 dense 用 quartet（V 半分）或 head 直绑，varlen 用那套固定偏移。
+所以"照 fwd_h 的做法"在本轮证据下最该先动的是**核间 token 区间划分**，
+而不是核内的 K/token 2×2（核内目前已经均衡，dense 的 0.2% 就是证据）。
