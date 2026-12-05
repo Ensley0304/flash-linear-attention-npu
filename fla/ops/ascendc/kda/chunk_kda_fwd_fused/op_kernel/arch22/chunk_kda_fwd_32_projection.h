@@ -166,9 +166,9 @@ __aicore__ inline void ProjectState32TwoTerm(
     AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
     // Second term: same L0A, L0B refilled from the delta piece, accumulate into L0C.
-    if constexpr (BulkCopy) {
-        BulkRight<KeyDim,Columns>(l0b,deltaL1);
-    } else {
+    // Always use the explicit transpose loads here: BulkRight's descriptor is tuned
+    // for the first-term source buffer and reusing it aborted on device.
+    {
         AscendC::LoadData2dTransposeParams right2{};
         right2.repeatTimes=1;
         right2.srcStride=1;
