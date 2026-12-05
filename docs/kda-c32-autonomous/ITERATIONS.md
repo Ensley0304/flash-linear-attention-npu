@@ -187,3 +187,35 @@ map_dual0.00414769/0.00424238，fresh原mixed通过。弱gate+非零态额外例
 官方ACL实际属性核20/20/40，cap JSON与分量结果在round-04；不会假设24Cube能解决吞吐。
 下一步三phase完整在线单launch原型、再流式池，设计和风险已写STATE-MAP-DESIGN。
 默认最优G5仍未改变；真实goal active，不因这3840个分量通过就标为完成。
+
+## 完整 State-map 三阶段前向
+
+新增私有单MIX、14参完整入口及build/validate/profile/product-audit工具；每次launch从原始
+输入在线Prepare，随后生成全T W/U/F/B并递推输出，不上传CPU产品，不修改默认G5路由。
+V1单chunk挂起，核实SDK TPipe预占3个M_MTE1，加slots5已满，额外map第9次分配错误；
+只终止已核ownPID。V2将额外退休改M_S后32/672token及H4短模型fresh原FP64/mixed过，
+原模型NRMSE0.00416574222，首8+末20job实际在线产品通过标准dot/舍入误差界。
+阶段trace为32791/44132/172588 cycles，仅定位，state/O占约69%，无Task倍率。
+
+V3改B为BF16，用I×B初始化L0C再F×H，直接Fix新态。672token/H4短原精度、poison/finite、
+在线产品审计均过，模型NRMSE0.00422659478。一次同context V2/V3/V2 profiler因foreign落在
+±2秒窗口整次拒绝，不将诊断墙钟当收益。原始JSON/CSV/guard/object/source SHA在round-05。
+完整source/object/profile包SHA256=3b8e9f2b5f3987e3c189a3fd60da49b032d154a002fe41a56c2a884be736d4f2。
+
+V4完整低秩结构：R=BF16(gamma H+Kres^T BF16(U))，
+Hnext=BF16(R−Kres^T BF16(W H))。CPU真实因子短/长/弱+非零初态原mixed过。
+NPU单chunk已原精度通过并对G5逐uint8，首次672token poison失败，后续正在定位；
+没有接受V4完整模型/性能，也没有从此否决尚未接入的四槽流水。
+
+随后V4单chunk对G5逐uint8通过，V4/V5多chunk失败诊断的W/U/B/负K仍严格通过。
+V5只加D cast→Y的Vector barrier仍失败；V6只增加新态FIX_MTE2依赖保护下一次AIC状态读，
+672token和H4短模型fresh原CPU/mixed、poison/finite恢复通过，NRMSE0.00423541463。
+低秩Y/D-ready早于state Fix，不能像原consumer一样靠晚Y-ready保护下一MTE2。
+V4/V5失败包SHA256分别2a5685428218dffde0bc842e441f75be474016b2bdeaf76911a8b47c94a32fbe、
+6e791ef82754a12c9f641454576842391d145e2e4fe352f8c497f0d72c7e5705，包含实际失败张量。
+
+V6同context V3/V6/V3 Task中位4137.340/3617.020/4134.400µs，PID guard通过；
+完整C64三task逐调用和2408.940µs，倍率0.666001，仍慢，不采用。仅单项/单方向。
+phase cycles V6=31845.5/43638/110514，V3=31622/43233/136519；供给并未明显改善。
+完整V6 source/object/profile/context包SHA256=b081ab25fff32012c1db85d27a7c90accd5d29139a0d0a92cc5af55a47c9e3e9。
+下一步完整owned producer四槽流式，默认G5和目标active不变。

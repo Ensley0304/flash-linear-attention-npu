@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "6e791ef82754a12c9f641454576842391d145e2e4fe352f8c497f0d72c7e5705",
+  "files": [
+    {
+      "file": "state-map-rank-v5/map-build.json",
+      "sha256": "7d452a08c2ce5f0da8ce798878ae89db05944ce9174542c1146481f34a577664"
+    },
+    {
+      "file": "state-map-rank-chunk21-v5/failure.json",
+      "sha256": "fef9ec1fce4f3e0e1891063d5cdf83682230f09dc1473b487e5f7f76a29d3412"
+    }
+  ]
+}

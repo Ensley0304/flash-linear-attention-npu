@@ -10,22 +10,26 @@ __aicore__ inline uint32_t MapCubeFlag(uint32_t j,uint32_t s) {return 2+(((j*2+s
 // Private helpers own their flags through the same TPipe as their buffers.
 struct MapEvents {
     AscendC::TEventID gm,load,input,result,free,l1;
-    __aicore__ void Init(AscendC::TPipe& p) {
+    template<bool ScalarRetire=false> __aicore__ void Init(AscendC::TPipe& p) {
         gm=p.AllocEventID<AscendC::HardEvent::MTE2_MTE1>();load=p.AllocEventID<AscendC::HardEvent::MTE1_M>();
-        input=p.AllocEventID<AscendC::HardEvent::M_MTE1>();result=p.AllocEventID<AscendC::HardEvent::M_FIX>();
+        if constexpr(ScalarRetire)input=p.AllocEventID<AscendC::HardEvent::M_S>();
+        else input=p.AllocEventID<AscendC::HardEvent::M_MTE1>();
+        result=p.AllocEventID<AscendC::HardEvent::M_FIX>();
         free=p.AllocEventID<AscendC::HardEvent::FIX_M>();l1=p.AllocEventID<AscendC::HardEvent::MTE1_MTE2>();
     }
-    __aicore__ void Release(AscendC::TPipe& p) {
+    template<bool ScalarRetire=false> __aicore__ void Release(AscendC::TPipe& p) {
         p.ReleaseEventID<AscendC::HardEvent::MTE2_MTE1>(gm);p.ReleaseEventID<AscendC::HardEvent::MTE1_M>(load);
-        p.ReleaseEventID<AscendC::HardEvent::M_MTE1>(input);p.ReleaseEventID<AscendC::HardEvent::M_FIX>(result);
+        if constexpr(ScalarRetire)p.ReleaseEventID<AscendC::HardEvent::M_S>(input);
+        else p.ReleaseEventID<AscendC::HardEvent::M_MTE1>(input);
+        p.ReleaseEventID<AscendC::HardEvent::M_FIX>(result);
         p.ReleaseEventID<AscendC::HardEvent::FIX_M>(free);p.ReleaseEventID<AscendC::HardEvent::MTE1_MTE2>(l1);
     }
 };
-template<uint32_t K,bool TransposeLeft,bool Initialize=true,bool Store=true>
+template<uint32_t K,bool TransposeLeft,bool Initialize=true,bool Store=true,bool ScalarRetire=false,typename OutputType=float>
 __aicore__ inline void MapDot128(AscendC::LocalTensor<bfloat16_t> left,
     AscendC::LocalTensor<bfloat16_t> right,AscendC::LocalTensor<bfloat16_t> a,
     AscendC::LocalTensor<bfloat16_t> b,AscendC::LocalTensor<float> c,
-    AscendC::GlobalTensor<float> output,MapEvents& e)
+    AscendC::GlobalTensor<OutputType> output,MapEvents& e)
 {
     static_assert(K==32 || K==128);
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
@@ -35,11 +39,16 @@ __aicore__ inline void MapDot128(AscendC::LocalTensor<bfloat16_t> left,
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
     AscendC::MmadParams mm{};mm.m=128;mm.n=128;mm.k=K;mm.cmatrixInitVal=Initialize;
     AscendC::Mmad(c,a,b,mm);
-    AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));
+    if constexpr(ScalarRetire) {
+        AscendC::SetFlag<AscendC::HardEvent::M_S>(static_cast<event_t>(e.input));AscendC::WaitFlag<AscendC::HardEvent::M_S>(static_cast<event_t>(e.input));
+    } else {
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));
+    }
     AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
     if constexpr(Store) {
-        auto p=AscendC::FixpipeParamsV220(128,128,128,128,false);p.quantPre=QuantMode_t::NoQuant;
-        AscendC::Fixpipe<float,float,DeltaNdOutput>(output,c,p);
+        auto p=AscendC::FixpipeParamsV220(128,128,128,128,false);
+        p.quantPre=sizeof(OutputType)==2?QuantMode_t::F322BF16:QuantMode_t::NoQuant;
+        AscendC::Fixpipe<OutputType,float,DeltaNdOutput>(output,c,p);
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
     }
     AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));

@@ -1,0 +1,25 @@
+{
+  "archive_sha256": "2a5685428218dffde0bc842e441f75be474016b2bdeaf76911a8b47c94a32fbe",
+  "files": [
+    {
+      "file": "state-map-rank-v4/map-build.json",
+      "sha256": "e06525ee76cdbdce38d382841d522557fc93ef9184eb4ae556c50b3cfdc02314"
+    },
+    {
+      "file": "state-map-rank-chunk1-v4/result.json",
+      "sha256": "4cf204dd1a7ba60032047234383be66dc85fd5282a27d2d2fabc2b7bfba02dab"
+    },
+    {
+      "file": "state-map-rank-chunk21-diag-v4/poison-difference.json",
+      "sha256": "9b2b6f9d580ba26a2a75b0f7cde862880a640686550ffc113967c73d01371b14"
+    },
+    {
+      "file": "state-map-rank-chunk21-diag-v4/failure.json",
+      "sha256": "c0307f1922c0e29cd923a311372b1861207d77ea66f5659d51c0b1669efc2944"
+    },
+    {
+      "file": "state-map-rank-chunk21-diag-v4/products-audit.json",
+      "sha256": "81a22248f2da8fdf3ae87e0908b9ff7689bd2b341edfdee29c12359f3076f30f"
+    }
+  ]
+}

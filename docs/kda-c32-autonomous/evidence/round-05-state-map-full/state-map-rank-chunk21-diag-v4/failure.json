@@ -1,0 +1,51 @@
+{
+  "scope": "private FULL poison failure; no accepted precision or timing",
+  "loaded": {
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_state_map_gl_base_on_o0_s1_p0_rank",
+    "file": "gl_base_on_o0_s1_p0.o",
+    "sha256": "308c0340d77f0911b39d3ba43045a0dd51aea1b2ff8bfc6bdaa8c0bd866e3c1b",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=false",
+      "-DKDA_C32_FACTOR_SUB_BATCH=false",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=true",
+      "-DKDA_C32_SCORE_ORDER=0",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=false",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DMAP_FULL_ENTRY=chunk_kda_c32_state_map_gl_base_on_o0_s1_p0_rank",
+      "-DKDA_MAP_RANK_UPDATE=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_state_map.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/state-map-rank-v4/gl_base_on_o0_s1_p0.o"
+    ]
+  },
+  "validator_sha256": "516d1ca5a960b6f08d75d16570937652dbdf109a15b9cf9372d00bdca98c7d43",
+  "output_equal": false,
+  "state_equal": false,
+  "finite": [
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ]
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "archive_sha256": "b081ab25fff32012c1db85d27a7c90accd5d29139a0d0a92cc5af55a47c9e3e9",
+  "files": [
+    {
+      "archive_path": "state-map-rank-v6/map-build.json",
+      "file": "state-map-rank-v6/map-build.json",
+      "sha256": "673903c278857b97fce1db724332d0c904c3cb909fcdcd96400587a0fb9649ee"
+    },
+    {
+      "archive_path": "state-map-rank-trace-v6/map-build.json",
+      "file": "state-map-rank-trace-v6/map-build.json",
+      "sha256": "f98b375b10c514e457bb2261425b8ea326a81df36966f09a5516f54f2b2e8103"
+    },
+    {
+      "archive_path": "state-map-rank-chunk21-v6/result.json",
+      "file": "state-map-rank-chunk21-v6/result.json",
+      "sha256": "595c51633cad930f1d4aaca95d4e604966cd43b4a77126d6a5abb3abfcd9a6b8"
+    },
+    {
+      "archive_path": "state-map-rank-chunk21-v6/products-audit.json",
+      "file": "state-map-rank-chunk21-v6/products-audit.json",
+      "sha256": "963c21f3827057d992e438c47f756d148b5b5679a97da82b29c3331e1847fc48"
+    },
+    {
+      "archive_path": "state-map-rank-model-short-v6/result.json",
+      "file": "state-map-rank-model-short-v6/result.json",
+      "sha256": "6fbe5287b5e632ea1cbf2ae210ed61f0bba5693620bc91abc3464aa1c3bbada3"
+    },
+    {
+      "archive_path": "state-map-rank-paired-short-v6/result.json",
+      "file": "state-map-rank-paired-short-v6/result.json",
+      "sha256": "f5898904871359a41d9b0a6dd101d1553c2ef5cb3b8ab5dd4b48b4826e49d7e0"
+    },
+    {
+      "archive_path": "state-map-rank-paired-short-v6/task-summary.json",
+      "file": "state-map-rank-paired-short-v6/task-summary.json",
+      "sha256": "0a73c84e593ebc00180d2ff1547dabc3e58cbb65683c653b868d3be00785e9bb"
+    },
+    {
+      "archive_path": "state-map-rank-paired-short-v6/measurement-guard.json",
+      "file": "state-map-rank-paired-short-v6/measurement-guard.json",
+      "sha256": "1f3bf98433f40401c07b6fe80b20432630684e6850fb61578f806960580a63d5"
+    },
+    {
+      "archive_path": "state-map-rank-phase-short-v6/result.json",
+      "file": "state-map-rank-phase-short-v6/result.json",
+      "sha256": "b279648d11f9747e9fdfc7766da22852f7e244b58d440104afa33256a0fa2fd7"
+    },
+    {
+      "archive_path": "state-map-madd-phase-short-v3/result.json",
+      "file": "state-map-madd-phase-short-v3/result.json",
+      "sha256": "8090542f6cfa4fe38bc15c60c1801899d827d011ece729d82ea876562ac1ebc2"
+    },
+    {
+      "archive_path": "source/scripts/kda_c32_autonomous/validate_state_map.py",
+      "file": "scripts/validate_state_map.py",
+      "sha256": "b0e53f7e9035688e9b04d80abf14142a29d431eee3839dcd2b4e420acae7446e"
+    },
+    {
+      "archive_path": "source/scripts/kda_c32_autonomous/profile_state_map.py",
+      "file": "scripts/profile_state_map.py",
+      "sha256": "9eed83bad0442c956ac17f02a4e27aeda73057abaf2017bdc37926bb5a555378"
+    },
+    {
+      "archive_path": "source/scripts/kda_c32_autonomous/audit_state_map_context.py",
+      "file": "scripts/audit_state_map_context.py",
+      "sha256": "22f34fb97f144a42f9106c7a796ef0d7c7779c46d5f4c14b774310f2e5f71e19"
+    },
+    {
+      "archive_path": "source/scripts/kda_c32_autonomous/analyze_wu.py",
+      "file": "scripts/analyze_wu.py",
+      "sha256": "9e717c0e56b9c287fbd3626ae28536b37f79e9ae121c88ac960d5d33adcab24d"
+    },
+    {
+      "archive_path": "profile-state-map-rank-paired-short-v6/all-cases/PROF_000001_20261205210249353_01280114BFLGDRFH/mindstudio_profiler_output/op_summary_20261205210306.csv",
+      "file": "profile-state-map-rank-paired-short-v6/op_summary_20261205210306.csv",
+      "sha256": "c95fb4f9fa279a10612c9be0bfdf0ad17372c50e67f138102a986011984f6da1"
+    },
+    {
+      "archive_path": "profile-state-map-rank-paired-short-v6/all-cases/PROF_000001_20261205210249353_01280114BFLGDRFH/mindstudio_profiler_output/api_statistic_20261205210306.csv",
+      "file": "profile-state-map-rank-paired-short-v6/api_statistic_20261205210306.csv",
+      "sha256": "2922278f1e477a22bfc7341cd9a45ec868a28d5a0de05d33d8980ced086c23e1"
+    },
+    {
+      "archive_path": "profile-state-map-rank-paired-short-v6/all-cases/PROF_000001_20261205210249353_01280114BFLGDRFH/mindstudio_profiler_output/op_statistic_20261205210306.csv",
+      "file": "profile-state-map-rank-paired-short-v6/op_statistic_20261205210306.csv",
+      "sha256": "60b03ef8402ec90ee18671f26523ce7740bc3bdd12635bb91e102d7fd680aa5a"
+    },
+    {
+      "archive_path": "profile-state-map-rank-paired-short-v6/all-cases/PROF_000001_20261205210249353_01280114BFLGDRFH/mindstudio_profiler_output/task_time_20261205210306.csv",
+      "file": "profile-state-map-rank-paired-short-v6/task_time_20261205210306.csv",
+      "sha256": "d03d4ec9df24c97e9a0392920032f67e8efff31b79c245b9e5c5df97a95d0724"
+    },
+    {
+      "file": "scripts/validator-516d1ca5.py",
+      "sha256": "516d1ca5a960b6f08d75d16570937652dbdf109a15b9cf9372d00bdca98c7d43",
+      "note": "reconstructed exact prior version; digest matches actual NPU validation receipts"
+    }
+  ],
+  "compiled_sources": [
+    {
+      "file": "scripts/kda_c32_autonomous/build_state_map.py",
+      "sha256": "f5036248e669e0983e287e9ca5b69e29b50bba2759f5afead1519d2c689fa76c",
+      "local_matches": true,
+      "reachable_from_entry": false,
+      "line_endings_only": false
+    },
+    {
+      "file": "tests/compile/chunk_kda_c32_state_map.cpp",
+      "sha256": "1aee24c8f6a48322981680bd2786aa8afd9844520da8651bef00343d9dae1c8e",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g4_trace.h",
+      "sha256": "c9d0dd07e99332563630841eaeacce7437123338697ceca3f48fb9c62d7999c4",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_segment.h",
+      "sha256": "5aac2cbc1f40ababf294bc711817a2868a79f0a92fd490adf253e3e1ce2e1539",
+      "local_matches": false,
+      "reachable_from_entry": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_schedule.h",
+      "sha256": "d45cff07d9546a9eb1227ef1df801c08649e36bf928b1aa53ae691770d6f83b1",
+      "local_matches": true,
+      "reachable_from_entry": false,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_inverse.h",
+      "sha256": "e8e4a32da8710e977bc1dd0f3043b3b0c49af419624c4d5197cb9e0527d4f39f",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_norm.h",
+      "sha256": "a264318b4dab4d3292d9ecabb8e39d94521194bc0556dd2bf72f8aec7cf33b1a",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g5_trace.h",
+      "sha256": "6bb843a5df51f15b2eb0322bb433188f909ad035b319a2258018674cb907c9be",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_rank.h",
+      "sha256": "fa82a986f116e460fde3e8517a023476006bafc0e0061cb21d64163ab77b5069",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_contract.h",
+      "sha256": "6782224a5ca40ce777b846c49080a400d2d6135770d2784b3177726a07d46b68",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_bulk_copy.h",
+      "sha256": "71877dc5e3a6940da5aa3f439eeb5ceae94aacb0d20cf437c5d4dd82df2c6353",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y.h",
+      "sha256": "8947a2c7570f02f0635dce907c549c32c989557f6f408d940a77dcfff5c08b5a",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y_inputs_trace.h",
+      "sha256": "a44cbfa963605a8f181826881c58a5216b7c9503bbc35a1c25be4a16eebb3f9f",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "90f162c028af29ffb4d6fa4bd6e0fd43bf44f8256f29f9fb5ff6399f954814cd",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_state_map.h",
+      "sha256": "d264095f9a6d87e48aebfc9c03bf29839e24f3503ca502f0376545dda6ef8e75",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_score.h",
+      "sha256": "dadd67792bbba26198318fd4376a5903989d175e3414231201da4bf3417d6aa9",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_supply_trace.h",
+      "sha256": "8e5f2815761e4feb27c546dbba73c994b606edf46404d1a05a90f4a4a2886e5f",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_prepare.h",
+      "sha256": "c4c6f97fdef9fa03fdfb3bd693ae24ffb58f87f93d3495653d6246a31f830eb7",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_score_trace.h",
+      "sha256": "01e0519c333651225beae26a43f7c933ba0e4dd3fdcc0e22f8decc4545c7377b",
+      "local_matches": true,
+      "reachable_from_entry": false,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu_pool.h",
+      "sha256": "f00f8a004d99ebb9f151327ea7529fe99b9e61c72517ffed2b36194ef726bf1e",
+      "local_matches": true,
+      "reachable_from_entry": false,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_contract.h",
+      "sha256": "ef724726277c1ccc4ac271373b4a59d6edbb7bd697ef01cbea11a5a0bdec1e35",
+      "local_matches": true,
+      "reachable_from_entry": false,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_full.h",
+      "sha256": "e3a6a92c922912369cfe2df51289766b81485990283a25b78b9e7962fc468f7e",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_delta.h",
+      "sha256": "96aef20c9280a8136a506dfe96d87a6df7d1f23f54e4608058bfe2f102b314a1",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_segment.h",
+      "sha256": "213e977b93b8bdaafe7b863d3966bde16dd433d1b2ef41baacb4ec9a910bf7a7",
+      "local_matches": false,
+      "reachable_from_entry": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_projection.h",
+      "sha256": "4cb4552a0cc9b329c62951232be494013f03f8295b2fc349ac5df1842f9a91d2",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu.h",
+      "sha256": "bd09be5a81433ac7bfe624fcb86420ae15688175988575a8b2e49ba3e59c39ea",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_solve.h",
+      "sha256": "e432d7b221f91bc4ea11ef010f07f85d24bb05dd43865296055124ca917b7320",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pc.h",
+      "sha256": "dc9b529e9d8aacb703ce64f714cf75b73c4601a82e38c17621c93ac865fb66d8",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_slots.h",
+      "sha256": "74b2ed8b61d90698aef7e88d5eff14b7d2a2af595d57e9fb25f520a796609371",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_update.h",
+      "sha256": "0b6201d3f8297a41a857f7f6aef8b1923a90cd9280c8d38c52195c425aa86534",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_causal_trace.h",
+      "sha256": "ca11937e0b461e7949bf3840672c374278337a5027c6f5765b7c458174f6d453",
+      "local_matches": true,
+      "reachable_from_entry": false,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_factors.h",
+      "sha256": "8b0f3dbb3b377c56c0079421d3dea83db0aa0c5bcb1023b5b292edcb980f5446",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32.h",
+      "sha256": "0edfdf1cc340d2e600e51bf1bc2e00378c70c7b2d925005bcb392bed6e365b7e",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_layout.h",
+      "sha256": "664a8ce2485c6912d97c885363a9e462568385a368db0713d5d4e22f9990f019",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_merge.h",
+      "sha256": "4bd3bfae67d3fd407f929b09400d7fa39e301c71e64c05a237b8c6824a117fba",
+      "local_matches": false,
+      "reachable_from_entry": false,
+      "line_endings_only": true
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool.h",
+      "sha256": "86a26343eb89877f9fbd66f26ade62ff8f2151e277a94bd6d24816b5ab369000",
+      "local_matches": true,
+      "reachable_from_entry": false,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_replay_trace.h",
+      "sha256": "30bb3c89667383bea1baffe265e49e232628310ba0509165055c08240c0ff14b",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    },
+    {
+      "file": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_prepare.h",
+      "sha256": "06ffb9ff57a0d8f50c93cc2f5949343c4820bdf1cdf60fcab7834b4e8a63c9fc",
+      "local_matches": true,
+      "reachable_from_entry": true,
+      "line_endings_only": false
+    }
+  ]
+}

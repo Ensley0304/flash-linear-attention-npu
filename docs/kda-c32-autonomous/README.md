@@ -8,7 +8,9 @@
 通过H8短dense原CPU/mixed，但FULL慢于P12，未采用。独立S0候选仅一项约2.2%改善，
 尚未切换选择表。完整双摘要NPU原型已通过H4短/长原精度，独立预取变体仅一项3.5%收益、
 完整倍率1.19，未采用。见[CP-ACTUAL-DESIGN.md](CP-ACTUAL-DESIGN.md)与round-03。
-下一状态仿射矩阵方案仅CPU阶段，见[STATE-MAP-DESIGN.md](STATE-MAP-DESIGN.md)。
+状态仿射矩阵方案已有完整在线NPU三阶段前向，H4短原精度通过；性能采集因foreign拒绝，
+尚未采用。低秩V6已通过H4短原精度；有效完整C64/C32=0.666，仍慢，不采用。
+见[STATE-MAP-DESIGN.md](STATE-MAP-DESIGN.md)与round-05。
 
 本分支从历史准确快路径 `f04af582e3dbf3c8b7f70ff913a67990cf4817f2` 建立。默认数学和选择表保持原基线；新增候选均默认关闭或独立私有entry。历史完整倍率约1.06–1.32×，不是本次重新测量的数字，也不是默认公开路由自动选中的统一配置。
 
@@ -42,3 +44,17 @@ ASCEND_RT_VISIBLE_DEVICES=<idle-phy-id> python scripts/kda_c32_autonomous/valida
 本交付没有新优化kernel/新性能宣称。原G5已有NPU证据沿历史回执；新增快捷工具在交付时做Python编译/帮助/manifest与原tiling和宏对照、原始CSV统计的正负夹具验证，**没有在此次分支发布中重跑八项NPU**。新窗口应先重建并复现一个代表基线，再做候选。这个区别也记录在`delivery-checks.json`。
 
 这是一条fork开发分支，不是上游合入或公开默认路由切换。现有A5同组与PR1493开发工作树完全独立。
+
+## 私有 State-map 完整前向
+
+`build_state_map.py --output <build> [--matrix-add | --rank-update]`构建实际完整14参MIX对象。
+`validate_state_map.py --build <build> --baseline-build <selected-build> --output <check>
+--card <n> --chip <n>`加载对象，使用原始输入和原CPU FP64/mixed，检查poison/finite及可选末态。
+须显式设置`ASCEND_RT_VISIBLE_DEVICES=2*card+chip`；当前原型仅dense H4/H8，未支持范围仍G5。
+`--diagnostic-tokens`为额外边界，不计入八项；`--skip-fp64`不算精度通过。
+`--dump-context`只在非计时路径导出实际在线因子/产品，供`audit_state_map_context.py`检查dot界。
+
+`profile_state_map.py`接收相同build及新建`--profile-dir`；可加`--reference-map-build`同context
+A/B/A对比另一完整map对象，同时采完整C64三task逐调用和。trace对象明确拒绝作性能候选。
+工具保留±2秒PID guard；foreign进入窗口则整个采集失败，不回溯挑选样本。现有round-05
+profile即此类作废记录，不能作为新加速比。三个变体均未接入默认公开路由。

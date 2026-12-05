@@ -1,0 +1,43 @@
+{
+  "case": "h4-t16384-dense",
+  "scope": "CPU real-factor mathematical feasibility only",
+  "weak_gate_stress": false,
+  "nonzero_initial": false,
+  "script_sha256": "183a49d3a7c5749c6e2b5b34a265ca5a2a679f57cb1e453ae0038fa01c4c4f7c",
+  "rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  },
+  "rows": [
+    {
+      "variant": "map_bf16_b",
+      "baseline_nrmse": 0.004314387817806877,
+      "fp64_nrmse": 0.004226584781996844,
+      "mixed": {
+        "filename": "attn_out",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.4846610607577304e-09,
+        "max_abs_diff": 3.327266313135624e-05,
+        "max_abs_idx": 2231736,
+        "max_rel_diff": 0.0
+      }
+    }
+  ]
+}

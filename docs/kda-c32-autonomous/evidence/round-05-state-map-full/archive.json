@@ -1,0 +1,115 @@
+{
+  "archive_sha256": "3b8e9f2b5f3987e3c189a3fd60da49b032d154a002fe41a56c2a884be736d4f2",
+  "files": [
+    {
+      "archive_path": "state-map-full-v1/map-build.json",
+      "file": "state-map-full-v1/map-build.json",
+      "sha256": "1150911a5b8101445e6f61447f9a4eda7af535843fb36f13c76f6a3b7336978d"
+    },
+    {
+      "archive_path": "state-map-full-v2/map-build.json",
+      "file": "state-map-full-v2/map-build.json",
+      "sha256": "51be3866ce6a119ad26dcbc9edbb8693e9312c39450cd802e1591385ec1e44fe"
+    },
+    {
+      "archive_path": "state-map-full-trace-v2/map-build.json",
+      "file": "state-map-full-trace-v2/map-build.json",
+      "sha256": "b55084a99c00260b5f27eb68aa45ce13e8059ebb974e8ca46a79e3803137c622"
+    },
+    {
+      "archive_path": "state-map-full-chunk1-v1/failure.json",
+      "file": "state-map-full-chunk1-v1/failure.json",
+      "sha256": "39ba7747e221ae1dbc0322e040c4cac0ac644508bbbb7c84845f15340f681e17"
+    },
+    {
+      "archive_path": "state-map-full-chunk1-v2/result.json",
+      "file": "state-map-full-chunk1-v2/result.json",
+      "sha256": "742f73139980fce2ede9ff18343ed5bbe785815de22ccb30ba834aa255d2a89a"
+    },
+    {
+      "archive_path": "state-map-full-chunk1-v2/products-audit.json",
+      "file": "state-map-full-chunk1-v2/products-audit.json",
+      "sha256": "8b8c325fb1116983b1fd265dbcfc6d492a3d186b00b3eb216522a4244129572b"
+    },
+    {
+      "archive_path": "state-map-full-chunk21-v2/result.json",
+      "file": "state-map-full-chunk21-v2/result.json",
+      "sha256": "c24763230237b4f16d153380e8c2b14bcdb4b46425df4c8cc9a6811aa3419db4"
+    },
+    {
+      "archive_path": "state-map-full-model-short-v2/result.json",
+      "file": "state-map-full-model-short-v2/result.json",
+      "sha256": "2a37a1f9dc71be104b1a215f2422f133d915215fb0e3201c47518ce12065a6c2"
+    },
+    {
+      "archive_path": "state-map-full-model-short-v2/products-audit.json",
+      "file": "state-map-full-model-short-v2/products-audit.json",
+      "sha256": "3138f2c5f715433ae5f1611612d35923b7ad3e5b6fa002ac1da2904a6a846735"
+    },
+    {
+      "archive_path": "state-map-full-phase-short-v2/result.json",
+      "file": "state-map-full-phase-short-v2/result.json",
+      "sha256": "e78f7ae3fe97d995b50b7f7acce57a1124a7fc882d5476c4e01aa9b25fa1a7f4"
+    },
+    {
+      "archive_path": "state-map-madd-v3/map-build.json",
+      "file": "state-map-madd-v3/map-build.json",
+      "sha256": "eb35180ef0f0dac190e7cf06bd9082485236a4b26e33642ed0b5731f124115e9"
+    },
+    {
+      "archive_path": "state-map-madd-trace-v3/map-build.json",
+      "file": "state-map-madd-trace-v3/map-build.json",
+      "sha256": "bca47dab71ac474fb58bfaba5cef9b9327962726fbbbe1b9b4d8607f2d30d4f3"
+    },
+    {
+      "archive_path": "state-map-madd-chunk21-v3/result.json",
+      "file": "state-map-madd-chunk21-v3/result.json",
+      "sha256": "ffe60c04d64e45ed8f4fd68e4446a2bc60c3986459294f19a27c97693c6d3c0c"
+    },
+    {
+      "archive_path": "state-map-madd-model-short-v3/result.json",
+      "file": "state-map-madd-model-short-v3/result.json",
+      "sha256": "a83ee0a563bd1b62aaedd7d4242acf0615fc765e8945aea8e707e63100f84e80"
+    },
+    {
+      "archive_path": "state-map-madd-model-short-v3/products-audit.json",
+      "file": "state-map-madd-model-short-v3/products-audit.json",
+      "sha256": "2869d41e12fc04752b57412cc5e29a43ee1aaf45969c8854c6f3cd119864a234"
+    },
+    {
+      "archive_path": "state-map-paired-short-v3/result.json",
+      "file": "state-map-paired-short-v3/result.json",
+      "sha256": "84c7e978571b951ba1dcc88c9538f4017d462d5389554e6d65636333d2989e55"
+    },
+    {
+      "archive_path": "state-map-paired-short-v3/measurement-guard.json",
+      "file": "state-map-paired-short-v3/measurement-guard.json",
+      "sha256": "e577ee0eb4c991337d2564a46907791dacb7619d36224cd21a3a9bd023cfa729"
+    },
+    {
+      "archive_path": "state-map-bbf-short-cpu-v3.json",
+      "file": "state-map-bbf-short-cpu-v3.json",
+      "sha256": "0869d607498e270d1a42a37ac877c098dd831d2d7b80a736dc8ce67455ab4c29"
+    },
+    {
+      "archive_path": "profile-state-map-paired-short-v3/all-cases/PROF_000001_20261205204048913_01033291KMJGIMJG/mindstudio_profiler_output/op_summary_20261205204113.csv",
+      "file": "profile-state-map-paired-short-v3/op_summary_20261205204113.csv",
+      "sha256": "84ee2194558a73db39aec6837e10db00f0dcfb71d94e27c4e1243e34716d3d19"
+    },
+    {
+      "archive_path": "profile-state-map-paired-short-v3/all-cases/PROF_000001_20261205204048913_01033291KMJGIMJG/mindstudio_profiler_output/api_statistic_20261205204113.csv",
+      "file": "profile-state-map-paired-short-v3/api_statistic_20261205204113.csv",
+      "sha256": "528a449c220fa60b9a926bcda142b23bfe254288d8b5b52df058d3f58fca0123"
+    },
+    {
+      "archive_path": "profile-state-map-paired-short-v3/all-cases/PROF_000001_20261205204048913_01033291KMJGIMJG/mindstudio_profiler_output/op_statistic_20261205204113.csv",
+      "file": "profile-state-map-paired-short-v3/op_statistic_20261205204113.csv",
+      "sha256": "ae6a08649c98853773c9c2f6073d47cf515fe7b4e56a4fd2c81067fe8cc58814"
+    },
+    {
+      "archive_path": "profile-state-map-paired-short-v3/all-cases/PROF_000001_20261205204048913_01033291KMJGIMJG/mindstudio_profiler_output/task_time_20261205204113.csv",
+      "file": "profile-state-map-paired-short-v3/task_time_20261205204113.csv",
+      "sha256": "546397a7e156558e3598d4356e56707ef853275c6cf9d405b6ea694410e2bc48"
+    }
+  ]
+}

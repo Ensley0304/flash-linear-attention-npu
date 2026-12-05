@@ -78,7 +78,7 @@ raw/source/object包SHA256=dbb84d21102f5b15b1582c10b48dc7fc5b0f521e3d79add705ba3
 运行时ACL属性101/102/201在physical15实际返回20/20/40（status均0），
 对应官方9.3 acl_rt.h的AICore/Cube/Vector数，已存round-04，未靠增加到24核作假设。
 
-## 下一步完整初版（仍未实现）
+## 完整三阶段初版的设计（现已实现，结果见下节）
 
 先做一个完整单launch、三phase版本便于隔离数学和consumer：在线PrepareAll生成全T因子，
 20组在线生成全T W/U/F/B，再各head完成完整state+attention；三个phase都在计时内。
@@ -96,3 +96,72 @@ Qplus H及attention。GM新state不得破坏旧H的L1/L0B；Y ready须在state�
 完整初版若慢，不代表streaming方案无效；确认原CPU/mixed、产品dot与真实阶段成本后，
 将同一generator/consumer接四槽流式P16H4/P12H8，严格证明generation/FREE闭环。
 该三phase初版也不能被当作最终1.8目标已完成，最终仍要八项新鲜完整验收。
+
+## 完整在线 NPU V2 / 矩阵累加 V3 / 低秩 V4
+
+`chunk_kda_fwd_32_map_full.h` 和私有14参入口现已实现上述完整三阶段单MIX。
+所有原始输入、Prepare、W/U/F/B、递推和输出都在一次launch内，products不是CPU上传。
+V2的32/672 token边界及H4/T16384原模型均fresh原CPU FP64/mixed通过；原模型
+NRMSE=0.00416574222。真实在线W/U/B/F抽样首8+末20job通过标准FP32 dot与BF16舍入界。
+输出/末态对G5不同属数学变体，未冒称逐bit；strict FP32末态mixed仍辅助单列。
+
+V1单chunk曾挂住，只终止本窗口已核PID，未重置卡/服务。实际SDK的TPipe在arch2201
+AIC预占M_MTE1的0/1/2，ConsumerL0Slots另占5个，额外MapEvents原有第9次分配错误。
+V2把状态乘法输入退休改用单独M_S事件，原slots预算正好8，功能恢复。不能从这一定位
+推断其它新结构均无同步问题。
+
+V2的同核诊断三阶段中位周期为32791/44132/172588，state+attention占约69%。
+该trace对象额外同步，只用于阶段定位，未作Task加速比。V3将B存BF16，用I×B初始化
+L0C后累加F×H，直接BF16 Fixpipe新态，省去Vector读取整个状态乘积并加B。
+V3的672-token及H4短原模型fresh原精度、poison/finite通过，原模型NRMSE=0.00422659478；
+在线产品审计通过。其墙钟约4.2ms只作诊断。同context V2/V3/V2 msprof采集出现foreign
+PID落在±2秒保护窗，整次作废，没有可接受Task倍率。默认G5选择未变。
+
+进一步的V4保留低秩：B=Kres^T BF16(U)，R=BF16(gamma H+B)，
+Hnext=BF16(R−Kres^T BF16(W H))，attention仍为QH+A BF16(U−W H)。
+省去F的物化与对角处理；新舍入必须独立验精度。CPU真实因子短/长/弱门控加非零初态
+原mixed通过，NRMSE=0.00423541/0.00443237/0.00664956。完整NPU低秩入口已编译，
+首次672-token poison失败，V4/V5诊断不能接受精度/性能结论；后续V6见下。
+低秩consumer和生成器均完整实现，不是只做组件；尚未接四槽流式池。
+
+原始结果、失败、对象/source SHA、作废profile原CSV与guard见`evidence/round-05-state-map-full`。
+完整V1/V2/V3 source/object/profile包在本地outputs，SHA256为
+`3b8e9f2b5f3987e3c189a3fd60da49b032d154a002fe41a56c2a884be736d4f2`。
+最终八项、反向同场计量、流式实现与正式ATK仍未完成，goal保持active。
+
+### 低秩 V6 已闭合完整模型精度和有效同场计量
+
+V4单chunk原精度及对G5逐uint8通过，多chunk poison失败；真实在线产品审计通过，
+差异从后续状态读取开始。V5仅补D cast→Y覆盖的Vector barrier仍失败。
+V6仅增加TPipe分配的FIX_MTE2事件，在新态Fix后等待，保护下一chunk AIC的MTE2状态读。
+原consumer的晚Y通知隐含了此依赖；低秩Y/D通知提前到状态Fix之前，不能沿用这个隐含保证。
+FIX_M只保护M，AIV等待state-ready也不保护AIC自己的下一条MTE2。V6随后672token及H4短
+模型fresh原CPU FP64/mixed、poison/finite通过，模型NRMSE=0.00423541463。
+实际W/U/B的FP32 dot/BF16界及negative K逐uint8（含符号位）检查通过。
+
+physical15同context矩阵累加V3/低秩V6/V3，trace-off Task中位为
+4137.340/3617.020/4134.400µs，改善14.3%；PID guard通过。
+完整C64三task逐调用和中位2408.940µs，C64/V6=0.666001，仍慢，不采用。
+仅一个方向/一项，不是全八项目标验收。原始CSV、guard、装载库身份在round-05。
+V6 trace仅诊断，三阶段中位31845.5/43638/110514 cycles；V3为31622/43233/136519。
+producer阶段几乎没缩短，不能只从删除F乘法的数量推断供给吞吐。
+
+V6完整source/object/profile/context包SHA256：
+`b081ab25fff32012c1db85d27a7c90accd5d29139a0d0a92cc5af55a47c9e3e9`。
+所有从entry引用到的本地项目源码bytes均与V6编译快照一致。额外归档的三个非依赖CP/repair
+header与本地不同，回执明确记录，不把整个headers目录一概宣称为当前git快照。
+V6精度所用旧validator从版本差异逆变换后SHA完全匹配报告516d1ca5...，单独保留；
+性能版另加导入后连续2.1秒空闲观测，原±2秒foreign保护窗不变。
+
+### 下一步完整流式实现的约束
+
+不把较慢三阶段原型当作整个State-map方案失效。当前已知消费者和供给都需改进。
+先接原四槽租约/FREE闭环，使Prepare/Solve/W/U/B在同一producer的流水中生成，
+避免全T因子再次从GM读回以及重复metadata/负K转换。沿用原owned两AIV交替准备下一job，
+当前owner解三角并做32行beta，保留另一AIV下一job预取，不能直接插入需要两AIV同时参与的
+现有Generate调用而破坏owner协议。两条路径的20组全部init一次，之后不做全局逐job barrier。
+
+先闭合P16H4/P12H8的完整在线入口，再据阶段成本决定value列分片；若分片，则每个producer
+产品的FREE必须收齐所有消费band，H/输出列offset、B/U带stride读取及FIX_MTE2逐band独立。
+不能用只实现半套的供给或消费者推断完整流水性能。准备阶段现在可能成为供给瓶颈，若重用
+早期S2 batch，须以这个新瓶颈和真实FULL计量解释，不能重复旧的“Vector更快所以FULL更快”。

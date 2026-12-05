@@ -1,0 +1,6 @@
+{
+  "pid": 713496,
+  "scope": "single-chunk FULL diagnostic; no precision or performance result",
+  "action": "SIGTERM only own verified process after more than five minutes without result",
+  "no_card_or_service_reset": true
+}

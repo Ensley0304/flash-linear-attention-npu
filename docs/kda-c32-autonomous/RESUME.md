@@ -37,17 +37,31 @@ V4长例未跑；当前不继续堆这条3.5%小收益，先评估更大的递�
 当前方向STATE-MAP-DESIGN.md：W/U基础上预生成F=diag(gamma)-Kres^T W、
 B=Kres^T BF16(U)，Hnext=BF16(F H+B)，单BF16 F与dualBF16 F两种。
 真实H4短/长CPU模拟两种均原mixed通过；弱gate+非零初态额外例也通过。
-这些仅CPU，不是新NPU算子或速度。下一步先隔离NPU F/B及随机/基向量非零态投影，
-再完整在线P16H4/P12H8，所有原始输入在单launch内，不能只做半套后否决。
+后续已完成NPU分量和完整三阶段版本，最新进展见下；仍须接P16H4/P12H8流式池。
 注意analyze_wu.py已修非零BF16态初始化及零初态NPU baseline不可比的报告字段；
 弱非零CPU以state-map-weak-nonzero-v2.json为准。短/长v2同源码SHA回执已补齐，
-三份CPU报告原mixed都过且self-SHA与当前analyze_wu.py相符，见round-04-state-map。
+三份CPU报告原mixed都过，self-SHA对应当时已提交脚本，见round-04-state-map；新脚本另增变体。
 分量state-map-probe-v1已通过20random及BF16/dual各random/zero/basis六组640job，
 对象349175b0...，FP64标准dot界、对角/符号/RNE、poison/finite全过，详round-04。
 注意它上传CPU实因子生成的BF16 W/U，只验证新F/B及状态原语，不是在线FULL或速度证据。
-下一步按STATE-MAP-DESIGN新增完整单launch三phase初版（全在线Prepare→全T产品→state/O），
-先闭合数学与consumer，再接四槽流式P16H4/P12H8；不能从慢的初版直接否决整个方案。
+完整单launch三phase初版（全在线Prepare→全T产品→state/O）已经实现；下一步四槽流式
+P16H4/P12H8，不能从慢的初版直接否决整个方案。
 真实ACL cap为20AIC/20Cube/40AIV，不能假定还有4个空闲Cube。当前无本窗口后台worker。
+
+最新round-05：完整State-map V2在32/672 token及H4短模型原CPU/mixed通过，在线产品dot界通过。
+V1第9个M_MTE1超预算；TPipe预占3、slots5，额外map改M_S后V2功能恢复。V1只终止ownPID。
+V2阶段周期32791/44132/172588，consumer约69%。矩阵累加V3（Bbf16/I×B+F×H）完整
+H4短原精度通过NRMSE0.00422659478，但同context profile因foreign保护窗拒绝，不能报倍率。
+完整source/object/profile包本地outputs/round-state-map-full/state-map-full-v3-evidence.tar.gz，
+SHA256=3b8e9f2b5f3987e3c189a3fd60da49b032d154a002fe41a56c2a884be736d4f2。
+低秩V4/V5多chunk poison失败；V6补AIC新态FIX→MTE2依赖后672token及H4短原精度通过，
+NRMSE0.00423541463。V6产品dot界、negative K逐uint8通过。实际Task V3/V6/V3为
+4137.34/3617.02/4134.40µs，完整C64=2408.94µs，倍率0.666001，PID guard通过但慢，不采用。
+V6完整包SHA256=b081ab25fff32012c1db85d27a7c90accd5d29139a0d0a92cc5af55a47c9e3e9。
+V6 phase cycles31845.5/43638/110514；producer未随删除F明显变快，不能只数MMAD。
+下一步完整四槽流式P16H4/P12H8，具体owner协议和供给风险见STATE-MAP-DESIGN末节。
+入口、构建、checker、profile均在scripts/kda_c32_autonomous/*state_map.py，default仍G5。
+最新worker状态每次实际查，不依据本页“无worker”的早期文字；本checkpoint所有own worker已结束。
 
 可复用context：A3`/tmp/codex-kda-c32-autonomous-a3-20261205/real-context-short.pt`，
 本地`outputs/kda-c32-autonomous/real-context-short.pt`。只允许诊断，不是最终性能输入。

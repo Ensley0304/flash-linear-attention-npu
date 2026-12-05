@@ -1,0 +1,84 @@
+{
+  "scope": "CPU FP64 audit of products from actual online single-launch FULL; not timing",
+  "case": {
+    "id": "h4-t16384-dense",
+    "heads": 4,
+    "tokens": 672,
+    "varlen": false,
+    "quartet": true,
+    "config": "gl_base_on",
+    "g4_order": 0,
+    "slots": true,
+    "policy": 0,
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+    "historical_object": {
+      "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
+      "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
+      "entry": "chunk_kda_c32_g3_gl_base_full"
+    }
+  },
+  "dual": false,
+  "samples": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+  ],
+  "checks": [
+    {
+      "name": "W_bf16",
+      "passed": true,
+      "max_abs": 0.00048592686653137207,
+      "max_bound": 0.0009755796246595871,
+      "max_bound_ratio": 0.9941261899203538
+    },
+    {
+      "name": "U_fp32",
+      "passed": true,
+      "max_abs": 7.450580596923828e-09,
+      "max_bound": 4.175839121197659e-07,
+      "max_bound_ratio": 0.03229433546376837
+    },
+    {
+      "name": "B_fp32",
+      "passed": true,
+      "max_abs": 3.725290298461914e-09,
+      "max_bound": 2.4471643158511046e-07,
+      "max_bound_ratio": 0.031129751165426916
+    },
+    {
+      "name": "negative_K_exact",
+      "passed": true,
+      "max_abs": 0.0,
+      "max_bound": 0.0,
+      "max_bound_ratio": 0.0,
+      "uint8_equal": true
+    }
+  ],
+  "passed": true
+}

@@ -44,7 +44,7 @@ def main():
     bf=lambda x:x.bfloat16().float()
     report=[]
     variants=a.variants.split(",")
-    assert all(x in ("original","wu_bf16","wu_float","wu_dual","wu_float_state","map_bf16","map_dual","map_float") for x in variants)
+    assert all(x in ("original","wu_bf16","wu_float","wu_dual","wu_float_state","map_bf16","map_dual","map_float","map_bf16_b","map_dual_b","rank_r_bf16") for x in variants)
     for variant in variants:
         state=initial.float().reshape(h,128,128).clone() if d.get("has_initial") else torch.zeros((h,128,128));out=[]
         if variant!="wu_float_state":state=bf(state)
@@ -59,7 +59,7 @@ def main():
                 dd=kp@projected
                 if "d" in case["config"].split("_")[0] and not case["config"].startswith("old"):dd=bf(dd)
                 yy=bf(m@bf(weights*(vv-dd)))
-            elif variant in ("wu_bf16","map_bf16","map_dual","map_float"):
+            elif variant in ("wu_bf16","rank_r_bf16") or variant.startswith("map_"):
                 uu=m@bf(weights*vv);ww=bf(m@bf(weights*kp));yy=bf(uu-ww@projected)
             else:
                 uu=m@(weights*vv);ww=m@(weights*kp)
@@ -68,13 +68,18 @@ def main():
                 elif variant=="wu_float_state":yy=bf(uu-ww@projected)
                 else:yy=bf(uu-ww@projected)
             oo=bf(qp@projected+aa@yy);out.append(oo.permute(1,0,2))
-            if variant.startswith("map_"):
+            if variant=="rank_r_bf16":
+                bb=kr.transpose(1,2)@bf(uu)
+                state=bf(gamma*projected+bb)-kr.transpose(1,2)@bf(ww@projected)
+            elif variant.startswith("map_"):
                 # B and F are generated online from real factors in a future
                 # implementation. This CPU model alone is not a kernel gain.
                 ff=torch.diag_embed(gamma.squeeze(-1))-kr.transpose(1,2)@ww
                 bb=kr.transpose(1,2)@bf(uu)
-                if variant=="map_bf16":state=bf(ff)@projected+bb
-                elif variant=="map_dual":
+                base_variant=variant[:-2] if variant.endswith("_b") else variant
+                if variant.endswith("_b"):bb=bf(bb)
+                if base_variant=="map_bf16":state=bf(ff)@projected+bb
+                elif base_variant=="map_dual":
                     high=bf(ff);low=bf(ff-high)
                     state=(high@projected+low@projected)+bb
                 else:state=ff@projected+bb
