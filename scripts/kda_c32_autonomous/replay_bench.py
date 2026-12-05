@@ -26,6 +26,42 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def decode_trace(factors, heads, blocks):
+    """Decode KDA_REPLAY_SPARSE_TRACE records.
+
+    Record r = (((seq*heads+head)*blocks+group)*3+lane)*5+sample; word i of a
+    record sits at r*1024 + (i//8)*128 + (i%8)*4 because DAV2201 bypass writes
+    only touch the first 32 B of each 128 B segment.
+    """
+    import numpy as np
+    raw = factors.cpu().numpy().view(np.uint8)
+    words = raw.view(np.uint32)
+    magic = 0x52504C59
+    hits = []
+    for base in range(0, (len(raw) // 1024)):
+        if int(words[base * 256]) == magic:
+            hits.append(base)
+    records = []
+    for base in hits:
+        off = base * 256
+        ticks = [int(words[off + (i // 8) * 32 + (i % 8)]) for i in range(32)]
+        seq, head, chunk = ticks[1], ticks[2], ticks[3]
+        ordinal = base - (base % 1)
+        lane = (ordinal // 5) % 3
+        group = (ordinal // (5 * 3)) % blocks
+        head_index = (ordinal // (5 * 3 * blocks)) % max(heads, 1)
+        sample = ordinal % 5
+        deltas = {}
+        for i in range(4, 32):
+            prev = ticks[i - 1] if i > 4 else ticks[4]
+            deltas[str(i - 4)] = (int(ticks[i]) - int(prev)) & 0xFFFFFFFF
+        records.append(dict(ordinal=ordinal, seq=seq, head=head, chunk=chunk,
+                            sample=sample, lane=lane, group=group,
+                            head_index=head_index, ticks=ticks[4:], deltas=deltas))
+    records.sort(key=lambda r: (r["sample"], r["group"], r["lane"]))
+    return dict(records=records, count=len(records))
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--case", required=True, help="case id from cases.json")
@@ -39,6 +75,8 @@ def main():
     p.add_argument("--rounds", type=int, default=1, help="interleaved A/B rounds")
     p.add_argument("--output", type=Path)
     p.add_argument("--fp64", action="store_true", help="also run the original CPU/mixed check")
+    p.add_argument("--dump-trace", action="store_true",
+                   help="decode KDA_REPLAY_SPARSE_TRACE records from the factors buffer")
     a = p.parse_args()
 
     cases = [c for c in read_cases()["cases"] if c["id"] == a.case]
@@ -172,7 +210,11 @@ def main():
     if a.output:
         a.output.parent.mkdir(parents=True, exist_ok=True)
         a.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({r["entry"]: round(r["median_us"], 1) for r in report["variants"]}), flush=True)
+    if a.dump_trace:
+        report["trace"] = decode_trace(factors, h, blocks)
+        if a.output:
+            a.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(report["trace"], ensure_ascii=False), flush=True)
     if a.fp64 and not report["fp64"]["result"]:
         raise SystemExit(1)
 

@@ -23,6 +23,8 @@ def main():
     p.add_argument("--modes", nargs="+", choices=("full", "capture", "ho", "h", "prepare"), default=["full"])
     p.add_argument("--keys", nargs="+", default=None,
                    help="restrict to these unique config keys (default: all)")
+    p.add_argument("--extra-defines", nargs="*", default=[],
+                   help="extra -DNAME[=VALUE] entries for diagnostic builds only")
     p.add_argument("--dry-run", action="store_true")
     a = p.parse_args()
     if a.jobs < 1:
@@ -50,6 +52,7 @@ def main():
             defines = dict(build_options(case), REPLAY_MODE=("full", "capture", "ho", "h", "prepare").index(mode), REPLAY_ENTRY=entry)
             command = ["bisheng", "-xcce", "-std=c++17", "-O2", "--cce-aicore-arch=dav-c220", "--cce-aicore-only"] + include
             command += [f"-D{k}={str(v).lower() if isinstance(v, bool) else v}" for k, v in defines.items()]
+            command += [f"-D{d}" for d in a.extra_defines]
             command += ["-c", "tests/compile/chunk_kda_c32_replay.cpp", "-o", str(destination)]
             tasks.append(dict(key=key, mode=mode, entry=entry, file=destination.relative_to(output).as_posix(), command=command))
     host = ["g++", "-std=c++17", "-O2", "-shared", "-fPIC", "tests/compile/c32_replay_acl.cpp",
