@@ -21,7 +21,7 @@ def build_options(case):
     plain, g3 = config.rsplit("_", 1)
     route, kind = plain.rsplit("_", 1)
     assert route in ("old", "g", "gl", "dgl", "l")
-    return {
+    options = {
         "KDA_C32_PREPARE_QK_BATCH": kind == "ab",
         "KDA_C32_FACTOR_SUB_BATCH": kind == "ab",
         "KDA_C32_INDEPENDENT_Y_INPUTS": g3 == "on",
@@ -34,6 +34,14 @@ def build_options(case):
         "KDA_DELTA_BRIDGE_BF16": "l" in route and route != "old",
         "KDA_REPLAY_SYNC_BASE": 1,
     }
+    # Explicit per-case overrides (the receipt's defines stay authoritative).
+    for field, name in (("early_gamma", "KDA_EARLY_GAMMA"),
+                        ("qk_batch", "KDA_C32_PREPARE_QK_BATCH"),
+                        ("qk_batch", "KDA_C32_FACTOR_SUB_BATCH"),
+                        ("independent_y_inputs", "KDA_C32_INDEPENDENT_Y_INPUTS")):
+        if field in case:
+            options[name] = bool(case[field])
+    return options
 
 
 def tiling_words(case, *, initial=False, export_state=True):
