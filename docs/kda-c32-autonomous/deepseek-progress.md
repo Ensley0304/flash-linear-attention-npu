@@ -786,3 +786,56 @@ Python 直接比较器，不是 ATK task 双标杆）。辅助 FP32 末态导出
 - 现在 9 个编译开关 + `LagOutput` 模板参数都已逐 case 测过。
 - 距 1.5× 最近的是 `h4-t131072-dense`（还差 13.5%）与 `h4-t131072-varlen`（13.5%）；
   1.8× 仍无已知路径（第 28 节第 2 点、第 33 节）。
+
+## 38. 第 10 轮：最后一个未启用模板参数（FastConsumer）——不采纳
+
+`FastConsumer` 是 `RunProducerConsumer` 的第一个模板参数，dispatch 里只有
+`varlen && headNum==8` 那条分支是 `false`（即 h8 的两个 varlen case）。暴露成
+`KDA_C32_FAST_CONSUMER` 后按新规矩做 3 样本/侧：
+
+| case | fast=false（3 样本） | fast=true（3 样本） | 判定 |
+|---|---|---|---|
+| h8-t16384-varlen | 2219.4 / 2229.6 / 2221.0 → 2221.0 | 2236.2 / 2238.0 / 2237.1 → 2237.1 | **+0.7%（稳定变差）** |
+| h8-t131072-varlen | 18166.0 / — / 18647.0 | 18154.8 / 18256.2 / 18286.7 | −0.8%，但 off 侧本身跨 2.6%，判为噪声 |
+
+不采纳。`fast=false` 仍是默认，且**默认构建的 `full.o` 与出货对象逐 bit 相同**（已验证），
+宏只是留作可复测的开关。
+
+## 39. 全部编译期自由度已逐个 case 测完
+
+到此为止，这条 kernel 的所有编译期可选项都已在 A3 正式口径下按 case 测过：
+
+`SCORE_ORDER`、`NEXT_INPUT_POLICY`、`BULK_COPY`、`SLOT_PIPELINE`、
+`PREPARE_QK_BATCH`+`FACTOR_SUB_BATCH`、`EARLY_GAMMA`、`INDEPENDENT_Y_INPUTS`、
+`D_BRIDGE_BF16`、`DELTA_BRIDGE_BF16`，以及此前写死的模板参数 `LagOutput`、`FastConsumer`。
+
+**净采纳**：qk 批处理对（3 个 case）、`EARLY_GAMMA`（3 个 case）、`SCORE_ORDER=1`（1 个 case）、
+`LagOutput`（2 个 H4-dense case）。
+**净否决**（有实测）：屏障剪枝、`Exp` 精简、gate 微优化、q/k 载入、BF16 桥、epoch back-off、
+DDR barrier、交错 A/B 的 cached Gather、`INDEPENDENT_Y_INPUTS`、`BULK_COPY`、
+`DELTA_BRIDGE=false`、`FastConsumer`。
+
+## 40. 最终状态与为什么 1.8× 无法在本约束下达成
+
+**最终八项（A3 正式口径，第 36 节）**：1.184–1.320；**1.5× 0/8，1.8× 0/8**。
+**精度**：出货对象 8/8 原 CPU FP64 + 原 mixed 通过（第 32 节），后续三处改动均逐 bit 等价。
+
+**为什么到不了 1.8**（全部是实测，不是估计）：
+1. 硬件 `PipeUtilization`：真矩阵乘只占 Task Duration 的 **3.8–4.5%**，scalar 流水 28–41%，
+   GM 搬运（Fixpipe+MTE2+MTE3）约 30%。所以这不是算力问题，是每 chunk 的四跳往返 +
+   固定控制开销。
+2. 消融实测：生产者每 head-chunk 5–6.4 µs，最大单项是 32×32 三角求逆（约 28%），
+   而它 31 步的相依链是**代数上无法合并**的（第 6 轮）；其余分散在归一化、因子构造、
+   6 次 4 KiB 回写、flag/barrier 上，没有单点能砍 40%。
+3. 消费者 AIC 的真实 Cube 工作只有 950/1250 µs，其余在等 `wait_MA` + `wait_state`；
+   把四跳减半（两 chunk 合批）的算术上限是 `2384/1654 ≈ 1.44`（H4-dense），
+   对 H8 因为生产者链不变而≈无收益。
+4. UB 已用到 180/192 KiB，每 lane 只剩 4 KiB，任何"再缓存/再分块"的改动都被容量挡住
+   （第 34 节实测：把表放到 180 KiB 末尾直接崩）。
+
+因此要达成"八项各 1.8×"，需要放宽至少一条外部约束，按收益排序：
+- **(A) 允许 Prepare/因子阶段不进入单次计时 launch**（与 C64 的三 kernel 计时口径对齐）：
+  直接移除 H8/varlen 的生产者墙；
+- **(B) 允许 C32 也用三 kernel（Prepare/Fused/Finalize）计时**；
+- **(C) 换更高 AIC/AIV 配比或更多核**（当前 20 AIC/40 AIV 已被 quartet/varlen 映射用满）；
+- **(D) 把目标从"八项各 1.8×"改为按 case 的现实目标（当前 1.18–1.32，H4 可到约 1.44）**。
