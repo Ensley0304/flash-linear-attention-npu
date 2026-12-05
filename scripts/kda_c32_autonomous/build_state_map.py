@@ -17,8 +17,12 @@ def main():
     p.add_argument("--trace",action="store_true",help="phase cycles only; no accepted performance")
     p.add_argument("--matrix-add",action="store_true",help="BF16 B added by identity MMAD, direct BF16 state FIX; new precision variant")
     p.add_argument("--rank-update",action="store_true",help="factorized state update with BF16 R and D; new precision variant")
+    p.add_argument("--pool",action="store_true",help="complete four-slot P16/H4 or P12/H8 pipeline; requires rank-update")
+    p.add_argument("--value-bands",type=int,choices=(1,2),default=1,help="independent value-column consumers per head in pool")
     a=p.parse_args()
     if a.matrix_add and a.rank_update:p.error('choose one state representation')
+    if a.pool and (not a.rank_update or a.trace):p.error('pool requires rank-update and a trace-off build')
+    if a.value_bands!=1 and not a.pool:p.error('value bands require pool')
     home=Path(os.environ["ASCEND_HOME_PATH"])
     a.output.mkdir(parents=True,exist_ok=True)
     cases={c["key"]:c for c in read_cases()["cases"] if a.case in ("all",c["id"]) and not c["varlen"]}
@@ -30,6 +34,8 @@ def main():
         options.update(MAP_FULL_ENTRY="chunk_kda_c32_state_map_"+key)
         if a.matrix_add:options.update(KDA_MAP_MATRIX_ADD=True,MAP_FULL_ENTRY=options['MAP_FULL_ENTRY']+'_madd')
         if a.rank_update:options.update(KDA_MAP_RANK_UPDATE=True,MAP_FULL_ENTRY=options['MAP_FULL_ENTRY']+'_rank')
+        if a.pool:options.update(KDA_MAP_POOL=True,KDA_WU_BETA_BATCH=True,MAP_FULL_ENTRY=options['MAP_FULL_ENTRY']+'_pool')
+        if a.value_bands!=1:options.update(KDA_MAP_VALUE_BANDS=a.value_bands,MAP_FULL_ENTRY=options['MAP_FULL_ENTRY']+f'_vb{a.value_bands}')
         if a.trace:options.update(KDA_MAP_TRACE=1,MAP_FULL_ENTRY=options["MAP_FULL_ENTRY"]+"_trace")
         cmd=["bisheng","-xcce","-std=c++17","-O2","--cce-aicore-arch=dav-c220","--cce-aicore-only"]
         cmd += ["-I"+str(home/x) for x in ("asc","asc/include","asc/include/basic_api","aarch64-linux/ascendc/include/highlevel_api")]
@@ -46,8 +52,9 @@ def main():
         copy=a.output/"sources"/source.relative_to(ROOT)
         copy.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(source,copy)
-    receipt=dict(objects=rows,family="state_map_global",math_changed=True,blocks=20,trace_enabled=a.trace,matrix_add=a.matrix_add,rank_update=a.rank_update,
-        products_offset=18587008+(32768 if a.matrix_add or a.rank_update else 0),
+    receipt=dict(objects=rows,family="state_map_pool" if a.pool else "state_map_global",math_changed=True,blocks=20,trace_enabled=a.trace,matrix_add=a.matrix_add,rank_update=a.rank_update,pool=a.pool,value_bands=a.value_bands,
+        pool_layout=dict(slot_bytes=276*1024,head_bytes=4*277*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*a.value_bands,identity_bytes=32*1024),
+        products_offset=None if a.pool else 18587008+(32768 if a.matrix_add or a.rank_update else 0),
         product_bytes=dict(bf16=(96 if a.rank_update else 88 if a.matrix_add else 120)*1024,dual=None if a.rank_update else (120 if a.matrix_add else 152)*1024),
         head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip(),
         git_status=subprocess.check_output(["git","status","--short"],cwd=ROOT,text=True),

@@ -1,0 +1,25 @@
+{
+  "archive_sha256": "7726db65521ab518826eaf7c600e638bbe574c773c5e0712b56705c4e648b4a6",
+  "files": [
+    {
+      "archive_path": "state-resident-probe-v1/build.json",
+      "file": "state-resident-probe-v1/build.json",
+      "sha256": "45208dedf0031783bd18caf0938dbbc24507885022137b57a6e2dacb2e1ec053"
+    },
+    {
+      "archive_path": "state-resident-random20-v1/result.json",
+      "file": "state-resident-random20-v1/result.json",
+      "sha256": "6603933cdb7c3024536fd3255ee3c1bcc1d9d64aaf6799a31b6c8a3df4b8d70b"
+    },
+    {
+      "archive_path": "state-resident-random20-v1/checker.py",
+      "file": "state-resident-random20-v1/checker.py",
+      "sha256": "ba7aea3b9a0b60e669fd58ff600916e5fde1ff61d27844c9e9cfbecc9601d045"
+    },
+    {
+      "archive_path": "source/scripts/kda_c32_autonomous/check_state_resident_probe.py",
+      "file": "scripts/check_state_resident_probe.py",
+      "sha256": "ba7aea3b9a0b60e669fd58ff600916e5fde1ff61d27844c9e9cfbecc9601d045"
+    }
+  ]
+}

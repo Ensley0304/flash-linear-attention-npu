@@ -219,3 +219,26 @@ V6同context V3/V6/V3 Task中位4137.340/3617.020/4134.400µs，PID guard通过�
 phase cycles V6=31845.5/43638/110514，V3=31622/43233/136519；供给并未明显改善。
 完整V6 source/object/profile/context包SHA256=b081ab25fff32012c1db85d27a7c90accd5d29139a0d0a92cc5af55a47c9e3e9。
 下一步完整owned producer四槽流式，默认G5和目标active不变。
+
+## 完整四槽 State-map rank 流水 V1 / value-band V2
+
+已完整实现原始输入→Prepare/Solve/W/U/B→递推/O的单MIX流水，P16/H4和P12/H8。
+独立消费者scratch、四槽FREE/read retirement、owner/peer预发两轮join、Cube FIX_S发布Solve均闭合。
+V1边界32/672token、H4短原模型、H8的1536token及短原模型原CPU/mixed、poison/finite通过，
+H4对三阶段V6输出/末态逐uint8。H4/H8 NRMSE分别0.00423541463/0.00439208623。
+两模型最终resident产品严格dot界、negative K逐uint8通过；compact保留真实输出与输入hash，
+再次离线产品审计通过。辅助FP32末态旧strict失败仍单列，没冒称全接口通过。
+
+V2只做H4 value列64×2分片，改P12/8消费者，FREE收齐全部band。精度通过且完整模型输出/
+末态hash与V1相同；有效Task V1/V2/V1=2690.546/2800.444/2693.387µs，C64=2388.513，
+V2倍率0.852905，反而更慢。H8有效Task G5/V1/G5=2541.269/3235.035/2539.929µs，
+C64=3011.720，V1倍率0.930970。均PID guard过、单方向、慢于G5，不采用。
+
+首次physical14内置Fill在候选启动前507018/open so failed；不是新kernel故障。
+保留own plog，计时外`--host-poison`复制同样workspace poison/NaN后复测成功，未放宽精度。
+完整包SHA256=dd7aef76e1b28db32fb87c1173e8bf9f3ab6509d65269fbed250f397d17e45fa，
+原JSON/CSV/guard在round-06，详细设计与实测STATE-MAP-POOL-PLAN末节。
+
+下一方向为F状态直接驻留L1，公开Fixpipe接口及9.3/2201实现确认支持float→BF16、NZ、32B步长。
+新的两步状态+立即投影probe已编译，正在等空卡验证；只是组件，未宣称完整路线或速度。
+设计STATE-MAP-RESIDENT-DESIGN。八项1.8×仍未达到，goal保持active。

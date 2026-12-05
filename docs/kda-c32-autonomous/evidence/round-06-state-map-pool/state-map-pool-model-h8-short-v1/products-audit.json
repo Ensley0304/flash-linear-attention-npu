@@ -1,0 +1,89 @@
+{
+  "scope": "CPU FP64 audit of products from actual online single-launch FULL; not timing",
+  "case": {
+    "id": "h8-t16384-dense",
+    "heads": 8,
+    "tokens": 16384,
+    "varlen": false,
+    "quartet": false,
+    "config": "dgl_ab_off",
+    "g4_order": 1,
+    "slots": true,
+    "policy": 0,
+    "key": "dgl_ab_off_o1_s1_p0",
+    "entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+    "historical_object": {
+      "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+      "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+      "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+    }
+  },
+  "dual": false,
+  "samples": [
+    4064,
+    4065,
+    4066,
+    4067,
+    4068,
+    4069,
+    4070,
+    4071,
+    4072,
+    4073,
+    4074,
+    4075,
+    4076,
+    4077,
+    4078,
+    4079,
+    4080,
+    4081,
+    4082,
+    4083,
+    4084,
+    4085,
+    4086,
+    4087,
+    4088,
+    4089,
+    4090,
+    4091,
+    4092,
+    4093,
+    4094,
+    4095
+  ],
+  "capture_scope": "final resident slots after complete online FULL; CPU layout normalization only",
+  "checks": [
+    {
+      "name": "W_bf16",
+      "passed": true,
+      "max_abs": 0.0004881620407104492,
+      "max_bound": 0.001083905082044758,
+      "max_bound_ratio": 0.9947914748931549
+    },
+    {
+      "name": "U_fp32",
+      "passed": true,
+      "max_abs": 7.450580596923828e-09,
+      "max_bound": 4.4017417423600006e-07,
+      "max_bound_ratio": 0.035355084237751584
+    },
+    {
+      "name": "B_fp32",
+      "passed": true,
+      "max_abs": 3.725290298461914e-09,
+      "max_bound": 2.909097982275763e-07,
+      "max_bound_ratio": 0.031127012723485028
+    },
+    {
+      "name": "negative_K_exact",
+      "passed": true,
+      "max_abs": 0.0,
+      "max_bound": 0.0,
+      "max_bound_ratio": 0.0,
+      "uint8_equal": true
+    }
+  ],
+  "passed": true
+}

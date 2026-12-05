@@ -1,0 +1,80 @@
+{
+  "scope": "exact installed SDK source; not NPU execution proof",
+  "cann": "9.3.0.P009",
+  "target_soc": "Ascend910_9362",
+  "compiler_arch": "dav-c220 / __NPU_ARCH__2201",
+  "facts": [
+    "public LocalTensor destination Fixpipe exists on 2201",
+    "L1 destination must be NZ",
+    "float to BF16 F322BF16 local Fixpipe is implemented",
+    "L1 dstStride uses 32B units",
+    "L0C to UB is unsupported on 2201",
+    "128x128 BF16 NZ dstStride = 128*16*2/32 = 128"
+  ],
+  "sources": [
+    {
+      "path": "/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api/kernel_operator_fixpipe_intf.h",
+      "sha256": "1dea207192d3dbc1e35cac7cf75355306b900639c1f3b2b79620cc0ceb769cdb",
+      "excerpts": [
+        {
+          "first_line": 106,
+          "last_line": 123,
+          "text": "    const LocalTensor<T>& dst, const LocalTensor<U>& src, const FixpipeParamsV220& intriParams);\n\n// L0C->L1 deq tensor quant\ntemplate <\n    typename T, typename U, const FixpipeConfig& config = CFG_ROW_MAJOR, typename S = uint64_t,\n    typename Std::enable_if<Std::is_same<PrimT<S>, uint64_t>::value, bool>::type = true>\n__aicore__ inline void Fixpipe(\n    const LocalTensor<T>& dst, const LocalTensor<U>& src, const LocalTensor<S>& cbufWorkspace,\n    const FixpipeParamsV220& intriParams);\n\n// L0C->GM\ntemplate <typename T, typename U, const FixpipeConfig& config = CFG_ROW_MAJOR>\n__aicore__ inline void Fixpipe(\n    const GlobalTensor<T>& dst, const LocalTensor<U>& src, const FixpipeParamsV220& intriParams);\n\n// L0C->GM deq tensor quant\ntemplate <\n    typename T, typename U, const FixpipeConfig& config = CFG_ROW_MAJOR, typename S = uint64_t,"
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/Ascend/cann-9.3.0.P009/asc/impl/basic_api/kernel_operator_fixpipe_intf_impl.h",
+      "sha256": "85476c888699c47623f8a5740538adccb779523051b38b4096da78f942d19a05",
+      "excerpts": [
+        {
+          "first_line": 157,
+          "last_line": 173,
+          "text": "// L0C -> L1 for v220\ntemplate <typename T, typename U, const FixpipeConfig& config>\n__aicore__ inline void Fixpipe(\n    const LocalTensor<T>& dst, const LocalTensor<U>& src, const FixpipeParamsV220& intriParams)\n{\n#if defined(ASCENDC_DEBUG) || defined(ASCENDC_CPU_DEBUG)\n    CheckFixpipeTensor<T, U, config>(dst, src, intriParams, \"Fixpipe\");\n#endif\n\n    if ((GetPhyType((TPosition)dst.GetPosition()) == Hardware::L1)) {\n        FixpipeL0C2L1Impl<PrimT<T>, PrimT<U>, config>(\n            (__cbuf__ PrimT<T>*)dst.GetPhyAddr(), (__cc__ PrimT<U>*)src.GetPhyAddr(), intriParams);\n    } else if ((GetPhyType((TPosition)dst.GetPosition()) == Hardware::UB)) {\n        FixpipeL0C2UBImpl<PrimT<T>, PrimT<U>, config>(\n            (__ubuf__ PrimT<T>*)dst.GetPhyAddr(), (__cc__ PrimT<U>*)src.GetPhyAddr(), intriParams);\n    }\n}"
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/Ascend/cann-9.3.0.P009/asc/impl/basic_api/dav_c220/kernel_operator_fixpipe_v2_impl.h",
+      "sha256": "f3b19957a3271b998bcc5fdd70fc30c38aeba33f1f653df24d90b8dfe66ffd38",
+      "excerpts": [
+        {
+          "first_line": 44,
+          "last_line": 80,
+          "text": "__aicore__ inline void CheckFixpipeL0C2L1Param(__cbuf__ T* dst, __cc__ U* src, const FixpipeParamsV220& params)\n{\n    ASCENDC_DEBUG_ASSERT(\n        (config.format != CO2Layout::ROW_MAJOR),\n        KERNEL_LOG_INTERNAL(\n            KERNEL_ERROR, \"Failed to check format in Fixpipe, when src position is L0C Buffer(CO1) and dst position \"\n                          \"is L1 Buffer(C1), format must be set as NZ\\n\"));\n    ASCENDC_DEBUG_ASSERT(\n        (!(params.isChannelSplit)),\n        KERNEL_LOG_INTERNAL(\n            KERNEL_ERROR, \"Failed to check isChannelSplit in Fixpipe, when src position is \"\n                          \"L0C Buffer(CO1) and dst position is L1 Buffer(C1), isChannelSplit must be set as false\\n\"));\n\n    ASCENDC_DEBUG_ASSERT(\n        (SupportType<\n            Tuple<U, T>, Tuple<float, int8_t>, Tuple<float, uint8_t>, Tuple<float, half>, Tuple<float, bfloat16_t>,\n            Tuple<int32_t, int8_t>, Tuple<int32_t, uint8_t>, Tuple<int32_t, half>>()),\n        KERNEL_LOG_INTERNAL(\n            KERNEL_ERROR,\n            \"Failed to check dtype in Fixpipe, when src position is L0C Buffer(CO1) and dst \"\n            \"position is L1 Buffer(C1), support dtype combinations are src: float, dst: int8_t / uint8_t / half / \"\n            \"bfloat16_t; \"\n            \"src: int32_t, dst: int8_t / uint8_t / half.\"));\n}\n\ntemplate <typename T, typename U, const FixpipeConfig& config>\n__aicore__ inline void CheckFixpipeL0C2GMParam(__gm__ T* dst, __cc__ U* src, const FixpipeParamsV220& params)\n{\n    ASCENDC_DEBUG_ASSERT(\n        (SupportType<\n            Tuple<U, T>, Tuple<float, int8_t>, Tuple<float, uint8_t>, Tuple<float, half>, Tuple<float, bfloat16_t>,\n            Tuple<float, float>, Tuple<int32_t, int8_t>, Tuple<int32_t, uint8_t>, Tuple<int32_t, half>,\n            Tuple<int32_t, int32_t>>()),\n        KERNEL_LOG_INTERNAL(\n            KERNEL_ERROR,\n            \"Failed to check \"\n            \"dtype in Fixpipe, when src position is L0C Buffer(CO1) and dst position is GM, support dtype \""
+        },
+        {
+          "first_line": 164,
+          "last_line": 173,
+          "text": "template <typename T, const FixpipeConfig& config>\n__aicore__ inline void FixpipeL0C2L1Impl(__cbuf__ T* dst, __cc__ T* src, const FixpipeParamsV220& intriParams)\n{\n    ASCENDC_DEBUG_ASSERT(\n        false,\n        KERNEL_LOG_INTERNAL(\n            KERNEL_ERROR,\n            \"Failed to check dtype in Fixpipe, when src position is L0C Buffer(CO1) and dst position is L1 Buffer(C1), \"\n            \"support dtype combinations are src: float, dst: int8_t / uint8_t / half / bfloat16_t; src: int32_t, dst: \"\n            \"int8_t / uint8_t / half.\\n\"));"
+        },
+        {
+          "first_line": 189,
+          "last_line": 210,
+          "text": "template <typename T, typename U, const FixpipeConfig& config>\n__aicore__ inline void FixpipeL0C2UBImpl(__ubuf__ T* dst, __cc__ U* src, const FixpipeParamsV220& intriParams)\n{\n    (void)dst;\n    (void)src;\n    (void)intriParams;\n#if defined(ASCENDC_DEBUG) || defined(ASCENDC_CPU_DEBUG)\n    ReportNotSupport(false, \"Fixpipe from L0C to UB\");\n#endif\n}\n\ntemplate <typename T, typename U, const FixpipeConfig& config>\n__aicore__ inline void FixpipeL0C2UBImpl(\n    __ubuf__ T* dst, __cc__ U* src, __cbuf__ uint64_t* cbufWorkspace, const FixpipeParamsV220& intriParams)\n{\n    (void)dst;\n    (void)src;\n    (void)cbufWorkspace;\n    (void)intriParams;\n#if defined(ASCENDC_DEBUG) || defined(ASCENDC_CPU_DEBUG)\n    ReportNotSupport(false, \"Fixpipe from L0C to UB\");\n#endif"
+        },
+        {
+          "first_line": 344,
+          "last_line": 364,
+          "text": "__aicore__ inline void FixpipeL0cToL1(\n    __cbuf__ T* dst, __cc__ U* src, const FixpipeParamsV220& intriParams, const FixpipeTilingV220& fixpipeTiling,\n    uint16_t calNSize, uint16_t nIterIndex = 0)\n{\n    uint16_t cburstNum = fixpipeTiling.nSize / 16;\n    uint32_t srcOffset = cburstNum * nIterIndex * intriParams.srcStride * BLOCK_CUBE;\n    uint32_t dstOffset = cburstNum * nIterIndex * intriParams.dstStride * 32 / sizeof(T);\n    // LOC -> L1 only n direction need tiling, m no need tiling\n    // 910b soc, dst_stride in unit of 32B, input dst_stride in unit of 32B.\n    if ASCEND_IS_AIC {\n        switch (intriParams.quantPre) {\n            case QuantMode_t::F322F16:\n                return copy_matrix_cc_to_cbuf(\n                    (__cbuf__ T*)(dst + dstOffset), (__cc__ U*)(src + srcOffset), 0, calNSize, intriParams.mSize,\n                    intriParams.dstStride, intriParams.srcStride, intriParams.unitFlag, QuantMode_t::F322F16,\n                    static_cast<uint8_t>(intriParams.reluEn), false, false);\n            case QuantMode_t::F322BF16:\n                return copy_matrix_cc_to_cbuf(\n                    (__cbuf__ T*)(dst + dstOffset), (__cc__ U*)(src + srcOffset), 0, calNSize, intriParams.mSize,\n                    intriParams.dstStride, intriParams.srcStride, intriParams.unitFlag, QuantMode_t::F322BF16,\n                    static_cast<uint8_t>(intriParams.reluEn), false, false);"
+        }
+      ]
+    },
+    {
+      "path": "/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api/kernel_struct_fixpipe.h",
+      "sha256": "13342117d97e957c3b17c8842fdcf1f96aae239ae3d4f3e0c151aa167f5e6c0b",
+      "excerpts": [
+        {
+          "first_line": 43,
+          "last_line": 51,
+          "text": "enum class CO2Layout : uint8_t {\n    NZ = 0,\n    ROW_MAJOR,   // ND Row\n    COLUMN_MAJOR // ND Column\n};\n\nstruct FixpipeConfig {\n    CO2Layout format;\n#if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 3510 || __NPU_ARCH__ == 5102 || __NPU_ARCH__ == 5162 || \\"
+        },
+        {
+          "first_line": 100,
+          "last_line": 109,
+          "text": "constexpr FixpipeConfig CFG_NZ_FIX = {CO2Layout::NZ, false, true};\n#endif\nconstexpr FixpipeConfig CFG_NZ = {CO2Layout::NZ, false};\nconstexpr FixpipeConfig CFG_ROW_MAJOR = {CO2Layout::ROW_MAJOR, false};\nconstexpr FixpipeConfig CFG_COLUMN_MAJOR = {CO2Layout::COLUMN_MAJOR, false};\n\n#else\nconstexpr FixpipeConfig CFG_NZ = {CO2Layout::NZ};\nconstexpr FixpipeConfig CFG_ROW_MAJOR = {CO2Layout::ROW_MAJOR};\nconstexpr FixpipeConfig CFG_COLUMN_MAJOR = {CO2Layout::COLUMN_MAJOR};"
+        }
+      ]
+    }
+  ]
+}

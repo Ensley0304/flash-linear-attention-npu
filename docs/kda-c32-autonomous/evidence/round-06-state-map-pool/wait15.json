@@ -1,0 +1,1 @@
+{"scope":"setup wait only; no NPU launch or precision/performance result","cancelled_own_pid":1565307,"old_physical_chip":15,"reason":"persistent foreign context on chip15; own waiting process verified absent from chip process list before SIGTERM","replacement_physical_chip":14,"no_other_process_or_service_modified":true}

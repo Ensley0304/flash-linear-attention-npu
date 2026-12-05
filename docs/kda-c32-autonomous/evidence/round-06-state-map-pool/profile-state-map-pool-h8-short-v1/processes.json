@@ -1,0 +1,14 @@
+[
+  {
+    "pid": 1845192,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/state-map-pool-h8-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/state-map-pool-paired-h8-short-v1 --case h8-t16384-dense --card 7 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --host-poison ",
+    "observed_monotonic": 17625.20366451
+  },
+  {
+    "pid": 1845192,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/state-map-pool-h8-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/state-map-pool-paired-h8-short-v1 --case h8-t16384-dense --card 7 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --host-poison ",
+    "observed_monotonic": 17627.75243878
+  }
+]

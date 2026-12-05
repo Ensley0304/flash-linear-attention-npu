@@ -1,0 +1,120 @@
+{
+  "scope": "actual complete FULL output; final resident product slots; selected raw V rows; no CPU products uploaded",
+  "case": "h4-t16384-dense",
+  "factor_jobs": [
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044,
+    2045,
+    2046,
+    2047
+  ],
+  "input_identity": {
+    "q": {
+      "shape": [
+        1,
+        16384,
+        4,
+        128
+      ],
+      "dtype": "torch.bfloat16",
+      "sha256": "9361d84a9c9c71fcb175c856f3b0d5433a6b8ed3c46f7de238a0b901ad0793de"
+    },
+    "k": {
+      "shape": [
+        1,
+        16384,
+        4,
+        128
+      ],
+      "dtype": "torch.bfloat16",
+      "sha256": "99fd7a5dfaa45c321ad43f8c4ef436492b3142ab866cb471b238eb1577ddd500"
+    },
+    "v": {
+      "shape": [
+        1,
+        16384,
+        4,
+        128
+      ],
+      "dtype": "torch.bfloat16",
+      "sha256": "d98347d3dea48f3e99c74c30db3334b9150e37794e551dca02282cb97e2e72bc"
+    },
+    "g": {
+      "shape": [
+        1,
+        16384,
+        4,
+        128
+      ],
+      "dtype": "torch.float32",
+      "sha256": "ee92237e78cbc8d680f3e5d17d82b06b44315d188c998633cc81bf8e506001e0"
+    },
+    "beta": {
+      "shape": [
+        1,
+        16384,
+        4
+      ],
+      "dtype": "torch.float32",
+      "sha256": "fd1de68e11ea14992ae3b85124248943a692d749da2f4d85d89a10f36bc1f885"
+    },
+    "A_log": {
+      "shape": [
+        4
+      ],
+      "dtype": "torch.float32",
+      "sha256": "dda778d9c895c84f92c2630b10679d8c65d10cbbdd91f12dfadaf87552ac1de6"
+    },
+    "dt_bias": {
+      "shape": [
+        512
+      ],
+      "dtype": "torch.float32",
+      "sha256": "fa91a09a761ce907081adaf0c5041a2b3ac691757311d310c8d39bf1b6a9bfc5"
+    },
+    "initial": {
+      "shape": [
+        1,
+        4,
+        128,
+        128
+      ],
+      "dtype": "torch.float32",
+      "sha256": "4540b73cf87dcc1d0f6f94b30dd5996979204929e940c22f4b34e423325b2fa7"
+    }
+  },
+  "original_context_sha256": "672bf07612553d8940849faec38d51ba5db744409fbb374c9c54dc8f1b18824d",
+  "compact_sha256": "6945f94e3f1f9d09d430d1522d1b0b83ed6f7659af0c7e96473247182b84d8af",
+  "capture_script_sha256": "6bc5d997a975ffee2ddedc292575bb1e029d61e946c4e5adc05b95712b865a54",
+  "candidate_output": {
+    "shape": [
+      1,
+      16384,
+      4,
+      128
+    ],
+    "dtype": "torch.bfloat16",
+    "sha256": "7ae2b752cb601bdb8a5da41412d51bf792d6d5c416144d31637ad4937dad2c34"
+  },
+  "candidate_state": {
+    "shape": [
+      1,
+      4,
+      128,
+      128
+    ],
+    "dtype": "torch.float32",
+    "sha256": "6e09351165ed8e5db897988f23f59fbc0dcae83a1244b937d9b9f6cb5cce80f0"
+  }
+}

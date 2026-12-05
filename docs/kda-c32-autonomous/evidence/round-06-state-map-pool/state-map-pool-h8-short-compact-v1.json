@@ -1,0 +1,136 @@
+{
+  "scope": "actual complete FULL output; final resident product slots; selected raw V rows; no CPU products uploaded",
+  "case": "h8-t16384-dense",
+  "factor_jobs": [
+    4064,
+    4065,
+    4066,
+    4067,
+    4068,
+    4069,
+    4070,
+    4071,
+    4072,
+    4073,
+    4074,
+    4075,
+    4076,
+    4077,
+    4078,
+    4079,
+    4080,
+    4081,
+    4082,
+    4083,
+    4084,
+    4085,
+    4086,
+    4087,
+    4088,
+    4089,
+    4090,
+    4091,
+    4092,
+    4093,
+    4094,
+    4095
+  ],
+  "input_identity": {
+    "q": {
+      "shape": [
+        1,
+        16384,
+        8,
+        128
+      ],
+      "dtype": "torch.bfloat16",
+      "sha256": "f72f8317b5bc4298ea2975fda0f532ec25470b3a52b66f38925e8b50b7e10c36"
+    },
+    "k": {
+      "shape": [
+        1,
+        16384,
+        8,
+        128
+      ],
+      "dtype": "torch.bfloat16",
+      "sha256": "dd1ad945f37eead750edcf9b5192d2e83ee3efdec51260a552933dad753fd3a8"
+    },
+    "v": {
+      "shape": [
+        1,
+        16384,
+        8,
+        128
+      ],
+      "dtype": "torch.bfloat16",
+      "sha256": "58a809a0d2c06f1496b1c2428582ad9070a52f467f2cb15b607ee80938ff1a97"
+    },
+    "g": {
+      "shape": [
+        1,
+        16384,
+        8,
+        128
+      ],
+      "dtype": "torch.float32",
+      "sha256": "68162124dc25c5623ffbcda89193b1a0b1f1f04c7296d77166bf654f2c68c98e"
+    },
+    "beta": {
+      "shape": [
+        1,
+        16384,
+        8
+      ],
+      "dtype": "torch.float32",
+      "sha256": "fb6d654d381c4370e50c85efa066824a15aeb242f04865281350f82ddb9a0481"
+    },
+    "A_log": {
+      "shape": [
+        8
+      ],
+      "dtype": "torch.float32",
+      "sha256": "aab15e6e8add54e4cd13153c8eedf4e1c756af7a417a7b30666a321f6d70d320"
+    },
+    "dt_bias": {
+      "shape": [
+        1024
+      ],
+      "dtype": "torch.float32",
+      "sha256": "d9108cee756663d183b0e98573ae380d9f8dbf5c0094ff5f996d5721c97c7654"
+    },
+    "initial": {
+      "shape": [
+        1,
+        8,
+        128,
+        128
+      ],
+      "dtype": "torch.float32",
+      "sha256": "2aaf6c75295ad4fc5a75adaae9f6c95004656a5ccba45ed105d73b4931e3c25d"
+    }
+  },
+  "original_context_sha256": "609d1c6791fcfadd9bf22c54949f3973dfff5f008a931e3fa1eda68d8bbff500",
+  "compact_sha256": "fdfcef7fb6e2680529d40230529da7db17566ffcbf8b9a8e48dc3a5d3723ad85",
+  "capture_script_sha256": "6bc5d997a975ffee2ddedc292575bb1e029d61e946c4e5adc05b95712b865a54",
+  "candidate_output": {
+    "shape": [
+      1,
+      16384,
+      8,
+      128
+    ],
+    "dtype": "torch.bfloat16",
+    "sha256": "f0967e7960a7f0ab695b7d268afade9f57eb27acc73730ab4f47be14eea6e3b7"
+  },
+  "candidate_state": {
+    "shape": [
+      1,
+      8,
+      128,
+      128
+    ],
+    "dtype": "torch.float32",
+    "sha256": "787f69020f2d8b6437f6a8c10f29e0acf97c5d9993d6cd0404f8a8ed594a470f"
+  }
+}

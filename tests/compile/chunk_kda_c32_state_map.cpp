@@ -2,6 +2,7 @@
 #include "kernel_operator.h"
 #include "../../fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_full.h"
 #include "../../fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_rank.h"
+#include "../../fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_pool.h"
 #ifndef MAP_FULL_ENTRY
 #define MAP_FULL_ENTRY chunk_kda_c32_state_map_full
 #endif
@@ -16,6 +17,9 @@ extern "C" __global__ __aicore__ void MAP_FULL_ENTRY(
     const auto* cfg=reinterpret_cast<const __gm__ StateMapFull::Config*>(config);
     if((cfg->heads!=4 && cfg->heads!=8) || cfg->chunks==0)return;
     if constexpr(KDA_MAP_RANK_UPDATE)if(cfg->dual)return;
+    if constexpr(KDA_MAP_POOL) {
+        RankPool::Run(q,k,v,g,beta,alog,dt,initial,workspace,output,final,config,factors);return;
+    }
 #if defined(KDA_MAP_TRACE) && defined(__DAV_C220_CUBE__)
     const uint64_t bytes=cfg->dual?StateMapFull::Product<true>::Bytes:StateMapFull::Product<false>::Bytes;
     auto trace=reinterpret_cast<__gm__ uint32_t*>(workspace+StateMapFull::ProductsOffset+cfg->heads*cfg->chunks*bytes+Repair::Group()*128);

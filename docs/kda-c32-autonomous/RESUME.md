@@ -1,6 +1,24 @@
+最新推进：原语三组640job均通过。CPU真实因子的Gamma单/dual对角递推在短/长/弱门控非零初态原mixed通过；仅CPU可行性。下一优先实现NATIVE-STATE-RESIDENT-DESIGN.md，直接保留原Y链并去掉W/U/B供给。Y整块FIX已编译，但首次等待后无结果且own worker已结束，未宣称通过；当前所有芯片被外部作业占用。默认仍G5。
+
+最新推进：原语三组640job均通过。CPU真实因子的Gamma单/dual对角递推在短/长/弱门控非零初态原mixed通过；仅CPU可行性。下一优先实现NATIVE-STATE-RESIDENT-DESIGN.md，直接保留原Y链并去掉W/U/B供给。Y整块FIX已编译，但首次等待后无结果且own worker已结束，未宣称通过；当前所有芯片被外部作业占用。默认仍G5。
+
 # 当前恢复点
 
 真实goal仍active，八项1.8×未达到。继续自主执行，不等主窗口或用户逐项批准。
+最新round-06已完整实现四槽rank流水：map_pool.h + pool_contract + ConsumeRank<true>。
+V1 H4/P16和H8/P12短dense fresh原CPU/mixed、poison/finite、实际产品dot界通过；
+H4对三阶段rank V6逐uint8。V2 H4两value-band也通过且输出/末态与V1 hash相同，反而更慢。
+有效Task H4 V1/V2/V1=2690.546/2800.444/2693.387µs，C64=2388.513，V2倍率0.852905。
+H8 G5/V1/G5=2541.269/3235.035/2539.929µs，C64=3011.720，V1倍率0.930970。
+两采集guard过，均不采用。完整包SHA=dd7aef76e1b28db32fb87c1173e8bf9f3ab6509d65269fbed250f397d17e45fa。
+`STATE-MAP-POOL-PLAN.md`末节详实测，下一主方向`STATE-MAP-RESIDENT-DESIGN.md`：
+SDK9.3/2201支持BF16 L0C→L1 NZ，dstStride32B单位，128×128 BF16取128；L0C→UB不支持。
+resident probe已编译SHA95ae69b716e07fae1cfe192877196c99a05cce359b7508ff740a6a33618b2175，
+新脚本check_state_resident_probe.py。初20random已通过两步state K160/projection K128 dot界、
+RNE/poison；640random/zero/basis全部已完成且通过，每core32次复用、每job两步。
+physical15有持续foreign，改14（card7/chip0，仍非预占）。14的内置Fill曾在候选启动前507018，
+`--host-poison`用相同poison/NaN在计时外CPU copy规避；后续完整NPU与C64采集均成功。
+当前所有新方案仍private，不改变最优G5。以下文字为更早历史，最新以此段/末节回执为准。
 当前最好仍原cases.json选择；S2pack无收益、repair V1回退、W/U V3/V4/V5慢于P12，
 都只作opt-in参考。S0单项约2.2%改善，未做其他七项/反向，不切换路由。
 本地origin指向上游，推送必须显式使用ensley-fork。首次checkpoint误用origin后，

@@ -1,0 +1,20 @@
+{
+  "analyze_wu.py": "8f5f2f3e885f8b816040444c2a3aa6b74cf2cf0dba7e08e252dee0da70746072",
+  "archive.json": "51bc8af597a27a102099271c4c1072669c31565b88b01a782f3859e1fcd8ca76",
+  "gamma-resident-long-v1.json": "f1dac35bafa30261305ee2d821da408ac14d6bee70ed63c0d5f2cb93488d7590",
+  "gamma-resident-short-v1.json": "0e66296030870324cfb77f038e9d72103ee5463fff6642e6eb9db53efae9cb4a",
+  "gamma-resident-weak-nonzero-v1.json": "bb91d121617589d2c09c586494d61f932e6da51ce07fe51247032b68d3efc24e",
+  "README.md": "f43174c2ff6e948eba8fe098876aa88e4163b2acec825dd7335407a81d8e0e07",
+  "reuse-and-gamma.json": "05619463e372f23f7e4fc2c8d0fd06dbb200e017121bac691a4dae8a595ad465",
+  "sdk-api-evidence.json": "88e9d1627fb12910c111e37202d6832f61bb01dca026a0bc788298fd2a67d5e4",
+  "scripts/check_state_resident_probe.py": "ba7aea3b9a0b60e669fd58ff600916e5fde1ff61d27844c9e9cfbecc9601d045",
+  "state-resident-basis640-v1/checker.py": "ba7aea3b9a0b60e669fd58ff600916e5fde1ff61d27844c9e9cfbecc9601d045",
+  "state-resident-basis640-v1/result.json": "92ec5a5af06057db2c6f177de7f09c3ae01dbb16aec7ebcfdb619ce1b8574344",
+  "state-resident-probe-v1/build.json": "45208dedf0031783bd18caf0938dbbc24507885022137b57a6e2dacb2e1ec053",
+  "state-resident-random20-v1/checker.py": "ba7aea3b9a0b60e669fd58ff600916e5fde1ff61d27844c9e9cfbecc9601d045",
+  "state-resident-random20-v1/result.json": "6603933cdb7c3024536fd3255ee3c1bcc1d9d64aaf6799a31b6c8a3df4b8d70b",
+  "state-resident-random640-v1/checker.py": "ba7aea3b9a0b60e669fd58ff600916e5fde1ff61d27844c9e9cfbecc9601d045",
+  "state-resident-random640-v1/result.json": "079a2c589b42459f4d985e9db6f17e0fd3359cb1680be93d93743b094b25fb9e",
+  "state-resident-zero640-v1/checker.py": "ba7aea3b9a0b60e669fd58ff600916e5fde1ff61d27844c9e9cfbecc9601d045",
+  "state-resident-zero640-v1/result.json": "200e5579eb6fdf0fddb40c7175a2a7ce96d2467987dacf90d693d1b596f579ed"
+}

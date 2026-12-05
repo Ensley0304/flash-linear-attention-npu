@@ -1,0 +1,75 @@
+{
+  "scope": "CPU FP64 audit of products from actual online single-launch FULL; not timing",
+  "context_sha256": "20dc1f9c1b2f9a98b4dcc6e8398d3639e13c31eea4a9d80de1204d725d7f392a",
+  "auditor_sha256": "bdb1ee4cb93c3e34f535f8bc7441f66391576ba87d29df7e09cc2a5f7ad2e394",
+  "case": {
+    "id": "h4-t16384-dense",
+    "heads": 4,
+    "tokens": 16384,
+    "varlen": false,
+    "quartet": true,
+    "config": "gl_base_on",
+    "g4_order": 0,
+    "slots": true,
+    "policy": 0,
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+    "historical_object": {
+      "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
+      "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
+      "entry": "chunk_kda_c32_g3_gl_base_full"
+    }
+  },
+  "dual": false,
+  "samples": [
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044,
+    2045,
+    2046,
+    2047
+  ],
+  "capture_scope": "actual complete FULL output; final resident product slots; selected raw V rows; no CPU products uploaded",
+  "checks": [
+    {
+      "name": "W_bf16",
+      "passed": true,
+      "max_abs": 0.0004787431098520756,
+      "max_bound": 0.0008816270209589404,
+      "max_bound_ratio": 0.994580136851358
+    },
+    {
+      "name": "U_fp32",
+      "passed": true,
+      "max_abs": 7.62520357966423e-09,
+      "max_bound": 3.2435918844702385e-07,
+      "max_bound_ratio": 0.035380287027233816
+    },
+    {
+      "name": "B_fp32",
+      "passed": true,
+      "max_abs": 2.3283064365386963e-09,
+      "max_bound": 2.8288361829704254e-07,
+      "max_bound_ratio": 0.031058903023658456
+    },
+    {
+      "name": "negative_K_exact",
+      "passed": true,
+      "max_abs": 0.0,
+      "max_bound": 0.0,
+      "max_bound_ratio": 0.0,
+      "uint8_equal": true
+    }
+  ],
+  "passed": true
+}

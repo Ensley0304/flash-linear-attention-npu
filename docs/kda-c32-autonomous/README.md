@@ -11,6 +11,9 @@
 状态仿射矩阵方案已有完整在线NPU三阶段前向，H4短原精度通过；性能采集因foreign拒绝，
 尚未采用。低秩V6已通过H4短原精度；有效完整C64/C32=0.666，仍慢，不采用。
 见[STATE-MAP-DESIGN.md](STATE-MAP-DESIGN.md)与round-05。
+完整四槽rank流水也已实测：两短dense原精度通过，但H4列分片/H8单band倍率0.853/0.931，
+均慢，未采用。见[STATE-MAP-POOL-PLAN.md](STATE-MAP-POOL-PLAN.md)末节及round-06。
+下一F状态驻L1方案只有组件通过，完整路线未实现；见[STATE-MAP-RESIDENT-DESIGN.md](STATE-MAP-RESIDENT-DESIGN.md)。
 
 本分支从历史准确快路径 `f04af582e3dbf3c8b7f70ff913a67990cf4817f2` 建立。默认数学和选择表保持原基线；新增候选均默认关闭或独立私有entry。历史完整倍率约1.06–1.32×，不是本次重新测量的数字，也不是默认公开路由自动选中的统一配置。
 

@@ -15,6 +15,8 @@ from selected_contract import ROOT,read_cases,tiling_words
 GROUPS=20;FACTOR_BYTES=29*1024
 PREPARE_BYTES=GROUPS*4*181*1024+128+(9*32+12*128)*GROUPS*2
 BASE_PRODUCTS_OFFSET=PREPARE_BYTES+GROUPS*180*1024
+VALIDATOR_SOURCE=Path(__file__).read_bytes()
+VALIDATOR_SHA256=hashlib.sha256(VALIDATOR_SOURCE).hexdigest()
 
 
 def main():
@@ -22,6 +24,7 @@ def main():
     p.add_argument("--build",type=Path,required=True)
     p.add_argument("--baseline-build",type=Path,required=True)
     p.add_argument("--reference-map-build",type=Path,help="optional same-context complete state-map timing reference")
+    p.add_argument("--expect-reference-uint8",action="store_true",help="require unchanged arithmetic to match reference output and state exactly")
     p.add_argument("--case",default="h4-t16384-dense")
     p.add_argument("--dual",action="store_true")
     p.add_argument("--output",type=Path,required=True)
@@ -35,8 +38,11 @@ def main():
     p.add_argument("--dump-context",type=Path,help="untimed real-factor/math diagnosis only")
     p.add_argument("--wait-idle-seconds",type=int,default=0)
     p.add_argument("--clean-idle-seconds",type=float,default=0.,help="observed idle interval after imports, before opening a context")
+    p.add_argument("--host-poison",action="store_true",help="copy identical poison bytes from CPU to avoid AICPU Fill dependency; outside kernel timing")
     p.add_argument("--op-timeout-ms",type=int,default=30000,help="private process execution timeout, not a device/service reset")
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
+    (a.output/'validator.py').write_bytes(VALIDATOR_SOURCE)
+    assert not a.expect_reference_uint8 or a.reference_map_build
     selector=os.getenv("ASCEND_RT_VISIBLE_DEVICES","")
     assert re.fullmatch(r"\d+",selector) and 0<=int(selector)<16,"select one physical A3 chip"
     assert int(selector)==2*a.card+a.chip,"physical selector and occupancy guard must name the same chip"
@@ -63,13 +69,19 @@ def main():
         assert a.diagnostic_tokens>0 and a.diagnostic_tokens%32==0
         case=dict(case,tokens=a.diagnostic_tokens)
     h,t=case["heads"],case["tokens"];n=t//32
-    receipt=json.loads((a.build/'map-build.json').read_text());matrix_add=receipt.get('matrix_add',False);rank_update=receipt.get('rank_update',False)
+    receipt=json.loads((a.build/'map-build.json').read_text());matrix_add=receipt.get('matrix_add',False);rank_update=receipt.get('rank_update',False);pool=receipt.get('pool',False)
     assert not(rank_update and a.dual),'rank representation has no dual variant'
-    PRODUCTS_OFFSET=receipt['products_offset'];assert PRODUCTS_OFFSET==BASE_PRODUCTS_OFFSET+(32768 if matrix_add or rank_update else 0)
+    PRODUCTS_OFFSET=0 if pool else receipt['products_offset']
+    if not pool:assert PRODUCTS_OFFSET==BASE_PRODUCTS_OFFSET+(32768 if matrix_add or rank_update else 0)
     product_bytes=(96 if rank_update else (120 if a.dual else 88) if matrix_add else (152 if a.dual else 120))*1024
     assert product_bytes==receipt['product_bytes']['dual' if a.dual else 'bf16']
     products_end=PRODUCTS_OFFSET+n*h*product_bytes
     WORKSPACE=products_end+GROUPS*128
+    if pool:
+        value_bands=receipt.get('value_bands',1);assert value_bands in (1,2)
+        assert rank_update and not matrix_add and not receipt.get('trace_enabled')
+        assert receipt['pool_layout']==dict(slot_bytes=276*1024,head_bytes=4*277*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*value_bands,identity_bytes=32*1024)
+        WORKSPACE=h*(4*277*1024+(180*1024+3648)*value_bands)+32*1024
     config=[h,n,int(a.dual),0,1,0]
     torch.manual_seed(20261201);shape=(1,t,h,128)
     def rand(shape,scale=1.,bias=0.,dtype=torch.float32):
@@ -82,7 +94,7 @@ def main():
     if a.weak:g-=8.
     x=[q,k,v,g,beta,alog,dt,initial]
     workspace=torch.empty(WORKSPACE,dtype=torch.uint8,device="npu")
-    factors=torch.empty(n*h*FACTOR_BYTES,dtype=torch.uint8,device="npu")
+    factors=torch.empty(128 if pool else n*h*FACTOR_BYTES,dtype=torch.uint8,device="npu")
     out=torch.empty(shape,dtype=torch.bfloat16,device="npu")
     final=torch.empty((1,h,128,128),device="npu")
     cfg=torch.tensor(config,dtype=torch.uint64).view(torch.uint8).npu()
@@ -122,21 +134,36 @@ def main():
     def snapshot():
         return final.cpu().clone()
     snapshots=[]
+    def fill(tensor,value):
+        if a.host_poison:tensor.copy_(torch.full(tuple(tensor.shape),value,dtype=tensor.dtype,device='cpu'))
+        else:tensor.fill_(value)
     for poison in (0xa5,0x5a):
-        workspace.fill_(poison);factors.fill_(poison);out.fill_(float("nan"));final.fill_(float("nan"))
+        fill(workspace,poison);fill(factors,poison);fill(out,float("nan"));fill(final,float("nan"))
         launch(candidate,args,GROUPS)
         snapshots.append((out.cpu().clone(),snapshot()))
+    def capture_products():
+        if not pool:return dict(factors=factors.cpu(),products=workspace[PRODUCTS_OFFSET:products_end].cpu())
+        # CPU layout normalization of final resident NPU slots, after FULL.
+        raw=workspace.cpu();jobs=list(range(max(0,n-4)*h,n*h));ff=[];pp=[]
+        for job in jobs:
+            chunk,head=divmod(job,h);slot=chunk%4;begin=head*4*277*1024+slot*276*1024
+            meta=head*4*277*1024+4*276*1024+slot*1024
+            item=torch.zeros(FACTOR_BYTES,dtype=torch.uint8)
+            item[:28*1024]=raw[begin+24*1024:begin+52*1024]
+            item[28*1024:28*1024+640]=raw[meta:meta+640]
+            ff.append(item);pp.append(raw[begin+180*1024:begin+276*1024].clone())
+        return dict(factors=torch.stack(ff).reshape(-1),products=torch.stack(pp).reshape(-1),factor_jobs=jobs,
+            pool_workspace=raw,pool_layout=receipt['pool_layout'],capture_scope='final resident slots after complete online FULL; CPU layout normalization only')
     stable=all(equal(x,y) for x,y in zip(*snapshots))
     if not stable:
         failure=dict(scope='private FULL poison failure; no accepted precision or timing',loaded=identity,
-            validator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+            validator_sha256=VALIDATOR_SHA256,
             output_equal=equal(snapshots[0][0],snapshots[1][0]),state_equal=equal(snapshots[0][1],snapshots[1][1]),
             finite=[[bool(torch.isfinite(z).all()) for z in pair] for pair in snapshots])
         (a.output/'failure.json').write_text(json.dumps(failure,indent=2)+'\n')
         if a.dump_context:
-            torch.save(dict(case=case,inputs=[z.cpu() for z in x],snapshots=snapshots,factors=factors.cpu(),
-                products=workspace[PRODUCTS_OFFSET:products_end].cpu(),product_bytes=product_bytes,
-                dual=a.dual,matrix_add=matrix_add,rank_update=rank_update),a.dump_context)
+            torch.save(dict(case=case,inputs=[z.cpu() for z in x],snapshots=snapshots,**capture_products(),product_bytes=product_bytes,
+                dual=a.dual,matrix_add=matrix_add,rank_update=rank_update,pool=pool),a.dump_context)
         raise RuntimeError('poison instability; failure report saved')
     actual,state=snapshots[-1]
     assert torch.isfinite(actual).all() and torch.isfinite(state).all()
@@ -151,12 +178,13 @@ def main():
     output_equal=equal(actual,base_out.cpu());state_equal=equal(state,base_state)
     if a.dump_context:
         a.dump_context.parent.mkdir(parents=True,exist_ok=True)
-        torch.save(dict(case=case,weak=a.weak,model_case=not (a.weak or a.diagnostic_tokens),diagnostic_tokens=a.diagnostic_tokens,inputs=[z.cpu() for z in x],factors=factors.cpu(),
+        torch.save(dict(case=case,weak=a.weak,model_case=not (a.weak or a.diagnostic_tokens),diagnostic_tokens=a.diagnostic_tokens,inputs=[z.cpu() for z in x],
             baseline_output=base_out.cpu(),baseline_state=base_state,candidate_output=actual,candidate_state=state,
-            products=workspace[PRODUCTS_OFFSET:products_end].cpu(),product_bytes=product_bytes,dual=a.dual,matrix_add=matrix_add,rank_update=rank_update),a.dump_context)
+            product_bytes=product_bytes,dual=a.dual,matrix_add=matrix_add,rank_update=rank_update,pool=pool,**capture_products()),a.dump_context)
     result=dict(case=a.case,heads=h,tokens=t,diagnostic_tokens=a.diagnostic_tokens,weak=a.weak,loaded=identity,baseline=base_identity,
+        physical_chip=int(selector),guard_card=a.card,guard_chip=a.chip,soc='Ascend910_9362',
         output_uint8_equal=output_equal,state_uint8_equal=state_equal,finite=True,poison_equal=True,
-        workspace_bytes=WORKSPACE,factor_bytes=factors.numel(),product_bytes=product_bytes,dual=a.dual,matrix_add=matrix_add,rank_update=rank_update)
+        workspace_bytes=WORKSPACE,factor_bytes=factors.numel(),product_bytes=product_bytes,dual=a.dual,matrix_add=matrix_add,rank_update=rank_update,pool=pool,value_bands=receipt.get('value_bands',1))
     result.update(math_changed=True,model_case=not (a.weak or a.diagnostic_tokens))
     receipt=json.loads((a.build/"map-build.json").read_text())
     result['trace_enabled']=receipt.get('trace_enabled',False)
@@ -165,19 +193,24 @@ def main():
         result['phase_endpoint_cycles']=rows
         result['same_core_phase_cycles']=[[(r[i+1]-r[i])%2**32 for i in range(3)] for r in rows]
         result['phase_names']=['online_prepare','online_products','state_attention']
-    result.update(validator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    result.update(validator_sha256=VALIDATOR_SHA256,
+        poison_initialization='host copy; same bytes; outside timing' if a.host_poison else 'NPU Fill',
         runtime_config=dict(heads=h,chunks=n,dual=a.dual,initial=False,correctness_export=True,timing_export=False),
         op_timeout_ms=a.op_timeout_ms)
     if a.reference_map_build:
         reference,reference_identity=load(a.reference_map_build,'map-build.json')
         rr=json.loads((a.reference_map_build/'map-build.json').read_text())
-        ref_bytes=rr['products_offset']+n*h*rr['product_bytes']['dual' if a.dual else 'bf16']+GROUPS*128
+        ref_bytes=h*(4*277*1024+(180*1024+3648)*rr.get('value_bands',1))+32*1024 if rr.get('pool') else rr['products_offset']+n*h*rr['product_bytes']['dual' if a.dual else 'bf16']+GROUPS*128
         reference_ws=torch.empty(ref_bytes,dtype=torch.uint8,device='npu');reference_out=torch.empty_like(out);reference_final=torch.empty_like(final)
-        reference_args=(ct.c_void_p*14)(*[z.data_ptr() for z in [*x,reference_ws,reference_out,reference_final,cfg,factors]],sync.value)
-        reference_ws.fill_(0x3c);reference_out.fill_(float('nan'));reference_final.fill_(float('nan'))
+        reference_factors=torch.empty(128 if rr.get('pool') else n*h*FACTOR_BYTES,dtype=torch.uint8,device='npu')
+        reference_args=(ct.c_void_p*14)(*[z.data_ptr() for z in [*x,reference_ws,reference_out,reference_final,cfg,reference_factors]],sync.value)
+        fill(reference_ws,0x3c);fill(reference_out,float('nan'));fill(reference_final,float('nan'))
         launch(reference,reference_args,GROUPS)
         reference_actual=reference_out.cpu();assert torch.isfinite(reference_actual).all() and torch.isfinite(reference_final).all()
         result['reference_map_loaded']=reference_identity
+        result['reference_output_uint8_equal']=equal(actual,reference_actual)
+        result['reference_state_uint8_equal']=equal(state,reference_final.cpu())
+        if a.expect_reference_uint8:assert result['reference_output_uint8_equal'] and result['reference_state_uint8_equal'],'reference uint8 mismatch'
     config[4]=0
     timing_config=torch.tensor(config,dtype=torch.uint64).view(torch.uint8).npu()
     args[11]=timing_config.data_ptr()
@@ -244,4 +277,14 @@ def main():
     if result["precision_pass"] is False:raise SystemExit(1)
 
 
-if __name__=="__main__":main()
+if __name__=="__main__":
+    try:main()
+    except Exception as error:
+        import traceback
+        if '--output' in sys.argv:
+            directory=Path(sys.argv[sys.argv.index('--output')+1]);directory.mkdir(parents=True,exist_ok=True)
+            (directory/'runtime-failure.json').write_text(json.dumps(dict(
+                scope='runtime/setup failure; no accepted precision or timing',pid=os.getpid(),
+                error=repr(error),traceback=traceback.format_exc(),argv=sys.argv,
+                validator_sha256=VALIDATOR_SHA256),indent=2)+'\n')
+        raise

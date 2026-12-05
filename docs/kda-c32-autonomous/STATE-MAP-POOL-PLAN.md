@@ -1,7 +1,8 @@
 # 下一轮完整四槽流式实现契约草案
 
-这是V6实测后的下一实现，不是已实现或已加速的宣称。先完整P16/H4及P12/H8，
-不把三阶段3617µs当成流式版性能。沿用原始六word Config及raw14参入口，default仍G5。
+这是V6实测后冻结的原设计，现已完整实现及A3实测，结果见末节。
+先完整P16/H4及P12/H8，不把三阶段3617µs当成流式版性能。
+沿用原始六word Config及raw14参入口，default仍G5。
 
 ## 数据布局与租约
 
@@ -47,3 +48,44 @@ GM state固定在独立scratch，R/Y/Dbf也不与producer字段alias。
 两条路径全部raw输入→准备→WU/B→H/O在同MIX内；小边界→原H4短→H8短精度后再计量。
 以后若value列分片，FREE需收齐所有band，不能直接复用只有2个AIV消费者的标志数。
 最终仍需原八项/反向fresh/完整C64/原mixed与FP64/正式ATK；未达不改默认选择表。
+
+## 完整实现与A3结果
+
+实现为`chunk_kda_fwd_32_map_pool.h`、`map_pool_contract.h`及参数化`ConsumeRank<true>`。
+Cube在B Fix之后FIX_S真退休发布SolveEpoch；两AIV的Ucast/B输入join在未来lease前预发。
+AIC MTE2_S退休并确认Vector U读取完成后才释放slot。状态scratch独立，未覆盖record因子。
+H4/P16及H8/P12均为20个实际MIX组，每次从原始输入在线Prepare/Solve/W/U/B/H/O，未上传CPU产品。
+
+V1的32/672 token边界、H4短原模型，H8的1536 token边界及短原模型fresh原CPU FP64/mixed、
+poison/finite均通过。H4输出/末态相对三阶段rank V6逐uint8；NRMSE=0.00423541463。
+H8 NRMSE=0.00439208623。最终4个resident槽的W/U/B dot界及negative K逐uint8通过。
+这些是短dense阶段检查，不是原八项或正式ATK完成。
+
+V2只改变value列分片及相应producer/consumer比例：H4/P12配8个64列consumer，
+FREE等待两band的所有读取退休。完整边界/短模型精度通过，输入、输出、末态hash与V1相同。
+实际C32 Task反而较V1慢约4%，没有从组件重叠推算整体收益。
+
+physical14、trace-off同context实际Task，两个采集均通过±2秒PID guard：
+
+| 候选 | C32中位µs | 完整C64逐调用和中位µs | C64/C32 |
+|---|---:|---:|---:|
+| H4短、V2两band | 2800.444 | 2388.513 | 0.852905 |
+| H8短、V1单band | 3235.035 | 3011.720 | 0.930970 |
+
+H4同场V1/V2/V1为2690.546/2800.444/2693.387µs。
+H8同场G5/V1/G5为2541.269/3235.035/2539.929µs。均慢，不采用，不需要用反向试验追认目标。
+这里只完成一方向；没有把precision=null的性能运行当作精度通过。
+
+physical15出现持续foreign context，核实本窗口等待进程没有NPU context后仅终止own PID并换14。
+14首测内置Fill报507018/open so failed，发生在候选launch之前；own plog已保留。
+`--host-poison`在计时外复制同样的workspace poison及NaN输出，随后实际候选正确通过；
+没有修改kernel、参考或容差，也没有重置设备/服务。
+
+完整source/object/raw profile、原始短边界context及三份保留实际完整输出/末态的compact证据包：
+`dd7aef76e1b28db32fb87c1173e8bf9f3ab6509d65269fbed250f397d17e45fa`。
+compact只删除不用于产品审计的全量输入，保留原始输入bytes hash、原始context hash、
+实际输出和resident产品、所需raw V行；再次离线dot审计通过，不是CPU生成的FULL结果。
+摘要、guard、source/binary SHA与CSV见`evidence/round-06-state-map-pool`。
+
+下一完整方向见STATE-MAP-RESIDENT-DESIGN：F状态直接BF16 Fix到L1，消除R/gamma状态往返。
+该方向当前只有SDK证据和已编译的组件，不能把它当作已有FULL或性能结论。goal仍active。

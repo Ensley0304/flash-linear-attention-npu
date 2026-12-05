@@ -1,0 +1,11 @@
+{
+  "scope": "setup failure before candidate replay_launch_sync; no kernel precision or timing result",
+  "physical_chip": 14,
+  "pid": 1652605,
+  "error_code": 507018,
+  "api": "npuSynchronizeDevice before candidate launch",
+  "device_error": "AICPU Fill libtf_kernels.so open so failed",
+  "raw_plog": "plog-1652605_20261205212923902.log",
+  "raw_plog_sha256": "88c137f4f830e32b4b4af769b30fb03bf04e04920ffc93a3394a9ee7523d5ff0",
+  "resolution": "copy workspace poison and NaN outputs from CPU outside timing; identical kernel/FP64/mixed"
+}

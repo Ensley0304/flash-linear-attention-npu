@@ -1,0 +1,29 @@
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.899.834 [stars_engine.cc:1492]1660086 ProcLogicCqReport:Task run failed, device_id=14, stream_id=47, task_id=0, sqe_type=1(aicpu), errType=0x1(task exception), sqSwStatus=0x2afa
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.901.941 [device_error_proc.cc:1288]1660086 ProcessStarsAicpuErrorInfo:The error from device(chipId:7, dieId:0), serial number is 3, an exception occurred during AICPU execution, stream_id:47, task_id:0, errcode:11002, msg:open so failed.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.035 [davinci_kernel_task_v100.cc:593]1660086 SetStarsResultForDavinciTask:AI CPU kernel task execution failed, retCode=0x2a.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.070 [davinci_kernel_task.cc:1044]1660086 PreCheckTaskErr:An error occurred in the kernel task, retCode=0x2a, [aicpu exception].
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.092 [davinci_kernel_task.cc:719]1660086 PrintAicpuErrorInfo:kernel is not null, device_id=14, stream_id=47, task_id=0, isKernelValid=1.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.296 [davinci_kernel_task.cc:592]1660086 GetFirstExtendInfoForAicpuTask:Get extend info about the tf or aicpu kernel, device_id=14, stream_id=47, task_id=0, extInfoLen=0(bytes), extInfoAddr=0. extInfoLen is invalid, valid range is [8, 18446744073709551615]
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.305 [davinci_kernel_task.cc:780]1660086 PrintAicpuErrorInfo:AI CPU kernel execution failed, device_id=14, stream_id=47,task_id=0, soName=libtf_kernels.so, funcName=TFOperateAPI, kernelName=Fill.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.327 [davinci_kernel_task.cc:788]1660086 PrintAicpuErrorInfo:AI CPU kernel execution failed, device_id=14, stream_id=47, task_id=0, flip_num=0, kernel_type=TS_AICPU_KERNEL_FMK(1), fault op_name=, extend_info=, paramAddr=0x12c100000000, argsSize=1547, soNameDevAddr=0x12c0c0016000, funcNameDevAddr=0x12c0c0017000, headParamOffset=0.
+[ERROR] IDEDD(1652605,python):2026-12-05-21:29:23.902.522 [exception_dumper.cpp:185][tid:1660086] [Dump][Exception] Begin to dump exception. dumpScene=aic_err_brief_dump, deviceId=0, streamId=47, taskId=0, exceptionType=6(aicpu), kernelName=Fill.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.870 [stream.cc:2049]1660086 GetError:Stream Synchronize failed, stream_id=47, retCode=0x2a, [aicpu exception].
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.874 [stream.cc:2052]1660086 GetError:AI CPU kernel task execution failed, retCode=0x2a.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.898 [stream.cc:2052]1660086 GetError:AI CPU kernel execution failed, device_id=14, stream_id=47, task_id=0, flip_num=0, kernel_type=TS_AICPU_KERNEL_FMK(1), fault op_name=, extend_info=, paramAddr=0x12c100000000, argsSize=1547, soNameDevAddr=0x12c0c0016000, funcNameDevAddr=0x12c0c0017000, headParamOffset=0.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.907 [stream.cc:4831]1660086 EnterFailureAbort:stream_id=47 enter failure abort.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.928 [stream.cc:2230]1652605 SyncWaitPolling:Context is abort, status=0x715002a.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.939 [stream.cc:2312]1652605 SynchronizeImpl:Synchronize executed task failed, stream_id=47, retCode=0x715002a.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.943 [context.cc:1083]1652605 SyncStreamsWithTimeout:Failed to synchronize stream, stream_id=47, retCode=0x715002a.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.947 [api_error.cc:3386]1652605 DeviceSynchronize:Device synchronize failed.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.949 [stars_engine.cc:1370]1660086 StarsResumeRtsq:Failed to resume RTSQ. Reason: stop scheduling in abort failure mode, stream_id=47, sq_id=2, sq_head=0, task_id=0, taskType=KERNEL_AICPU(1).
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.960 [api_c_device.cc:192]1652605 rtDeviceSynchronizeWithTimeout:ErrCode=507018, desc=[aicpu exception], InnerCode=0x715002a
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.902.965 [error_message_manage.cc:76]1652605 FuncErrorReason:rtDeviceSynchronizeWithTimeout execution failed, reason=aicpu exception
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.906.909 [context.cc:1238]1652605 Synchronize:context is aborted, status=0x715002a.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.906.917 [api_error.cc:3386]1652605 DeviceSynchronize:Device synchronize failed.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.906.926 [api_c_device.cc:192]1652605 rtDeviceSynchronizeWithTimeout:ErrCode=507018, desc=[aicpu exception], InnerCode=0x715002a
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.906.930 [error_message_manage.cc:76]1652605 FuncErrorReason:rtDeviceSynchronizeWithTimeout execution failed, reason=aicpu exception
+[ERROR] APP(1652605,python):2026-12-05-21:29:23.907.491 1652605 THPModule_npu_shutdown_synchronize:InitNpuBindings.cpp:126: "[PTA]:"NPU shutdown synchronize device failed.""
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.907.729 [context.cc:1238]1652605 Synchronize:context is aborted, status=0x715002a.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.907.733 [api_error.cc:3386]1652605 DeviceSynchronize:Device synchronize failed.
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.907.738 [api_c_device.cc:192]1652605 rtDeviceSynchronizeWithTimeout:ErrCode=507018, desc=[aicpu exception], InnerCode=0x715002a
+[ERROR] RUNTIME(1652605,python):2026-12-05-21:29:23.907.742 [error_message_manage.cc:76]1652605 FuncErrorReason:rtDeviceSynchronizeWithTimeout execution failed, reason=aicpu exception

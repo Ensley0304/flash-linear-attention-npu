@@ -25,19 +25,20 @@ struct MapEvents {
         p.ReleaseEventID<AscendC::HardEvent::FIX_M>(free);p.ReleaseEventID<AscendC::HardEvent::MTE1_MTE2>(l1);
     }
 };
-template<uint32_t K,bool TransposeLeft,bool Initialize=true,bool Store=true,bool ScalarRetire=false,typename OutputType=float>
+template<uint32_t K,bool TransposeLeft,bool Initialize=true,bool Store=true,bool ScalarRetire=false,typename OutputType=float,uint32_t Columns=128>
 __aicore__ inline void MapDot128(AscendC::LocalTensor<bfloat16_t> left,
     AscendC::LocalTensor<bfloat16_t> right,AscendC::LocalTensor<bfloat16_t> a,
     AscendC::LocalTensor<bfloat16_t> b,AscendC::LocalTensor<float> c,
     AscendC::GlobalTensor<OutputType> output,MapEvents& e)
 {
     static_assert(K==32 || K==128);
+    static_assert(Columns==64 || Columns==128);
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
     if constexpr(TransposeLeft) {static_assert(K==32);BulkDeltaLeft(a,left);}
     else BulkLeft<128,K>(a,left);
-    BulkRight<K,128>(b,right);
+    BulkRight<K,Columns>(b,right);
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-    AscendC::MmadParams mm{};mm.m=128;mm.n=128;mm.k=K;mm.cmatrixInitVal=Initialize;
+    AscendC::MmadParams mm{};mm.m=128;mm.n=Columns;mm.k=K;mm.cmatrixInitVal=Initialize;
     AscendC::Mmad(c,a,b,mm);
     if constexpr(ScalarRetire) {
         AscendC::SetFlag<AscendC::HardEvent::M_S>(static_cast<event_t>(e.input));AscendC::WaitFlag<AscendC::HardEvent::M_S>(static_cast<event_t>(e.input));
@@ -46,7 +47,7 @@ __aicore__ inline void MapDot128(AscendC::LocalTensor<bfloat16_t> left,
     }
     AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
     if constexpr(Store) {
-        auto p=AscendC::FixpipeParamsV220(128,128,128,128,false);
+        auto p=AscendC::FixpipeParamsV220(Columns,128,128,Columns,false);
         p.quantPre=sizeof(OutputType)==2?QuantMode_t::F322BF16:QuantMode_t::NoQuant;
         AscendC::Fixpipe<OutputType,float,DeltaNdOutput>(output,c,p);
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
