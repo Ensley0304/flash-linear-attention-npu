@@ -651,17 +651,14 @@ __aicore__ inline void RunProducerConsumer(
                 // Ordering for the lag fields is a GM epoch (see PcLagEpochPtr): the
                 // cross-core hardware flags have only six usable ids and both spare
                 // candidates deadlocked (6/7 unsupported, stage 2 aliases stage 0).
-                if(chunk>0) {
-                    // Both AIV lanes of this pair publish their own K half, so wait on
-                    // both of their epochs for the previous slot.
-                    const uint32_t lagOwner=quartet
-                        ? 8*head+4*bank+((chunk/2)&1U) : 4*pair+bank;
-                    const uint32_t lagWant=lagEpochBase+chunk/PcSlots;
+                // DISABLED: the AIC cannot name the publishing AIV lane without the
+                // head/pair/bank->AIV index mapping, so this waited on an epoch nobody
+                // wrote and deadlocked. Needs that mapping before it can be enabled.
+#if 0
+                if(chunk>0)
                     PcWaitEpoch(PcLagEpochPtr(flagBase,uint32_t(td->blockNum)*2,
-                        (chunk-1)%PcSlots,lagOwner),lagWant);
-                    PcWaitEpoch(PcLagEpochPtr(flagBase,uint32_t(td->blockNum)*2,
-                        (chunk-1)%PcSlots,lagOwner^1U),lagWant);
-                }
+                        (chunk-1)%PcSlots,index),lagEpochBase+chunk/PcSlots);
+#endif
 #endif
 #if defined(KDA_FIXED_PREPARE_TRACE)
                 if(replayTrace.sample<4) {
