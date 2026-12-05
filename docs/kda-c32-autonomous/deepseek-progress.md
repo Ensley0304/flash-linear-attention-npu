@@ -1096,3 +1096,52 @@ k=2K 时同一份未同步数据被读两次拼成一个 MMAD，误差被放大�
 AIC 在 S3 前 wait 这个 epoch；`DeltaBf16` 复用现有 Delta 的完成顺序即可。
 这需要改 `PcSlots` 的 flag 布局（现有 flag 区还有余量：每 head 预留了 128 B/flag 组，
 第 15 节记录的 `flagBase` 只用了一部分），并同时更新 `replay_bench`/`validate` 的 workspace 计算。
+
+## 52. 第 15 轮：flag 布局已摸清，epoch 方案的精确图纸（尚未落地）
+
+把 M2b 剩下的"同步"部分需要的全部事实核对完了，写在这里避免下次重复考古：
+
+**flag 区布局**（`flagBase` 起，`aivCount` 个 AIV）：
+
+| 段 | 偏移 | 大小 |
+|---|---|---|
+| sync flags | 0 | `2*PcSlots*aivCount*32` |
+| free epochs | 同左 | `PcSlots*aivCount*PcFreeEpochStride` |
+| done flags | 接上 | `aivCount*32` |
+| factor epochs | 接上 | `PcSlots*aivCount*PcFreeEpochStride` |
+| solve epochs | 接上 | `PcSlots*aivCount*PcFreeEpochStride` |
+
+`PcSlots=4`、`PcFreeEpochStride=128`，所以总计 `aivCount*1824`。
+**这与 `selected_contract.tiling_words` 里的 `(9*32 + 12*128)*blocks*2` 完全一致**
+（`aivCount = blocks*2`）——即 Python 侧和 C++ 侧已经是同一个公式，加第 4 个 epoch 数组时
+两边都改成 `(9*32 + 16*128)` 即可。
+
+**epoch 读写模式**（照抄 solve epoch 即可）：
+- 写：`AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(...), int32_t(base+chunk/PcSlots+1))`
+  然后 `DataSyncBarrier<MemDsbT::DDR>()`（受 `KDA_C32_ABLATE_DDR_BARRIER` 保护）；
+- 读：`PcWaitEpoch(ptr, expected)`，内部 `ReadGmBypassDCache` + 4-cycle back-off；
+- base 常量 `freeEpochBase/factorEpochBase/solveEpochBase` 都是 0，每个 task 末尾各 `+= chunks/PcSlots`。
+
+**新增 `scaledReady` 的做法**：`PcScaledEpochPtr` 的 base 放在 solve epochs 之后，
+AIV 在写完 `StateScaled` 那一刻写 epoch，AIC 在 S3 前 `PcWaitEpoch`（chunk 0 跳过，
+因为 slot 0 已在 setup 里清零）。**难点不在 epoch 机制，而在 quartet 的归属**：
+quartet 下一个 pair 的两条 AIV lane 各写状态的 K 半（`stateElems=4096`，lane 0 写 0..63 行、
+lane 1 写 64..127 行），所以 AIC 必须等**两条 lane 各自的** epoch，而
+`maOwner = 8*head+4*bank+((chunk/2)&1)` 只标识"求解 owner"。要么给两条 lane 各发一个 epoch
+并让 AIC 等两个（需要 AIC 知道 peer 的 index 映射），要么让 pair 内先做一次 AIV→AIV 汇合再发布一次。
+
+## 53. 第 15 轮结论
+
+- 本轮**没有**新的性能采纳；M2b 仍未通。
+- 但把 flag 布局、epoch 读写模式、base 语义、以及"quartet 两条 lane 各写半份状态"这个
+  真正的障碍全部核对清楚，下一轮可以直接照图纸实现，不需要再考古。
+- **默认构建与出货 `a3-sel8` 逐 bit 相同**（本轮又验证了 3 个 case），所以这一串诊断代码
+  没有任何回归风险：`KDA_C32_STATE_LAG` 及其 3 个诊断子开关全部默认关闭。
+- 出货仍是 `a3-sel8`：八项 **1.186–1.353**，8/8 原 CPU FP64 + 原 mixed 通过。
+  H4-dense 从会话初的 1.235/1.296 提到 **1.292/1.353**。
+
+**下一轮计划**：实现 `scaledReady` epoch，采用"pair 内先汇合再发布一次"的方案
+（避免 AIC 需要知道两条 lane 的 index 映射）：AIV 两条 lane 先在 UB 里把各自半份状态的
+BF16 结果写进同一 slot 的两半（本来就是），然后用一次 `CrossCoreSetFlag`/`WaitFlag` 在
+pair 内同步，由 `maOwner` lane 统一写 epoch。这样 AIC 只需等一个 epoch，与现有
+`solveEpoch` 的使用方式完全对称。
