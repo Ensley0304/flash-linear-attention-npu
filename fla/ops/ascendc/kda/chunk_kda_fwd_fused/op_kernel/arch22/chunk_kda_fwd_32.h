@@ -31,6 +31,11 @@ __aicore__ inline uint32_t CubeReadyFlag(uint32_t chunk,uint32_t stage) {
 __aicore__ inline uint32_t StateReadyFlag(uint32_t chunk) {
     return 4U+((chunk/15)&1U);
 }
+// Dedicated flag for the state-lag publications. Ids 0..5 are taken above and each
+// 32 B flag slot holds eight words, so 6 and 7 rotate exactly like the others.
+__aicore__ inline uint32_t LagReadyFlag(uint32_t chunk) {
+    return 6U+((chunk/15)&1U);
+}
 
 __aicore__ inline void RunFixed(
     GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR aLog,
