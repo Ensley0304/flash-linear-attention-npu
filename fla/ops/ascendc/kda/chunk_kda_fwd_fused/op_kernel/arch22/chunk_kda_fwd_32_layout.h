@@ -62,13 +62,15 @@ constexpr uint32_t MetadataUb = 40 * KiB;
 constexpr uint32_t WorkUb = 44 * KiB;
 constexpr uint32_t WorkSlotBytes = 68 * KiB;
 constexpr uint32_t WorkSlots = 2;
-// Opt-in 4 KiB extras slot for the cached Gather offset table. The hardware
-// contract allows up to 192 KiB of UB; the default path stays at 180 KiB.
-#if defined(KDA_C32_CACHED_GATHER)
+// 4 KiB extras slot for the cached Gather offset table. The hardware contract
+// allows up to 192 KiB of UB; this uses 184 KiB. The table is chunk-invariant, so
+// priming it once per task removes 32 scalar SetValue plus 32 vector Adds per
+// chunk. KDA_C32_NO_CACHED_GATHER is the exact rollback and A/B switch.
+#if defined(KDA_C32_NO_CACHED_GATHER)
+#define KDA_C32_UB_EXTRA 0
+#else
 #define KDA_C32_UB_EXTRA (4 * KiB)
 #define KDA_C32_CACHE_OFFSET (WorkUb + 136 * KiB)
-#else
-#define KDA_C32_UB_EXTRA 0
 #endif
 constexpr uint32_t UbBytes = WorkUb + WorkSlots * WorkSlotBytes + KDA_C32_UB_EXTRA;
 

@@ -48,7 +48,7 @@ __aicore__ inline void SolveScore32(
         inverse.SetValue(row*Chunk+row,1.0F);
     AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
     AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
-#if !defined(KDA_C32_CACHED_GATHER)
+#if defined(KDA_C32_NO_CACHED_GATHER)
     for (uint32_t row=0;row<Chunk;++row)
         baseIndex.SetValue(row,static_cast<int32_t>(row*Chunk*sizeof(float)));
     AscendC::SetFlag<AscendC::HardEvent::S_V>(0);

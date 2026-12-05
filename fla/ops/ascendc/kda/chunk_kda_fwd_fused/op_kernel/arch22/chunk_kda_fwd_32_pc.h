@@ -1206,7 +1206,7 @@ __aicore__ inline void RunProducerConsumer(
                     auto negativeBeta=ub.GetWithOffset<float>(32,W+16*KiB);
                     auto rowCopy=ub.GetWithOffset<float>(32,W+16*KiB+128);
                     auto baseIndex=ub.GetWithOffset<int32_t>(32,W+16*KiB+256);
-#if defined(KDA_C32_CACHED_GATHER)
+#if !defined(KDA_C32_NO_CACHED_GATHER)
                     auto gatherIndex=ub.GetWithOffset<int32_t>(Chunk*Chunk,
                         KDA_C32_CACHE_OFFSET);
                     // The solve owner lane alternates with chunk parity, so each lane
