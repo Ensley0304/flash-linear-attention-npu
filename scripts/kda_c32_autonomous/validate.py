@@ -143,14 +143,19 @@ def main():
             # Load-balance probe: the kernel wrote one int32 busy-cycle count per
             # execution unit into the unused factors stream.
             fs = factors.cpu().view(torch.int32)
-            blocks = int(case["heads"])  # placeholder, replaced below
-            units = [int(x) for x in fs[::4][:64]]
-            total = [u for u in units if u > 0]
-            if total:
-                lo, hi = min(total), max(total)
-                print("  pair stats: n=%d min=%d max=%d imbalance=%.1f%% ticks(20ns)" % (
-                    len(total), lo, hi, 100.0 * (hi - lo) / hi))
-                print("  units:", units[:40])
+            rows = []
+            for unit in range(16):
+                busy = int(fs[unit * 8])
+                chunk = int(fs[unit * 8 + 4])
+                if busy:
+                    rows.append((unit // 2, unit % 2, busy, chunk))
+            if rows:
+                b = [r[2] for r in rows]
+                print("  pairs(unit=2p+r): p/r/busy_us/chunks")
+                for pair, role, busy, chunk in rows:
+                    print("    %d/%d  %8.1f us  %5d chunks" % (pair, role, busy * 0.02, chunk))
+                print("  busy spread: %.1f%% (max %.1f us, min %.1f us)" % (
+                    100.0 * (max(b) - min(b)) / max(b), max(b) * 0.02, min(b) * 0.02))
             else:
                 print("  pair stats: no data")
         if os.getenv("KDA_DBG_LAG"):

@@ -426,9 +426,11 @@ __aicore__ inline void RunProducerConsumer(
     uint32_t flagChunkBase=0,freeEpochBase=0,factorEpochBase=0,
              solveEpochBase=0,lagEpochBase=0;
 #if defined(KDA_C32_PAIR_STATS)
-    // Per-unit busy wall for the load-balance probe: written to the (otherwise
-    // unused in FULL) factors stream so the harness can read the distribution.
+    // Per-(pair,role) load-balance probe: busy wall and token count are written to
+    // the (otherwise unused in FULL) factors stream so the harness can read them.
+    // unit = pair*2+role is computed identically on both core types.
     const uint64_t pairStatsT0=AscendC::GetSystemCycle();
+    uint32_t pairStatsChunks=0;
 #endif
     for(uint32_t step=0;step<pairTasks;++step) {
         uint32_t seq=step,head=quartet ? pair/2 : pair;
@@ -449,6 +451,9 @@ __aicore__ inline void RunProducerConsumer(
         const uint32_t firstToken=static_cast<uint32_t>(td->cuData[seq]);
         const uint32_t endToken=static_cast<uint32_t>(td->cuData[seq+1]);
         const uint32_t chunks=(endToken-firstToken)/Chunk;
+#if defined(KDA_C32_PAIR_STATS)
+        pairStatsChunks+=chunks;
+#endif
 #if defined(KDA_REPLAY_SPARSE_TRACE)
         GM_ADDR replayTail=factorStream+uint64_t(td->seqLen/Chunk)*heads*PcReplayBytes;
         ReplayTrace taskTrace(0);
@@ -1950,13 +1955,12 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_C32_PAIR_STATS)
     {
         const int32_t busy=static_cast<int32_t>(AscendC::GetSystemCycle()-pairStatsT0);
-#if defined(__DAV_C220_CUBE__)
-        const uint32_t unit=group;
-#else
-        const uint32_t unit=static_cast<uint32_t>(td->blockNum)+index;
-#endif
+        const uint32_t unit=pair*2U+role;
         AscendC::WriteGmBypassDCache<int32_t>(
-            reinterpret_cast<__gm__ int32_t *>(factorStream+uint64_t(unit)*16),busy);
+            reinterpret_cast<__gm__ int32_t *>(factorStream+uint64_t(unit)*32),busy);
+        AscendC::WriteGmBypassDCache<int32_t>(
+            reinterpret_cast<__gm__ int32_t *>(factorStream+uint64_t(unit)*32+16),
+            static_cast<int32_t>(pairStatsChunks));
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
 #endif
