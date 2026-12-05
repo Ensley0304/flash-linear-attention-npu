@@ -36,6 +36,7 @@ def main():
     p.add_argument("--chip",type=int,default=0)
     p.add_argument("--c64",action="store_true")
     p.add_argument("--diagnostic-tokens",type=int,help="extra dense boundary, never a model row")
+    p.add_argument('--diagnostic-cu',help='extra three-sequence boundary only; comma-separated token offsets, requires diagnostic-tokens')
     p.add_argument("--dump-context",type=Path,help="untimed real-factor/math diagnosis only")
     p.add_argument("--wait-idle-seconds",type=int,default=0)
     p.add_argument("--clean-idle-seconds",type=float,default=0.,help="observed idle interval after imports, before opening a context")
@@ -65,9 +66,16 @@ def main():
     torch.set_num_threads(1);torch.npu.set_device(0)
     assert torch.npu.get_device_name(0)=="Ascend910_9362"
     case=next(c for c in read_cases()["cases"] if c["id"]==a.case)
-    assert not case["varlen"] and case["heads"] in (4,8),"this state-map prototype supports dense H4/H8 only"
+    receipt=json.loads((a.build/'map-build.json').read_text())
+    assert case['heads'] in (4,8) and (not case['varlen'] or receipt.get('native_varlen_supported',False)),"varlen requires the complete native cu path"
+    custom_cu=None
+    if a.diagnostic_cu:
+        assert case['varlen'] and a.diagnostic_tokens,'custom cu requires an explicitly diagnostic varlen size'
+        custom_cu=[int(x) for x in a.diagnostic_cu.split(',')]
+        assert len(custom_cu)==4 and custom_cu[0]==0 and custom_cu[-1]==a.diagnostic_tokens
+        assert all(x%32==0 for x in custom_cu) and all(x<y for x,y in zip(custom_cu,custom_cu[1:]))
     if a.diagnostic_tokens:
-        assert a.diagnostic_tokens>0 and a.diagnostic_tokens%32==0
+        assert (not case['varlen'] or custom_cu) and a.diagnostic_tokens>0 and a.diagnostic_tokens%32==0
         case=dict(case,tokens=a.diagnostic_tokens)
     h,t=case["heads"],case["tokens"];n=t//32
     receipt=json.loads((a.build/'map-build.json').read_text());matrix_add=receipt.get('matrix_add',False);rank_update=receipt.get('rank_update',False);pool=receipt.get('pool',False)
@@ -86,25 +94,31 @@ def main():
             assert not a.dual
             assert receipt['pool_layout']==dict(slot_bytes=180*1024,head_bytes=4*181*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*value_bands+512,identity_bytes=32*1024)
             WORKSPACE=h*(4*181*1024+(180*1024+3648)*value_bands+512)+32*1024
+            if receipt.get('dynamic_consumers'):
+                assert receipt['state_transfer_epoch_bytes_per_logical_head']==128
+                WORKSPACE+=h*value_bands*128
             if receipt.get('trace_enabled'):WORKSPACE+=20*1024
         else:
             assert receipt['pool_layout']==dict(slot_bytes=276*1024,head_bytes=4*277*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*value_bands,identity_bytes=32*1024)
             WORKSPACE=h*(4*277*1024+(180*1024+3648)*value_bands)+32*1024
-    config=[h,n,int(a.dual),0,1,0]
+    sequences=3 if case['varlen'] else 1
+    config=[h,n,int(a.dual),0,1,sequences if native else 0]
     torch.manual_seed(20261201);shape=(1,t,h,128)
     def rand(shape,scale=1.,bias=0.,dtype=torch.float32):
         return (torch.randn(shape)*scale+bias).to(dtype).npu()
     q,k,v=[rand(shape,.05,dtype=torch.bfloat16) for _ in range(3)]
     g=rand(shape,1.25);beta=rand((1,t,h),.35,1.5)
     alog,dt=rand((h,),.12),rand((h*128,),1.65,-3.)
-    words,cu,blocks,baseline_bytes=tiling_words(case)
-    initial=rand((1,h,128,128),.005)
+    words,cu,blocks,baseline_bytes=tiling_words(case,cu_override=custom_cu)
+    initial=rand((sequences,h,128,128),.005)
     if a.weak:g-=8.
     x=[q,k,v,g,beta,alog,dt,initial]
     workspace=torch.empty(WORKSPACE,dtype=torch.uint8,device="npu")
     factors=torch.empty(128 if pool else n*h*FACTOR_BYTES,dtype=torch.uint8,device="npu")
     out=torch.empty(shape,dtype=torch.bfloat16,device="npu")
-    final=torch.empty((1,h,128,128),device="npu")
+    final=torch.empty((sequences,h,128,128),device="npu")
+    assert len(cu)==sequences+1 and all(x%32==0 for x in cu)
+    cu_device=torch.tensor(cu,dtype=torch.int64).npu()
     cfg=torch.tensor(config,dtype=torch.uint64).view(torch.uint8).npu()
     base_ws=torch.empty(baseline_bytes,dtype=torch.uint8,device="npu")
     tiling=torch.tensor(words,dtype=torch.uint64).view(torch.uint8).npu()
@@ -130,7 +144,7 @@ def main():
         return fn,item
     candidate,identity=load(a.build,"map-build.json")
     baseline,base_identity=load(a.baseline_build,"selected-build.json")
-    args=(ct.c_void_p*14)(*[z.data_ptr() for z in [*x,workspace,out,final,cfg,factors]],sync.value)
+    args=(ct.c_void_p*14)(*[z.data_ptr() for z in [*x,workspace,out,final,cfg,cu_device if native and receipt.get('native_varlen_supported') else factors]],sync.value)
     base_args=(ct.c_void_p*14)(*[z.data_ptr() for z in [*x,base_ws,base_out,base_final,tiling,factors]],sync.value)
     def launch(fn,args,count):
         torch.npu.synchronize();start=time.monotonic()
@@ -150,7 +164,7 @@ def main():
         launch(candidate,args,GROUPS)
         snapshots.append((out.cpu().clone(),snapshot()))
     def capture_products():
-        if native:return dict(native_resident=True,packed_gamma=receipt.get('packed_gamma',False),pool_workspace=workspace.cpu(),pool_layout=receipt['pool_layout'],capture_scope='actual final resident slots; native Gamma/M/A, no rank products')
+        if native:return dict(native_resident=True,packed_gamma=receipt.get('packed_gamma',False),pack_v=receipt.get('pack_v',False),cu_seqlens=cu if case['varlen'] else None,pool_workspace=workspace.cpu(),pool_layout=receipt['pool_layout'],capture_scope='actual final resident slots; native Gamma/M/A, no rank products')
         if not pool:return dict(factors=factors.cpu(),products=workspace[PRODUCTS_OFFSET:products_end].cpu())
         # CPU layout normalization of final resident NPU slots, after FULL.
         raw=workspace.cpu();jobs=list(range(max(0,n-4)*h,n*h));ff=[];pp=[]
@@ -193,7 +207,7 @@ def main():
     result=dict(case=a.case,heads=h,tokens=t,diagnostic_tokens=a.diagnostic_tokens,weak=a.weak,loaded=identity,baseline=base_identity,
         physical_chip=int(selector),guard_card=a.card,guard_chip=a.chip,soc='Ascend910_9362',
         output_uint8_equal=output_equal,state_uint8_equal=state_equal,finite=True,poison_equal=True,
-        workspace_bytes=WORKSPACE,factor_bytes=factors.numel(),product_bytes=product_bytes,dual=a.dual,matrix_add=matrix_add,rank_update=rank_update,pool=pool,native_resident=native,value_bands=receipt.get('value_bands',1))
+        workspace_bytes=WORKSPACE,factor_bytes=factors.numel(),product_bytes=product_bytes,dual=a.dual,matrix_add=matrix_add,rank_update=rank_update,pool=pool,native_resident=native,value_bands=receipt.get('value_bands',1),head_group=receipt.get('head_group',1))
     result.update(math_changed=True,model_case=not (a.weak or a.diagnostic_tokens))
     receipt=json.loads((a.build/"map-build.json").read_text())
     result['trace_enabled']=receipt.get('trace_enabled',False)
@@ -210,16 +224,18 @@ def main():
             result['phase_names']=['online_prepare','online_products','state_attention']
     result.update(validator_sha256=VALIDATOR_SHA256,
         poison_initialization='host copy; same bytes; outside timing' if a.host_poison else 'NPU Fill',
-        runtime_config=dict(heads=h,chunks=n,dual=a.dual,initial=False,correctness_export=True,timing_export=False),
+        runtime_config=dict(heads=h,chunks=n,dual=a.dual,initial=False,correctness_export=True,timing_export=False,sequences=sequences,cu_seqlens=cu if case['varlen'] else None),
         op_timeout_ms=a.op_timeout_ms)
     if a.reference_map_build:
         reference,reference_identity=load(a.reference_map_build,'map-build.json')
         rr=json.loads((a.reference_map_build/'map-build.json').read_text())
+        assert not case['varlen'] or rr.get('native_varlen_supported',False),'varlen reference must implement cu resets'
         ref_bytes=h*(4*277*1024+(180*1024+3648)*rr.get('value_bands',1))+32*1024 if rr.get('pool') else rr['products_offset']+n*h*rr['product_bytes']['dual' if a.dual else 'bf16']+GROUPS*128
         if rr.get('native_resident'):ref_bytes=h*(4*181*1024+(180*1024+3648)*rr.get('value_bands',1)+512)+32*1024
+        if rr.get('dynamic_consumers'):ref_bytes+=h*rr.get('value_bands',1)*128
         reference_ws=torch.empty(ref_bytes,dtype=torch.uint8,device='npu');reference_out=torch.empty_like(out);reference_final=torch.empty_like(final)
         reference_factors=torch.empty(128 if rr.get('pool') else n*h*FACTOR_BYTES,dtype=torch.uint8,device='npu')
-        reference_args=(ct.c_void_p*14)(*[z.data_ptr() for z in [*x,reference_ws,reference_out,reference_final,cfg,reference_factors]],sync.value)
+        reference_args=(ct.c_void_p*14)(*[z.data_ptr() for z in [*x,reference_ws,reference_out,reference_final,cfg,cu_device if rr.get('native_varlen_supported') else reference_factors]],sync.value)
         fill(reference_ws,0x3c);fill(reference_out,float('nan'));fill(reference_final,float('nan'))
         launch(reference,reference_args,GROUPS)
         reference_actual=reference_out.cpu();assert torch.isfinite(reference_actual).all() and torch.isfinite(reference_final).all()
@@ -231,7 +247,7 @@ def main():
     timing_config=torch.tensor(config,dtype=torch.uint64).view(torch.uint8).npu()
     args[11]=timing_config.data_ptr()
     measurement_begin=time.monotonic()
-    timing_words,_,_,_=tiling_words(case,export_state=False)
+    timing_words,_,_,_=tiling_words(case,export_state=False,cu_override=custom_cu)
     timing_tiling=torch.tensor(timing_words,dtype=torch.uint64).view(torch.uint8).npu()
     base_args[11]=timing_tiling.data_ptr()
     result["timing_baseline_identity"]=base_identity
@@ -258,7 +274,7 @@ def main():
         from fla_npu.ops.ascendc import chunk_kda_fwd
         def c64():
             return chunk_kda_fwd(q,k,v,g,beta,128**-.5,64,layout="BSND",initial_state=None,
-                output_final_state=False,cu_seqlens=None,chunk_indices=None,safe_gate=True,lower_bound=-5.,
+                output_final_state=False,cu_seqlens=cu if case['varlen'] else None,chunk_indices=None,safe_gate=True,lower_bound=-5.,
                 use_gate_in_kernel=True,A_log=alog,dt_bias=dt,disable_recompute=False,
                 return_intermediate_states=False,state_v_first=False,epsilon=1e-6,
                 use_qk_l2norm_in_kernel=True,use_beta_sigmoid_in_kernel=True,allow_neg_eigval=False,use_exp2=True)
@@ -283,7 +299,7 @@ def main():
         from kda_mixed_tolerance import comparator
         prepared=_PreparedInputs(q=q.cpu().double(),k=k.cpu().double(),v=v.cpu().double(),g=g.cpu().double(),
             beta=beta.cpu().double(),A_log=alog.cpu().double(),dt_bias=dt.cpu().double(),initial_state=None,
-            cu_seqlens=None,chunk_indices=None,seed=20261201)
+            cu_seqlens=cu if case['varlen'] else None,chunk_indices=None,seed=20261201)
         spec=dict(layout="BSND",T=t,HV=h,K=128,chunk_size=32,scale=128**-.5,safe_gate=True,lower_bound=-5.,
             use_gate_in_kernel=True,use_qk_l2norm_in_kernel=True,use_beta_sigmoid_in_kernel=True,epsilon=1e-6,
             output_final_state=True,disable_recompute=False,return_intermediate_states=False,state_v_first=False)

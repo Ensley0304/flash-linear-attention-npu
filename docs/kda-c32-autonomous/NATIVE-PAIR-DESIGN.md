@@ -1,8 +1,14 @@
 # 双 head 交错的完整驻留流水
 
-下一主要结构变量，尚未实现或宣称速度。保留已经通过的V6 packed-Gamma/Y-full
-单head路径为私有对照；V7逐行V批搬没有净收益，V8首轮Task被foreign guard拒绝。
-V6单方向原完整C64/C32=1.655374，仍未到八项1.8目标。
+此结构已完整实现并实测，不采用。V1/H8 与 H4 原短模型 FP64/mixed、poison/finite
+通过；波前 V2 和 V64 波前 V3 同样通过，均严格 uint8 等于对应驻留对照。
+H8 同 context guarded FULL Task 分别 2491.730、2050.999、1921.222us，对照约1836us；
+完整 C64/C32 分别1.225614、1.493018、1.592423。波前改善本结构，但仍无净收益。
+以上使用原 PMU 采集模式，原配置/CSV保留在 round-10，不混报 task-only 最终门槛。
+这些结论仅已实现版本/短dense；长/varlen未外推。下一独立结构变量详
+NATIVE-DYNAMIC-DESIGN.md，允许中间数量的消费者，并计入跨组 BF16 GM 状态成本。
+
+以下是已实现的结构约束，冻结源码与对象在完整证据包中。
 
 H8用P16/C4，每consumer轮流服务两个真实head；H4可P18/C2。producer的原始输入、
 Prepare、Score、Solve、packed Gamma和四槽协议仍全部在线。每head独立slot/epoch和

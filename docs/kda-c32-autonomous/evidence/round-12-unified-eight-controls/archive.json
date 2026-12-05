@@ -1,0 +1,1286 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-unified-eight-controls-v10-v13-evidence.tar.gz",
+  "archive_sha256": "d916d8de07e17a32e3acb70c2bc94b2b74951de20d012dffdc8daac2b341c002",
+  "files": [
+    {
+      "file": "native-bands2-batch-h4-short-v13/audit.json",
+      "archive_path": "native-bands2-batch-h4-short-v13/audit.json",
+      "sha256": "efd43977dc81714dd948f9f3112a37d30875baf01318e35c937eff3779e99b96"
+    },
+    {
+      "file": "native-bands2-batch-h4-short-v13/compact-audit.json",
+      "archive_path": "native-bands2-batch-h4-short-v13/compact-audit.json",
+      "sha256": "05acbddaf4ca91ccf73a9cd8c18de36de4fb87f76996ad5222fca9e3cfb3ba5c"
+    },
+    {
+      "file": "native-bands2-batch-h4-short-v13/result.json",
+      "archive_path": "native-bands2-batch-h4-short-v13/result.json",
+      "sha256": "d04c165c2d548c428eb9438a99308ced91d97d7a3c41b2a89899cac919795572"
+    },
+    {
+      "file": "native-bands2-batch-h4-short-v13/validator.py",
+      "archive_path": "native-bands2-batch-h4-short-v13/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-bands2-batch-paired-h4-short-v13/measurement-guard.json",
+      "archive_path": "native-bands2-batch-paired-h4-short-v13/measurement-guard.json",
+      "sha256": "89776dc99e9ea562b595d34a5dc6d8ffa42602bde21ecc47e95b2d28d6ce29a2"
+    },
+    {
+      "file": "native-bands2-batch-paired-h4-short-v13/profiler_driver.py",
+      "archive_path": "native-bands2-batch-paired-h4-short-v13/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-bands2-batch-paired-h4-short-v13/result.json",
+      "archive_path": "native-bands2-batch-paired-h4-short-v13/result.json",
+      "sha256": "76af95ff7bff575c93fd0b6f41e3f286853c8a2434488e4c2699fdcb1a50e634"
+    },
+    {
+      "file": "native-bands2-batch-paired-h4-short-v13/task-summary.json",
+      "archive_path": "native-bands2-batch-paired-h4-short-v13/task-summary.json",
+      "sha256": "baa1d14e0dc7f1805094936514e8c1d4f0d8f4e90808ee3269308e66b7ee02c1"
+    },
+    {
+      "file": "native-bands2-batch-paired-h4-short-v13/validator.py",
+      "archive_path": "native-bands2-batch-paired-h4-short-v13/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-bands2-h4-short-v12/audit.json",
+      "archive_path": "native-bands2-h4-short-v12/audit.json",
+      "sha256": "3e5bb1bde2ccf3a785f6b921cf3da1539e16fee8139eacea46cdae9ad1e51b4b"
+    },
+    {
+      "file": "native-bands2-h4-short-v12/compact-audit.json",
+      "archive_path": "native-bands2-h4-short-v12/compact-audit.json",
+      "sha256": "2d0a9d65e6f0cf922f54b4b4237b7c30f727584d3c4390a6e870b2a402378d37"
+    },
+    {
+      "file": "native-bands2-h4-short-v12/result.json",
+      "archive_path": "native-bands2-h4-short-v12/result.json",
+      "sha256": "9e75ad7c0b2b16d8113ff6cf607bb08a3b98ec4e2787c89c9693b11fd8b9d6e2"
+    },
+    {
+      "file": "native-bands2-h4-short-v12/validator.py",
+      "archive_path": "native-bands2-h4-short-v12/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-bands2-paired-h4-short-v12/measurement-guard.json",
+      "archive_path": "native-bands2-paired-h4-short-v12/measurement-guard.json",
+      "sha256": "f6f883afaae27e26f8fe95971bb05e612135897a04270f4e64c528b0247552e2"
+    },
+    {
+      "file": "native-bands2-paired-h4-short-v12/profiler_driver.py",
+      "archive_path": "native-bands2-paired-h4-short-v12/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-bands2-paired-h4-short-v12/result.json",
+      "archive_path": "native-bands2-paired-h4-short-v12/result.json",
+      "sha256": "4a77467443b91fe7be8c320ec0cfda4fac9efbf15a1ab8653523a47f9ea5358e"
+    },
+    {
+      "file": "native-bands2-paired-h4-short-v12/task-summary.json",
+      "archive_path": "native-bands2-paired-h4-short-v12/task-summary.json",
+      "sha256": "cf5aa89d9b883dbc90f8cccc246bd6fb224ad04a934251a82c2ab205a3dcf74f"
+    },
+    {
+      "file": "native-bands2-paired-h4-short-v12/validator.py",
+      "archive_path": "native-bands2-paired-h4-short-v12/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-singlefree-h8-cu-odd-v11/result.json",
+      "archive_path": "native-singlefree-h8-cu-odd-v11/result.json",
+      "sha256": "1a57a7173cd4517302af7d270e204d4102423d9ceb46e9ebfa7dc4afe469b4c1"
+    },
+    {
+      "file": "native-singlefree-h8-cu-odd-v11/validator.py",
+      "archive_path": "native-singlefree-h8-cu-odd-v11/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-singlefree-h8-short-v11/audit.json",
+      "archive_path": "native-singlefree-h8-short-v11/audit.json",
+      "sha256": "5f9272ca1815e28efd6b3d5b5b493ecf22be01ce1383e1bf9b198582867740e1"
+    },
+    {
+      "file": "native-singlefree-h8-short-v11/compact-audit.json",
+      "archive_path": "native-singlefree-h8-short-v11/compact-audit.json",
+      "sha256": "3832be0b735219d4c2dfb0906ca3e6b4ddf1fd9e383ad8e97778caafd68dfc39"
+    },
+    {
+      "file": "native-singlefree-h8-short-v11/result.json",
+      "archive_path": "native-singlefree-h8-short-v11/result.json",
+      "sha256": "90bf3d39cc8d9bf91a658faf47db3df6e840a5a2d0ca4e95583ff2a3ed2dfdca"
+    },
+    {
+      "file": "native-singlefree-h8-short-v11/validator.py",
+      "archive_path": "native-singlefree-h8-short-v11/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-singlefree-paired-h8-short-v11/measurement-guard.json",
+      "archive_path": "native-singlefree-paired-h8-short-v11/measurement-guard.json",
+      "sha256": "e50697556e7114b8e47939fb5e3c4759388bc9ee911fda6af2f7dad41be5060e"
+    },
+    {
+      "file": "native-singlefree-paired-h8-short-v11/profiler_driver.py",
+      "archive_path": "native-singlefree-paired-h8-short-v11/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-singlefree-paired-h8-short-v11/result.json",
+      "archive_path": "native-singlefree-paired-h8-short-v11/result.json",
+      "sha256": "0b8dc295b88db58bcad285e3701a76cb4d3e13026d879d838a67ba5131800175"
+    },
+    {
+      "file": "native-singlefree-paired-h8-short-v11/validator.py",
+      "archive_path": "native-singlefree-paired-h8-short-v11/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-bands2-v12/map-build.json",
+      "archive_path": "native-unified-bands2-v12/map-build.json",
+      "sha256": "f3ad69e61dd1777dc04b779ac063fba98f59681c7cc9e97a891096385d78dda6"
+    },
+    {
+      "file": "native-unified-h4-bands2-batch-v13/map-build.json",
+      "archive_path": "native-unified-h4-bands2-batch-v13/map-build.json",
+      "sha256": "2e20c52bbaf3d20097d3855aadd638b51e215742acbbdeb9be94506ff87ffac1"
+    },
+    {
+      "file": "native-unified-h4-t131072-dense-v10/result.json",
+      "archive_path": "native-unified-h4-t131072-dense-v10/result.json",
+      "sha256": "16b72f3666b7f973ba56a4e48d128a0522dac8c62e2fd18f7bec9787d2936fbf"
+    },
+    {
+      "file": "native-unified-h4-t131072-dense-v10/validator.py",
+      "archive_path": "native-unified-h4-t131072-dense-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-h4-t131072-varlen-v10/result.json",
+      "archive_path": "native-unified-h4-t131072-varlen-v10/result.json",
+      "sha256": "0d97d1a58965e5fbe8749a5189642bd1e8e8b25becc3bb78d0c7bc5bb449fbae"
+    },
+    {
+      "file": "native-unified-h4-t131072-varlen-v10/validator.py",
+      "archive_path": "native-unified-h4-t131072-varlen-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-h4-t16384-dense-v10/result.json",
+      "archive_path": "native-unified-h4-t16384-dense-v10/result.json",
+      "sha256": "e7461f467ba9374342d065775e0644a9659d32f905b42a79dadcc00fac953e1f"
+    },
+    {
+      "file": "native-unified-h4-t16384-dense-v10/validator.py",
+      "archive_path": "native-unified-h4-t16384-dense-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-h4-t16384-varlen-v10/result.json",
+      "archive_path": "native-unified-h4-t16384-varlen-v10/result.json",
+      "sha256": "deb8baf618a4e1cdc8cfa83e8f5ba7f52d1bca2374e0b94339d9c2d38a135358"
+    },
+    {
+      "file": "native-unified-h4-t16384-varlen-v10/validator.py",
+      "archive_path": "native-unified-h4-t16384-varlen-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-h8-t131072-dense-v10/result.json",
+      "archive_path": "native-unified-h8-t131072-dense-v10/result.json",
+      "sha256": "64aebb74b352c87af3b26b78b09d3ec644b2eedf8c2166a2b08021456f068814"
+    },
+    {
+      "file": "native-unified-h8-t131072-dense-v10/validator.py",
+      "archive_path": "native-unified-h8-t131072-dense-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-h8-t131072-varlen-v10/result.json",
+      "archive_path": "native-unified-h8-t131072-varlen-v10/result.json",
+      "sha256": "1b51986a2afbe71e02b912ff5f14e656b1ee29dc5811b2f30f1c2995f93f52e2"
+    },
+    {
+      "file": "native-unified-h8-t131072-varlen-v10/validator.py",
+      "archive_path": "native-unified-h8-t131072-varlen-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-h8-t16384-dense-v10/result.json",
+      "archive_path": "native-unified-h8-t16384-dense-v10/result.json",
+      "sha256": "0a9bf76261e642f985c7e4e43ff737db3a82fcae7827ec1e5da8a7cdfc3789ac"
+    },
+    {
+      "file": "native-unified-h8-t16384-dense-v10/validator.py",
+      "archive_path": "native-unified-h8-t16384-dense-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-h8-varlen-short-v10/audit.json",
+      "archive_path": "native-unified-h8-varlen-short-v10/audit.json",
+      "sha256": "383827889bca8526fc713ac4259febf58cbfe7242f4e6b59e7f3c3970481a674"
+    },
+    {
+      "file": "native-unified-h8-varlen-short-v10/compact-audit.json",
+      "archive_path": "native-unified-h8-varlen-short-v10/compact-audit.json",
+      "sha256": "550054b6500ffbb56599d6160bb5f3c0114f92bcf7a23c15573b8a465db55bbb"
+    },
+    {
+      "file": "native-unified-h8-varlen-short-v10/result.json",
+      "archive_path": "native-unified-h8-varlen-short-v10/result.json",
+      "sha256": "4641e415f6c94dcc3c125bf0e2e1148f3632d678ed4b4f6d079d8168efc6bd6c"
+    },
+    {
+      "file": "native-unified-h8-varlen-short-v10/validator.py",
+      "archive_path": "native-unified-h8-varlen-short-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-singlefree-v11/map-build.json",
+      "archive_path": "native-unified-singlefree-v11/map-build.json",
+      "sha256": "f63cc4fc9105c802fc90b36728a6d79e1bacc0787e86a167a99834594687544d"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t131072-dense-v10/measurement-guard.json",
+      "archive_path": "native-unified-taskonly-h4-t131072-dense-v10/measurement-guard.json",
+      "sha256": "3c7b6acff4580adf76238b551653daf7342147b07e1d4c7c90d1b79b079216a6"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t131072-dense-v10/profiler_driver.py",
+      "archive_path": "native-unified-taskonly-h4-t131072-dense-v10/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t131072-dense-v10/result.json",
+      "archive_path": "native-unified-taskonly-h4-t131072-dense-v10/result.json",
+      "sha256": "3dc0f56754d9b8b081bb92da7febcef9d0a9090f38f475b6851f2c6317633266"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t131072-dense-v10/task-summary.json",
+      "archive_path": "native-unified-taskonly-h4-t131072-dense-v10/task-summary.json",
+      "sha256": "ad10adc90a91e8629f00e43956b8051308979406f70387472bec765ef947c9c5"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t131072-dense-v10/validator.py",
+      "archive_path": "native-unified-taskonly-h4-t131072-dense-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t131072-varlen-v10/measurement-guard.json",
+      "archive_path": "native-unified-taskonly-h4-t131072-varlen-v10/measurement-guard.json",
+      "sha256": "c1c0d1fb0b2fb6430991c8cfae014589fa070af374c5cca3d4d1cc6dcb4e2de4"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t131072-varlen-v10/profiler_driver.py",
+      "archive_path": "native-unified-taskonly-h4-t131072-varlen-v10/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t131072-varlen-v10/result.json",
+      "archive_path": "native-unified-taskonly-h4-t131072-varlen-v10/result.json",
+      "sha256": "7e2965362ca503d318c1a530e4f53330c998efd720605078467536a62cff2fcc"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t131072-varlen-v10/task-summary.json",
+      "archive_path": "native-unified-taskonly-h4-t131072-varlen-v10/task-summary.json",
+      "sha256": "1345f1b9a67fde5d15dd2a7436e3cdb9e852161a0d53cd9f99943472b7acaa3e"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t131072-varlen-v10/validator.py",
+      "archive_path": "native-unified-taskonly-h4-t131072-varlen-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-dense-v10/measurement-guard.json",
+      "archive_path": "native-unified-taskonly-h4-t16384-dense-v10/measurement-guard.json",
+      "sha256": "99bdf83122bb95337df02d86c80d738e920ba6c9386b2d4a8cf7a7b21f22660e"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-dense-v10/profiler_driver.py",
+      "archive_path": "native-unified-taskonly-h4-t16384-dense-v10/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-dense-v10/result.json",
+      "archive_path": "native-unified-taskonly-h4-t16384-dense-v10/result.json",
+      "sha256": "fae61211ca36945667fac4d0fd7d5f662182b5bc4c8e3992e7724d6543732b10"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-dense-v10/task-summary.json",
+      "archive_path": "native-unified-taskonly-h4-t16384-dense-v10/task-summary.json",
+      "sha256": "e6a22ad64e0a5f2afd035d5762997e4c0d03246921c8b1f2207863510aeb2df8"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-dense-v10/validator.py",
+      "archive_path": "native-unified-taskonly-h4-t16384-dense-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10/measurement-guard.json",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10/measurement-guard.json",
+      "sha256": "f4a030d7cfd3a4aee2241d90b1d5d231075662e16e7a8e394a949eebe1661728"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10/profiler_driver.py",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10/result.json",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10/result.json",
+      "sha256": "969dbf64438390cc26de249c6b96663c87d241eeb7ae58ecdf7463f2e094fa95"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10/validator.py",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10-r2/measurement-guard.json",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10-r2/measurement-guard.json",
+      "sha256": "66956930207f5c2c98d5f8259201af5c47c7e7b180aa4fc52dacfe9efd0a9555"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10-r2/profiler_driver.py",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10-r2/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10-r2/result.json",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10-r2/result.json",
+      "sha256": "8d024d062835eec0a3c1fbfb9da993a5cf408432d02d353154df5f4525524fd7"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10-r2/validator.py",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10-r2/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10-r3/measurement-guard.json",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10-r3/measurement-guard.json",
+      "sha256": "391a6cbeace05e957760f56c62aa98cb2de9c289fc8516cfe6f19bbe9552fd25"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10-r3/profiler_driver.py",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10-r3/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10-r3/result.json",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10-r3/result.json",
+      "sha256": "c91386134bcf7d144086ee82ffd3859a9d8ac603679e88cb20425d39d6f33ddd"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10-r3/task-summary.json",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10-r3/task-summary.json",
+      "sha256": "114a4a9e7cc2754a5582bb6228c1832ff77cfd89e44ec16654c9a648d7df7abc"
+    },
+    {
+      "file": "native-unified-taskonly-h4-t16384-varlen-v10-r3/validator.py",
+      "archive_path": "native-unified-taskonly-h4-t16384-varlen-v10-r3/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t131072-dense-v10/measurement-guard.json",
+      "archive_path": "native-unified-taskonly-h8-t131072-dense-v10/measurement-guard.json",
+      "sha256": "ddb326776b459fd570f4c9d3dada9071b378c65a786550261f06e8293d88d0bf"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t131072-dense-v10/profiler_driver.py",
+      "archive_path": "native-unified-taskonly-h8-t131072-dense-v10/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t131072-dense-v10/result.json",
+      "archive_path": "native-unified-taskonly-h8-t131072-dense-v10/result.json",
+      "sha256": "529c7fd08c95052a164a377062cab98814d34fcd3f2d719f32f4367b5091563e"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t131072-dense-v10/task-summary.json",
+      "archive_path": "native-unified-taskonly-h8-t131072-dense-v10/task-summary.json",
+      "sha256": "38f67a1afb941c17464884fefb94bd9a97ac340f8a9278c20dd675c95ff7d6f9"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t131072-dense-v10/validator.py",
+      "archive_path": "native-unified-taskonly-h8-t131072-dense-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t131072-varlen-v10/measurement-guard.json",
+      "archive_path": "native-unified-taskonly-h8-t131072-varlen-v10/measurement-guard.json",
+      "sha256": "aafd6a811e7c04e301e70b6d764d93b0b28f8491ab681a32f0d6720fd2cd5218"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t131072-varlen-v10/profiler_driver.py",
+      "archive_path": "native-unified-taskonly-h8-t131072-varlen-v10/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t131072-varlen-v10/result.json",
+      "archive_path": "native-unified-taskonly-h8-t131072-varlen-v10/result.json",
+      "sha256": "3db38b064d949449496a94df2940d471667efa91d13cd94a24361334ea99ea4d"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t131072-varlen-v10/task-summary.json",
+      "archive_path": "native-unified-taskonly-h8-t131072-varlen-v10/task-summary.json",
+      "sha256": "ed7c3074f67e85d1739c5d30c81fc8d9830e60db31862bcce6959cc342601f67"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t131072-varlen-v10/validator.py",
+      "archive_path": "native-unified-taskonly-h8-t131072-varlen-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t16384-dense-v10/measurement-guard.json",
+      "archive_path": "native-unified-taskonly-h8-t16384-dense-v10/measurement-guard.json",
+      "sha256": "503efb29aae3ff9346027984bc0f6ffc0a776fa4cbd92124de69944e40b42ebb"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t16384-dense-v10/profiler_driver.py",
+      "archive_path": "native-unified-taskonly-h8-t16384-dense-v10/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t16384-dense-v10/result.json",
+      "archive_path": "native-unified-taskonly-h8-t16384-dense-v10/result.json",
+      "sha256": "bfa3f1d1cd8bb15700d7e30762e2a524b070ba5a1d3a6c6d7cec1d362739af91"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t16384-dense-v10/task-summary.json",
+      "archive_path": "native-unified-taskonly-h8-t16384-dense-v10/task-summary.json",
+      "sha256": "f265afa45215204e5ac35c955c2f4d0ab34c44608dff238921ab1dff5c5f42d7"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t16384-dense-v10/validator.py",
+      "archive_path": "native-unified-taskonly-h8-t16384-dense-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t16384-varlen-v10/measurement-guard.json",
+      "archive_path": "native-unified-taskonly-h8-t16384-varlen-v10/measurement-guard.json",
+      "sha256": "63b69278e59f877155caf167e07a740c3dca09e6f151546572d4e2b82801fad0"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t16384-varlen-v10/profiler_driver.py",
+      "archive_path": "native-unified-taskonly-h8-t16384-varlen-v10/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t16384-varlen-v10/result.json",
+      "archive_path": "native-unified-taskonly-h8-t16384-varlen-v10/result.json",
+      "sha256": "b02809729708f37ec8ed29faf5b6a923bf041391f5de4a5da13689c0d8e098b2"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t16384-varlen-v10/task-summary.json",
+      "archive_path": "native-unified-taskonly-h8-t16384-varlen-v10/task-summary.json",
+      "sha256": "703df2c5e6f373094d2684917e6a5883ab7441e5bb8856a4a883168d71c0c92f"
+    },
+    {
+      "file": "native-unified-taskonly-h8-t16384-varlen-v10/validator.py",
+      "archive_path": "native-unified-taskonly-h8-t16384-varlen-v10/validator.py",
+      "sha256": "dbaf46e8ba7c3ac0a0efac6ab46239eeb7daa109c007f7a7d58afe04ca07012b"
+    },
+    {
+      "file": "profile-native-bands2-batch-paired-h4-short-v13/device_14-sample.json",
+      "archive_path": "profile-native-bands2-batch-paired-h4-short-v13/all-cases/PROF_000001_20261206023343714_03772114LDMMMIEP/device_14/sample.json",
+      "sha256": "c98e4d3cc4bb6ce9e4c7bfc90265cba827c2b6cd2ed35c4ac2ab30a9d3788960"
+    },
+    {
+      "file": "profile-native-bands2-batch-paired-h4-short-v13/host-info.json",
+      "archive_path": "profile-native-bands2-batch-paired-h4-short-v13/all-cases/PROF_000001_20261206023343714_03772114LDMMMIEP/host/info.json",
+      "sha256": "bf7d990115697dd2b7319532c5d3de6bc5ec758559127e24742d689cf4bd5d9a"
+    },
+    {
+      "file": "profile-native-bands2-batch-paired-h4-short-v13/host-sample.json",
+      "archive_path": "profile-native-bands2-batch-paired-h4-short-v13/all-cases/PROF_000001_20261206023343714_03772114LDMMMIEP/host/sample.json",
+      "sha256": "4e7d6dc371fadfe0f060cd1ae66e40b7faf2db5f72c5919c8d7620b23956c3fb"
+    },
+    {
+      "file": "profile-native-bands2-batch-paired-h4-short-v13/api_statistic_20261206023352.csv",
+      "archive_path": "profile-native-bands2-batch-paired-h4-short-v13/all-cases/PROF_000001_20261206023343714_03772114LDMMMIEP/mindstudio_profiler_output/api_statistic_20261206023352.csv",
+      "sha256": "6984c7db806770ff4829ba8161d4659c4fd23f6f50df7f20d7001cb666cff725"
+    },
+    {
+      "file": "profile-native-bands2-batch-paired-h4-short-v13/msprof_20261206023351.json",
+      "archive_path": "profile-native-bands2-batch-paired-h4-short-v13/all-cases/PROF_000001_20261206023343714_03772114LDMMMIEP/mindstudio_profiler_output/msprof_20261206023351.json",
+      "sha256": "d963800d97cabdc57997e0e962aafa8bbcf527ff422bf410399e2e9d5b8cced2"
+    },
+    {
+      "file": "profile-native-bands2-batch-paired-h4-short-v13/op_summary_20261206023352.csv",
+      "archive_path": "profile-native-bands2-batch-paired-h4-short-v13/all-cases/PROF_000001_20261206023343714_03772114LDMMMIEP/mindstudio_profiler_output/op_summary_20261206023352.csv",
+      "sha256": "c40a3462ed09c6121ee49f768b974125fbf5e857b1a3dba9cc07d45d83e2a062"
+    },
+    {
+      "file": "profile-native-bands2-batch-paired-h4-short-v13/task_time_20261206023352.csv",
+      "archive_path": "profile-native-bands2-batch-paired-h4-short-v13/all-cases/PROF_000001_20261206023343714_03772114LDMMMIEP/mindstudio_profiler_output/task_time_20261206023352.csv",
+      "sha256": "a1b5bc069a653a791d23088c19806fede952f28c44fd8bec5306d4135af19dae"
+    },
+    {
+      "file": "profile-native-bands2-batch-paired-h4-short-v13/collection-config.json",
+      "archive_path": "profile-native-bands2-batch-paired-h4-short-v13/collection-config.json",
+      "sha256": "6fff69f972b2a4e29fc121a5fd58386ebd1a0d07dc9d443d6a5eada9f9620b41"
+    },
+    {
+      "file": "profile-native-bands2-batch-paired-h4-short-v13/guard.py",
+      "archive_path": "profile-native-bands2-batch-paired-h4-short-v13/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-bands2-batch-paired-h4-short-v13/processes.json",
+      "archive_path": "profile-native-bands2-batch-paired-h4-short-v13/processes.json",
+      "sha256": "56afde595e2473751b970e86d746d32f69b59a428e425dadc6285af9f025148c"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/device_14-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/all-cases/PROF_000001_20261206023003405_03739882ANKCQNHB/device_14/sample.json",
+      "sha256": "ff08c52e6d4ec2baed8f2476aa8bc0ded4cab661263864767146b7b9a994bca3"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/host-info.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/all-cases/PROF_000001_20261206023003405_03739882ANKCQNHB/host/info.json",
+      "sha256": "bc7db1e1498d365f64b970178a20e8477ccf656aba05b489bf656085c9555468"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/host-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/all-cases/PROF_000001_20261206023003405_03739882ANKCQNHB/host/sample.json",
+      "sha256": "8a73dc4ce88986212a4b90fe21e10bb2e135ac6ed894e8968e76e0ab9182264a"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/api_statistic_20261206023019.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/all-cases/PROF_000001_20261206023003405_03739882ANKCQNHB/mindstudio_profiler_output/api_statistic_20261206023019.csv",
+      "sha256": "1c94f322fb9f87b019430082744c9c9ea790afab61c047d58be42234bb776656"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/msprof_20261206023018.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/all-cases/PROF_000001_20261206023003405_03739882ANKCQNHB/mindstudio_profiler_output/msprof_20261206023018.json",
+      "sha256": "7324a05d084fcd656c3ae6b8b4d1fdd69afe15ab41b6761dcfd0d9c03a198a24"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/op_summary_20261206023019.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/all-cases/PROF_000001_20261206023003405_03739882ANKCQNHB/mindstudio_profiler_output/op_summary_20261206023019.csv",
+      "sha256": "3adcfa289b5b6ed267295058fac3cdccb9e3a5f98b71a6a85a8c3ac760de11d6"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/task_time_20261206023019.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/all-cases/PROF_000001_20261206023003405_03739882ANKCQNHB/mindstudio_profiler_output/task_time_20261206023019.csv",
+      "sha256": "67bd96c621a9f8c902ef90bb5feffd30d40f70898c8783ce131c8578db16225c"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/collection-config.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/collection-config.json",
+      "sha256": "6a5ee549f818485494bf424bd87dd377688a617e92ea3c9fbfb58746ce51b921"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/guard.py",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/processes.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r3/processes.json",
+      "sha256": "eff26d05da0a851779713d3c2e39e551e2a9226151edda0af4f0d1598208c588"
+    },
+    {
+      "file": "profile-native-singlefree-paired-h8-short-v11/device_14-sample.json",
+      "archive_path": "profile-native-singlefree-paired-h8-short-v11/all-cases/PROF_000001_20261206021812428_03703391FIOQLHDH/device_14/sample.json",
+      "sha256": "145ef1444b26c2da60a867549af64cdf858b8498aef828af034b2d98aed89259"
+    },
+    {
+      "file": "profile-native-singlefree-paired-h8-short-v11/host-info.json",
+      "archive_path": "profile-native-singlefree-paired-h8-short-v11/all-cases/PROF_000001_20261206021812428_03703391FIOQLHDH/host/info.json",
+      "sha256": "dc5f4cc91aa665a2f62a87f381a0d72ec3b3642b392acee47beb4f25276363e9"
+    },
+    {
+      "file": "profile-native-singlefree-paired-h8-short-v11/host-sample.json",
+      "archive_path": "profile-native-singlefree-paired-h8-short-v11/all-cases/PROF_000001_20261206021812428_03703391FIOQLHDH/host/sample.json",
+      "sha256": "8aad44b986fe738f1182272bb2150a9011de19484428a9d64449080ebce130e2"
+    },
+    {
+      "file": "profile-native-singlefree-paired-h8-short-v11/api_statistic_20261206021827.csv",
+      "archive_path": "profile-native-singlefree-paired-h8-short-v11/all-cases/PROF_000001_20261206021812428_03703391FIOQLHDH/mindstudio_profiler_output/api_statistic_20261206021827.csv",
+      "sha256": "f8da63237e4a89be2007d4541a291e83919ba221820a5e43b51f500b75e6072d"
+    },
+    {
+      "file": "profile-native-singlefree-paired-h8-short-v11/msprof_20261206021826.json",
+      "archive_path": "profile-native-singlefree-paired-h8-short-v11/all-cases/PROF_000001_20261206021812428_03703391FIOQLHDH/mindstudio_profiler_output/msprof_20261206021826.json",
+      "sha256": "f24f82162e755a18fa25a4d6181d12e389bdb011f7857f84fb7b5e72346a7c4f"
+    },
+    {
+      "file": "profile-native-singlefree-paired-h8-short-v11/op_summary_20261206021827.csv",
+      "archive_path": "profile-native-singlefree-paired-h8-short-v11/all-cases/PROF_000001_20261206021812428_03703391FIOQLHDH/mindstudio_profiler_output/op_summary_20261206021827.csv",
+      "sha256": "157cfcd99adb0424ce5d8b8a243667c1e760e819339d83f59d45d4803eb74082"
+    },
+    {
+      "file": "profile-native-singlefree-paired-h8-short-v11/task_time_20261206021827.csv",
+      "archive_path": "profile-native-singlefree-paired-h8-short-v11/all-cases/PROF_000001_20261206021812428_03703391FIOQLHDH/mindstudio_profiler_output/task_time_20261206021827.csv",
+      "sha256": "c84bde9ad710b7407ab24d722c8ed2dd2107e17b7efe788779de93582294635b"
+    },
+    {
+      "file": "profile-native-singlefree-paired-h8-short-v11/collection-config.json",
+      "archive_path": "profile-native-singlefree-paired-h8-short-v11/collection-config.json",
+      "sha256": "12a51000cd3ea33947278008e33bd9e84f1ec4bf6e96113ce0b69893ca7c30c9"
+    },
+    {
+      "file": "profile-native-singlefree-paired-h8-short-v11/guard.py",
+      "archive_path": "profile-native-singlefree-paired-h8-short-v11/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-singlefree-paired-h8-short-v11/processes.json",
+      "archive_path": "profile-native-singlefree-paired-h8-short-v11/processes.json",
+      "sha256": "e377f9825d1a5f8bdebd96ded43ba1b8767d93b866e8345db66b009866e11ba1"
+    },
+    {
+      "file": "profile-native-bands2-paired-h4-short-v12/device_14-sample.json",
+      "archive_path": "profile-native-bands2-paired-h4-short-v12/all-cases/PROF_000001_20261206021512765_03665213NOKKFHRF/device_14/sample.json",
+      "sha256": "9802a71167969be3f0f512599771ee57224eeec35b25c61414d7e7f4e138da45"
+    },
+    {
+      "file": "profile-native-bands2-paired-h4-short-v12/host-info.json",
+      "archive_path": "profile-native-bands2-paired-h4-short-v12/all-cases/PROF_000001_20261206021512765_03665213NOKKFHRF/host/info.json",
+      "sha256": "2a2cca43d6eb5d658ff396c43ca742f53973a450228b7953edca4fd001d0f032"
+    },
+    {
+      "file": "profile-native-bands2-paired-h4-short-v12/host-sample.json",
+      "archive_path": "profile-native-bands2-paired-h4-short-v12/all-cases/PROF_000001_20261206021512765_03665213NOKKFHRF/host/sample.json",
+      "sha256": "bcef90609500a802c7ecf8853e0f5a20a8cf32b4f4f5b5b646cc299847efa369"
+    },
+    {
+      "file": "profile-native-bands2-paired-h4-short-v12/api_statistic_20261206021529.csv",
+      "archive_path": "profile-native-bands2-paired-h4-short-v12/all-cases/PROF_000001_20261206021512765_03665213NOKKFHRF/mindstudio_profiler_output/api_statistic_20261206021529.csv",
+      "sha256": "7aa7718700ee6aba9dfc715fe5357af1f3815450efec94666eebfb5cf892a537"
+    },
+    {
+      "file": "profile-native-bands2-paired-h4-short-v12/msprof_20261206021528.json",
+      "archive_path": "profile-native-bands2-paired-h4-short-v12/all-cases/PROF_000001_20261206021512765_03665213NOKKFHRF/mindstudio_profiler_output/msprof_20261206021528.json",
+      "sha256": "7bffafb266c1ceff375caedcbba5d771f2c7a7c0e9edf4e58b28d3097d8f2cc6"
+    },
+    {
+      "file": "profile-native-bands2-paired-h4-short-v12/op_summary_20261206021529.csv",
+      "archive_path": "profile-native-bands2-paired-h4-short-v12/all-cases/PROF_000001_20261206021512765_03665213NOKKFHRF/mindstudio_profiler_output/op_summary_20261206021529.csv",
+      "sha256": "55ee426084156f28645df3da0ade6c6f1fddc99463258490803531a8d8f77d40"
+    },
+    {
+      "file": "profile-native-bands2-paired-h4-short-v12/task_time_20261206021529.csv",
+      "archive_path": "profile-native-bands2-paired-h4-short-v12/all-cases/PROF_000001_20261206021512765_03665213NOKKFHRF/mindstudio_profiler_output/task_time_20261206021529.csv",
+      "sha256": "492bb2aacae516714341a59ec9892732866a13f56742ace7a8d8a970f4f5238b"
+    },
+    {
+      "file": "profile-native-bands2-paired-h4-short-v12/collection-config.json",
+      "archive_path": "profile-native-bands2-paired-h4-short-v12/collection-config.json",
+      "sha256": "88f1ff91d5a0bc4ce8863919c0016d7704798fae0e79f9368116df90513c2320"
+    },
+    {
+      "file": "profile-native-bands2-paired-h4-short-v12/guard.py",
+      "archive_path": "profile-native-bands2-paired-h4-short-v12/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-bands2-paired-h4-short-v12/processes.json",
+      "archive_path": "profile-native-bands2-paired-h4-short-v12/processes.json",
+      "sha256": "090d818b9139c79a029dd8cd855f4f5194f4cbadadf6497f713a28adbf894ec1"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/device_14-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/all-cases/PROF_000001_20261206021246087_03629720NBKDPAGO/device_14/sample.json",
+      "sha256": "5773d753dcfc514b03631c9dd0f1ccd882543ebb98d2fb06786932b4552a2a98"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/host-info.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/all-cases/PROF_000001_20261206021246087_03629720NBKDPAGO/host/info.json",
+      "sha256": "8607a7f78e1e47041b6c5fbf68c39c5f85eeba8a0268fa8efaa79e4fffd359de"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/host-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/all-cases/PROF_000001_20261206021246087_03629720NBKDPAGO/host/sample.json",
+      "sha256": "96138b61d52994a82c0f6d35381283740c3483780e8740e51363b0a4762c5223"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/api_statistic_20261206021305.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/all-cases/PROF_000001_20261206021246087_03629720NBKDPAGO/mindstudio_profiler_output/api_statistic_20261206021305.csv",
+      "sha256": "7707993b641b6bbec0a36f6d3138679f79aff8a25479b8e03ae90c471d72bf9a"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/msprof_20261206021304.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/all-cases/PROF_000001_20261206021246087_03629720NBKDPAGO/mindstudio_profiler_output/msprof_20261206021304.json",
+      "sha256": "cd9d4a8ad171f90366e0b22601e052c2f8410599120b6df603215a28d38049bf"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/op_summary_20261206021305.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/all-cases/PROF_000001_20261206021246087_03629720NBKDPAGO/mindstudio_profiler_output/op_summary_20261206021305.csv",
+      "sha256": "b29b29781a42341c094e35b92993a979751c4581369a78b9196e4f3e0ef2f249"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/task_time_20261206021305.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/all-cases/PROF_000001_20261206021246087_03629720NBKDPAGO/mindstudio_profiler_output/task_time_20261206021305.csv",
+      "sha256": "ce3eb847ed1a8ca8764b58fec3347196992bdb40007f2c9b623152dc6e0466ae"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/collection-config.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/collection-config.json",
+      "sha256": "7c2dc89f7abcc4d9676401489fbefb78de3d645f9b47825b569a7320713b6f05"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/guard.py",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/processes.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10-r2/processes.json",
+      "sha256": "083547ff4c5b6fae943ee2011b6e4d31c70861c304a4a0f6d7d1f540ff5b45eb"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-varlen-v10/device_14-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-varlen-v10/all-cases/PROF_000001_20261206020404605_03598936PKBOBDGA/device_14/sample.json",
+      "sha256": "367c0322ea03071b8afe9fcfefe3ed877ab45ec42c57f524e860c95ff7a9a76f"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-varlen-v10/host-info.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-varlen-v10/all-cases/PROF_000001_20261206020404605_03598936PKBOBDGA/host/info.json",
+      "sha256": "8d48bf334f2816ba96e98e184732eea5dd08bb8e2340f3fe07b1e28390b70e08"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-varlen-v10/host-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-varlen-v10/all-cases/PROF_000001_20261206020404605_03598936PKBOBDGA/host/sample.json",
+      "sha256": "c91f0d8944d8274df1ff2fccee656fcf608fa027c9abe975cfb6b8ebdb36cf7b"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-varlen-v10/api_statistic_20261206020418.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-varlen-v10/all-cases/PROF_000001_20261206020404605_03598936PKBOBDGA/mindstudio_profiler_output/api_statistic_20261206020418.csv",
+      "sha256": "7a32f9b6c0a22b48e79f1c62880458591db55b857f5222558b1f57ee12a691fd"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-varlen-v10/msprof_20261206020417.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-varlen-v10/all-cases/PROF_000001_20261206020404605_03598936PKBOBDGA/mindstudio_profiler_output/msprof_20261206020417.json",
+      "sha256": "c624cb0cc0c2cdec641b85dd8451c6797b4965604b3e742b7ff5144db2f387f4"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-varlen-v10/op_summary_20261206020418.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-varlen-v10/all-cases/PROF_000001_20261206020404605_03598936PKBOBDGA/mindstudio_profiler_output/op_summary_20261206020418.csv",
+      "sha256": "0f50e8ee6f7a34b0b505bed24debe55ad23fb0dd42034997649feaf0ee402c13"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-varlen-v10/task_time_20261206020418.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-varlen-v10/all-cases/PROF_000001_20261206020404605_03598936PKBOBDGA/mindstudio_profiler_output/task_time_20261206020418.csv",
+      "sha256": "e84d365c697966c2966afd9e604d64320e90720312329710fb3325f08f0b7014"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-varlen-v10/collection-config.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-varlen-v10/collection-config.json",
+      "sha256": "875971fc09642822c011f1c093ee7e134857bcde524859fef4f1f4ec071665ff"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-varlen-v10/guard.py",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-varlen-v10/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-varlen-v10/processes.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-varlen-v10/processes.json",
+      "sha256": "f9b8083dd3e87f5211f021eddabe1a4adc72cb147b6a4c9d6f4e230d59fc61b9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-dense-v10/device_14-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-dense-v10/all-cases/PROF_000001_20261206020335731_03596834MMQDNFFB/device_14/sample.json",
+      "sha256": "5999ab85f58ad5df523de7ba91fa6a6f807d8998e1339f69b108d6c523448541"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-dense-v10/host-info.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-dense-v10/all-cases/PROF_000001_20261206020335731_03596834MMQDNFFB/host/info.json",
+      "sha256": "f1f7d72730b524becd120e911df2df15c14a6dde2554dc6658fa2460d397bc84"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-dense-v10/host-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-dense-v10/all-cases/PROF_000001_20261206020335731_03596834MMQDNFFB/host/sample.json",
+      "sha256": "dd038a10e3e3070ea5c2a06ce8ad1962cf2e4e7ceada453b27dfa78a2c628e4a"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-dense-v10/api_statistic_20261206020352.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-dense-v10/all-cases/PROF_000001_20261206020335731_03596834MMQDNFFB/mindstudio_profiler_output/api_statistic_20261206020352.csv",
+      "sha256": "1269888888612248d0e546768e7844e1bde772c70622b6b69e78b2fa7c789a09"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-dense-v10/msprof_20261206020351.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-dense-v10/all-cases/PROF_000001_20261206020335731_03596834MMQDNFFB/mindstudio_profiler_output/msprof_20261206020351.json",
+      "sha256": "b0ee8f5e14d1c7fc40cf7dda50eef10f63f41302dc4ac957291e5e8c309c212e"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-dense-v10/op_summary_20261206020352.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-dense-v10/all-cases/PROF_000001_20261206020335731_03596834MMQDNFFB/mindstudio_profiler_output/op_summary_20261206020352.csv",
+      "sha256": "5715f2b6036e01f15abedd4ba44600b82d2b16c2abacca1f46240e796e279292"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-dense-v10/task_time_20261206020352.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-dense-v10/all-cases/PROF_000001_20261206020335731_03596834MMQDNFFB/mindstudio_profiler_output/task_time_20261206020352.csv",
+      "sha256": "57c768a28f5f597782a604340c444db0cd940058d7bad69284f18793aa4718f4"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-dense-v10/collection-config.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-dense-v10/collection-config.json",
+      "sha256": "63165dfb39fe4ab8e16cd160697175faaccd34c32c276342e6ffba6ea58b8eeb"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-dense-v10/guard.py",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-dense-v10/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t131072-dense-v10/processes.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t131072-dense-v10/processes.json",
+      "sha256": "af316020f9e5901c17b7288aa1e55a257077f5da3bc62ab931e6de7f40727008"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-varlen-v10/device_14-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-varlen-v10/all-cases/PROF_000001_20261206020307585_03595095HKJOKOHG/device_14/sample.json",
+      "sha256": "d0ab43ca8d27b4db66cd38b0b9a18daf0c6658fa46b6a2c2daee41102bc41126"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-varlen-v10/host-info.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-varlen-v10/all-cases/PROF_000001_20261206020307585_03595095HKJOKOHG/host/info.json",
+      "sha256": "43d6499a797700b92cd16b618d7348eb16b0bb9c9d98ea688c6690f6d1245158"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-varlen-v10/host-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-varlen-v10/all-cases/PROF_000001_20261206020307585_03595095HKJOKOHG/host/sample.json",
+      "sha256": "9d23826ebd7ac82154ec7b7e74eea4fc3dcef2de18b3eb8382fc589da30c25d9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-varlen-v10/api_statistic_20261206020323.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-varlen-v10/all-cases/PROF_000001_20261206020307585_03595095HKJOKOHG/mindstudio_profiler_output/api_statistic_20261206020323.csv",
+      "sha256": "1fac1fe66c1e3674b416258c308c6c44ec5016ab714e52a3eafd46028dda73c7"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-varlen-v10/msprof_20261206020322.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-varlen-v10/all-cases/PROF_000001_20261206020307585_03595095HKJOKOHG/mindstudio_profiler_output/msprof_20261206020322.json",
+      "sha256": "740b13ccb82c558d57324231910f3f0277d29c6fcf2ebfff99b6733a244c148f"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-varlen-v10/op_summary_20261206020323.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-varlen-v10/all-cases/PROF_000001_20261206020307585_03595095HKJOKOHG/mindstudio_profiler_output/op_summary_20261206020323.csv",
+      "sha256": "c08439419d4ab8711ecc86a657e6c95296496c0c9ae79cd972fe3bb172fb0af5"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-varlen-v10/task_time_20261206020323.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-varlen-v10/all-cases/PROF_000001_20261206020307585_03595095HKJOKOHG/mindstudio_profiler_output/task_time_20261206020323.csv",
+      "sha256": "467309e98cf6ab88474aebee2babf4bf18cafd1f25e83ec4e8bb38cf2d6ccf67"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-varlen-v10/collection-config.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-varlen-v10/collection-config.json",
+      "sha256": "2f32770f2730b33bd76d72be6d08cc665e43c380a1e1f4eba7b23b4c1442c8fe"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-varlen-v10/guard.py",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-varlen-v10/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-varlen-v10/processes.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-varlen-v10/processes.json",
+      "sha256": "5aab64a4884837da346a1896995a2f8c88c612d9b02940fdd3c5fddda4daeb0c"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-dense-v10/device_14-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-dense-v10/all-cases/PROF_000001_20261206020154741_03554405DHRIPDQA/device_14/sample.json",
+      "sha256": "d1734dfcedf8306046f00429fc8b1e3e3fe4f2694b6e6e7afb9e137bec6e2ad5"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-dense-v10/host-info.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-dense-v10/all-cases/PROF_000001_20261206020154741_03554405DHRIPDQA/host/info.json",
+      "sha256": "12f9942636638f116f071df004e0f786ecbce70cb3989ed2d0fb732805dc12d9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-dense-v10/host-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-dense-v10/all-cases/PROF_000001_20261206020154741_03554405DHRIPDQA/host/sample.json",
+      "sha256": "ea61e129c9752ce8134a2b63d5eb594777499f4517cfddd7b2bd72519ad432b6"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-dense-v10/api_statistic_20261206020215.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-dense-v10/all-cases/PROF_000001_20261206020154741_03554405DHRIPDQA/mindstudio_profiler_output/api_statistic_20261206020215.csv",
+      "sha256": "327ded48c39f1defe1afeb9875483be7f8d5c19a6098796a201fb867170326d1"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-dense-v10/msprof_20261206020214.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-dense-v10/all-cases/PROF_000001_20261206020154741_03554405DHRIPDQA/mindstudio_profiler_output/msprof_20261206020214.json",
+      "sha256": "730018c6673aefa26e83a9b04bf8a2d9b11b07b950c4a2334aff6ff44c91c724"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-dense-v10/op_summary_20261206020215.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-dense-v10/all-cases/PROF_000001_20261206020154741_03554405DHRIPDQA/mindstudio_profiler_output/op_summary_20261206020215.csv",
+      "sha256": "5e35a764e7e7f717c8bea0ef2f45f9c8f7a1a8147775f24c169eff263996a374"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-dense-v10/task_time_20261206020215.csv",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-dense-v10/all-cases/PROF_000001_20261206020154741_03554405DHRIPDQA/mindstudio_profiler_output/task_time_20261206020215.csv",
+      "sha256": "572bac4bff4d8b223eff7e9e442eb3cb0a05cc7f5ea3eca66be81bd98380a37e"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-dense-v10/collection-config.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-dense-v10/collection-config.json",
+      "sha256": "4f07118d651c3dced51a79503d438307acb5f9bba1c0ea98f6dadf70a50ff21d"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-dense-v10/guard.py",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-dense-v10/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h8-t16384-dense-v10/processes.json",
+      "archive_path": "profile-native-unified-taskonly-h8-t16384-dense-v10/processes.json",
+      "sha256": "6f443cad5816a7db8f1f7621b897f2c86336816c19dfe5e21d7408af53a88bc5"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-varlen-v10/device_14-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-varlen-v10/all-cases/PROF_000001_20261206015721841_03528057MDBOARFI/device_14/sample.json",
+      "sha256": "d47617b1d52774e009577a1a28d5b0413c35a7c71aed4d312eb59a455817339f"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-varlen-v10/host-info.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-varlen-v10/all-cases/PROF_000001_20261206015721841_03528057MDBOARFI/host/info.json",
+      "sha256": "6f982e82d1d3df8b270e49458e974508234443184fd17200fbef4132f2c46269"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-varlen-v10/host-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-varlen-v10/all-cases/PROF_000001_20261206015721841_03528057MDBOARFI/host/sample.json",
+      "sha256": "57b4d221e4c0de9b72aecb1a2302f80ec83c403e942536247fb057dfa0fc6175"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-varlen-v10/api_statistic_20261206015740.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-varlen-v10/all-cases/PROF_000001_20261206015721841_03528057MDBOARFI/mindstudio_profiler_output/api_statistic_20261206015740.csv",
+      "sha256": "7c7e7f44e12f84e9da8953c7d4a678faa6d2577c71b193bbcff67f28da70dd74"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-varlen-v10/msprof_20261206015739.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-varlen-v10/all-cases/PROF_000001_20261206015721841_03528057MDBOARFI/mindstudio_profiler_output/msprof_20261206015739.json",
+      "sha256": "2c46a8b35198efc4e39c57f041bd43ad5ee51840a144ee7d1971fe89ea2cc1fe"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-varlen-v10/op_summary_20261206015740.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-varlen-v10/all-cases/PROF_000001_20261206015721841_03528057MDBOARFI/mindstudio_profiler_output/op_summary_20261206015740.csv",
+      "sha256": "db6a012e31fa01a4a107084a2fe810dfae549683f816f69ee2cd806b7840adef"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-varlen-v10/task_time_20261206015740.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-varlen-v10/all-cases/PROF_000001_20261206015721841_03528057MDBOARFI/mindstudio_profiler_output/task_time_20261206015740.csv",
+      "sha256": "189b11fc7bb909bbd6b6a430ebe6f1f70f147b4da12bc3e214296e817b77c938"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-varlen-v10/collection-config.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-varlen-v10/collection-config.json",
+      "sha256": "c482df7c34c5684b600e434b090a7ee9191881727205256be88ffa01faac3f44"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-varlen-v10/guard.py",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-varlen-v10/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-varlen-v10/processes.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-varlen-v10/processes.json",
+      "sha256": "210c978f9dbd3c1531f4ea13837ffdf2ea92526cd4fde0c3e2762bff4b923404"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-dense-v10/device_14-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-dense-v10/all-cases/PROF_000001_20261206015504313_03524195QBRFEBRB/device_14/sample.json",
+      "sha256": "91e25ef09b7869c79f47e96eca68eaad198e916309bdee0fe9cd58342778a292"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-dense-v10/host-info.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-dense-v10/all-cases/PROF_000001_20261206015504313_03524195QBRFEBRB/host/info.json",
+      "sha256": "247475f7982521353e5b021e70c3a084d8a7c267b337bcae7c3998c9491c97a3"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-dense-v10/host-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-dense-v10/all-cases/PROF_000001_20261206015504313_03524195QBRFEBRB/host/sample.json",
+      "sha256": "0904b3496d67ef4677c0bcc53436fb2512438eccc005769286019d8eb87412fb"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-dense-v10/api_statistic_20261206015515.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-dense-v10/all-cases/PROF_000001_20261206015504313_03524195QBRFEBRB/mindstudio_profiler_output/api_statistic_20261206015515.csv",
+      "sha256": "1599527aef57c23f15e9f5aa0b59694703af54d8b7dfc265f902491de3165093"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-dense-v10/msprof_20261206015514.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-dense-v10/all-cases/PROF_000001_20261206015504313_03524195QBRFEBRB/mindstudio_profiler_output/msprof_20261206015514.json",
+      "sha256": "9efd80f98e059179581d78a460b719b919537d66c95bb07f9e845dbb0b719b69"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-dense-v10/op_summary_20261206015515.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-dense-v10/all-cases/PROF_000001_20261206015504313_03524195QBRFEBRB/mindstudio_profiler_output/op_summary_20261206015515.csv",
+      "sha256": "44065e3c187541a6941a29c95c3b9de2c45ccf445a3422bd096f7a93999ad1e2"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-dense-v10/task_time_20261206015515.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-dense-v10/all-cases/PROF_000001_20261206015504313_03524195QBRFEBRB/mindstudio_profiler_output/task_time_20261206015515.csv",
+      "sha256": "5e94f587a392d89abc5c4625366f8e670feb4423fafa6ebbd61e6326891663b2"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-dense-v10/collection-config.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-dense-v10/collection-config.json",
+      "sha256": "b5015f945d39e07b754f410539c74188add7acc56074213cb2874adb604f4134"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-dense-v10/guard.py",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-dense-v10/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t131072-dense-v10/processes.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t131072-dense-v10/processes.json",
+      "sha256": "f665120cf2d74ab5ed430e953235b15b41c3df40f6b07a0ee8aad873b34a4257"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10/device_14-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10/all-cases/PROF_000001_20261206015358334_03519984HQCKANLM/device_14/sample.json",
+      "sha256": "60f2f400caf63f8d215506643fb5d12f37e0b1107c7fceb1bc4588e1517b4387"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10/host-info.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10/all-cases/PROF_000001_20261206015358334_03519984HQCKANLM/host/info.json",
+      "sha256": "5683bdaa30d84627d306d09c4b03ac12362a2fcfccc33d9e5b08404529833412"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10/host-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10/all-cases/PROF_000001_20261206015358334_03519984HQCKANLM/host/sample.json",
+      "sha256": "09ab8b867cc009feefd71183e12251ba1394d3ee40d3cc25c4faf074587e2fd2"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10/api_statistic_20261206015412.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10/all-cases/PROF_000001_20261206015358334_03519984HQCKANLM/mindstudio_profiler_output/api_statistic_20261206015412.csv",
+      "sha256": "886792aac499ee8ba5feb9ee5274a7b54a8aef28213171eb60557c9023d5f8e1"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10/msprof_20261206015411.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10/all-cases/PROF_000001_20261206015358334_03519984HQCKANLM/mindstudio_profiler_output/msprof_20261206015411.json",
+      "sha256": "4d994c0fb225bcfd84b60e930f1e146015434d0aad7c083baf5cafa15464bfc4"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10/op_summary_20261206015412.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10/all-cases/PROF_000001_20261206015358334_03519984HQCKANLM/mindstudio_profiler_output/op_summary_20261206015412.csv",
+      "sha256": "c5c7eea2314d90ca6321e60340d16e0ea7bafa0d76ed6de8ee1edb3a0b54d773"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10/task_time_20261206015412.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10/all-cases/PROF_000001_20261206015358334_03519984HQCKANLM/mindstudio_profiler_output/task_time_20261206015412.csv",
+      "sha256": "b8b0fd9fa938d8a54fd398a6da7016ca8b1f0994eab8d59d0fec235d01f4a3d9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10/collection-config.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10/collection-config.json",
+      "sha256": "41a3b68c098c47f7abc5ab70004307a493e68bba926c95418a59847334f08d78"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10/guard.py",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-varlen-v10/processes.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-varlen-v10/processes.json",
+      "sha256": "c8b24ca9c2b4ff436eeac60ada3d443fcac1b66ccd971b1a573d898782b6d51e"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-dense-v10/device_14-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-dense-v10/all-cases/PROF_000001_20261206015208114_03494823DNQIEEHI/device_14/sample.json",
+      "sha256": "f3be9e565827d621855cf309111431ad4af0fce2f5b90b85910ed7c9b7ba1409"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-dense-v10/host-info.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-dense-v10/all-cases/PROF_000001_20261206015208114_03494823DNQIEEHI/host/info.json",
+      "sha256": "91d8ca7e3e2f6827f1cca92642a94839ccb73f1ab0290e66b4db7a70a2d49edf"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-dense-v10/host-sample.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-dense-v10/all-cases/PROF_000001_20261206015208114_03494823DNQIEEHI/host/sample.json",
+      "sha256": "fb5031ee8926904943a91ac1ac453cc2db21bebcf38a847075ce7a395da86943"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-dense-v10/api_statistic_20261206015223.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-dense-v10/all-cases/PROF_000001_20261206015208114_03494823DNQIEEHI/mindstudio_profiler_output/api_statistic_20261206015223.csv",
+      "sha256": "dbf31818a4ff465a27f75635cb078f6be8f56a4dbcb2342cd2eae0b9c7f5f1d3"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-dense-v10/msprof_20261206015222.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-dense-v10/all-cases/PROF_000001_20261206015208114_03494823DNQIEEHI/mindstudio_profiler_output/msprof_20261206015222.json",
+      "sha256": "e0f4f7938c66cd173a9714269de3ca3d84e59f2e4a202037bf0f72ea5c154783"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-dense-v10/op_summary_20261206015223.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-dense-v10/all-cases/PROF_000001_20261206015208114_03494823DNQIEEHI/mindstudio_profiler_output/op_summary_20261206015223.csv",
+      "sha256": "d364a52af8552f69938c2bf41c7ecfd72671d437198f775e0b7bb49391bf9f95"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-dense-v10/task_time_20261206015223.csv",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-dense-v10/all-cases/PROF_000001_20261206015208114_03494823DNQIEEHI/mindstudio_profiler_output/task_time_20261206015223.csv",
+      "sha256": "fca910a6bdb8aa9d6567e0e2b293bbb84294294a720231625fb308a206071fc4"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-dense-v10/collection-config.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-dense-v10/collection-config.json",
+      "sha256": "fc110ed31d82ebc2c8eb6b5e7dceb13df6b4b67b5c09bbfe9dfaf5d8cf15dc4a"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-dense-v10/guard.py",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-dense-v10/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-unified-taskonly-h4-t16384-dense-v10/processes.json",
+      "archive_path": "profile-native-unified-taskonly-h4-t16384-dense-v10/processes.json",
+      "sha256": "fbf0ee865f8f847397c2225ba5a52a14cd8f014c8b3c02406d3e9d963f95b3f9"
+    },
+    {
+      "file": "artifacts/native-unified-taskonly-h8-t131072-varlen-v10.log",
+      "archive_path": "artifacts/native-unified-taskonly-h8-t131072-varlen-v10.log",
+      "sha256": "95ab868e663252ff487821b3b7a83a2cee2cb2e4377c7f1653e67178eec16c54"
+    },
+    {
+      "file": "artifacts/native-singlefree-h8-short-v11.log",
+      "archive_path": "artifacts/native-singlefree-h8-short-v11.log",
+      "sha256": "f35cf7ea4567c30e93b865f1627c3f030ba1cc8c0115c225d579766ad085df96"
+    },
+    {
+      "file": "artifacts/native-unified-taskonly-h8-t16384-varlen-v10.log",
+      "archive_path": "artifacts/native-unified-taskonly-h8-t16384-varlen-v10.log",
+      "sha256": "2f10c77119538b7e51d8b39b874b9bcdd897f8f043bf80f67723239209130b12"
+    },
+    {
+      "file": "artifacts/native-unified-taskonly-h4-t16384-varlen-v10.log",
+      "archive_path": "artifacts/native-unified-taskonly-h4-t16384-varlen-v10.log",
+      "sha256": "050ed90f2dc5fda1c93c91343e95e5c24948cb849bca10eca23a04478ac37068"
+    },
+    {
+      "file": "artifacts/native-unified-eight-precision-v10.json",
+      "archive_path": "artifacts/native-unified-eight-precision-v10.json",
+      "sha256": "9a275459fe2e35b1ba18d9b5aaf89f8a4887bc5edde658ba098f214bed8cc57c"
+    },
+    {
+      "file": "artifacts/native-singlefree-h8-cu-odd-v11.log",
+      "archive_path": "artifacts/native-singlefree-h8-cu-odd-v11.log",
+      "sha256": "d24380e6b1497125a8f67eb103c08201a4b4d738e866867d50795e2521838700"
+    },
+    {
+      "file": "artifacts/native-bands2-paired-h4-short-v12.log",
+      "archive_path": "artifacts/native-bands2-paired-h4-short-v12.log",
+      "sha256": "bddb219b33b9f5bc3d0b7c286b7b4a56be81c74a7d95ce07b8771e2469998581"
+    },
+    {
+      "file": "artifacts/native-unified-taskonly-h4-t131072-varlen-v10.log",
+      "archive_path": "artifacts/native-unified-taskonly-h4-t131072-varlen-v10.log",
+      "sha256": "65e8ff29500394057473c60a9984c0e7de6cef29c77e92c5256e141cf77d65a1"
+    },
+    {
+      "file": "artifacts/native-unified-eight-status-v10.json",
+      "archive_path": "artifacts/native-unified-eight-status-v10.json",
+      "sha256": "e2375eddf01d873697158af1f4188f372e0e3f44aea616bc1d397f8e9272e600"
+    },
+    {
+      "file": "artifacts/native-unified-taskonly-h4-t16384-varlen-v10-r3.log",
+      "archive_path": "artifacts/native-unified-taskonly-h4-t16384-varlen-v10-r3.log",
+      "sha256": "eabd5dc84a36b1b6e2983f8e3ec244b50f4b0532f4cca01d775632e96cba13ee"
+    },
+    {
+      "file": "artifacts/wu-gamma-short-v1.json",
+      "archive_path": "artifacts/wu-gamma-short-v1.json",
+      "sha256": "6e2df406570f47c9d042e2f3f524bf777641da8b357a1ab91fe929418201e03f"
+    },
+    {
+      "file": "artifacts/wu-gamma-weak-nonzero-v1.json",
+      "archive_path": "artifacts/wu-gamma-weak-nonzero-v1.json",
+      "sha256": "ebb5de4adabcba4b1f937054c5b56e65539b78c8f698567b7d5ff2efd0b5b52b"
+    },
+    {
+      "file": "artifacts/native-bands2-batch-h4-short-v13.log",
+      "archive_path": "artifacts/native-bands2-batch-h4-short-v13.log",
+      "sha256": "266af07300747a625d3049971ffae06c44db5eec225ef2294fee3a2fa2ed479b"
+    },
+    {
+      "file": "artifacts/native-singlefree-paired-h8-short-v11.log",
+      "archive_path": "artifacts/native-singlefree-paired-h8-short-v11.log",
+      "sha256": "050ed90f2dc5fda1c93c91343e95e5c24948cb849bca10eca23a04478ac37068"
+    },
+    {
+      "file": "artifacts/native-unified-taskonly-h8-t131072-dense-v10.log",
+      "archive_path": "artifacts/native-unified-taskonly-h8-t131072-dense-v10.log",
+      "sha256": "d2d4f375867d13fa8fc347603bfae98fcd451d4c033bc295cfdd64588feabf56"
+    },
+    {
+      "file": "artifacts/native-unified-taskonly-h4-t131072-dense-v10.log",
+      "archive_path": "artifacts/native-unified-taskonly-h4-t131072-dense-v10.log",
+      "sha256": "e4c01d1201cbfe2ac04c69335da86a9b50d96f48d2f13d572d0ed6324e030eda"
+    },
+    {
+      "file": "artifacts/native-unified-taskonly-h4-t16384-varlen-v10-r2.log",
+      "archive_path": "artifacts/native-unified-taskonly-h4-t16384-varlen-v10-r2.log",
+      "sha256": "050ed90f2dc5fda1c93c91343e95e5c24948cb849bca10eca23a04478ac37068"
+    },
+    {
+      "file": "artifacts/native-unified-taskonly-h4-t16384-dense-v10.log",
+      "archive_path": "artifacts/native-unified-taskonly-h4-t16384-dense-v10.log",
+      "sha256": "94d325767ab77030064df9597aaa7adf047aa00306d341b65fd00f77294a3aa9"
+    },
+    {
+      "file": "artifacts/native-unified-taskonly-h8-t16384-dense-v10.log",
+      "archive_path": "artifacts/native-unified-taskonly-h8-t16384-dense-v10.log",
+      "sha256": "39b484a465fb2fc1a8872a0169a6231874ba53f7209a07d61d117d4aee25892a"
+    },
+    {
+      "file": "artifacts/native-bands2-batch-paired-h4-short-v13.log",
+      "archive_path": "artifacts/native-bands2-batch-paired-h4-short-v13.log",
+      "sha256": "b2557c8c248bd3ceaebc95587d0704d693f5e15487bdd6c54990fd259e22d1c2"
+    },
+    {
+      "file": "artifacts/wu-gamma-long-v1.json",
+      "archive_path": "artifacts/wu-gamma-long-v1.json",
+      "sha256": "5496a23b48e7f3eb6b487f69d3a5416eb11477b8ac73bd36b693f13f8ed0c9e3"
+    },
+    {
+      "file": "artifacts/native-bands2-h4-short-v12.log",
+      "archive_path": "artifacts/native-bands2-h4-short-v12.log",
+      "sha256": "748f125aaaa790942868e34f4aae0504e7410558134bfd19c81284da67a867a3"
+    },
+    {
+      "file": "scripts/analyze_wu.py",
+      "archive_path": "scripts/analyze_wu.py",
+      "sha256": "915e71737241fd2f597d1e93d1005c28592251f2c0bc0c50ffda0f222e7a4c7d"
+    },
+    {
+      "file": "scripts/audit_native_context.py",
+      "archive_path": "scripts/audit_native_context.py",
+      "sha256": "a185ea3b9b745be0ebc1dca92bb0c96096cd141e86dd7202ea078bcc4f92e153"
+    },
+    {
+      "file": "orchestration/run_unified_taskonly.py",
+      "archive_path": "orchestration/run_unified_taskonly.py",
+      "sha256": "39b5ecbdfda70d7cf32881debea18d05feefd0ba17f0ad111155d4cbbb9fddf4"
+    },
+    {
+      "file": "orchestration/run_controls_followup.py",
+      "archive_path": "orchestration/run_controls_followup.py",
+      "sha256": "a88d050747712211028d27c124033e5d8450d9b86284e2a2fe863f80d79439a6"
+    },
+    {
+      "file": "orchestration/run_h4_batch_followup.py",
+      "archive_path": "orchestration/run_h4_batch_followup.py",
+      "sha256": "387c857b717dbbd3a50d9ba9b6e2dc1f6ae32b382ea518e9ace92145ed997ee0"
+    },
+    {
+      "file": "orchestration/rollup_unified_remote.py",
+      "archive_path": "orchestration/rollup_unified_remote.py",
+      "sha256": "161dc2a5510f3c29cde9822c4761b9b83e6f58563928acf693d4defd9ebf9cfd"
+    },
+    {
+      "file": "orchestration/archive_unified_controls.py",
+      "archive_path": "orchestration/archive_unified_controls.py",
+      "sha256": "60ae44f31d141c61a5cfd9bf973297110d1f6f84ebf673c7323d0761fd5b5544"
+    }
+  ]
+}

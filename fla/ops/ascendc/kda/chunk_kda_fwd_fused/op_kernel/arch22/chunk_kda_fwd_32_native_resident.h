@@ -18,6 +18,12 @@
 #ifndef KDA_NATIVE_MERGED_READY
 #define KDA_NATIVE_MERGED_READY false
 #endif
+#ifndef KDA_NATIVE_PACK_V
+#define KDA_NATIVE_PACK_V false
+#endif
+#ifndef KDA_NATIVE_SINGLE_FREE
+#define KDA_NATIVE_SINGLE_FREE false
+#endif
 namespace KdaForward::Arch22::Chunk32::NativeResident {
 constexpr uint32_t Bands=KDA_NATIVE_VALUE_BANDS,Columns=128/Bands;
 static_assert(Bands==1 || Bands==2);
@@ -59,19 +65,29 @@ __aicore__ inline void Initialize(GM_ADDR workspace,uint32_t heads) {
 #if defined(__DAV_C220_VEC__)
 template<uint32_t Heads,uint32_t Producers>
 __aicore__ inline uint64_t Prepare(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
-    AscendC::GlobalTensor<bfloat16_t> q,AscendC::GlobalTensor<bfloat16_t> k,
+    AscendC::GlobalTensor<bfloat16_t> q,AscendC::GlobalTensor<bfloat16_t> k,AscendC::GlobalTensor<bfloat16_t> v,
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     GM_ADDR workspace,GM_ADDR flags,uint32_t group,uint32_t lane,uint32_t ordinal)
 {
     const uint32_t job=group+Producers*ordinal,head=job%Heads,chunk=job/Heads,slot=chunk%PcSlots;
     uint64_t before=0,waited=0;if constexpr(KDA_NATIVE_TRACE)before=AscendC::GetSystemCycle();
-    if(chunk>=PcSlots)for(uint32_t l=0;l<2*Bands;++l)PcWaitEpoch(PcFreeEpochPtr(flags,2*Heads*Bands,slot,2*head*Bands+l),chunk/PcSlots);
+    if(chunk>=PcSlots)for(uint32_t l=0;l<2*Bands;l+=(KDA_NATIVE_SINGLE_FREE?2:1))PcWaitEpoch(PcFreeEpochPtr(flags,2*Heads*Bands,slot,2*head*Bands+l),chunk/PcSlots);
     if constexpr(KDA_NATIVE_TRACE)waited=AscendC::GetSystemCycle()-before;
     GM_ADDR base=workspace+uint64_t(head)*HeadBytes;
     AscendC::GlobalTensor<bfloat16_t> p;AscendC::GlobalTensor<float> meta;
     p.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));
     meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+PcSlots*RecordBytes+slot*PcMetadataBytes));
+    if constexpr(KDA_NATIVE_PACK_V){
+        // Raw V packing is part of this FULL producer, before FactorEpoch.
+        // No arithmetic or state-dependent products are moved outside launch.
+        auto values=ub.GetWithOffset<bfloat16_t>(4096,VUb);
+        AscendC::DataCopyParams cp{32,8,uint16_t((Heads-1)*8),0};
+        AscendC::DataCopy(values,v[(uint64_t(chunk)*32*Heads+head)*128],cp);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+        AscendC::DataCopy(p[Ccorr/2],values,4096);
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    }
     PcPrepareOwnedFactors(ub,q,k,g,beta,alog,dt,p,meta,flags,2*Heads*Bands,2*head*Bands+lane,slot,
         chunk*32,head,Heads,ordinal&1U,chunk/PcSlots+1,VecReadyFlag(ordinal,0),0.08837890625F,-5.0F);
     if constexpr(KDA_C32_SCORE_ORDER==2)PcG4FinishPending(ub,p,flags,2*Heads*Bands,slot,2*head*Bands+lane,ordinal&1U,chunk/PcSlots+1,0.08837890625F);
@@ -107,11 +123,11 @@ __aicore__ inline uint64_t Prepare(AscendC::TBuf<AscendC::TPosition::VECCALC>& u
     return waited;
 }
 #endif
-template<uint32_t Heads,uint32_t Producers>
+template<uint32_t Heads,uint32_t Producers,uint32_t Consumers=Heads*Bands>
 __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
     GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks)
 {
-    static_assert(Heads*Bands+Producers==20);
+    static_assert(Consumers+Producers==20);
     const uint32_t group=Repair::Group(),total=Heads*chunks,jobs=(total+Producers-1-group)/Producers;
     GM_ADDR flags=workspace+Flags(Heads);
     AscendC::TPipe pipe;AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
@@ -148,10 +164,10 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
         AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(n,0));
 #elif defined(__DAV_C220_VEC__)
         const bool owner=lane==bank;
-        if(n==0) {if(owner)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,gg,bg,ag,dg,workspace,flags,group,lane,0);else AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(0,0));}
+        if(n==0) {if(owner)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,vg,gg,bg,ag,dg,workspace,flags,group,lane,0);else AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(0,0));}
         // The peer's score token precedes any potentially blocking future lease.
         if(owner && n+1<jobs)AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(n+1,0));
-        if(!owner && n+1<jobs)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,gg,bg,ag,dg,workspace,flags,group,lane,n+1);
+        if(!owner && n+1<jobs)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,vg,gg,bg,ag,dg,workspace,flags,group,lane,n+1);
         AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(n,0));
         if(owner) {
             constexpr uint32_t x=WorkUb;
@@ -178,10 +194,13 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
 #endif
 }
 
-__aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config)
+__aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu)
 {
     const auto* cfg=reinterpret_cast<const __gm__ Config*>(config);
     const uint32_t heads=uint32_t(cfg->heads),ordinal=Repair::Group()-(20-heads*Bands),head=ordinal/Bands,band=ordinal%Bands,chunks=uint32_t(cfg->chunks);
+    const uint32_t sequences=cfg->reserved?uint32_t(cfg->reserved):1;
+    const auto* boundaries=reinterpret_cast<const __gm__ uint64_t*>(cu);
+    uint32_t sequence=0,endChunk=sequences>1?uint32_t(boundaries[1]/32):chunks;
     GM_ADDR scratch=workspace+Scratch(heads)+ordinal*RecordBytes;
     GM_ADDR flags=workspace+Flags(heads);
     AscendC::TPipe pipe;
@@ -230,6 +249,9 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
     AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(4);
 #endif
     for(uint32_t chunk=0;chunk<chunks;++chunk){
+        const bool reset=chunk>0 && chunk==endChunk;
+        if(reset){++sequence;endChunk=uint32_t(boundaries[sequence+1]/32);}
+        const bool sequenceEnd=chunk+1==endChunk;
         const uint32_t slot=chunk%4,epoch=chunk/4+1,owner=((chunk*heads+head)/(20-heads*Bands))&1U;
         GM_ADDR rec=workspace+uint64_t(head)*HeadBytes+slot*RecordBytes;
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
@@ -239,6 +261,7 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
 #if defined(__DAV_C220_CUBE__)
         const uint32_t oldH=(80+32*(chunk&1U))*KiB/2,newH=(112-32*(chunk&1U))*KiB/2;
+        if(reset){AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(4);LoadProjectState128<Columns>(nz[oldH],state);}
         LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
         BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
@@ -278,7 +301,9 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
         // Corr-ready proves both AIV metadata readers retired. All AIC record
         // reads precede this MTE2_S; the remaining recurrence uses only L0/L1.
         AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));
-        for(uint32_t lane=0;lane<2;++lane)AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*heads*Bands,slot,2*ordinal+lane),int32_t(epoch));
+        // This AIC is the sole final reader/releaser of the complete record.
+        // Corr-ready already joins both AIV readers; a mirrored Free is optional.
+        for(uint32_t lane=0;lane<2;lane+=(KDA_NATIVE_SINGLE_FREE?2:1))AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*heads*Bands,slot,2*ordinal+lane),int32_t(epoch));
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
         // D FIX must retire before its C storage is reused by Y.
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
@@ -298,18 +323,30 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
         AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
         auto h=AscendC::FixpipeParamsV220(Columns,128,128,128,false);h.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,AscendC::CFG_NZ>(nz[newH],cc[64*KiB/4],h);
-        if(cfg->exportState && chunk+1==chunks){auto hg=h;hg.dstStride=Columns;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(state,cc[64*KiB/4],hg);}
+        if(cfg->exportState && sequenceEnd){auto hg=h;hg.dstStride=Columns;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(state,cc[64*KiB/4],hg);}
         auto o=AscendC::FixpipeParamsV220(Columns,32,32,heads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(out[(uint64_t(chunk)*32*heads+head)*128+band*Columns],cc,o);
         AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
         AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
         AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));
-        if(cfg->exportState && chunk+1==chunks)AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(5);
+        if(cfg->exportState && sequenceEnd)AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(5);
 #elif defined(__DAV_C220_VEC__)
+        if(reset){
+            // Model varlen rows have independent zero initial states. Reset
+            // is generated inside the FULL launch, after the prior sequence.
+            AscendC::Duplicate(roundedState,static_cast<bfloat16_t>(0),64*Columns);
+            AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+            AscendC::DataCopy(state[lane*64*Columns],roundedState,64*Columns);
+            AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+            AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(4);
+        }
         AscendC::GlobalTensor<float> meta;meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(workspace+uint64_t(head)*HeadBytes+4*RecordBytes+slot*PcMetadataBytes));
         AscendC::DataCopy(beta,meta[lane*16],16);
-        if constexpr(KDA_NATIVE_V_BATCH){
+        if constexpr(KDA_NATIVE_PACK_V){
+            AscendC::DataCopyParams cp{16,uint16_t(Columns/16),uint16_t((128-Columns)/16),0};
+            AscendC::DataCopy(values,record[Ccorr/2+lane*16*128+band*Columns],cp);
+        }else if constexpr(KDA_NATIVE_V_BATCH){
             AscendC::DataCopyParams copy{16,uint16_t(Columns/16),uint16_t((heads*128-Columns)/16),0};
             AscendC::DataCopy(values,vg[(uint64_t(chunk*32+lane*16)*heads+head)*128+band*Columns],copy);
         }else for(uint32_t row=0;row<16;++row)AscendC::DataCopy(values[row*Columns],vg[(uint64_t(chunk*32+lane*16+row)*heads+head)*128+band*Columns],Columns);
@@ -324,12 +361,12 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
         AscendC::DataCopy(corr[lane*16*Columns],roundedCorr,16*Columns);
         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
         AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(MapVecFlag(chunk,0));
-        if(cfg->exportState && chunk+1==chunks){
+        if(cfg->exportState && sequenceEnd){
             AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(5);
             AscendC::DataCopy(roundedState,state[lane*64*Columns],64*Columns);
             AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
             AscendC::Cast(hh,roundedState,AscendC::RoundMode::CAST_NONE,64*Columns);
-            AscendC::GlobalTensor<float> fg;fg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(final+uint64_t(head)*64*KiB));
+            AscendC::GlobalTensor<float> fg;fg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(final+(uint64_t(sequence)*heads+head)*64*KiB));
             AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
             AscendC::DataCopyParams copy{64,uint16_t(Columns/8),0,uint16_t((128-Columns)/8)};AscendC::DataCopy(fg[lane*8192+band*Columns],hh,copy);
             AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
@@ -345,13 +382,13 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
 #endif
 }
 __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
-    GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config)
+    GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu)
 {
     const auto* cfg=reinterpret_cast<const __gm__ Config*>(config);const uint32_t heads=uint32_t(cfg->heads);
     Initialize(workspace,heads);AscendC::SyncAll<false>();
     if(Repair::Group()<20-heads*Bands){
         if(heads==4)Produce<4,20-4*Bands>(q,k,v,g,beta,alog,dt,workspace,uint32_t(cfg->chunks));
         else Produce<8,20-8*Bands>(q,k,v,g,beta,alog,dt,workspace,uint32_t(cfg->chunks));
-    }else Consume(v,initial,workspace,output,final,config);
+    }else Consume(v,initial,workspace,output,final,config,cu);
 }
 }

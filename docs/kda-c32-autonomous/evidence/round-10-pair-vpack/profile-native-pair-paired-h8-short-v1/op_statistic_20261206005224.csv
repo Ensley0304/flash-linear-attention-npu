@@ -1,0 +1,9 @@
+Device_id,OP Type,Core Type,Count,Total Time(us),Min Time(us),Avg Time(us),Max Time(us),Ratio(%)
+14,chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_gp,MIX_AIC,15,27639.087,1829.983,1842.606,1864.303,37.34
+14,chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_gp_hg2,MIX_AIC,9,22399.052,2474.81,2488.784,2494.21,30.261
+14,ChunkFwdH,MIX_AIC,7,13693.766,1947.321,1956.252,1973.1,18.5
+14,ChunkKdaFwdPrepare,MIX_AIC,7,6136.758,873.523,876.68,880.242,8.291
+14,chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full,MIX_AIC,1,2542.109,2542.109,2542.109,2542.109,3.434
+14,ChunkKdaFwdFinalize,AI_CORE,7,1583.769,224.656,226.253,230.216,2.14
+14,ReduceAll,MIX_AIV,1,13.18,13.18,13.18,13.18,0.018
+14,IsFinite,AI_VECTOR_CORE,1,12.739,12.739,12.739,12.739,0.017

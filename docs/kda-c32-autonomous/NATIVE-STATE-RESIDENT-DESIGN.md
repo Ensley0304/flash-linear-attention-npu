@@ -1,8 +1,12 @@
 # 原始Y递推的Gamma矩阵驻留方案
 
-这是resident原语通过后优先实现的完整架构，尚未实现或宣称速度。原F-resident方案保留为
-另一选择，未实现就不把它判为失败。选择本方案是为了直接消除已测rank流水中昂贵的W/U/B供给，
-保留原C32的Y计算，而把状态更新移到Cube/L1。
+本完整架构已实现，随后加入 packed Gamma 和统一 cu。V10 全八项 fresh 原 CPU FP64/
+mixed attention、poison/finite通过；task-only正向完整倍率1.119–1.663，仍未到1.8。
+辅助FP32末态strict失败单列。详 evidence/round-12-unified-eight-controls 与 RESUME。
+默认G5未变；动态消费者新候选采用真实GM状态转移，独立见 NATIVE-DYNAMIC-DESIGN.md。
+
+以下为原设计：消除已测rank流水中昂贵的W/U/B供给，保留原C32的Y计算，
+把状态更新移到Cube/L1。原F-resident方案保留为另一选择，未实现不判失败。
 
 ## 数学与已完成可行性
 

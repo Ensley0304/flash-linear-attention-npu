@@ -8,40 +8,145 @@
       "fallback_entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
       "candidate": {
         "family": "native_resident",
-        "version": "V2",
-        "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0",
-        "object_sha256": "30e3b530423acc05933aed2605b5abc0666530bd5a0b462b1778267b31ee9ec8",
+        "version": "unified V10",
+        "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_u10",
+        "object_sha256": "831bf9fae17af519ed58d38e7052a86f158ba7ee3229df812e14d0f99aeca30e",
         "blocks": 20,
         "value_bands": 1,
-        "y_full_fix": false,
-        "packed_gamma": false,
-        "precision": "original CPU FP64/mixed pass",
-        "task_ratio_one_direction": 1.302292827662798,
+        "y_full_fix": true,
+        "packed_gamma": true,
+        "cu_seqlens": null,
+        "precision": "fresh original CPU FP64/mixed attention, poison/finite pass",
+        "auxiliary_fp32_state_strict_pass": false,
+        "task_ratio_forward_only": 1.3301403290309997,
+        "c32_task_us": 1810.103,
+        "c64_complete_task_us": 2407.691,
+        "profiler_options": [
+          "--task-time=l0",
+          "--ai-core=off"
+        ],
         "adopted": false,
-        "reason": "reverse/long/varlen not accepted",
-        "evidence": "evidence/round-08-native-resident"
+        "reason": "below 1.8; reverse/final route/ATK not accepted",
+        "evidence": "evidence/round-12-unified-eight-controls",
+        "precision_result": "native-unified-h4-t16384-dense-v10",
+        "performance_result": "native-unified-taskonly-h4-t16384-dense-v10"
       },
-      "final_eight_acceptance": false
+      "final_eight_acceptance": false,
+      "additional_candidate": {
+        "version": "V13",
+        "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_vb2_yfull_gp_u13_pb_on",
+        "object_sha256": "6840fc096bbebbce448a0a5ea029df35c1ac80e6b3837eef245bfb4504871e86",
+        "value_bands": 2,
+        "prepare_batch": true,
+        "precision_pass": true,
+        "task_ratio_forward_only": 1.5650556599019654,
+        "c32_task_us": 1528.03,
+        "c64_complete_task_us": 2391.452,
+        "adopted": false,
+        "evidence": "evidence/round-12-unified-eight-controls"
+      }
     },
     {
       "case": "h4-t16384-varlen",
       "current_route": "historical selected G5; unchanged",
       "fallback_entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full",
-      "candidate": null,
+      "candidate": {
+        "family": "native_resident",
+        "version": "unified V10",
+        "entry": "chunk_kda_c32_native_resident_g_ab_on_o1_s1_p1_yfull_gp_u10",
+        "object_sha256": "3382f3bfa7415432eca9a8cbfcf39bda201045ee375fc010fb0ee242e2ae1eb3",
+        "blocks": 20,
+        "value_bands": 1,
+        "y_full_fix": true,
+        "packed_gamma": true,
+        "cu_seqlens": [
+          0,
+          2048,
+          6144,
+          16384
+        ],
+        "precision": "fresh original CPU FP64/mixed attention, poison/finite pass",
+        "auxiliary_fp32_state_strict_pass": false,
+        "task_ratio_forward_only": 1.1194387984768837,
+        "c32_task_us": 1814.963,
+        "c64_complete_task_us": 2031.74,
+        "profiler_options": [
+          "--task-time=l0",
+          "--ai-core=off"
+        ],
+        "adopted": false,
+        "reason": "below 1.8; reverse/final route/ATK not accepted",
+        "evidence": "evidence/round-12-unified-eight-controls",
+        "precision_result": "native-unified-h4-t16384-varlen-v10",
+        "performance_result": "native-unified-taskonly-h4-t16384-varlen-v10-r3"
+      },
       "final_eight_acceptance": false
     },
     {
       "case": "h4-t131072-dense",
       "current_route": "historical selected G5; unchanged",
       "fallback_entry": "chunk_kda_c32_g5_dgl_ab_on_o1_s1_p0_full",
-      "candidate": null,
+      "candidate": {
+        "family": "native_resident",
+        "version": "unified V10",
+        "entry": "chunk_kda_c32_native_resident_dgl_ab_on_o1_s1_p0_yfull_gp_u10",
+        "object_sha256": "b2beaa7820031c0895b23cf7b98f79d116a97408d36b2ff41abb72e7371e84e6",
+        "blocks": 20,
+        "value_bands": 1,
+        "y_full_fix": true,
+        "packed_gamma": true,
+        "cu_seqlens": null,
+        "precision": "fresh original CPU FP64/mixed attention, poison/finite pass",
+        "auxiliary_fp32_state_strict_pass": false,
+        "task_ratio_forward_only": 1.3886930482463709,
+        "c32_task_us": 14172.237,
+        "c64_complete_task_us": 19680.887000000002,
+        "profiler_options": [
+          "--task-time=l0",
+          "--ai-core=off"
+        ],
+        "adopted": false,
+        "reason": "below 1.8; reverse/final route/ATK not accepted",
+        "evidence": "evidence/round-12-unified-eight-controls",
+        "precision_result": "native-unified-h4-t131072-dense-v10",
+        "performance_result": "native-unified-taskonly-h4-t131072-dense-v10"
+      },
       "final_eight_acceptance": false
     },
     {
       "case": "h4-t131072-varlen",
       "current_route": "historical selected G5; unchanged",
       "fallback_entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_full",
-      "candidate": null,
+      "candidate": {
+        "family": "native_resident",
+        "version": "unified V10",
+        "entry": "chunk_kda_c32_native_resident_old_base_off_o1_s1_p0_yfull_gp_u10",
+        "object_sha256": "d9784de7866913da8425eeecdbac8385fd979ef07d5aa936df64c405ee4d0b61",
+        "blocks": 20,
+        "value_bands": 1,
+        "y_full_fix": true,
+        "packed_gamma": true,
+        "cu_seqlens": [
+          0,
+          16384,
+          49152,
+          131072
+        ],
+        "precision": "fresh original CPU FP64/mixed attention, poison/finite pass",
+        "auxiliary_fp32_state_strict_pass": false,
+        "task_ratio_forward_only": 1.1483116956562989,
+        "c32_task_us": 14534.909,
+        "c64_complete_task_us": 16690.606,
+        "profiler_options": [
+          "--task-time=l0",
+          "--ai-core=off"
+        ],
+        "adopted": false,
+        "reason": "below 1.8; reverse/final route/ATK not accepted",
+        "evidence": "evidence/round-12-unified-eight-controls",
+        "precision_result": "native-unified-h4-t131072-varlen-v10",
+        "performance_result": "native-unified-taskonly-h4-t131072-varlen-v10"
+      },
       "final_eight_acceptance": false
     },
     {
@@ -50,20 +155,28 @@
       "fallback_entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
       "candidate": {
         "family": "native_resident",
-        "version": "V6",
-        "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_gp",
-        "object_sha256": "0b8da4ef33fcc8f12d8f7a359ee13e77e31a39dae7e5e365cd47de612a6a124e",
+        "version": "unified V10",
+        "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_gp_u10",
+        "object_sha256": "2e8381393e6951a9f5c93ef21563428472fdecf42c902879bc73b907b2bd8084",
         "blocks": 20,
         "value_bands": 1,
         "y_full_fix": true,
         "packed_gamma": true,
-        "v_batch": false,
-        "merged_ready": false,
-        "precision": "original CPU FP64/mixed and strict V4 bytes pass",
-        "task_ratio_one_direction": 1.6553740028958155,
+        "cu_seqlens": null,
+        "precision": "fresh original CPU FP64/mixed attention, poison/finite pass",
+        "auxiliary_fp32_state_strict_pass": false,
+        "task_ratio_forward_only": 1.6627926293435178,
+        "c32_task_us": 1835.983,
+        "c64_complete_task_us": 3052.859,
+        "profiler_options": [
+          "--task-time=l0",
+          "--ai-core=off"
+        ],
         "adopted": false,
-        "reason": "reverse and remaining model rows/ATK still required",
-        "evidence": "evidence/round-09-packed-gamma"
+        "reason": "below 1.8; reverse/final route/ATK not accepted",
+        "evidence": "evidence/round-12-unified-eight-controls",
+        "precision_result": "native-unified-h8-t16384-dense-v10",
+        "performance_result": "native-unified-taskonly-h8-t16384-dense-v10"
       },
       "final_eight_acceptance": false
     },
@@ -71,21 +184,103 @@
       "case": "h8-t16384-varlen",
       "current_route": "historical selected G5; unchanged",
       "fallback_entry": "chunk_kda_c32_g5_l_ab_on_o0_s1_p0_full",
-      "candidate": null,
+      "candidate": {
+        "family": "native_resident",
+        "version": "unified V10",
+        "entry": "chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_gp_u10",
+        "object_sha256": "4489013c0f8edde8d5ed5e15886fec7cffc0196bc496f7876868d229b186ff18",
+        "blocks": 20,
+        "value_bands": 1,
+        "y_full_fix": true,
+        "packed_gamma": true,
+        "cu_seqlens": [
+          0,
+          2048,
+          6144,
+          16384
+        ],
+        "precision": "fresh original CPU FP64/mixed attention, poison/finite pass",
+        "auxiliary_fp32_state_strict_pass": false,
+        "task_ratio_forward_only": 1.520219179516773,
+        "c32_task_us": 1833.383,
+        "c64_complete_task_us": 2787.144,
+        "profiler_options": [
+          "--task-time=l0",
+          "--ai-core=off"
+        ],
+        "adopted": false,
+        "reason": "below 1.8; reverse/final route/ATK not accepted",
+        "evidence": "evidence/round-12-unified-eight-controls",
+        "precision_result": "native-unified-h8-varlen-short-v10",
+        "performance_result": "native-unified-taskonly-h8-t16384-varlen-v10"
+      },
       "final_eight_acceptance": false
     },
     {
       "case": "h8-t131072-dense",
       "current_route": "historical selected G5; unchanged",
       "fallback_entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
-      "candidate": null,
+      "candidate": {
+        "family": "native_resident",
+        "version": "unified V10",
+        "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_gp_u10",
+        "object_sha256": "2e8381393e6951a9f5c93ef21563428472fdecf42c902879bc73b907b2bd8084",
+        "blocks": 20,
+        "value_bands": 1,
+        "y_full_fix": true,
+        "packed_gamma": true,
+        "cu_seqlens": null,
+        "precision": "fresh original CPU FP64/mixed attention, poison/finite pass",
+        "auxiliary_fp32_state_strict_pass": false,
+        "task_ratio_forward_only": 1.625943803618641,
+        "c32_task_us": 14671.087,
+        "c64_complete_task_us": 23854.362999999998,
+        "profiler_options": [
+          "--task-time=l0",
+          "--ai-core=off"
+        ],
+        "adopted": false,
+        "reason": "below 1.8; reverse/final route/ATK not accepted",
+        "evidence": "evidence/round-12-unified-eight-controls",
+        "precision_result": "native-unified-h8-t131072-dense-v10",
+        "performance_result": "native-unified-taskonly-h8-t131072-dense-v10"
+      },
       "final_eight_acceptance": false
     },
     {
       "case": "h8-t131072-varlen",
       "current_route": "historical selected G5; unchanged",
       "fallback_entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_full",
-      "candidate": null,
+      "candidate": {
+        "family": "native_resident",
+        "version": "unified V10",
+        "entry": "chunk_kda_c32_native_resident_old_base_off_o0_s1_p2_yfull_gp_u10",
+        "object_sha256": "a2186fc5af783264d2a1d53c1b289036a1000477dae6bb4e36b2d494def52fb6",
+        "blocks": 20,
+        "value_bands": 1,
+        "y_full_fix": true,
+        "packed_gamma": true,
+        "cu_seqlens": [
+          0,
+          16384,
+          49152,
+          131072
+        ],
+        "precision": "fresh original CPU FP64/mixed attention, poison/finite pass",
+        "auxiliary_fp32_state_strict_pass": false,
+        "task_ratio_forward_only": 1.278565918054961,
+        "c32_task_us": 17138.658,
+        "c64_complete_task_us": 21912.904,
+        "profiler_options": [
+          "--task-time=l0",
+          "--ai-core=off"
+        ],
+        "adopted": false,
+        "reason": "below 1.8; reverse/final route/ATK not accepted",
+        "evidence": "evidence/round-12-unified-eight-controls",
+        "precision_result": "native-unified-h8-t131072-varlen-v10",
+        "performance_result": "native-unified-taskonly-h8-t131072-varlen-v10"
+      },
       "final_eight_acceptance": false
     }
   ]

@@ -1,0 +1,26 @@
+[
+  {
+    "pid": 3598936,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-unified-v10 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-unified-taskonly-h8-t131072-varlen-v10 --case h8-t131072-varlen --card 7 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --host-poison ",
+    "observed_monotonic": 32667.07466988
+  },
+  {
+    "pid": 3598936,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-unified-v10 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-unified-taskonly-h8-t131072-varlen-v10 --case h8-t131072-varlen --card 7 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --host-poison ",
+    "observed_monotonic": 32669.61851395
+  },
+  {
+    "pid": 3598936,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-unified-v10 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-unified-taskonly-h8-t131072-varlen-v10 --case h8-t131072-varlen --card 7 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --host-poison ",
+    "observed_monotonic": 32672.15914085
+  },
+  {
+    "pid": 3598936,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-unified-v10 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-unified-taskonly-h8-t131072-varlen-v10 --case h8-t131072-varlen --card 7 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --host-poison ",
+    "observed_monotonic": 32674.70947405
+  }
+]

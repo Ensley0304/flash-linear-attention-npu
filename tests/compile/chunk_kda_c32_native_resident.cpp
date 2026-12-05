@@ -13,5 +13,6 @@ extern "C" __global__ __aicore__ void NATIVE_ENTRY(
     using namespace KdaForward::Arch22::Chunk32;
     const auto* cfg=reinterpret_cast<const __gm__ NativeResident::Config*>(config);
     if((cfg->heads!=4 && cfg->heads!=8) || cfg->chunks==0 || cfg->dual)return;
-    NativeResident::Run(q,k,v,g,beta,alog,dt,initial,workspace,output,final,config);
+    if(cfg->hasInitial && cfg->reserved>1)return; // private prototype: model zero-init varlen only
+    NativeResident::Run(q,k,v,g,beta,alog,dt,initial,workspace,output,final,config,unused);
 }

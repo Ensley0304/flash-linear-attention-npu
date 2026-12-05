@@ -1,0 +1,25 @@
+{
+  "windows": [
+    {
+      "begin_monotonic": 33199.98488873,
+      "end_monotonic": 33200.3738041,
+      "scope": "baseline brackets, candidate, warmups and C64"
+    }
+  ],
+  "policy": "existing guard; two-second padding",
+  "foreign_in_padded_windows": [
+    {
+      "pid": 3655364,
+      "own": false,
+      "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+      "observed_monotonic": 33198.74625629
+    },
+    {
+      "pid": 3655364,
+      "own": false,
+      "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+      "observed_monotonic": 33201.28250284
+    }
+  ],
+  "no_foreign_observed_in_padded_windows": false
+}

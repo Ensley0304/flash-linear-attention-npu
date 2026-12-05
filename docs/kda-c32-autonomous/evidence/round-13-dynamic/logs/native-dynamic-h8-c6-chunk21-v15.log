@@ -1,0 +1,3 @@
+/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py:125: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:340.)
+  base_out=torch.empty_like(out);base_final=torch.empty_like(final)
+{"case": "h8-t16384-dense", "output_uint8_equal": false, "state_uint8_equal": false, "precision_pass": true, "dual": false, "wall_us": [167.9699998931028]}

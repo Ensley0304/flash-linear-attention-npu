@@ -21,3 +21,6 @@ docs/kda-c32-autonomous/evidence/**/*.csv -whitespace
 docs/kda-c32-autonomous/evidence/**/*.log -whitespace
 # Frozen compiled sources retain even original blank-line whitespace.
 docs/kda-c32-autonomous/evidence/**/v4-exact-source/** -whitespace
+# Raw msprof help/README text retains the installed tool's whitespace.
+docs/kda-c32-autonomous/evidence/**/profile-*/README.txt -whitespace
+docs/kda-c32-autonomous/evidence/round-11-cu-taskonly/orchestration/msprof-help-task-only.txt -whitespace

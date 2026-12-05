@@ -1,5 +1,15 @@
 # A3 KDA C32 自主优化起点
 
+最新：统一驻留 V10 的八项 fresh 原 CPU FP64/mixed attention、poison/finite 全通过，
+各项都有 task-only 正向有效采集，完整 C64/C32 为 1.119–1.663×；辅助 FP32 末态旧
+strict 单列失败。H4 短 dense 的 V13 生产批处理+V64 为 1.565×，尚未反向/八项验收。
+双 head V1/波前 V2/V64 波前 V3 和原始 V 打包均完整实测但无净收益。原始证据见
+[round-10](evidence/round-10-pair-vpack/README.md)、
+[round-11](evidence/round-11-cu-taskonly/README.md)、
+[round-12](evidence/round-12-unified-eight-controls/README.md)。
+[可调消费者 V14/V15](NATIVE-DYNAMIC-DESIGN.md) 已完整实测、精度通过但明显回退，不采用。
+默认 G5 及正确回退未变，八项各自 1.8× 的真实 goal 仍 active。
+
 本窗口迭代状态见 [ITERATIONS.md](ITERATIONS.md)，分段精确修复设计见
 [EXACT-REPAIR-DESIGN.md](EXACT-REPAIR-DESIGN.md)。目标仍为八项各自完整1.8×，未完成。
 原始任务CSV、精度JSON、PID归属和构建清单在
@@ -13,7 +23,8 @@
 见[STATE-MAP-DESIGN.md](STATE-MAP-DESIGN.md)与round-05。
 完整四槽rank流水也已实测：两短dense原精度通过，但H4列分片/H8单band倍率0.853/0.931，
 均慢，未采用。见[STATE-MAP-POOL-PLAN.md](STATE-MAP-POOL-PLAN.md)末节及round-06。
-下一F状态驻L1方案只有组件通过，完整路线未实现；见[STATE-MAP-RESIDENT-DESIGN.md](STATE-MAP-RESIDENT-DESIGN.md)。
+更早 F 状态方案只有组件；随后原 Y/Gamma 驻留 FULL 和统一 cu 路线均已实现，
+最新状态以上段及 [RESUME.md](RESUME.md) 为准。
 
 本分支从历史准确快路径 `f04af582e3dbf3c8b7f70ff913a67990cf4817f2` 建立。默认数学和选择表保持原基线；新增候选均默认关闭或独立私有entry。历史完整倍率约1.06–1.32×，不是本次重新测量的数字，也不是默认公开路由自动选中的统一配置。
 

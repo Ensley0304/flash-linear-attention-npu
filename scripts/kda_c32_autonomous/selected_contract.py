@@ -36,11 +36,13 @@ def build_options(case):
     }
 
 
-def tiling_words(case, *, initial=False, export_state=True):
+def tiling_words(case, *, initial=False, export_state=True, cu_override=None):
     t, h = case["tokens"], case["heads"]
     assert h in (4, 8) and t > 0 and t % 32 == 0
     assert not (initial and case["quartet"]), "legacy quartet nonzero init is unsupported"
-    cu = [0, t // 8, 3 * t // 8, t] if case["varlen"] else [0, t]
+    cu = list(cu_override) if cu_override is not None else [0, t // 8, 3 * t // 8, t] if case["varlen"] else [0, t]
+    assert cu[0]==0 and cu[-1]==t and all(a<b for a,b in zip(cu,cu[1:]))
+    assert cu_override is None or case['varlen'], 'custom cu is an explicit varlen diagnostic only'
     assert all(x % 32 == 0 for x in cu)
     pairs = (8 if h == 4 else 10) if case["varlen"] else h
     blocks = 4 * h if case["quartet"] else 2 * pairs

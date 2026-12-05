@@ -260,3 +260,54 @@ SDK dav-c220 and was rejected before implementation. Eight-row1.8 remains active
 ## Packed Gamma controls (round-09)
 
 V6单向guard过的完整C64/C32=1.655374，原FP64/mixed、poison/finite、strict V4字节和实际packed Gamma audit过。V7 strided V无净收益。V8 merged-ready精度过，首轮性能因foreign PID拒绝，不报倍率。详round-09原始回执，下一优先双head交错完整闭环设计。
+
+## 完整双 head 与原始 V 搬运 (round-10)
+
+完整 Pair V1、提前本head下一chunk的波前V2、V64两state波前V3均实现，H8短原CPU
+FP64/mixed、poison/finite、strict驻留字节过；H4 V1也过。完整 Task H8分别
+2491.730/2050.999/1921.222µs，驻留约1836µs，均无净收益。原始V由producer在线打包
+的V9精度/strict/真实V审计过，但Task1949.321µs，也不采用。不能把半套组件当FULL，
+以上均是包含Prepare/Solve/Gamma/Y/H/O的真单launch。旧PMU模式原始证据保留在round-10。
+
+## 任务只计时与统一三段 cu (round-11)
+
+发现 msprof ai-core 默认on，旧脚本指定PipeUtilization；新profile_state_map显式
+task-time=l0/ai-core=off并保存配置和guard源码SHA，未削弱原PID前后各2秒规则。
+同V6对象H8短新口径正反向完整倍率1.656427..1.659583，guard均过。
+统一V10真正实现raw参数13的cu读取、每序列零状态和可选末态导出，奇数chunk边界
+cu=[0,32,96,224]及原三段H8短精度过；dense严格等于V6。完整构建七个对象/精确源码
+在归档 edf5addbf607bd0b39ca1a5e930b379f4cb503a525fe7d8930e61e1393fa894f。
+
+## 全八项 fresh 精度、正向性能与生产批处理 (round-12)
+
+统一V10全八项原CPU FP64/mixed attention及poison/finite通过，辅助FP32末态strict
+失败单列。全部八项有效task-only正向完整倍率依cases顺序：
+1.330140/1.119439/1.388693/1.148312/1.662793/1.520219/1.625944/1.278566。
+H4短cu前两次有真实外部forkserver/ATK进程而拒绝，第三次guard过，未改守卫。
+有一个口头状态误把r3的保守summary占位当guard失败，已读回原guard并明确更正。
+raw摘要未改写，最终按独立measurement-guard接受。未反向/ATK/正式路由，目标未成。
+
+V11 single-Free H8短及奇数cu原精度、strictV10过，性能foreign拒绝。
+V12 H4 V64原精度/strict过，约3%改善，完整倍率1.388982。
+V13在V12基础只开生产norm/factor batch，原精度过，Task对照/候选/对照=
+1746.285/1528.030/1749.505µs，完整C64=2391.452，1.565056倍，guard过。
+真实compact输出/Gamma再次审计过；输出非严格等V12但没有放宽原精度。
+本轮完整包 d916d8de07e17a32e3acb70c2bc94b2b74951de20d012dffdc8daac2b341c002。
+
+W/U+Gamma组合三组真实NPU因子CPU模拟原mixed通过，仅可行性，未声称NPU或速度。
+当前已编码/编译可调消费者V14：跨组BF16状态GM传递、FIX_S后独占HReady发布，
+两作业投影ahead，H8 C6/P14和H4 V64 C6/P14+batch。H8 32/672/短模型原精度及
+strictV10过，首轮Task被foreign拒绝。GM状态往返和新增等待全部计入FULL，不直接推算收益。
+
+## 动态 consumer 的实际闭环 (round-13)
+
+V15保持C6/P14，仅在HReady/factor/Gamma已齐时提前投影第二项，否则先完成当前作业，
+cu reset不作可选lookahead。H8/H4 V64短模型原精度、poison/finite、strict对应驻留过，
+奇数cu也过。guarded task-only H8=2697.940µs，驻留1847.880/1848.800µs，倍率1.116607；
+H4=2367.400µs，V13驻留1533.980/1532.460µs，倍率1.004891，均明显回退不采用。
+没有把GM、轮询或调度的某一项当未经测量的确定根因。完整实现负结果留档。
+selector14有持续外部作业，确认own等待无context后仅SIGINT自己等待者，重查空闲
+selector0/card0/chip0继续；未碰外部进程。旧中断和新目录均保留。
+完整包 de2758996f5b34f8e83491be763d2321a917e2a762971dfe2491419b0520c92a。
+同次当前源码全七个V10对象重编与实际八项使用对象逐字节相同，29个可达源+builder
+逐项对Git index，V15原型31个可达源也对齐。下一完整W/U+Gamma组合，公开路由不变。

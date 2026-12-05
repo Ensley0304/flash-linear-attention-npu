@@ -1,4 +1,38 @@
-最新round-09：V6 packed-Gamma H8短原FP64/mixed及strict V4字节通过，guard过Task V4/V6/V4=2003.700/1836.443/2003.860us，C64=3040.000us，倍率1.655374，只有正向。V7 strided V原精度/strict V6过但无Task净益；V8 merged-ready原精度/strict V7过，首轮Task因foreign guard拒绝。下一结构设计NATIVE-PAIR-DESIGN.md，尚未编码，不外推成失败。默认G5不变，八项1.8仍active。
+最新 round-12：统一驻留 V10 全八项 fresh 原 CPU FP64/mixed attention、poison/finite
+通过，完整 task-only 正向倍率依 cases 顺序为 1.330140/1.119439/1.388693/1.148312/
+1.662793/1.520219/1.625944/1.278566。H4短varlen 原/r2 真 foreign 拒绝，r3 guard过；
+不要混淆 task-summary 的保守 occupancy_verified=false 与独立 guard 结果。
+全部辅助 FP32 末态 strict 失败仍单列，原模型 export=false。正式 ATK/最终实际路由未完成。
+H4短 V12 V64 约3%小收益，V13加生产批处理原精度过，Task V12/V13/V12=
+1746.285/1528.030/1749.505us，完整 C64=2391.452，1.565056×，单方向。
+V11 single-Free 原精度及奇数cu/strict V10过，性能因foreign拒绝，不报收益。
+完整包 d916d8de07e17a32e3acb70c2bc94b2b74951de20d012dffdc8daac2b341c002，
+本地 outputs/kda-c32-autonomous/round-pair-cu；原始 JSON/CSV/冻结校验器在 round-12。
+
+最新 round-13：动态 consumer V14/V15完整实现，详 NATIVE-DYNAMIC-DESIGN.md。
+V14 H8 32/672/短模型原精度/strictV10过，但首轮Task foreign拒绝。V15仅让提前投影
+在HReady/factor/Gamma齐备时发生，H8/H4 V64短模型原精度/strict对应驻留过，
+奇数cu原精度/strict过。guarded Task H8=2697.940us（驻留1847.880/1848.800），
+完整倍率1.116607；H4=2367.400us（V13对照1533.980/1532.460），完整倍率1.004891。
+均明显回退，不采用；不能把“有进展证明”当有效性能重叠。
+本轮唯一GPU runner run_dynamic_v15_card0.py 已全部结束，无待续worker。
+selector14/card7/chip0近期持续被外部作业占用，确认自己的等待者尚无context后只SIGINT
+该进程并保存日志，改用实时空闲的selector0/card0/chip0，所有NPU身份/guard再次核验。
+所有芯片均非预占；下一轮继续先实时核验占用，不假设0或14空闲。
+HReady 额外 workspace 已由 builder/validator 准确记录，非纯片上状态，不得隐瞒GM成本。
+下一优先完整 W/U+Gamma 组合，目前只有三组真实因子 CPU 可行性，尚无 NPU组合实现/性能；见相应设计。
+所有候选仍 private、默认 G5 不变，八项各1.8真实goal保持active。
+
+round-10/11：双head完整 V1、波前V2、V64波前V3 均过原短模型精度，但 H8 Task
+2491.730/2050.999/1921.222us 都慢于V6约1836us；原始V在线打包也慢(1949.321us)。
+旧采集启用 PipeUtilization PMU，已保留而未冒充新任务只计时口径。新 explicit
+--task-time=l0 --ai-core=off 下，V6 H8短正/反向完整倍率1.656427..1.659583，guard全过。
+统一 V10 奇数 cu=[0,32,96,224] 及三段原模型均已真正实现、验收，不是CPU拼接。
+round-10/11 完整包 edf5addbf607bd0b39ca1a5e930b379f4cb503a525fe7d8930e61e1393fa894f。
+
+以下为更早恢复记录，状态以上段和 raw 回执为准。
+
+历史round-09：V6 packed-Gamma H8短原FP64/mixed及strict V4字节通过，guard过Task V4/V6/V4=2003.700/1836.443/2003.860us，C64=3040.000us，倍率1.655374，只有正向。V7 strided V原精度/strict V6过但无Task净益；V8 merged-ready原精度/strict V7过，首轮Task因foreign guard拒绝。默认G5不变，八项1.8仍active。
 
 最新round-08：Native Gamma/Y/L1真实FULL已实现，H4/H8短原CPU/mixed通过。H8 V4正反向完整C64/C32=1.518..1.531x，守卫过，仅单项1.5里程碑，八项1.8未成。H4 split64无益。当前V6 packed-Gamma已构建，等待672/full strict-V4及FP64；需核worker，勿重复启动。原G5路由不变。TLS推送改用命令局部http.sslBackend=openssl已成功推aa901d0a2，origin仍上游禁推。
 

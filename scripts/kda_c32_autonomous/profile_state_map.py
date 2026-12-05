@@ -8,6 +8,7 @@ import sys
 import re
 import time
 from selected_contract import ROOT,read_cases
+DRIVER_SOURCE=Path(__file__).read_bytes()
 
 
 def main():
@@ -20,6 +21,7 @@ def main():
     p.add_argument('--reverse-bracket',action='store_true')
     p.add_argument('--host-poison',action='store_true',help='copy identical poison bytes from CPU outside timing; avoids AICPU Fill dependency')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
+    (a.output/'profiler_driver.py').write_bytes(DRIVER_SOURCE)
     for build in (a.build,a.reference_map_build):
         if build and json.loads((build/'map-build.json').read_text()).get('trace_enabled'):
             raise RuntimeError('phase trace builds are diagnostic; use trace-off objects for Task Duration comparison')
@@ -39,7 +41,7 @@ def main():
     if a.dual:command += ['--dual']
     if a.reverse_bracket:command += ['--reverse-bracket']
     if a.host_poison:command += ['--host-poison']
-    audit=collect(command,a.profile_dir,a.card,a.chip)
+    audit=collect(command,a.profile_dir,a.card,a.chip,profiler_options=['--task-time=l0','--ai-core=off'])
     result=json.loads((a.output/'result.json').read_text());windows=result['measurement_windows']
     strangers=interference(audit,windows)
     (a.output/'measurement-guard.json').write_text(json.dumps(dict(windows=windows,policy='existing guard; two-second padding',

@@ -22,14 +22,23 @@ def main():
                 expected=torch.diag(g)
             # Off-diagonal sign zeros from gamma*+0 must also agree.
             equal=torch.equal(actual.view(torch.uint8),expected.view(torch.uint8))
-            rows.append(dict(chunk=chunk,head=head,gamma_diagonal_uint8_equal=equal,finite=bool(torch.isfinite(actual).all())))
+            row=dict(chunk=chunk,head=head,gamma_diagonal_uint8_equal=equal,finite=bool(torch.isfinite(actual).all()))
+            if ctx.get('pack_v',False):
+                packed=raw[base+52*1024:base+60*1024].view(torch.bfloat16).reshape(32,128)
+                original=ctx['inputs'][2][0,chunk*32:(chunk+1)*32,head,:].contiguous() if 'inputs' in ctx else ctx['resident_input_v'][len(rows)]
+                row['raw_v_uint8_equal']=torch.equal(packed.view(torch.uint8),original.view(torch.uint8))
+            rows.append(row)
     report=dict(scope='actual final resident Gamma only; not every chunk and not a speed result',
         context_sha256=hashlib.sha256(a.context.read_bytes()).hexdigest(),auditor_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        loaded_case=ctx['case'],rows=rows,passed=all(r['gamma_diagonal_uint8_equal'] and r['finite'] for r in rows))
+        loaded_case=ctx['case'],rows=rows,passed=all(r['gamma_diagonal_uint8_equal'] and r['finite'] and r.get('raw_v_uint8_equal',True) for r in rows))
     report['gamma_storage']='eight packed NZ diagonal fractals only' if ctx.get('packed_gamma',False) else 'dense ND diagonal'
     if a.compact_output:
         item={k:ctx[k] for k in ('case','native_resident','capture_scope','pool_workspace','pool_layout','candidate_output','candidate_state')}
         item['packed_gamma']=ctx.get('packed_gamma',False)
+        item['pack_v']=ctx.get('pack_v',False)
+        item['cu_seqlens']=ctx.get('cu_seqlens')
+        if ctx.get('pack_v',False):
+            item['resident_input_v']=torch.stack([ctx['inputs'][2][0,c*32:(c+1)*32,head,:].contiguous() for c in range(max(0,n-4),n) for head in range(h)])
         item['input_identity']=[dict(shape=list(z.shape),dtype=str(z.dtype),sha256=hashlib.sha256(z.contiguous().view(torch.uint8).numpy().tobytes()).hexdigest()) for z in ctx['inputs']]
         item['original_context_sha256']=report['context_sha256']
         torch.save(item,a.compact_output)

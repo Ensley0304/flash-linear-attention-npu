@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/data/codex-kda-c32-autonomous-a3-20261205/venv/bin/python",
+    "/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py",
+    "--build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-unified-v10",
+    "--baseline-build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build",
+    "--output",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-unified-taskonly-h8-t131072-varlen-v10",
+    "--case",
+    "h8-t131072-varlen",
+    "--card",
+    "7",
+    "--chip",
+    "0",
+    "--wait-idle-seconds",
+    "600",
+    "--clean-idle-seconds",
+    "2.1",
+    "--c64",
+    "--skip-fp64",
+    "--host-poison"
+  ],
+  "profiler_options": [
+    "--task-time=l0",
+    "--ai-core=off"
+  ],
+  "guard_sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9",
+  "card": 7,
+  "chip": 0
+}

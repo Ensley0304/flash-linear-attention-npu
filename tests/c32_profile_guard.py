@@ -4,10 +4,16 @@ import re
 import shlex
 import subprocess
 import time
+import hashlib
 from pathlib import Path
+GUARD_SOURCE=Path(__file__).read_bytes()
 
-def collect(command,output,card,chip,timeout=1800):
+def collect(command,output,card,chip,timeout=1800,profiler_options=None):
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
+    options=['--aic-metrics=PipeUtilization'] if profiler_options is None else list(profiler_options)
+    (output/'guard.py').write_bytes(GUARD_SOURCE)
+    (output/'collection-config.json').write_text(json.dumps(dict(command=command,profiler_options=options,
+        guard_sha256=hashlib.sha256(GUARD_SOURCE).hexdigest(),card=card,chip=chip),indent=2)+'\n')
     def occupancy(label):
         r=subprocess.run(['npu-smi','info','-t','proc-mem','-i',str(card),'-c',str(chip)],text=True,capture_output=True,check=True)
         text=r.stdout+r.stderr;(output/(label+'.occupancy.txt')).write_text(text)
@@ -22,8 +28,7 @@ def collect(command,output,card,chip,timeout=1800):
     assert not occupancy('before'),'chip occupied'
     audit=[]
     with (output/'profile.log').open('w') as log:
-        proc=subprocess.Popen(['msprof','--application='+shlex.join(command),'--output='+str(output/'all-cases'),
-                               '--aic-metrics=PipeUtilization'],stdout=log,stderr=subprocess.STDOUT)
+        proc=subprocess.Popen(['msprof','--application='+shlex.join(command),'--output='+str(output/'all-cases'),*options],stdout=log,stderr=subprocess.STDOUT)
         start=time.monotonic();counter=0
         while proc.poll() is None:
             for pid in occupancy(f'during-{counter}'):

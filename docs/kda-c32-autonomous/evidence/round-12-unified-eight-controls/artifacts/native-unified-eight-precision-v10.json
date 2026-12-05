@@ -1,0 +1,77 @@
+{
+  "scope": "all eight fresh original CPU FP64/mixed attention, not final ATK or speed acceptance",
+  "rows": [
+    {
+      "case": "h4-t16384-dense",
+      "result": "/data/codex-kda-c32-autonomous-a3-20261205/native-unified-h4-t16384-dense-v10/result.json",
+      "sha256": "e7461f467ba9374342d065775e0644a9659d32f905b42a79dadcc00fac953e1f",
+      "precision_pass": true,
+      "fp64_nrmse": 0.004156662910302215,
+      "object_sha256": "831bf9fae17af519ed58d38e7052a86f158ba7ee3229df812e14d0f99aeca30e",
+      "auxiliary_state_pass": false
+    },
+    {
+      "case": "h4-t16384-varlen",
+      "result": "/data/codex-kda-c32-autonomous-a3-20261205/native-unified-h4-t16384-varlen-v10/result.json",
+      "sha256": "deb8baf618a4e1cdc8cfa83e8f5ba7f52d1bca2374e0b94339d9c2d38a135358",
+      "precision_pass": true,
+      "fp64_nrmse": 0.0041563860588176875,
+      "object_sha256": "3382f3bfa7415432eca9a8cbfcf39bda201045ee375fc010fb0ee242e2ae1eb3",
+      "auxiliary_state_pass": false
+    },
+    {
+      "case": "h4-t131072-dense",
+      "result": "/data/codex-kda-c32-autonomous-a3-20261205/native-unified-h4-t131072-dense-v10/result.json",
+      "sha256": "16b72f3666b7f973ba56a4e48d128a0522dac8c62e2fd18f7bec9787d2936fbf",
+      "precision_pass": true,
+      "fp64_nrmse": 0.00429130291625048,
+      "object_sha256": "b2beaa7820031c0895b23cf7b98f79d116a97408d36b2ff41abb72e7371e84e6",
+      "auxiliary_state_pass": false
+    },
+    {
+      "case": "h4-t131072-varlen",
+      "result": "/data/codex-kda-c32-autonomous-a3-20261205/native-unified-h4-t131072-varlen-v10/result.json",
+      "sha256": "0d97d1a58965e5fbe8749a5189642bd1e8e8b25becc3bb78d0c7bc5bb449fbae",
+      "precision_pass": true,
+      "fp64_nrmse": 0.004286382922817833,
+      "object_sha256": "d9784de7866913da8425eeecdbac8385fd979ef07d5aa936df64c405ee4d0b61",
+      "auxiliary_state_pass": false
+    },
+    {
+      "case": "h8-t16384-dense",
+      "result": "/data/codex-kda-c32-autonomous-a3-20261205/native-unified-h8-t16384-dense-v10/result.json",
+      "sha256": "0a9bf76261e642f985c7e4e43ff737db3a82fcae7827ec1e5da8a7cdfc3789ac",
+      "precision_pass": true,
+      "fp64_nrmse": 0.004264977806617212,
+      "object_sha256": "2e8381393e6951a9f5c93ef21563428472fdecf42c902879bc73b907b2bd8084",
+      "auxiliary_state_pass": false
+    },
+    {
+      "case": "h8-t16384-varlen",
+      "result": "/data/codex-kda-c32-autonomous-a3-20261205/native-unified-h8-varlen-short-v10/result.json",
+      "sha256": "4641e415f6c94dcc3c125bf0e2e1148f3632d678ed4b4f6d079d8168efc6bd6c",
+      "precision_pass": true,
+      "fp64_nrmse": 0.004259307207005614,
+      "object_sha256": "4489013c0f8edde8d5ed5e15886fec7cffc0196bc496f7876868d229b186ff18",
+      "auxiliary_state_pass": false
+    },
+    {
+      "case": "h8-t131072-dense",
+      "result": "/data/codex-kda-c32-autonomous-a3-20261205/native-unified-h8-t131072-dense-v10/result.json",
+      "sha256": "64aebb74b352c87af3b26b78b09d3ec644b2eedf8c2166a2b08021456f068814",
+      "precision_pass": true,
+      "fp64_nrmse": 0.004166842727173845,
+      "object_sha256": "2e8381393e6951a9f5c93ef21563428472fdecf42c902879bc73b907b2bd8084",
+      "auxiliary_state_pass": false
+    },
+    {
+      "case": "h8-t131072-varlen",
+      "result": "/data/codex-kda-c32-autonomous-a3-20261205/native-unified-h8-t131072-varlen-v10/result.json",
+      "sha256": "1b51986a2afbe71e02b912ff5f14e656b1ee29dc5811b2f30f1c2995f93f52e2",
+      "precision_pass": true,
+      "fp64_nrmse": 0.004165264817414775,
+      "object_sha256": "a2186fc5af783264d2a1d53c1b289036a1000477dae6bb4e36b2d494def52fb6",
+      "auxiliary_state_pass": false
+    }
+  ]
+}
