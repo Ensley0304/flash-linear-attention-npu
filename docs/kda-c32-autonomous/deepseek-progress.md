@@ -482,3 +482,39 @@ INDEPENDENT_Y_INPUTS / D_BRIDGE_BF16 / DELTA_BRIDGE_BF16`。
 （`workspace` 里 4 个 slot 全都在），把 `D_old = Kplus@BF16(H_j)` 与
 `D_new = BF16(Kplus*gamma_{j-1})@BF16(H_{j-1}) + Kplus@BF16(Delta_{j-1})` 在 FP64 下比较，
 看差异是否落在既有的每 chunk BF16 状态舍入同一量级。这不需要改算法、没有死锁风险。
+
+## 27. 第 5 轮：试图在 kernel 自身数据上做状态滞后判据 —— 未能成立
+
+目标（不需要改算法、没有死锁风险的判据）：kernel 每 chunk 都往 GM record ring
+（`workspace`，4 个 slot）写 `Kplus`（BF16 32×128）、`State`（BF16 128×128）、`Delta`
+（FP32 128×128）、以及 metadata 里的 `gamma`（FP32 128）。把这些 dump 出来，就能离线比较
+`D_old = Kplus@BF16(H(j))` 与 `D_new = BF16(Kplus*gamma_{j-1})@BF16(H_{j-1}) + Kplus@BF16(Delta_{j-1})`。
+
+实现并跑通的部分：
+- `replay_bench.py --dump-ring`：把 `workspace` 整块 dump 成 `.npy`（h4 3.02 MB / h8 5.99 MB，尺寸与
+  `heads*PcHeadBytes` 对得上）；
+- `analyze_state_lag.py`：按 `layout.h` 的偏移解码并计算两种 D，并且**自带自检**：
+  必须先用 `Kplus@BF16(State_prev)` 重算出记录里的 `D`，重算对不上就判定解码错误、结论作废；
+- `inspect_ring.py` / `inspect_ring2.py`：先用字段量级、再用穷举配对检查布局。
+
+结果（A3，`a3-sel4` 对象）：
+
+| 检查 | h4-t16384-dense | h8-t16384-dense |
+|---|---|---|
+| 字段量级 | betas∈(0.74,0.92)、gamma∈[0,0.69]、kplus rms 2.6e-2、state rms 7.2e-3、delta rms 4.9e-3、D rms 2.6e-3 —— 全部合理 | 同量级，同样合理 |
+| 自检 `D_old` 重算 vs 记录（相对最大残差） | 1.24e+01 | 1.74e+01 |
+| D 与 State 的 4 种 slot 配对穷举 | 全部 8.5–12.0 | 全部 9.5–12.5 |
+| 状态递推 `gamma*State(prev)+Delta` 的 4 种候选 | 全部 7.8–10.1 | 全部 7.8–9.1 |
+
+即：字段量级都对（`sqrt(128)*rms(Kplus)*rms(State)` ≈ 2.1e-3，与实测 D 的 2.6e-3 一致），
+但**没有任何一种 slot/字段配对能把 `D` 或状态递推重算出来**（残差 ~10 倍，等于完全对不上）。
+说明 `layout.h` 里的 GM 偏移不足以还原运行时语义（至少 `State`/`D` 的实际归属或写回顺序与我读代码的
+理解不同），自检如实拦住了，**没有产出任何"数值可行"或"不可行"的结论**。
+
+结论与处理：
+- 这条"离线读 ring 做判据"的路子**不成立**，两个分析脚本保留但只能作为布局探测工具，
+  不得用来支撑任何精度结论；判据必须**在 kernel 内**做（同一份代码只换 `D` 的算法，直接看原 mixed）。
+- 本轮没有性能改动，八项状态维持第 25 节（1.192–1.321，0/8 达 1.5×、0/8 达 1.8×）。
+- 下一步只能在 kernel 内做：加一个 opt-in 宏，让 `D(j)`/`E(j)` 改用
+  `BF16(Kplus⊙gamma_{j-1})@BF16(H_{j-1}) + Kplus@BF16(Delta_{j-1})`，先只求"能编译、不非有限、
+  能过原 mixed"，性能其次；过不了就回退并宣告该方向关闭。
