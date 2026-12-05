@@ -62,17 +62,7 @@ constexpr uint32_t MetadataUb = 40 * KiB;
 constexpr uint32_t WorkUb = 44 * KiB;
 constexpr uint32_t WorkSlotBytes = 68 * KiB;
 constexpr uint32_t WorkSlots = 2;
-// 4 KiB extras slot for the cached Gather offset table. The hardware contract
-// allows up to 192 KiB of UB; this uses 184 KiB. The table is chunk-invariant, so
-// priming it once per task removes 32 scalar SetValue plus 32 vector Adds per
-// chunk. KDA_C32_NO_CACHED_GATHER is the exact rollback and A/B switch.
-#if defined(KDA_C32_NO_CACHED_GATHER)
-#define KDA_C32_UB_EXTRA 0
-#else
-#define KDA_C32_UB_EXTRA (4 * KiB)
-#define KDA_C32_CACHE_OFFSET (WorkUb + 136 * KiB)
-#endif
-constexpr uint32_t UbBytes = WorkUb + WorkSlots * WorkSlotBytes + KDA_C32_UB_EXTRA;
+constexpr uint32_t UbBytes = WorkUb + WorkSlots * WorkSlotBytes;
 
 constexpr uint32_t E0L0C = 0;
 constexpr uint32_t E1L0C = 16 * KiB;
@@ -93,7 +83,7 @@ static_assert(Ccorr + 8 * KiB == Score && Score + 8 * KiB == D);
 static_assert(D + 16 * KiB == Delta && Delta + 64 * KiB == State);
 static_assert(State + 32 * KiB == RecordBytes);
 static_assert(StateL1 + 2 * 32 * KiB == L1Bytes);
-static_assert(UbBytes <= 192 * KiB);
+static_assert(UbBytes == 180 * KiB && UbBytes <= 192 * KiB);
 static_assert(DeltaL0C + 64 * KiB == L0CBytes);
 static_assert((RecordBytes & 255U) == 0);
 } // namespace KdaForward::Arch22::Chunk32
