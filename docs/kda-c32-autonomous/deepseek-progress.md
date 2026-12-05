@@ -895,3 +895,60 @@ AIC 的 S3/S8a 各变成两个 MMAD（`Kplus@U` + `Kplus@DeltaBf16`），不再�
 **风险控制**：上一个纯顺序改动死锁过（error 507014）。所以这里只做**加法**：
 先新增发布与新增等待，确认不挂；再删掉旧的等待关系。任何一步出现 hang 或 mixed 失败立即回退到
 `a3-sel6`（对应 commit `5ccb09fd3`）。
+
+## 43. 路线 D / M1+M2a 完成：两次发布已就绪，且不影响数值
+
+**布局再扩一档**：`StateScaled = 212 KiB`（存 `BF16(gamma_{j-1}⊙H(j-1))`），
+`RecordBytes` 212 → **244 KiB**；`DeltaBf16`(180 KiB) 存 `BF16(Delta)`。
+两者与既有 `State`(148 KiB) 并列，默认都不写不用。workspace 仍按 `HEAD_BYTES` 推导，
+不需要再改公式。
+
+**关键发现（让 M2a 变便宜）**：`EarlyGamma` 路径（第 3 轮起所有 case 都开着）已经在
+**等 Delta 之前**调用 `PrepareScaledState64(currentState,gamma,work7,rowScale7)`，
+所以 `work7` 里本来就躺着 FP32 的 `gamma⊙H_prev`。也就是说"提前发布"不需要新增计算，
+只需要在那一刻 cast + 写 GM。
+
+**M2a 实现**（`KDA_C32_STATE_LAG`，默认关）：
+- 在 `PrepareScaledState64` 之后、`CrossCoreWaitFlag(CubeReadyFlag(…,2))` 之前，
+  把 `work7` cast 成 BF16 写到 `StateScaled`（scratch 在 `W+84 KiB`）；
+- Delta 到达后，把 `d64` cast 成 BF16 写到 `DeltaBf16`（scratch 在 `W+100 KiB`）。
+两处 scratch 都落在 consumer 侧的空窗（`W+68..116 KiB`，其中 `W+68..84` 被既有
+`DeltaBf16` 编译选项的 `deltaInput` 占用、`W+116` 起是 producer 的 gate，故取 84/100）。
+
+**验证（A3）**：
+
+| 检查 | 结果 |
+|---|---|
+| 默认构建 vs `a3-sel6` 输出 | `identical=True`（布局扩展仍数值惰性） |
+| M2a 构建 vs 默认构建输出 | `identical=True`（AIC 未改，符合预期） |
+| msprof `h4-t16384-dense` 默认 | C32 **1904.5 µs**，×1.271 |
+| msprof 同上、M2a 开 | C32 **1993.2 µs**，×1.204 |
+
+M2a 目前**慢 4.7%**，这是预期的：每 lane 每 chunk 多写 2×8 KiB（quartet）到 GM，
+这部分要由 M2b（AIC 不再等合并 state）来偿还。**所以 M2a 只作为"通道已验证"的中间态，
+不是候选。**
+
+**顺带修的第二个真实缺陷**：`validate.py` 的末态快照把 `181/180/148 KiB` 写死，
+record 一变大就崩（连续 3 次 msprof 无 CSV）。现在 record 布局常量集中在
+`selected_contract.py`（`RECORD_BYTES/HEAD_BYTES/STATE_OFFSET/DELTA_BF16_OFFSET/STATESCALED_OFFSET`），
+由 validate 引用，单一来源。
+
+## 44. 下一步（M2b，下轮做）
+
+AIC 的 S3（D）与 S8a（E）改成两项累加：
+
+```
+D(j) = Kplus(j) @ StateScaled(slot j-1)   ← 现有 MMAD（cmatrixInitVal=true）
+     + Kplus(j) @ DeltaBf16(slot j-1)     ← 新增 MMAD（cmatrixInitVal=false，左操作数复用）
+```
+
+实现要点（已核对代码）：
+- 左操作数 `KplusL1` 两者相同，`l0a` 只需装载一次；只有 `l0b` 需要从 `DeltaBf16` 的 L1 区
+  再 transpose-load 一次，位置放在第一个 MMAD 的 `M_MTE1` 之后（此时 l0b 已消费完）；
+- 新增 L1 区：`StateScaled` 已在 `StateL1`(136 KiB) 用 32 KiB，L1 在 168..200 KiB 还有 32 KiB
+  空余，正好放两份 `DeltaBf16`（quartet 每 bank 16 KiB）；
+- Fixpipe 仍只发一次（累加完再写 D / 留在 L0C 给 S8b）；
+- 之后 `ProjectState32` 需要一个 `TwoTerm` 变体（新函数，不改默认路径）。
+
+M2b 之后**不可能逐 bit 等价**（把"相加后再舍入"改成"两加数各自舍入"），必须重跑
+原 CPU FP64 + 原 mixed；若 mixed 失败或净收益为负，立即回退到 `5ccb09fd3`。
