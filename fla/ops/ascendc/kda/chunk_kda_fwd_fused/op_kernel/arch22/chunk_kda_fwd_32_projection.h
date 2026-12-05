@@ -173,11 +173,18 @@ __aicore__ inline void ProjectState32TwoTerm(
         AscendC::LoadData2dTransposeParams right2{};
         right2.repeatTimes=1;
         right2.srcStride=1;
+        // Diagnostic split: read the same L1 buffer as the first term so the second
+        // MMAD can be tested without the new delta operand.
+#if defined(KDA_C32_STATE_LAG_MMAD2_FROM_STATE)
+        auto term2Src = stateL1;
+#else
+        auto term2Src = deltaL1;
+#endif
         for(uint32_t colBand=0;colBand<Columns/16;++colBand)
             for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
                 AscendC::LoadDataWithTranspose(
                     l0b[kBand*Columns*16+colBand*16*16],
-                    deltaL1[colBand*KeyDim*16+kBand*16*16],right2);
+                    term2Src[colBand*KeyDim*16+kBand*16*16],right2);
     }
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
