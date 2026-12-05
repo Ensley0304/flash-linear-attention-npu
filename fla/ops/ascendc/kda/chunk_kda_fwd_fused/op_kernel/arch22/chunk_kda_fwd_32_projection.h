@@ -121,6 +121,83 @@ __aicore__ inline void ProjectState32(
     AscendC::PipeBarrier<PIPE_ALL>();
 }
 
+// State-lag variant of S3/S8a. The state operand arrives in two separately rounded
+// BF16 pieces: StateScaled = BF16(gamma*H_prev) and DeltaBf16 = BF16(Delta_prev), so
+//     left @ H(j) == left @ StateScaled + left @ DeltaBf16
+// The left operand is identical for both terms, so L0A is loaded once and only L0B is
+// refilled after the first MMAD has consumed it. One Fixpipe as before.
+template <bool KeepL0C, uint32_t Columns = ValueDim, bool BulkCopy = false, typename DType = float>
+__aicore__ inline void ProjectState32TwoTerm(
+    AscendC::LocalTensor<bfloat16_t> leftL1,
+    AscendC::LocalTensor<bfloat16_t> stateL1,
+    AscendC::LocalTensor<bfloat16_t> deltaL1,
+    AscendC::LocalTensor<bfloat16_t> l0a,
+    AscendC::LocalTensor<bfloat16_t> l0b,
+    AscendC::LocalTensor<float> l0c,
+    AscendC::GlobalTensor<DType> dOut)
+{
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
+    if constexpr (BulkCopy) {
+        BulkLeft<Chunk,KeyDim>(l0a,leftL1);
+        BulkRight<KeyDim,Columns>(l0b,stateL1);
+    } else {
+        AscendC::LoadData2DParams left{};
+        left.repeatTimes=1;
+        for(uint32_t rowBand=0;rowBand<Chunk/16;++rowBand)
+            for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
+                AscendC::LoadData(
+                    l0a[rowBand*KeyDim*16+kBand*16*16],
+                    leftL1[kBand*Chunk*16+rowBand*16*16],left);
+        AscendC::LoadData2dTransposeParams right{};
+        right.repeatTimes=1;
+        right.srcStride=1;
+        for(uint32_t colBand=0;colBand<Columns/16;++colBand)
+            for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
+                AscendC::LoadDataWithTranspose(
+                    l0b[kBand*Columns*16+colBand*16*16],
+                    stateL1[colBand*KeyDim*16+kBand*16*16],right);
+    }
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::MmadParams mm{};
+    mm.m=Chunk;mm.n=Columns;mm.k=KeyDim;mm.cmatrixInitVal=true;
+    AscendC::Mmad(l0c,l0a,l0b,mm);
+    AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
+    // Second term: same L0A, L0B refilled from the delta piece, accumulate into L0C.
+    if constexpr (BulkCopy) {
+        BulkRight<KeyDim,Columns>(l0b,deltaL1);
+    } else {
+        AscendC::LoadData2dTransposeParams right2{};
+        right2.repeatTimes=1;
+        right2.srcStride=1;
+        for(uint32_t colBand=0;colBand<Columns/16;++colBand)
+            for(uint32_t kBand=0;kBand<KeyDim/16;++kBand)
+                AscendC::LoadDataWithTranspose(
+                    l0b[kBand*Columns*16+colBand*16*16],
+                    deltaL1[colBand*KeyDim*16+kBand*16*16],right2);
+    }
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::MmadParams mm2{};
+    mm2.m=Chunk;mm2.n=Columns;mm2.k=KeyDim;mm2.cmatrixInitVal=false;
+    AscendC::Mmad(l0c,l0a,l0b,mm2);
+    AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
+    if constexpr (!KeepL0C) {
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
+        auto store=AscendC::FixpipeParamsV220(
+            Columns,Chunk,Chunk,Columns,false);
+        store.quantPre=sizeof(DType)==2 ? QuantMode_t::F322BF16 : QuantMode_t::NoQuant;
+        AscendC::Fixpipe<DType,float,ProjectNdOutput>(dOut,l0c,store);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
+    }
+    AscendC::PipeBarrier<PIPE_ALL>();
+}
+
 // S8b consumes the full NZ E left by ProjectState32<true>. A is 32x32 BF16
 // and Y is 32x128 BF16 in L1 NZ. The MMAD must accumulate into E; the final
 // Fixpipe writes BF16 at the caller's actual row stride (128 for head-major,

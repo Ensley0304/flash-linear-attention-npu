@@ -64,6 +64,9 @@ constexpr uint32_t AL1 = 100 * KiB;
 constexpr uint32_t CcorrL1 = 104 * KiB;
 constexpr uint32_t YL1 = 120 * KiB;
 constexpr uint32_t StateL1 = 136 * KiB;
+// Second state term (BF16 Delta) for the state-lag projection: two 16 KiB banks
+// that fit exactly in the free 168..200 KiB tail of L1.
+constexpr uint32_t StateDeltaL1 = 168 * KiB;
 constexpr uint32_t L1Bytes = 200 * KiB;
 
 constexpr uint32_t StateUb = 0;
@@ -94,6 +97,7 @@ static_assert(D + 16 * KiB == Delta && Delta + 64 * KiB == State);
 static_assert(State + 32 * KiB == DeltaBf16 && DeltaBf16 + 32 * KiB == StateScaled &&
               StateScaled + 32 * KiB == RecordBytes);
 static_assert(StateL1 + 2 * 32 * KiB == L1Bytes);
+static_assert(StateDeltaL1 + 2 * 16 * KiB <= L1Bytes);
 static_assert(UbBytes == 180 * KiB && UbBytes <= 192 * KiB);
 static_assert(DeltaL0C + 64 * KiB == L0CBytes);
 static_assert((RecordBytes & 255U) == 0);

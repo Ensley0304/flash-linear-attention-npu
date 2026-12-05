@@ -311,6 +311,9 @@ __aicore__ inline void RunProducerConsumer(
     ConsumerL0Slots stages;
     if constexpr (SlotPipeline) {if(role==1) stages.Init(aa,bb,cc);}
     AscendC::GlobalTensor<bfloat16_t> p,ma,corr,state,out;
+#if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
+    AscendC::GlobalTensor<bfloat16_t> deltaBf16;
+#endif
     AscendC::GlobalTensor<float> score;
     AscendC::GlobalTensor<typename PcBridgeType<DeltaBf16>::Type> delta;
     AscendC::GlobalTensor<typename PcBridgeType<DBf16>::Type> d;
@@ -650,6 +653,11 @@ __aicore__ inline void RunProducerConsumer(
                     (quartet ? valuePart*16*KiB : 0U);
                 REPLAY_MARK(2);
                 state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(previous));
+#if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
+                deltaBf16.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
+                    recordBase+((chunk==0 ? slot : (chunk-1)%PcSlots)*RecordBytes)+
+                    DeltaBf16+(quartet ? valuePart*16*KiB : 0U)));
+#endif
                 if(!factorPrefetch || chunk==0) {
                     if constexpr (Output) LoadProjectFactor32(nz[QplusL1/2+pb],p[QplusP/2]);
                     LoadProjectFactor32(nz[KplusL1/2+pb],p[KplusP/2]);
@@ -663,8 +671,16 @@ __aicore__ inline void RunProducerConsumer(
                         stages.IssueD<64,Output>(d);
                         stages.PreloadKres(nz[KresL1/2+pb]);
                     } else {
+#if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
+                    // Two-term D: the state arrives as BF16(gamma*H_prev) + BF16(Delta).
+                    LoadProjectState128<64>(nz[StateDeltaL1/2+sb],deltaBf16);
+                    ProjectState32TwoTerm<false,64,BulkCopy>(nz[KplusL1/2+pb],
+                        nz[StateL1/2+sb],nz[StateDeltaL1/2+sb],
+                        aa,bb,cc[Short0L0C/4],d);
+#else
                     ProjectState32<false,64,BulkCopy>(nz[KplusL1/2+pb],nz[StateL1/2+sb],
                                              aa,bb,cc[Short0L0C/4],d);
+#endif
                     }
                 } else {
                     LoadProjectState128(nz[StateL1/2+sb],state);
