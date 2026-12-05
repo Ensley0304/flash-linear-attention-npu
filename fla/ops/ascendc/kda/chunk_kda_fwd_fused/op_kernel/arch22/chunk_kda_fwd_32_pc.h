@@ -425,6 +425,11 @@ __aicore__ inline void RunProducerConsumer(
         AscendC::SyncAll<false>();
     uint32_t flagChunkBase=0,freeEpochBase=0,factorEpochBase=0,
              solveEpochBase=0,lagEpochBase=0;
+#if defined(KDA_C32_PAIR_STATS)
+    // Per-unit busy wall for the load-balance probe: written to the (otherwise
+    // unused in FULL) factors stream so the harness can read the distribution.
+    const uint64_t pairStatsT0=AscendC::GetSystemCycle();
+#endif
     for(uint32_t step=0;step<pairTasks;++step) {
         uint32_t seq=step,head=quartet ? pair/2 : pair;
         if(balancedVarlen) {
@@ -1942,6 +1947,18 @@ __aicore__ inline void RunProducerConsumer(
         if(!balancedVarlen)
             AscendC::SyncAll<false>();
     }
+#if defined(KDA_C32_PAIR_STATS)
+    {
+        const int32_t busy=static_cast<int32_t>(AscendC::GetSystemCycle()-pairStatsT0);
+#if defined(__DAV_C220_CUBE__)
+        const uint32_t unit=group;
+#else
+        const uint32_t unit=static_cast<uint32_t>(td->blockNum)+index;
+#endif
+        AscendC::WriteGmBypassDCache<int32_t>(factorStream+uint64_t(unit)*16,busy);
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+    }
+#endif
 #if defined(__DAV_C220_CUBE__)
     if constexpr (SlotPipeline) {if(role==1) stages.Release();}
 #if defined(KDA_SUPPLY_TRACE)

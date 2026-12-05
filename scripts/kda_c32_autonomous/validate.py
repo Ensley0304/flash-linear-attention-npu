@@ -139,6 +139,20 @@ def main():
             if not torch.equal(left.contiguous().view(torch.uint8), right.contiguous().view(torch.uint8)):
                 raise RuntimeError("same-input poisoned FULL launches differ")
         actual, state = copies[-1]
+        if os.getenv("KDA_DBG_PAIRS"):
+            # Load-balance probe: the kernel wrote one int32 busy-cycle count per
+            # execution unit into the unused factors stream.
+            fs = factors.cpu().view(torch.int32)
+            blocks = int(case["heads"])  # placeholder, replaced below
+            units = [int(x) for x in fs[::4][:64]]
+            total = [u for u in units if u > 0]
+            if total:
+                lo, hi = min(total), max(total)
+                print("  pair stats: n=%d min=%d max=%d imbalance=%.1f%% ticks(20ns)" % (
+                    len(total), lo, hi, 100.0 * (hi - lo) / hi))
+                print("  units:", units[:40])
+            else:
+                print("  pair stats: no data")
         if os.getenv("KDA_DBG_LAG"):
             # Diagnostic: inspect the state-lag fields the kernel left in workspace.
             import selected_contract as _sc
