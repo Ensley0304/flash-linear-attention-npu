@@ -1289,3 +1289,47 @@ AIV 侧用 `index`（本身就是那个映射的结果）写 epoch，AIC 侧必�
 - epoch 的读端目前**显式 `#if 0` 禁用**并写明原因；所有 lag 代码默认关闭。
 - 默认构建与出货 `a3-sel8` 在 3 个 case 上**逐 bit 相同**（本轮再次验证）。
 - 出货八项仍是 **1.186–1.353**，8/8 原 CPU FP64 + 原 mixed 通过。
+
+## 61. 第 19 轮：握手从 deadlock 变成"能跑完但不一致"，问题收窄到释放窗口
+
+先把 AIV/AIC 的 index 映射从代码里读出来（不需要再插桩）：
+
+```
+index = GetBlockIdx()          // AIV 0..aivCount-1
+group = index/2                // AIC 侧 group = GetBlockIdx()，两边同义
+lane  = GetSubBlockIdx()
+pair  = group/2, role = group&1
+valuePart = quartet ? (pair&1) : 0
+recordBase = workspace + (quartet ? pair/2 : pair)*PcHeadBytes
+```
+
+所以 `index = 4*pair + 2*role + lane`，而 `peer = 8*head+4*bank+lane` **并不是任何 AIV 的 index**——
+第 18 轮我按 `peer` 去等 epoch，等的地址根本没人写，所以必然 deadlock。这条猜测已被证伪并记档。
+
+**握手改成与 lane 无关的编码**：每条 AIV lane 写**自己**的计数器
+`PcLagEpochPtr(..., slot, 2*pair+lane)`（`2*pair+lane` 恰好是该 lane 的 index 空间，
+两边都能算出来，AIC 不需要知道谁是谁），AIC 对两个计数器各等一次。
+另外试过"两条 lane 原子加到同一个计数器"——**不行**：`WriteGmBypassDCache` 是标量旁路写，
+不参与 `SetAtomicAdd`，所以计数不动、仍然 deadlock。
+
+**结果**：deadlock 消失（epoch 机制成立），但仍然是 `attention-only timed output differs`。
+也就是说"发布→读取"的顺序已经保证了，剩下的不一致来自**更晚的窗口**：
+
+> AIC 在 chunk j−1 结束时释放 slot j−1 的 free epoch，AIV 随即可以为 chunk j+3 覆写该 slot——
+> 而 AIC 要到 chunk j 的 S3 才读 slot j−1 的 lag 字段。这中间存在 use-after-release 窗口。
+
+这条解释与全部现象吻合（数据本身正确、只是两次 launch 读到不同内容）。修法是把
+"读 lag 字段"并入现有的消费点，或者把该 slot 的释放推迟到 chunk j 的 S3 之后。
+这属于 free-epoch 的释放时序改动，是 M3 合批本来就要动的那块。
+
+## 62. 第 19 轮结论
+
+- **握手机制已解决**（deadlock 消失），并证伪了两条路径（`peer` 当 index、标量写做原子加）。
+- **剩一个释放窗口**：slot 的 free epoch 释放早于 lag 字段的最后一次读取。
+- 默认构建与出货 `a3-sel8` 在 3 个 case 上**逐 bit 相同**（本轮再次验证）；
+  所有 lag 代码在 `KDA_C32_STATE_LAG`/`KDA_C32_LAG_EPOCH` 之下默认关闭。
+- 出货八项仍 **1.186–1.353**，8/8 原 CPU FP64 + 原 mixed 通过。
+
+**下轮计划**：在 `PcFreeEpochPtr` 的释放点把 chunk j−1 的 slot 推迟释放一格
+（或把 lag 读取移到释放之前），然后用 `dbg-h4-t128` 快跑确认一致性，
+再上 `h4-t16384-dense` 做 mixed + 计时。这是 M2b 的最后一小步。
