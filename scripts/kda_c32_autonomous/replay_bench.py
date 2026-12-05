@@ -26,6 +26,39 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+CUBE_FIELDS = ["total", "chunks", "wait_factors", "score", "S3_state_D", "S8a_E",
+               "wait_MA", "S5_to_S8b", "wait_state", "seq", "pair", "S8b"]
+VEC_FIELDS = ["total", "chunks", "prepare", "lookahead", "free", "score_wait", "solve",
+              "factor_wait", "wait_D", "correct", "solve_wait", "wait_delta", "update",
+              "seq", "pair", "S7_delta_enqueue", "S7_compute", "S7_store", "S7_notify",
+              "S7_state_publish", "S7_free_publish"]
+
+
+def decode_cycles(final):
+    """Decode KDA_PC_TRACE_SAFE aggregate counters from the finalState buffer.
+
+    AIC lane: block group -> offset group*3*256 with header 0x50435443.
+    AIV lane: block group, lane l -> offset (group*3+1+l)*256, header 0x50435452.
+    """
+    import numpy as np
+    raw = final.cpu().numpy().view(np.uint8)
+    words = raw.view(np.int64)
+    out = dict(not_applicable=False, cube=[], vec=[])
+    for slot in range(len(raw) // 256):
+        base = slot * 32
+        head = int(words[base])
+        if head == 0x50435443:
+            values = [int(v) for v in words[base + 1:base + 13]]
+            out["cube"].append(dict(zip(CUBE_FIELDS, values), offset_bytes=slot * 256))
+        elif head == 0x50435452:
+            values = [int(v) for v in words[base + 1:base + 22]]
+            out["vec"].append(dict(zip(VEC_FIELDS, values), offset_bytes=slot * 256))
+    if not out["cube"] and not out["vec"]:
+        out["not_applicable"] = True
+        out["reason"] = "no KDA_PC_TRACE_SAFE records (needs quartet + output_final_state)"
+    return out
+
+
 def decode_trace(factors, heads, blocks):
     """Decode KDA_REPLAY_SPARSE_TRACE records.
 
@@ -77,6 +110,8 @@ def main():
     p.add_argument("--fp64", action="store_true", help="also run the original CPU/mixed check")
     p.add_argument("--dump-trace", action="store_true",
                    help="decode KDA_REPLAY_SPARSE_TRACE records from the factors buffer")
+    p.add_argument("--dump-cycles", action="store_true",
+                   help="decode KDA_PC_TRACE aggregate per-task counters from finalState")
     a = p.parse_args()
 
     cases = [c for c in read_cases()["cases"] if c["id"] == a.case]
@@ -221,6 +256,19 @@ def main():
         if a.output:
             a.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(report["trace"], ensure_ascii=False), flush=True)
+    if a.dump_cycles:
+        report["cycles"] = decode_cycles(final)
+        if a.output:
+            a.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        cube = report["cycles"]["cube"]
+        vec = report["cycles"]["vec"]
+        summary = dict(cube_records=len(cube), vec_records=len(vec))
+        if cube:
+            totals = [c["total"] for c in cube]
+            summary["cube_total_cycles_median"] = statistics.median(totals)
+        if vec:
+            summary["vec_total_cycles_median"] = statistics.median([v["total"] for v in vec])
+        print(json.dumps(summary), flush=True)
     if a.fp64 and not report["fp64"]["result"]:
         raise SystemExit(1)
 
