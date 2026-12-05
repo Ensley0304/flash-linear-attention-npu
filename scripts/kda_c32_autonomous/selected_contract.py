@@ -67,5 +67,5 @@ def tiling_words(case, *, initial=False, export_state=True):
              int(initial), int(export_state), 1, (len(cu) - 1) * h, h,
              blocks, 1, 1, bits(1e-6), flags]
     words += cu + [0] * (1025 - len(cu))
-    workspace = pairs * 4 * 181 * 1024 + 128 + (9 * 32 + 12 * 128) * blocks * 2
+    workspace = pairs * 4 * 213 * 1024 + 128 + (9 * 32 + 12 * 128) * blocks * 2
     return words, cu, blocks, workspace
