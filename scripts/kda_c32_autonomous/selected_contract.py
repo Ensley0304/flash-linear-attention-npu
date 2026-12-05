@@ -34,13 +34,15 @@ def build_options(case):
         "KDA_DELTA_BRIDGE_BF16": "l" in route and route != "old",
         "KDA_REPLAY_SYNC_BASE": 1,
         "KDA_C32_LAG_OUTPUT": False,
+        "KDA_C32_FAST_CONSUMER": False,
     }
     # Explicit per-case overrides (the receipt's defines stay authoritative).
     for field, name in (("early_gamma", "KDA_EARLY_GAMMA"),
                         ("qk_batch", "KDA_C32_PREPARE_QK_BATCH"),
                         ("qk_batch", "KDA_C32_FACTOR_SUB_BATCH"),
                         ("independent_y_inputs", "KDA_C32_INDEPENDENT_Y_INPUTS"),
-                        ("lag_output", "KDA_C32_LAG_OUTPUT")):
+                        ("lag_output", "KDA_C32_LAG_OUTPUT"),
+                        ("fast_consumer", "KDA_C32_FAST_CONSUMER")):
         if field in case:
             options[name] = bool(case[field])
     return options

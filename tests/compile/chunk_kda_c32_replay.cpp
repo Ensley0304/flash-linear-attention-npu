@@ -22,6 +22,9 @@
 #ifndef KDA_EARLY_GAMMA
 #define KDA_EARLY_GAMMA false
 #endif
+#ifndef KDA_C32_FAST_CONSUMER
+#define KDA_C32_FAST_CONSUMER false
+#endif
 #ifndef KDA_C32_LAG_OUTPUT
 #define KDA_C32_LAG_OUTPUT false
 #endif
@@ -44,7 +47,7 @@ extern "C" __global__ __aicore__ void REPLAY_ENTRY(
     using namespace KdaForward::Arch22::Chunk32;
     const auto *td=reinterpret_cast<const __gm__ FusedTilingData *>(tiling);
     if((td->gateFlags&8U)!=0 && td->headNum==8)
-        RunProducerConsumer<false,KDA_C32_LAG_OUTPUT,REPLAY_MODE,KDA_C32_BULK_COPY,KDA_C32_SLOT_PIPELINE,KDA_D_BRIDGE_BF16,KDA_EARLY_GAMMA,KDA_DELTA_BRIDGE_BF16>(q,k,v,g,beta,aLog,dtBias,
+        RunProducerConsumer<KDA_C32_FAST_CONSUMER,KDA_C32_LAG_OUTPUT,REPLAY_MODE,KDA_C32_BULK_COPY,KDA_C32_SLOT_PIPELINE,KDA_D_BRIDGE_BF16,KDA_EARLY_GAMMA,KDA_DELTA_BRIDGE_BF16>(q,k,v,g,beta,aLog,dtBias,
             initial,workspace,output,final,tiling,factors);
     else if((td->gateFlags&4096U)!=0)
         RunProducerConsumer<true,KDA_C32_LAG_OUTPUT,REPLAY_MODE,KDA_C32_BULK_COPY,KDA_C32_SLOT_PIPELINE,KDA_D_BRIDGE_BF16,KDA_EARLY_GAMMA,KDA_DELTA_BRIDGE_BF16>(q,k,v,g,beta,aLog,dtBias,
