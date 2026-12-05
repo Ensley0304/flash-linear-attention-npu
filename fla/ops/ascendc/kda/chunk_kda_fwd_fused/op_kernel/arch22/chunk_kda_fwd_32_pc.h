@@ -67,18 +67,12 @@ __aicore__ inline __gm__ int32_t *PcSolveEpochPtr(
         (uint64_t(slot)*aivCount+producerIndex)*PcFreeEpochStride);
 }
 
-// Back-off between GM epoch polls. Hardware PipeUtilization shows the scalar pipe
-// is the most loaded engine (AIV 41%/29%, AIC 28%/29% of Task Duration), and this
-// poll is a dense GM scalar read plus a fixed spin. The value is a single knob so
-// its cost can be measured instead of assumed; 4 is the original behaviour.
-#ifndef KDA_C32_EPOCH_BACKOFF
-#define KDA_C32_EPOCH_BACKOFF 4
-#endif
 __aicore__ inline void PcWaitEpoch(__gm__ int32_t *epoch,uint32_t expected)
 {
     while(AscendC::ReadGmBypassDCache<int32_t>(epoch)<int32_t(expected)) {
+        // The producer has useful lookahead work before reaching this wait.
         // On a miss, avoid an unbounded dense GM scalar-read stream.
-        const uint64_t retry=AscendC::GetSystemCycle()+KDA_C32_EPOCH_BACKOFF;
+        const uint64_t retry=AscendC::GetSystemCycle()+4;
         while(AscendC::GetSystemCycle()<retry) {}
     }
 }
