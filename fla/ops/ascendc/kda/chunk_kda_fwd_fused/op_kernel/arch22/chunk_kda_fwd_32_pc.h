@@ -1209,7 +1209,9 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_C32_CACHED_GATHER)
                     auto gatherIndex=ub.GetWithOffset<int32_t>(Chunk*Chunk,
                         KDA_C32_CACHE_OFFSET);
-                    if(chunk==0) {
+                    // The solve owner lane alternates with chunk parity, so each lane
+                    // must prime its own table the first time it owns a chunk.
+                    if(chunk<2) {
                         auto rows=ub.GetWithOffset<int32_t>(Chunk,W+16*KiB+128);
                         for(uint32_t r=0;r<Chunk;++r)
                             rows.SetValue(r,static_cast<int32_t>(r*Chunk*sizeof(float)));
