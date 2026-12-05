@@ -1,0 +1,706 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-native-resident\\native-resident-v1-v4-evidence.tar.gz",
+  "archive_sha256": "dcaaf939e6f7069b265c464d876f043ec8851d3e6fbc3a1efd6bdca1241b4dea",
+  "files": [
+    {
+      "file": "native-resident-bands2-chunk21-v3/result.json",
+      "archive_path": "native-resident-bands2-chunk21-v3/result.json",
+      "sha256": "60723f2bdcef555eec7f218a5f7ff47ac047b7dabb79cc10bc72e32853ed190c"
+    },
+    {
+      "file": "native-resident-bands2-chunk21-v3/validator.py",
+      "archive_path": "native-resident-bands2-chunk21-v3/validator.py",
+      "sha256": "7273c93f297534f53d7865497df7a3fbe335084b56eea09fa3bdadd24e5b41fe"
+    },
+    {
+      "file": "native-resident-bands2-h4-short-v3/result.json",
+      "archive_path": "native-resident-bands2-h4-short-v3/result.json",
+      "sha256": "5dba269337215331fa2d28c78ff76d258e36516c48125db80453b280a3a4cb8e"
+    },
+    {
+      "file": "native-resident-bands2-h4-short-v3/validator.py",
+      "archive_path": "native-resident-bands2-h4-short-v3/validator.py",
+      "sha256": "7273c93f297534f53d7865497df7a3fbe335084b56eea09fa3bdadd24e5b41fe"
+    },
+    {
+      "file": "native-resident-bands2-paired-h4-short-v3/measurement-guard.json",
+      "archive_path": "native-resident-bands2-paired-h4-short-v3/measurement-guard.json",
+      "sha256": "61097c56a5859845ff0a91edc4a3fe5b7d53d64f5ad86073ea68d7d3755e82ca"
+    },
+    {
+      "file": "native-resident-bands2-paired-h4-short-v3/result.json",
+      "archive_path": "native-resident-bands2-paired-h4-short-v3/result.json",
+      "sha256": "e13243752b10aba0eebd8ff3e81067f3caa109ae06c2e8164b60ed9ed51cce64"
+    },
+    {
+      "file": "native-resident-bands2-paired-h4-short-v3/task-summary.json",
+      "archive_path": "native-resident-bands2-paired-h4-short-v3/task-summary.json",
+      "sha256": "a8a836007aba344d4c0f821a440df32953b018f376f13f9c72b211d431b160e5"
+    },
+    {
+      "file": "native-resident-bands2-paired-h4-short-v3/validator.py",
+      "archive_path": "native-resident-bands2-paired-h4-short-v3/validator.py",
+      "sha256": "7273c93f297534f53d7865497df7a3fbe335084b56eea09fa3bdadd24e5b41fe"
+    },
+    {
+      "file": "native-resident-bands2-v3/gl_base_on_o0_s1_p0.log",
+      "archive_path": "native-resident-bands2-v3/gl_base_on_o0_s1_p0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "native-resident-bands2-v3/map-build.json",
+      "archive_path": "native-resident-bands2-v3/map-build.json",
+      "sha256": "a261d039a3839d845924716d08cdfbb53eb31d5d50e5ace4220c058051f7f896"
+    },
+    {
+      "file": "native-resident-chunk1-v1/result.json",
+      "archive_path": "native-resident-chunk1-v1/result.json",
+      "sha256": "77c81cf44c1973014272f02799fe55e327a29cb5decba66f79a65d2a761e2bc1"
+    },
+    {
+      "file": "native-resident-chunk1-v1/validator.py",
+      "archive_path": "native-resident-chunk1-v1/validator.py",
+      "sha256": "20d53aa2147bcd2d4b83ab4443dfaeb25dde6b2b24c653c510d582d73349023b"
+    },
+    {
+      "file": "native-resident-chunk21-v2/gamma-audit-current.json",
+      "archive_path": "native-resident-chunk21-v2/gamma-audit-current.json",
+      "sha256": "e6a646ed8f56462c43b8cf50ba4c5813a7fb6d3140c8ac3415d6e25a4eaca056"
+    },
+    {
+      "file": "native-resident-chunk21-v2/gamma-audit.json",
+      "archive_path": "native-resident-chunk21-v2/gamma-audit.json",
+      "sha256": "4dcc87cdd0d79d11cbe99f7adb8f20efb32f6d88430f118ac00e9e1d5acacd82"
+    },
+    {
+      "file": "native-resident-chunk21-v2/result.json",
+      "archive_path": "native-resident-chunk21-v2/result.json",
+      "sha256": "cc3447bb734bcecba2e36cbe741e1b2ac775dbec03b0fbd24a7eda1b54b44ca9"
+    },
+    {
+      "file": "native-resident-chunk21-v2/validator.py",
+      "archive_path": "native-resident-chunk21-v2/validator.py",
+      "sha256": "20d53aa2147bcd2d4b83ab4443dfaeb25dde6b2b24c653c510d582d73349023b"
+    },
+    {
+      "file": "native-resident-h4-short-v2/gamma-audit.json",
+      "archive_path": "native-resident-h4-short-v2/gamma-audit.json",
+      "sha256": "15174aed5ae391131eaa92c47bf8c2cf717d054d964e65d8ba7386bb61de8afb"
+    },
+    {
+      "file": "native-resident-h4-short-v2/result.json",
+      "archive_path": "native-resident-h4-short-v2/result.json",
+      "sha256": "e8fcaa3aac18a2b1dd5a373c4d198b133f9f8f6a0866e4dde416616187128bce"
+    },
+    {
+      "file": "native-resident-h4-short-v2/validator.py",
+      "archive_path": "native-resident-h4-short-v2/validator.py",
+      "sha256": "20d53aa2147bcd2d4b83ab4443dfaeb25dde6b2b24c653c510d582d73349023b"
+    },
+    {
+      "file": "native-resident-h8-short-v2/gamma-audit.json",
+      "archive_path": "native-resident-h8-short-v2/gamma-audit.json",
+      "sha256": "074fe2cb16860a5160557a86d2012a8593fae94f1ece7b750ea3437e380a76dd"
+    },
+    {
+      "file": "native-resident-h8-short-v2/result.json",
+      "archive_path": "native-resident-h8-short-v2/result.json",
+      "sha256": "10ae1adee05f91226ebd5dbda43e81eea3c472e72c377704013144c96be2d1c2"
+    },
+    {
+      "file": "native-resident-h8-short-v2/validator.py",
+      "archive_path": "native-resident-h8-short-v2/validator.py",
+      "sha256": "20d53aa2147bcd2d4b83ab4443dfaeb25dde6b2b24c653c510d582d73349023b"
+    },
+    {
+      "file": "native-resident-h8-trace-v5/dgl_ab_off_o1_s1_p0.log",
+      "archive_path": "native-resident-h8-trace-v5/dgl_ab_off_o1_s1_p0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "native-resident-h8-trace-v5/map-build.json",
+      "archive_path": "native-resident-h8-trace-v5/map-build.json",
+      "sha256": "19f1cd03e2103dfb70ec6a68d4b531216cabc9464dc0f7e31d28d5e5d5e360b6"
+    },
+    {
+      "file": "native-resident-h8-v1/dgl_ab_off_o1_s1_p0.log",
+      "archive_path": "native-resident-h8-v1/dgl_ab_off_o1_s1_p0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "native-resident-h8-v1/map-build.json",
+      "archive_path": "native-resident-h8-v1/map-build.json",
+      "sha256": "f0aad5a3219cc5759241f86027e7f753d8806980feccfae93e699f9f28a28ffc"
+    },
+    {
+      "file": "native-resident-h8-v2/dgl_ab_off_o1_s1_p0.log",
+      "archive_path": "native-resident-h8-v2/dgl_ab_off_o1_s1_p0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "native-resident-h8-v2/map-build.json",
+      "archive_path": "native-resident-h8-v2/map-build.json",
+      "sha256": "5b93c1410e5ee076e029148d8d8a8a0ad5d89b12b6ac77dab63e1fb516bacad0"
+    },
+    {
+      "file": "native-resident-h8-yfull-short-v4/result.json",
+      "archive_path": "native-resident-h8-yfull-short-v4/result.json",
+      "sha256": "d2253db31e4df823fa3ff095a1c3c635379b3eb493285f2e214146fadcf4f2c9"
+    },
+    {
+      "file": "native-resident-h8-yfull-short-v4/validator.py",
+      "archive_path": "native-resident-h8-yfull-short-v4/validator.py",
+      "sha256": "7273c93f297534f53d7865497df7a3fbe335084b56eea09fa3bdadd24e5b41fe"
+    },
+    {
+      "file": "native-resident-h8-yfull-v4/dgl_ab_off_o1_s1_p0.log",
+      "archive_path": "native-resident-h8-yfull-v4/dgl_ab_off_o1_s1_p0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "native-resident-h8-yfull-v4/map-build.json",
+      "archive_path": "native-resident-h8-yfull-v4/map-build.json",
+      "sha256": "6e29c1218f930603272b99e21fbe29fdd26e94ed898aa954bdba278399ee6359"
+    },
+    {
+      "file": "native-resident-paired-h4-short-v2/measurement-guard.json",
+      "archive_path": "native-resident-paired-h4-short-v2/measurement-guard.json",
+      "sha256": "479a70bea3747fc4f2b80f29c41033cfc043de3873242eb215c2c689eadd19f4"
+    },
+    {
+      "file": "native-resident-paired-h4-short-v2/result.json",
+      "archive_path": "native-resident-paired-h4-short-v2/result.json",
+      "sha256": "fe6936db3809bfd952b09ddd491d9c4d3fb968caa2d9c68ac33f6300d9458313"
+    },
+    {
+      "file": "native-resident-paired-h4-short-v2/task-summary.json",
+      "archive_path": "native-resident-paired-h4-short-v2/task-summary.json",
+      "sha256": "1991eca9a199eb138c3cffc7e1ed2c42de48474454920f31885ec8073cdee094"
+    },
+    {
+      "file": "native-resident-paired-h4-short-v2/validator.py",
+      "archive_path": "native-resident-paired-h4-short-v2/validator.py",
+      "sha256": "20d53aa2147bcd2d4b83ab4443dfaeb25dde6b2b24c653c510d582d73349023b"
+    },
+    {
+      "file": "native-resident-paired-h8-short-v2/measurement-guard.json",
+      "archive_path": "native-resident-paired-h8-short-v2/measurement-guard.json",
+      "sha256": "69c938671b47bd123721cf72f26cce471802e2da10a7afa71d8fc828795c63d6"
+    },
+    {
+      "file": "native-resident-paired-h8-short-v2/result.json",
+      "archive_path": "native-resident-paired-h8-short-v2/result.json",
+      "sha256": "c63a091e7867bf524616a2d7bcf95c92af322810f02aa6f9297604a7d1fec08f"
+    },
+    {
+      "file": "native-resident-paired-h8-short-v2/task-summary.json",
+      "archive_path": "native-resident-paired-h8-short-v2/task-summary.json",
+      "sha256": "4b11b1bcefe05a46b558fe8dd36febfdf269d679f4800b098300a4f077d8f61a"
+    },
+    {
+      "file": "native-resident-paired-h8-short-v2/validator.py",
+      "archive_path": "native-resident-paired-h8-short-v2/validator.py",
+      "sha256": "20d53aa2147bcd2d4b83ab4443dfaeb25dde6b2b24c653c510d582d73349023b"
+    },
+    {
+      "file": "native-resident-v1/gl_base_on_o0_s1_p0.log",
+      "archive_path": "native-resident-v1/gl_base_on_o0_s1_p0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "native-resident-v1/map-build.json",
+      "archive_path": "native-resident-v1/map-build.json",
+      "sha256": "ebff2d45b0204678e91d6e82e6717b37c389965c128d3636754ba337bea2c328"
+    },
+    {
+      "file": "native-resident-v2/gl_base_on_o0_s1_p0.log",
+      "archive_path": "native-resident-v2/gl_base_on_o0_s1_p0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "native-resident-v2/map-build.json",
+      "archive_path": "native-resident-v2/map-build.json",
+      "sha256": "cc7a1bc116635f23dc5bd3176988232a5664b9c7bad072570c6bb76a54a16c38"
+    },
+    {
+      "file": "native-resident-yfull-paired-h8-short-v4/measurement-guard.json",
+      "archive_path": "native-resident-yfull-paired-h8-short-v4/measurement-guard.json",
+      "sha256": "7d0a7d6f2a5e1c6eab0af55ccb386a20a89cf7b7c5a7349fb45283090f2622a8"
+    },
+    {
+      "file": "native-resident-yfull-paired-h8-short-v4/result.json",
+      "archive_path": "native-resident-yfull-paired-h8-short-v4/result.json",
+      "sha256": "e1633f570e281250ebeae7e388282bf9394ee7da2c3ff3aba4613e42eaafc02a"
+    },
+    {
+      "file": "native-resident-yfull-paired-h8-short-v4/task-summary.json",
+      "archive_path": "native-resident-yfull-paired-h8-short-v4/task-summary.json",
+      "sha256": "a14a9177e931b4e97783376072a9d99d4c69a80e8572119c3913b3d0dcbf059e"
+    },
+    {
+      "file": "native-resident-yfull-paired-h8-short-v4/validator.py",
+      "archive_path": "native-resident-yfull-paired-h8-short-v4/validator.py",
+      "sha256": "9414a8cb6aad4fe9d1d85a76db3c9bca1cc51eeefc7cc00604a06746dfd5eac9"
+    },
+    {
+      "file": "native-resident-yfull-reverse-h8-short-v4/measurement-guard.json",
+      "archive_path": "native-resident-yfull-reverse-h8-short-v4/measurement-guard.json",
+      "sha256": "f37a00283c7d3464730a3573269a9f5539b349efd669adcdd53b5c249e4d6e5d"
+    },
+    {
+      "file": "native-resident-yfull-reverse-h8-short-v4/result.json",
+      "archive_path": "native-resident-yfull-reverse-h8-short-v4/result.json",
+      "sha256": "f49b61c266e9b623efc8905d05dcec9529752784a57a764415ebc8da32054bb1"
+    },
+    {
+      "file": "native-resident-yfull-reverse-h8-short-v4/task-summary.json",
+      "archive_path": "native-resident-yfull-reverse-h8-short-v4/task-summary.json",
+      "sha256": "04ecbb67d6e6252a8681d4b3143ce01f1acef6512dd440f05bf2974beb7eaaa9"
+    },
+    {
+      "file": "native-resident-yfull-reverse-h8-short-v4/validator.py",
+      "archive_path": "native-resident-yfull-reverse-h8-short-v4/validator.py",
+      "sha256": "9414a8cb6aad4fe9d1d85a76db3c9bca1cc51eeefc7cc00604a06746dfd5eac9"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/device_14-sample.json",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/device_14/sample.json",
+      "sha256": "b5d9088777ecd8b9dad611ff70f34e5afc56e2be7f9be89d6974dd7b47096105"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/host_start.log",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/host/host_start.log",
+      "sha256": "ab700c190b240e566459637b425719312405e6261258ea402332a98575425fa3"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/info.json",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/host/info.json",
+      "sha256": "ba5e3cdad11b1d8f1930a3cc7e29ef12030e32e1f4264464bcc24cf25020cfc7"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/host-sample.json",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/host/sample.json",
+      "sha256": "710d8285df9b95b0b11eff055625a4445af6181b808ea2993060c7c25ed4bfe0"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/collection_host.log",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/mindstudio_profiler_log/collection_host.log",
+      "sha256": "8e9184fcd33dae328019f7ef43a9728e05d5588713ddeabe6d4cb4b322b9db47"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/msprof_analysis_2675523.log",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/mindstudio_profiler_log/msprof_analysis_2675523.log",
+      "sha256": "3c9553f19bd0793e4526434e9dc2893f9c1c97d7ca6dd234217ffe80a7669930"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/msprof_analysis_2675814.log",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/mindstudio_profiler_log/msprof_analysis_2675814.log",
+      "sha256": "195377c3a9b101a0c77e84dce18b0650a40e07ea965df91bf7653ec409f7dfbf"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/api_statistic_20261205234704.csv",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/mindstudio_profiler_output/api_statistic_20261205234704.csv",
+      "sha256": "2444b6119b8e2fde28cefc90e38ab4dceee77b3112ee8af6537c2ad2973a88f4"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/msprof_20261205234703.json",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/mindstudio_profiler_output/msprof_20261205234703.json",
+      "sha256": "bb446b3dc48ea9bae9a01bb53477a72662882eda5cb9ae37baad12716049dd6e"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/op_statistic_20261205234704.csv",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/mindstudio_profiler_output/op_statistic_20261205234704.csv",
+      "sha256": "52b00dedb077ee53b41178b6be0eb626797799a8b74107f255e228e5ef9d3363"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/op_summary_20261205234704.csv",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/mindstudio_profiler_output/op_summary_20261205234704.csv",
+      "sha256": "773a09440f20d0841a6ca19fef5dbcd1d2a43bca4f82fcb82f1bfea039ed23f8"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/task_time_20261205234704.csv",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/all-cases/PROF_000001_20261205234648778_02672787FNHJQBNF/mindstudio_profiler_output/task_time_20261205234704.csv",
+      "sha256": "d3bb78012919249ad5a8d25ab1232f452f2e93b3f46785e7f9d34b3f504217f2"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/processes.json",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/processes.json",
+      "sha256": "8c535875b6e67b7bb40af83aef0257c437615bdb290b7d485649fa1c5f3c1fb2"
+    },
+    {
+      "file": "profile-native-resident-bands2-h4-short-v3/profile.log",
+      "archive_path": "profile-native-resident-bands2-h4-short-v3/profile.log",
+      "sha256": "948f1460804844540ec734375913bf9d991e78bc7fd27c0d6e537d8d44967a75"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/device_14-sample.json",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/device_14/sample.json",
+      "sha256": "1594d6207983d0cc31f256b36f037dc0ded8c6b66531aea834bc18020dd6b0ff"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/host_start.log",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/host/host_start.log",
+      "sha256": "883584cbcb672e563ca0e9da7b7450c654fef129224d4fc688dc5a224c653d27"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/info.json",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/host/info.json",
+      "sha256": "d7ef59b89b87d0e057a3b3ade6587c79c596feb49985a1ff106bdde5b44fffce"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/host-sample.json",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/host/sample.json",
+      "sha256": "dfbd7a57d1885cf10cf5f93f08b61cc351c204029e46373a9de4b53725010d7a"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/collection_host.log",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/mindstudio_profiler_log/collection_host.log",
+      "sha256": "95323557d194df5ff7ca27cdc8f8a0f1c998b5fb62f88dd188483733e05c92e7"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/msprof_analysis_2640652.log",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/mindstudio_profiler_log/msprof_analysis_2640652.log",
+      "sha256": "27e6c6175556391804d46dd684e6bf50d2b4108d2d0fbe8fee809172e2ba59d8"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/msprof_analysis_2640774.log",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/mindstudio_profiler_log/msprof_analysis_2640774.log",
+      "sha256": "8893005ab44aa53ccf41cc12cc3ce185c1c14d8f67f06c64c03b895cb6f2bdb1"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/api_statistic_20261205234113.csv",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/mindstudio_profiler_output/api_statistic_20261205234113.csv",
+      "sha256": "85faeab6764deb7d8d7f317a55ef3317f02ee2c721c50dae7d67d9117c94502b"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/msprof_20261205234112.json",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/mindstudio_profiler_output/msprof_20261205234112.json",
+      "sha256": "a0e9c7f53d43ef5cb1741a7130a1b782c5f2caf6582c31f9375884280ddef424"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/op_statistic_20261205234113.csv",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/mindstudio_profiler_output/op_statistic_20261205234113.csv",
+      "sha256": "869b063127c4e5b756e8fed1bf0ff75738d884fa855d4db1f8662a211bbbf0b4"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/op_summary_20261205234113.csv",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/mindstudio_profiler_output/op_summary_20261205234113.csv",
+      "sha256": "088750d15154e5703e9385b3298982b2e5959ef27539dd52aa4a032948a6917b"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/task_time_20261205234113.csv",
+      "archive_path": "profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI/mindstudio_profiler_output/task_time_20261205234113.csv",
+      "sha256": "4b36f824f85c02f06c8c63023675ab29472e5e61f0e118514837ce6fb89cdc31"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/processes.json",
+      "archive_path": "profile-native-resident-h4-short-v2/processes.json",
+      "sha256": "d15da77a608a6e75412ffd11142793c6fef0da7cfc58c135cfe9fe7ff466365c"
+    },
+    {
+      "file": "profile-native-resident-h4-short-v2/profile.log",
+      "archive_path": "profile-native-resident-h4-short-v2/profile.log",
+      "sha256": "bc9372a7f16764b24a2fbf9ceb86dec8b61a12223e4682af6fd751cdc2bdf512"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/device_14-sample.json",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/device_14/sample.json",
+      "sha256": "d60fad624c1c8ea75c99e21952b42c4ab18708ea20c2555cf54575e6c83d08fb"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/host_start.log",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/host/host_start.log",
+      "sha256": "56b54f6ff579ef85ed309cd57ae839c9dfa3c92986a819221705e04ada223ff1"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/info.json",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/host/info.json",
+      "sha256": "fc30b0dc4cb81ccb66fb1571b567cfc72a43818ef0252c2e1cf958a79a1cd555"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/host-sample.json",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/host/sample.json",
+      "sha256": "d4c00d4a62caa00e83888c76a341ee0e10b36fbe5b8598e3b113f4d2dacd4676"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/collection_host.log",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/mindstudio_profiler_log/collection_host.log",
+      "sha256": "5691da1f6068a1c1950c7a57c00ee21bcdca02ce7e7810022e310bfd1e88d670"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/msprof_analysis_2644978.log",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/mindstudio_profiler_log/msprof_analysis_2644978.log",
+      "sha256": "06fa61a6d5d0fb1993fd5d7d80d2df44bcaad61da98538283d5c47fa554145b9"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/msprof_analysis_2645064.log",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/mindstudio_profiler_log/msprof_analysis_2645064.log",
+      "sha256": "e67581a111768efd57d1152bb301dc976b15791142082aea10a48063ccf4e8c1"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/api_statistic_20261205234149.csv",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/mindstudio_profiler_output/api_statistic_20261205234149.csv",
+      "sha256": "f3c1a04f67cf254097d341472ab7b3664bb7cbdb6e502edc2336391516c0800b"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/msprof_20261205234148.json",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/mindstudio_profiler_output/msprof_20261205234148.json",
+      "sha256": "c8b34570cb57191abd63c4f241b1d9bf2e729c15561d16b15025971b0f6fb52c"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/op_statistic_20261205234149.csv",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/mindstudio_profiler_output/op_statistic_20261205234149.csv",
+      "sha256": "cfa3b2f3c06621fc59d1ca98cad1e0fdd2e63a191af805f36ae49d41191b3819"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/op_summary_20261205234149.csv",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/mindstudio_profiler_output/op_summary_20261205234149.csv",
+      "sha256": "4e44cc9af5b0b6ad691e37fe463aaf35c4867720405900c775f83b79a2eedf2c"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/task_time_20261205234149.csv",
+      "archive_path": "profile-native-resident-h8-short-v2/all-cases/PROF_000001_20261205234132441_02640984JLQOBKOK/mindstudio_profiler_output/task_time_20261205234149.csv",
+      "sha256": "9c43019e9c70e517faff8d5ab6850430123d780645e07ed2d6e360fff7085ce7"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/processes.json",
+      "archive_path": "profile-native-resident-h8-short-v2/processes.json",
+      "sha256": "64fcac7b3976f06681c648b17d1e5edcb432cc0c6f701b5f696f99c2372b2548"
+    },
+    {
+      "file": "profile-native-resident-h8-short-v2/profile.log",
+      "archive_path": "profile-native-resident-h8-short-v2/profile.log",
+      "sha256": "21724203b732c3561d6f124ea2aecbd472920d200d89bfd6295c20530a8445aa"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/device_14-sample.json",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/device_14/sample.json",
+      "sha256": "de36e0b356bb39f35171fcb656a020de252f4d4dd1ad240cc3abd5e35c2d0423"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/host_start.log",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/host/host_start.log",
+      "sha256": "8ae1dc733bc93704a6eeffee9ce865322302f2c589947515ff6e4877e6a738db"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/info.json",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/host/info.json",
+      "sha256": "092794e98bbfeb5ae27cb6a58281fe457f37697152d652cf7c38fc7c664c4da0"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/host-sample.json",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/host/sample.json",
+      "sha256": "4e79f9bbbfad63e856fe2b83fbbb14c4a7ae7b71cbaadcf4b9aa941b8b756d44"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/collection_host.log",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/mindstudio_profiler_log/collection_host.log",
+      "sha256": "f5cf87c66e99da7a51ffdd84404fec6e98b4baaccddb2b8f40433f63fa4cf191"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/msprof_analysis_2698766.log",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/mindstudio_profiler_log/msprof_analysis_2698766.log",
+      "sha256": "814dc9eb9929407c1e6866d248582d2ffda50f2b950f1b8b3a244f06464017b0"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/msprof_analysis_2699109.log",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/mindstudio_profiler_log/msprof_analysis_2699109.log",
+      "sha256": "eaca7ae35a929dd801072ed338e595960d9a88c724af0c0c98e0d102d0ce2e48"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/api_statistic_20261205235031.csv",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/mindstudio_profiler_output/api_statistic_20261205235031.csv",
+      "sha256": "036ae7d8e0c6357875a84e3d1fbbd005689bbda40faea2ee4cc7574ea02efa1e"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/msprof_20261205235030.json",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/mindstudio_profiler_output/msprof_20261205235030.json",
+      "sha256": "e72e9e60263aa4fa449e9f8c760915e0d640a966dd10a779d72194fc1fd49eeb"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/op_statistic_20261205235031.csv",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/mindstudio_profiler_output/op_statistic_20261205235031.csv",
+      "sha256": "7ca4e1fcf15c3090ba27de3044bbb612a6dab6bf9d361cb16994784952bafd34"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/op_summary_20261205235031.csv",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/mindstudio_profiler_output/op_summary_20261205235031.csv",
+      "sha256": "c4e57bb21321d1c166eea8b59188cab996173318e9b9033fd580d66d73e17abd"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/task_time_20261205235031.csv",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/all-cases/PROF_000001_20261205235015088_02696096NLNABHMB/mindstudio_profiler_output/task_time_20261205235031.csv",
+      "sha256": "79e2c9b915a6b4bfa23252b21ee77184097441c4e437ee669fb3e3c9e5ccad06"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/processes.json",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/processes.json",
+      "sha256": "0b4df3e7440312d3a2b504503f51fa3a8be1dfb7b2fb68e5b697eada8a89ae9d"
+    },
+    {
+      "file": "profile-native-resident-yfull-h8-short-v4/profile.log",
+      "archive_path": "profile-native-resident-yfull-h8-short-v4/profile.log",
+      "sha256": "91a20e83da7dcd449920561124ed91330cafc9621f8a8adfb2ffedf6eef1bd86"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/device_14-sample.json",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/device_14/sample.json",
+      "sha256": "873c56ba3cc22fd4a435c014fd3413c07c542c1065e7f8e670a3130c0212175f"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/host_start.log",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/host/host_start.log",
+      "sha256": "00ebdd75017b1924a5f2913fb2137957c95dce388a473a634d96988fb56c5566"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/info.json",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/host/info.json",
+      "sha256": "6eeaeb6dcb413e49121a82435348fb61c3f53c5e12c19b02222bcb2c827574d5"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/host-sample.json",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/host/sample.json",
+      "sha256": "0deb297ef19c0417c89c27b2080fd43fef5f4284727e20940afaf8be185fd6ec"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/collection_host.log",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/mindstudio_profiler_log/collection_host.log",
+      "sha256": "dc21facd1a16ebe18110276798785cfc06d21b9855379d2b78949514c89de9be"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/msprof_analysis_2701045.log",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/mindstudio_profiler_log/msprof_analysis_2701045.log",
+      "sha256": "441039cace84f69e14af9557b03bff6ae469381ba000897e2327be7bc41036a9"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/msprof_analysis_2701220.log",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/mindstudio_profiler_log/msprof_analysis_2701220.log",
+      "sha256": "e6a17251ba0d9023324f8ffaea9f8f46cf15cde6d5f2f7d8f2b0086ebcd6e6c0"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/api_statistic_20261205235050.csv",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/mindstudio_profiler_output/api_statistic_20261205235050.csv",
+      "sha256": "4e50a02779f8d837edae83f0e349d8cca0220ab6db15aca2c8fd82924323b721"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/msprof_20261205235049.json",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/mindstudio_profiler_output/msprof_20261205235049.json",
+      "sha256": "ca971455180bcb45469d85e928d9e45e59ad764b983e3922b9c8faa72896aefa"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/op_statistic_20261205235050.csv",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/mindstudio_profiler_output/op_statistic_20261205235050.csv",
+      "sha256": "39a8a47ee671a7ff4586b1fc631fc21bedb0bd56a9904c2d46a1012910f708d5"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/op_summary_20261205235050.csv",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/mindstudio_profiler_output/op_summary_20261205235050.csv",
+      "sha256": "6a4e028cd4d0b9f9c8cf4fddbe10e05d0f47ca8dea9bc7fd7b6f90b92b122a6b"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/task_time_20261205235050.csv",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/all-cases/PROF_000001_20261205235043890_02699609HMEENQFH/mindstudio_profiler_output/task_time_20261205235050.csv",
+      "sha256": "527a2d4b62da3bed1771896805a67ba5ca084f95b1f4d9a3cf2890c1fea5c5e4"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/processes.json",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/processes.json",
+      "sha256": "872c319c10177e6d74e4b8ec71df2862bc8b0df8dd57c0241dfd1176ccc4e740"
+    },
+    {
+      "file": "profile-native-resident-yfull-reverse-h8-short-v4/profile.log",
+      "archive_path": "profile-native-resident-yfull-reverse-h8-short-v4/profile.log",
+      "sha256": "5e6b669ade0090f28fcf4491ae4ae0b9230b96132aec3aef9f41a35ec21d9284"
+    },
+    {
+      "file": "scripts/audit_native_context.py",
+      "archive_path": "scripts/audit_native_context.py",
+      "sha256": "b032d26c8afcba2a59ef50251bbd1bdb65e828f37b3d7020a8e9f1b5b87b7642"
+    },
+    {
+      "file": "scripts/build_native_resident.py",
+      "archive_path": "scripts/build_native_resident.py",
+      "sha256": "cb7bd62fc68a77ea132476a2dff9e8804b6ba2ba9283b5ddf536f5b27fe72215"
+    },
+    {
+      "file": "scripts/profile_state_map.py",
+      "archive_path": "scripts/profile_state_map.py",
+      "sha256": "50ababbb48e31130f8522ed366e8cb2c3a0a322c5751de2681a34ac1c5aff957"
+    },
+    {
+      "file": "scripts/validate_state_map.py",
+      "archive_path": "scripts/validate_state_map.py",
+      "sha256": "7f577fa93588471ee0120698e01e6f080578380634ea003027ba4e2e3be4db5a"
+    },
+    {
+      "file": "scripts/summarize_msprof.py",
+      "archive_path": "scripts/summarize_msprof.py",
+      "sha256": "89f73a58030c4d3e9b52f6beb9d5c73e3da1b0bc448be28c4a1a611aad24640d"
+    },
+    {
+      "file": "scripts/selected_contract.py",
+      "archive_path": "scripts/selected_contract.py",
+      "sha256": "62ae638876b6245ec46e58183fc26c60730a978c567e08cbd2833ddec623e89e"
+    },
+    {
+      "file": "logs/native-resident-h4-short-v2.log",
+      "archive_path": "logs/native-resident-h4-short-v2.log",
+      "sha256": "a95aa785308d7032d5687e7176c682123599ec418c62d0bc0905ab047f8deefb"
+    },
+    {
+      "file": "logs/native-resident-h8-yfull-short-v4.log",
+      "archive_path": "logs/native-resident-h8-yfull-short-v4.log",
+      "sha256": "bed4d673c0d58a20b6f815cdf9b5f91136faf4a19166b845d2a5577134d56c6a"
+    },
+    {
+      "file": "logs/native-resident-chunk21-v2.log",
+      "archive_path": "logs/native-resident-chunk21-v2.log",
+      "sha256": "54024bd762b3f85da6c918fbea5df4410884543427f8d4eda8318161012e74e6"
+    },
+    {
+      "file": "logs/native-resident-bands2-h4-short-v3.log",
+      "archive_path": "logs/native-resident-bands2-h4-short-v3.log",
+      "sha256": "dc2ab75e4f32e3c1196648d8fe707b1e79e2362ece184d108254ab4d4f64c642"
+    },
+    {
+      "file": "logs/native-resident-bands2-chunk21-v3.log",
+      "archive_path": "logs/native-resident-bands2-chunk21-v3.log",
+      "sha256": "424bb27395842156dbb3e79227da5cd35f62068e6efb95e725a8ac90a9cb8603"
+    },
+    {
+      "file": "logs/profile-native-resident-yfull-h8-short-v4.log",
+      "archive_path": "logs/profile-native-resident-yfull-h8-short-v4.log",
+      "sha256": "5376b2c5cb1b2f79fe9d68258ba3d4fa33492bc01c2b21dad6e27b7f9b906b34"
+    },
+    {
+      "file": "logs/profile-native-resident-bands2-h4-short-v3.log",
+      "archive_path": "logs/profile-native-resident-bands2-h4-short-v3.log",
+      "sha256": "ed91f7233120c6472e65e26a82826a9a191982b964701c1d4ba8e0d77b98e0a1"
+    },
+    {
+      "file": "logs/native-resident-chunk1-v1.log",
+      "archive_path": "logs/native-resident-chunk1-v1.log",
+      "sha256": "9944613d26cd940446e56897d533caa0e95457c81dc4d5c6a45f746d94411c2c"
+    },
+    {
+      "file": "logs/profile-native-resident-yfull-reverse-h8-short-v4.log",
+      "archive_path": "logs/profile-native-resident-yfull-reverse-h8-short-v4.log",
+      "sha256": "827d4915a88f6e0ac8858988d90f84dde6c696f372b22268f657baa635148ba2"
+    },
+    {
+      "file": "logs/profile-native-resident-h4-short-v2.log",
+      "archive_path": "logs/profile-native-resident-h4-short-v2.log",
+      "sha256": "53fb7e71aaf4b5885b3310753b0ef5f411d608394aefd654cef1f1729934c358"
+    },
+    {
+      "file": "logs/profile-native-resident-h8-short-v2.log",
+      "archive_path": "logs/profile-native-resident-h8-short-v2.log",
+      "sha256": "5eeb65fc96d050fd59bdfdb01a304886246ee7e164e16518fc0525ec476055ca"
+    },
+    {
+      "file": "logs/native-resident-h8-short-v2.log",
+      "archive_path": "logs/native-resident-h8-short-v2.log",
+      "sha256": "ac4862691984512a86a93b86293dd92aaffe33f4fb4502df8ab8f63fbc615888"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "soc": "Ascend910_9362",
+  "architecture": 2201,
+  "cann": "9.3.0.P009",
+  "facts": [
+    {
+      "file": "kernel_operator_vec_gather_impl.h",
+      "sha256": "c09e073bb9a25228cadf20da1d44a7c9dafb3b4a50484be233c49069aa69c5e9",
+      "path": "/usr/local/Ascend/cann-9.3.0.P009/asc/impl/basic_api/dav_c220/kernel_operator_vec_gather_impl.h",
+      "excerpt": "SupportType<T, half, bfloat16_t, uint16_t, int16_t, float, uint32_t, int32_t>()),\n            KERNEL_LOG_INTERNAL(\n                KERNEL_ERROR,\n                \"Failed to check dtype in Gather, current api support dtype combination \"\n                \"is src and dst both: half / bfloat16_t / uint16_t / int16_t / float / uint32_t / int32_t.\\n\"));\n        uint32_t offsetAddr = (uint64_t)srcLocal + srcBaseOffset;\n#if ASCENDC_CPU_DEBUG\n        uint64_t cpuAddr = (uint64_t)srcLocal + srcBaseOffset;\n        SetModelGatherbSrc0Tensor(cpuAddr, srcLength);\n#endif\n        AscendCUtils::SetMask<T>(mask);\n        if constexpr (sizeof(T) == sizeof(uint16_t)) {\n            vgather((__ubuf__ uint16_t*)dstL"
+    },
+    {
+      "file": "kernel_operator_vec_scatter_impl.h",
+      "sha256": "3df425a32966706188c8a026e32c9d879a6eabee7b8fa51ae445ea7a184f85f2",
+      "path": "/usr/local/Ascend/cann-9.3.0.P009/asc/impl/basic_api/dav_c220/kernel_operator_vec_scatter_impl.h",
+      "excerpt": "ASCENDC_REPORT_NOT_SUPPORT(false, \"Scatter\");\n}\n\ntemplate <typename T>\n__aicore__ inline void ScatterImpl(\n    __ubuf__ T* dstLocal, __ubuf__ T* srcLocal, __ubuf__ uint32_t* dstOffsetLocal, const uint32_t dstLength,\n    const uint32_t dstBaseAddr, const uint64_t mask[], const uint8_t repeatTime, const uint8_t srcRepStride)\n{\n    ASCENDC_REPORT_NOT_SUPPORT(false, \"Scatter\");\n}\n} // namespace AscendC\n#endif // ASCENDC_MODULE_OPERATOR_VEC_SCATTER_IMPL_H\n#if defined(__UNDEF_ASCENDC_INCLUDE_INTERNAL_HEADERS_KERNEL_OPERATOR_VEC_SCATTER_IMPL_H__)\n#undef __ASCENDC_INCLUDE_INTERNAL_HEADERS__\n#undef __UNDEF_ASCENDC_INCLUDE_INTERNAL_HEADERS_KERNEL_OPERATOR_VEC_SCATTER_IMPL_H__\n#endif\n"
+    }
+  ]
+}

@@ -17,6 +17,8 @@ import sys
 import time
 
 from selected_contract import ROOT, read_cases, tiling_words
+VALIDATOR_SOURCE=Path(__file__).read_bytes()
+VALIDATOR_SHA256=hashlib.sha256(VALIDATOR_SOURCE).hexdigest()
 
 
 def sha(path):
@@ -32,6 +34,7 @@ def main():
     p.add_argument("--diagnostic-tokens",type=int,help="extra dense boundary case; never counts as a model row")
     p.add_argument("--diagnostic-initial",action="store_true",help="extra nonzero initial-state boundary case")
     p.add_argument("--wait-idle-seconds",type=int,default=0,help="warm CPU imports, then wait without opening an NPU context")
+    p.add_argument('--host-poison',action='store_true',help='copy workspace poison/NaN outputs from CPU outside timing; avoids AICPU Fill')
     p.add_argument("--case", default="all", help="all or exact ID from cases.json")
     p.add_argument("--device", type=int, default=0, help="logical device after ASCEND_RT_VISIBLE_DEVICES mapping")
     p.add_argument("--output", type=Path, required=True)
@@ -40,6 +43,7 @@ def main():
     p.add_argument("--c64", action="store_true", help="also run installed public C64 P/H/F; inspect loaded OPP separately")
     p.add_argument("--skip-fp64", action="store_true", help="profiling only; no original-precision pass claim")
     a = p.parse_args()
+    a.output.mkdir(parents=True,exist_ok=True);(a.output/'validator.py').write_bytes(VALIDATOR_SOURCE)
     if a.warmup < 0 or a.repeat < 1:
         p.error("invalid warmup/repeat")
     cases = [c for c in read_cases()["cases"] if a.case in ("all", c["id"])]
@@ -61,6 +65,9 @@ def main():
     # NPU dependencies are deliberately loaded after argument parsing (--help is portable).
     import torch
     import torch_npu  # noqa: F401
+    def fill(tensor,value):
+        if a.host_poison:tensor.copy_(torch.full(tuple(tensor.shape),value,dtype=tensor.dtype,device='cpu'))
+        else:tensor.fill_(value)
     idle_start=time.monotonic();last_foreign=None
     while True:
         check=subprocess.run(["npu-smi","info","-t","proc-mem","-i",str(physical//2),"-c",str(physical%2)],capture_output=True,text=True,check=True)
@@ -85,6 +92,8 @@ def main():
     lib.replay_load.argtypes = [ct.c_char_p, ct.c_char_p, ct.POINTER(ct.c_void_p), ct.POINTER(ct.c_void_p)]
     lib.replay_launch_sync.argtypes = [ct.c_void_p, ct.c_uint32, ct.c_void_p, ct.POINTER(ct.c_void_p)]
     acl = ct.CDLL("libascendcl.so")
+    acl.aclrtSetOpExecuteTimeOutWithMs.argtypes=[ct.c_uint32]
+    if acl.aclrtSetOpExecuteTimeOutWithMs(30000):raise RuntimeError('private process timeout setup failed')
     acl.aclrtGetHardwareSyncAddr.argtypes = [ct.POINTER(ct.c_void_p)]
     sync = ct.c_void_p()
     if acl.aclrtGetHardwareSyncAddr(ct.byref(sync)):
@@ -180,8 +189,8 @@ def main():
             return torch.stack(parts).reshape(h, 2, 128, 64).permute(0, 2, 1, 3).contiguous().reshape(1, h, 128, 128)
 
         copies = []
-        for _ in range(2):
-            out.fill_(float("nan")); final.fill_(float("nan")); workspace.fill_(0xa5)
+        for poison in (0xa5,0x5a):
+            fill(out,float("nan")); fill(final,float("nan")); fill(workspace,poison)
             launch()
             copies.append((out.cpu().clone(), state_snapshot()))
         for left, right in zip(copies[0], copies[1]):
@@ -207,7 +216,7 @@ def main():
             baseline_workspace = torch.empty(baseline_bytes, dtype=torch.uint8, device="npu")
             baseline_tiling = torch.tensor(baseline_words, dtype=torch.uint64).view(torch.uint8).to("npu")
             baseline_args = (ct.c_void_p * 14)(*[x.data_ptr() for x in [q,k,v,g,beta,alog,dt,initial,baseline_workspace,out,final,baseline_tiling,factors]],sync.value)
-            out.fill_(float("nan")); final.fill_(float("nan")); baseline_workspace.fill_(0x5a)
+            fill(out,float("nan")); fill(final,float("nan")); fill(baseline_workspace,0x5a)
             launch(baseline_function)
             baseline_output, baseline_state = out.cpu(), state_snapshot(baseline_workspace)
             baseline_equal = all(torch.equal(left.contiguous().view(torch.uint8), right.contiguous().view(torch.uint8))
@@ -252,7 +261,8 @@ def main():
                       candidate_setup_peak_allocated=candidate_setup_peak_allocated)
         result.update(route_family=receipt.get("family","selected_g5"),strategy=receipt.get("strategy"),
                       producer_count=receipt.get("producer_count"))
-        result.update(model_case=not bool(a.diagnostic_tokens),diagnostic_tokens=a.diagnostic_tokens,
+        result.update(validator_sha256=VALIDATOR_SHA256,host_poison=a.host_poison,physical_chip=physical,
+                      model_case=not bool(a.diagnostic_tokens),diagnostic_tokens=a.diagnostic_tokens,
                       diagnostic_initial=a.diagnostic_initial)
         if baseline_obj is not None:
             result.update(baseline_loaded=baseline_obj, baseline_wall_us=baseline_wall,

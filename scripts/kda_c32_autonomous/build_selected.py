@@ -25,10 +25,12 @@ def main():
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--solve-pack-batch", action="store_true", help="experimental exact S2 packing; separate build required")
     p.add_argument("--gate-input-batch", action="store_true", help="exact S0 beta extraction/dt-bias broadcast batching")
+    p.add_argument("--y-full-fix",action="store_true",help="one full Y L0C->L1 Fixpipe instead of column slices; requires variant-tag")
     p.add_argument("--variant-tag", default="", help="distinct profiler entry suffix for a private candidate")
     a = p.parse_args()
     if a.jobs < 1:
         p.error("--jobs must be positive")
+    if a.y_full_fix and not a.variant_tag:p.error('--y-full-fix requires a distinct --variant-tag')
     if a.variant_tag and not re.fullmatch(r"[a-z0-9_]+", a.variant_tag):
         p.error("--variant-tag must contain lowercase letters, digits or underscores")
     home = os.getenv("ASCEND_HOME_PATH")
@@ -51,6 +53,8 @@ def main():
                 defines["KDA_C32_SOLVE_PACK_BATCH"] = True
             if a.gate_input_batch:
                 defines["KDA_C32_GATE_INPUT_BATCH"] = True
+            if a.y_full_fix:
+                defines['KDA_C32_Y_FULL_FIX']=True
             command = ["bisheng", "-xcce", "-std=c++17", "-O2", "--cce-aicore-arch=dav-c220", "--cce-aicore-only"] + include
             command += [f"-D{k}={str(v).lower() if isinstance(v, bool) else v}" for k, v in defines.items()]
             command += ["-c", "tests/compile/chunk_kda_c32_replay.cpp", "-o", str(destination)]
@@ -75,7 +79,9 @@ def main():
         rows = list(executor.map(compile_one, tasks))
     subprocess.run(host, cwd=ROOT, check=True)
     headers = ROOT / "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22"
-    paths = sorted(headers.glob("*.h")) + [ROOT / "tests/compile/chunk_kda_c32_replay.cpp", ROOT / "tests/compile/c32_replay_acl.cpp"]
+    paths = sorted(headers.glob("*.h")) + [ROOT / "tests/compile/chunk_kda_c32_replay.cpp", ROOT / "tests/compile/c32_replay_acl.cpp",Path(__file__).resolve()]
+    for source in paths:
+        target=output/'sources'/source.relative_to(ROOT);target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,target)
     receipt = dict(schema=1, baseline="f04af582e3dbf3c8b7f70ff913a67990cf4817f2", variant_tag=a.variant_tag,
                    actual_head=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                    git_status=subprocess.check_output(["git", "status", "--short"], cwd=ROOT, text=True),

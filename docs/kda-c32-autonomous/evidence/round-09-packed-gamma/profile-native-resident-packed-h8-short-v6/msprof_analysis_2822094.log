@@ -1,0 +1,386 @@
+2026-12-06 00:11:19 [INFO] [2822094] [2822094] [py_init_parser.cpp:122] Start unified C pipeline, path: /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF, flags: 0x10.
+2026-12-06 00:11:19 [INFO] [2822094] [2822094] [export_manager.cpp:221] The report parameter is not used.
+2026-12-06 00:11:19 [INFO] [2822094] [2822094] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822094] [db_runner.h:104] Query data success: PRAGMA quick_check
+2026-12-06 00:11:19 [INFO] [2822094] [2822094] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822094] [db_runner.h:104] Query data success: SELECT name FROM sqlite_master WHERE type='table' AND name NOT GLOB 'PcieOriginalDataStage_*' LIMIT 1
+2026-12-06 00:11:19 [INFO] [2822094] [2822098] [data_processor.cpp:39] HBM Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [data_processor.cpp:39] COMMUNICATION_STATISTIC Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [data_processor.cpp:39] PMU Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [WARN] [2822094] [2822098] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/hbm.db.
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [metric_processor.cpp:124] TaskBasedProcess, dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822098] [data_processor.h:85] Save HBM data into dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822098] [data_processor.h:88] HBM no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822101] [data_processor.cpp:39] TASK Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822102] [data_processor.cpp:39] HASH_INIT Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822098] [data_processor.h:85] Save HBM data into dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.cpp:39] NPU_MEM Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [WARN] [2822094] [2822097] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/hccl_single_device.db.
+2026-12-06 00:11:19 [WARN] [2822094] [2822102] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/host/sqlite/ge_logic_stream_info.db.
+2026-12-06 00:11:19 [WARN] [2822094] [2822098] [data_processor.h:88] HBM no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822099] [data_processor.cpp:39] NPU_MODULE_MEM Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822102] [hash_init_processor.cpp:70] Init Hash data, dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [WARN] [2822094] [2822097] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/hccl_single_device.db.
+2026-12-06 00:11:19 [WARN] [2822094] [2822096] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/npu_mem.db.
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [hccl_statistic_processor.cpp:132] Hccl Statistics original data is empty, skip this device. DBPath is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.h:85] Save NPU_MEM data into dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [data_processor.h:85] Save COMMUNICATION_STATISTIC data into dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822096] [data_processor.h:88] NPU_MEM no data to inject to dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822097] [data_processor.h:88] COMMUNICATION_STATISTIC no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822103] [data_processor.cpp:39] API Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822104] [data_processor.cpp:39] FUSION_OP Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [WARN] [2822094] [2822099] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/npu_module_mem.db.
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [data_processor.cpp:39] MODEL_NAME Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822099] [data_processor.h:85] Save NPU_MODULE_MEM data into dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822098] [data_processor.cpp:39] HOST_TASK Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [WARN] [2822094] [2822104] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/host/sqlite/ge_model_info.db.
+2026-12-06 00:11:19 [WARN] [2822094] [2822099] [data_processor.h:88] NPU_MODULE_MEM no data to inject to dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822095] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/host/sqlite/ge_model_info.db.
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.cpp:39] STEP_TRACE Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822104] [data_processor.cpp:39] PAGE_FAULT Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [summary_assembler.h:42] Begin to Assemble HBM data
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [summary_assembler.h:42] Begin to Assemble COMMUNICATION_STATISTIC data
+2026-12-06 00:11:19 [INFO] [2822094] [2822099] [summary_assembler.h:42] Begin to Assemble NPU_MEM data
+2026-12-06 00:11:19 [WARN] [2822094] [2822097] [hbm_summary_assembler.cpp:44] No data to export HBM summary.
+2026-12-06 00:11:19 [WARN] [2822094] [2822095] [comm_statistic_assembler.cpp:72] Communication Statistic data not exist.
+2026-12-06 00:11:19 [WARN] [2822094] [2822097] [summary_assembler.h:66] No need to Export HBM data
+2026-12-06 00:11:19 [WARN] [2822094] [2822099] [npu_memory_assembler.cpp:42] No data to export npu memory summary
+2026-12-06 00:11:19 [WARN] [2822094] [2822095] [summary_assembler.h:66] No need to Export COMMUNICATION_STATISTIC data
+2026-12-06 00:11:19 [WARN] [2822094] [2822099] [summary_assembler.h:66] No need to Export NPU_MEM data
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [summary_assembler.h:42] Begin to Assemble NPU_MODULE_MEM data
+2026-12-06 00:11:19 [WARN] [2822094] [2822097] [npu_module_mem_assembler.cpp:53] No data to export npu module memory summary
+2026-12-06 00:11:19 [WARN] [2822094] [2822097] [summary_assembler.h:66] No need to Export NPU_MODULE_MEM data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [data_processor.cpp:73] Check /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/metric_summary.db and MetricSummary success.
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [metric_processor.cpp:181] GetAndCheckTableColumns.
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.cpp:206] Start get MetricSummary headers
+2026-12-06 00:11:19 [INFO] [2822094] [2822102] [data_processor.cpp:73] Check /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/host/sqlite/ge_hash.db and GeHashInfo success.
+2026-12-06 00:11:19 [INFO] [2822094] [2822102] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822101] [data_processor.cpp:73] Check /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/ascend_task.db and AscendTask success.
+2026-12-06 00:11:19 [INFO] [2822094] [2822103] [data_processor.cpp:73] Check /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/host/sqlite/api_event.db and ApiData success.
+2026-12-06 00:11:19 [INFO] [2822094] [2822101] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.cpp:73] Check /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/trace.db and training_trace success.
+2026-12-06 00:11:19 [INFO] [2822094] [2822103] [db_runner.cpp:206] Start get ApiData headers
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822104] [data_processor.cpp:73] Check /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/host/sqlite/ge_info.db and TaskInfo success.
+2026-12-06 00:11:19 [INFO] [2822094] [2822104] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822098] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822102] [db_runner.h:104] Query data success: SELECT hash_key, hash_value FROM GeHashInfo
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.cpp:221] Get MetricSummary columns success
+2026-12-06 00:11:19 [INFO] [2822094] [2822103] [db_runner.cpp:221] Get ApiData columns success
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [db_runner.h:104] Query data success: SELECT model_id, iteration_id, FP_start, BP_end, iteration_end, iteration_time, fp_bp_time, grad_refresh_bound, data_aug_bound FROM training_trace
+2026-12-06 00:11:19 [INFO] [2822094] [2822101] [db_runner.h:104] Query data success: SELECT a.start_time, a.duration, a.model_id, a.index_id, a.stream_id, a.task_id, a.context_id,a.batch_id, a.connection_id, a.host_task_type, a.device_task_type FROM AscendTask a WHERE a.device_task_type != 'UNKNOWN'
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [data_processor.cpp:39] COMMUNICATION Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [data_processor.cpp:39] COMPUTE_TASK_INFO Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [WARN] [2822094] [2822095] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/hccl_single_device.db.
+2026-12-06 00:11:19 [INFO] [2822094] [2822099] [summary_assembler.h:42] Begin to Assemble FUSION_OP data
+2026-12-06 00:11:19 [WARN] [2822094] [2822095] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/hccl_single_device.db.
+2026-12-06 00:11:19 [WARN] [2822094] [2822099] [fusion_op_assembler.cpp:89] fusion op data not exist.
+2026-12-06 00:11:19 [WARN] [2822094] [2822099] [summary_assembler.h:66] No need to Export FUSION_OP data
+2026-12-06 00:11:19 [WARN] [2822094] [2822095] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/hccl_single_device.db.
+2026-12-06 00:11:19 [INFO] [2822094] [2822103] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [WARN] [2822094] [2822095] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/hccl_single_device.db.
+2026-12-06 00:11:19 [INFO] [2822094] [2822098] [db_runner.h:104] Query data success: SELECT stream_id, request_id, batch_id, task_id, context_ids, model_id, task_type, kernel_name, connection_id, device_id FROM HostTask
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [data_processor.h:73] There are 0 records before COMMUNICATION_TASK_INFO data filtering, filterTime is 1796487073185445000.
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.cpp:206] Start get MetricSummary headers
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [data_processor.h:78] There are 0 records after COMMUNICATION_TASK_INFO data filtering.
+2026-12-06 00:11:19 [WARN] [2822094] [2822096] [step_trace_processor.h:92] training_trace, has no data
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [data_processor.h:73] There are 0 records before COMMUNICATION_TASK_INFO data filtering, filterTime is 1796487073185445000.
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.h:73] There are 0 records before STEP_TRACE data filtering, filterTime is 1796487073185445000.
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [data_processor.h:78] There are 0 records after COMMUNICATION_TASK_INFO data filtering.
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.h:78] There are 0 records after STEP_TRACE data filtering.
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [data_processor.h:85] Save COMMUNICATION_TASK_INFO data into dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822095] [data_processor.h:88] COMMUNICATION_TASK_INFO no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [data_processor.h:85] Save COMMUNICATION_OP data into dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822095] [data_processor.h:88] COMMUNICATION_OP no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822104] [db_runner.h:104] Query data success: SELECT op_name, stream_id, task_id, device_id FROM TaskInfo
+2026-12-06 00:11:19 [INFO] [2822094] [2822098] [data_processor.h:85] Save HOST_TASK data into dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822101] [data_processor.h:73] There are 94 records before TASK data filtering, filterTime is 1796487073185445000.
+2026-12-06 00:11:19 [INFO] [2822094] [2822101] [data_processor.h:78] There are 94 records after TASK data filtering.
+2026-12-06 00:11:19 [INFO] [2822094] [2822101] [data_processor.h:85] Save TASK data into dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822104] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/soc_pmu.db.
+2026-12-06 00:11:19 [INFO] [2822094] [2822104] [data_processor.h:85] Save PAGE_FAULT data into dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822104] [data_processor.h:88] PAGE_FAULT no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822102] [summary_assembler.h:42] Begin to Assemble PAGE_FAULT data
+2026-12-06 00:11:19 [WARN] [2822094] [2822102] [page_fault_assembler.cpp:42] No data to export page fault summary
+2026-12-06 00:11:19 [WARN] [2822094] [2822102] [summary_assembler.h:66] No need to Export PAGE_FAULT data
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [data_processor.cpp:73] Check /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/host/sqlite/ge_info.db and TaskInfo success.
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.cpp:221] Get MetricSummary columns success
+2026-12-06 00:11:19 [WARN] [2822094] [2822096] [data_processor.cpp:69] Check get_next not exists
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.h:73] There are 0 records before STEP_TRACE data filtering, filterTime is 1796487073185445000.
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.h:78] There are 0 records after STEP_TRACE data filtering.
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822103] [db_runner.h:104] Query data success: SELECT struct_type, id, level, thread_id, item_id, start, end, connection_id, key FROM ApiData
+2026-12-06 00:11:19 [WARN] [2822094] [2822096] [data_processor.cpp:69] Check all_reduce not exists
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.h:73] There are 0 records before STEP_TRACE data filtering, filterTime is 1796487073185445000.
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.h:78] There are 0 records after STEP_TRACE data filtering.
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.h:85] Save STEP_TRACE data into dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822096] [data_processor.h:88] STEP_TRACE no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.h:85] Save STEP_TRACE data into dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822096] [data_processor.h:88] STEP_TRACE no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [data_processor.h:85] Save STEP_TRACE data into dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822096] [data_processor.h:88] STEP_TRACE no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822099] [summary_assembler.h:42] Begin to Assemble STEP_TRACE data
+2026-12-06 00:11:19 [WARN] [2822094] [2822099] [summary_step_trace_assembler.cpp:78] trainTraceData not exists, can't export step trace data.
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [db_runner.h:104] Query data success: SELECT hashid, model_id, op_name, stream_id, task_id, block_num, mix_block_num, task_type, op_type, op_flag, batch_id, IFNULL(input_formats, 'NULL'), IFNULL(input_data_types, 'NULL'), IFNULL(input_shapes, 'NULL'), IFNULL(output_formats, 'NULL'), IFNULL(output_data_types, 'NULL'), IFNULL(output_shapes, 'NULL'), device_id, context_id, (case when op_state is 'N/A' then 'N/A' when op_state is '1' then 'dynamic' when op_state is '0' then 'static' end), IFNULL(grid_dim, 'N/A'), IFNULL(block_dim, 'N/A') FROM TaskInfo
+2026-12-06 00:11:19 [WARN] [2822094] [2822099] [summary_assembler.h:66] No need to Export STEP_TRACE data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_total_time, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [data_processor.h:85] Save COMPUTE_TASK_INFO data into dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822098] [data_processor.cpp:39] TASK_ASSOCIATION Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822101] [data_processor.cpp:39] AICPU Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [summary_assembler.h:42] Begin to Assemble TASK_TIME_SUMMARY data
+2026-12-06 00:11:19 [INFO] [2822094] [2822098] [task_association_processor.cpp:112] Task association matched 48 records.
+2026-12-06 00:11:19 [WARN] [2822094] [2822101] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/ai_cpu.db.
+2026-12-06 00:11:19 [INFO] [2822094] [2822104] [data_processor.cpp:39] OP_STATISTIC Run. Dir is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT aic_total_cycles FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [WARN] [2822094] [2822101] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/ai_cpu.db.
+2026-12-06 00:11:19 [WARN] [2822094] [2822101] [data_processor.cpp:52] Can't find the db, the path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/device_14/sqlite/data_preprocess.db.
+2026-12-06 00:11:19 [INFO] [2822094] [2822101] [data_processor.h:85] Save AICPU data into dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822104] [data_processor.h:85] Save OP_STATISTIC data into dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [WARN] [2822094] [2822101] [data_processor.h:88] AICPU no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822102] [summary_assembler.h:42] Begin to Assemble OP_STATISTIC data
+2026-12-06 00:11:19 [INFO] [2822094] [2822101] [data_processor.h:85] Save AICPU data into dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822101] [data_processor.h:88] AICPU no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822101] [data_processor.h:85] Save AICPU data into dataInventory
+2026-12-06 00:11:19 [WARN] [2822094] [2822101] [data_processor.h:88] AICPU no data to inject to dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [deliverable_consumer.cpp:637] Start dump /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/task_time.csv, timestamp is 20261206001119.
+2026-12-06 00:11:19 [INFO] [2822094] [2822096] [summary_assembler.h:42] Begin to Assemble AICPU data
+2026-12-06 00:11:19 [WARN] [2822094] [2822096] [aicpu_assembler.cpp:60] No data to export aicpu/dp/aicpu_mi summary
+2026-12-06 00:11:19 [WARN] [2822094] [2822096] [summary_assembler.h:66] No need to Export AICPU data
+2026-12-06 00:11:19 [INFO] [2822094] [2822102] [deliverable_consumer.cpp:637] Start dump /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/op_statistic.csv, timestamp is 20261206001119.
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_mac_time, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_mac_ratio_extra, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_scalar_time, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822105] [file.cpp:659] The file not exists: /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/op_statistic_20261206001119.csv.
+2026-12-06 00:11:19 [INFO] [2822094] [2822106] [file.cpp:659] The file not exists: /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/task_time_20261206001119.csv.
+2026-12-06 00:11:19 [INFO] [2822094] [2822102] [deliverable_consumer.cpp:683] Generate /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/op_statistic.csv finished, 8 rows, timestamp is 20261206001119.
+2026-12-06 00:11:19 [INFO] [2822094] [2822102] [summary_assembler.h:61] Assemble and export OP_STATISTIC data success
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [deliverable_consumer.cpp:683] Generate /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/task_time.csv finished, 54 rows, timestamp is 20261206001119.
+2026-12-06 00:11:19 [INFO] [2822094] [2822095] [summary_assembler.h:61] Assemble and export TASK_TIME_SUMMARY data success
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_scalar_ratio, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_mte1_time, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_mte1_ratio_extra, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_mte2_time, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_mte2_ratio, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_fixpipe_time, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822103] [data_processor.h:73] There are 329 records before API data filtering, filterTime is 1796487073181160000.
+2026-12-06 00:11:19 [INFO] [2822094] [2822103] [data_processor.h:78] There are 329 records after API data filtering.
+2026-12-06 00:11:19 [INFO] [2822094] [2822103] [data_processor.h:85] Save API data into dataInventory
+2026-12-06 00:11:19 [INFO] [2822094] [2822099] [summary_assembler.h:42] Begin to Assemble API data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_fixpipe_ratio, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aic_icache_miss_rate, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822099] [deliverable_consumer.cpp:637] Start dump /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/api_statistic.csv, timestamp is 20261206001119.
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aiv_total_time, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822107] [file.cpp:659] The file not exists: /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/api_statistic_20261206001119.csv.
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822099] [deliverable_consumer.cpp:683] Generate /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/api_statistic.csv finished, 35 rows, timestamp is 20261206001119.
+2026-12-06 00:11:19 [INFO] [2822094] [2822099] [summary_assembler.h:61] Assemble and export API data success
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT aiv_total_cycles FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aiv_vec_time, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aiv_vec_ratio, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aiv_scalar_time, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aiv_scalar_ratio, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aiv_mte2_time, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aiv_mte2_ratio, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aiv_mte3_time, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aiv_mte3_ratio, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT ROUND(aiv_icache_miss_rate, 3) FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT subtask_id FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT stream_id FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT task_id FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:91] Start query data
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [db_runner.h:104] Query data success: SELECT batch_id FROM MetricSummary WHERE end_time > 25892804928270
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [metric_processor.cpp:413] FormatTaskBasedData.
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [metric_processor.cpp:484] Calculating memory bound...
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [metric_processor.cpp:488] can't find memory bound needed column, no memory bound data added.
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [metric_processor.cpp:603] Add cube usage
+2026-12-06 00:11:19 [INFO] [2822094] [2822100] [metric_processor.cpp:594] Get freq (1650) and coreNum (20), path is /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF, deviceId is 14.
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [summary_assembler.h:42] Begin to Assemble OP_SUMMARY data
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [deliverable_consumer.cpp:637] Start dump /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/op_summary.csv, timestamp is 20261206001119.
+2026-12-06 00:11:19 [INFO] [2822094] [2822108] [file.cpp:659] The file not exists: /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/op_summary_20261206001119.csv.
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [deliverable_consumer.cpp:683] Generate /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF/mindstudio_profiler_output/op_summary.csv finished, 48 rows, timestamp is 20261206001119.
+2026-12-06 00:11:19 [INFO] [2822094] [2822097] [summary_assembler.h:61] Assemble and export OP_SUMMARY data success
+2026-12-06 00:11:19 [INFO] [2822094] [2822094] [unified_pipeline.cpp:144] Unified pipeline statistics: ===============================================================================
+deivce file in /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF
+chip id: 0, process levels:9
+-------------------------------------------------------------------------------
+level[0] generalResult:true, process num:1
+	process0[FLOW_CONTROL/profile/Environment.Load]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: 
+		startTime:25,899,418,310 us, duration: 775 us
+-------------------------------------------------------------------------------
+level[1] generalResult:true, process num:1
+	process0[FLOW_CONTROL/export/Export.Init]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/profile/Environment.Load, 
+		startTime:25,899,419,121 us, duration: 6 us
+-------------------------------------------------------------------------------
+level[2] generalResult:true, process num:13
+	process0[DATA_PROCESSING/export/PAGE_FAULT]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,400 us, duration: 2,576 us
+	process1[DATA_PROCESSING/export/STEP_TRACE]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,394 us, duration: 3,066 us
+	process2[DATA_PROCESSING/export/COMMUNICATION_STATISTIC]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,185 us, duration: 153 us
+	process3[DATA_PROCESSING/export/HBM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,157 us, duration: 142 us
+	process4[DATA_PROCESSING/export/HASH_INIT]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,242 us, duration: 2,081 us
+	process5[DATA_PROCESSING/export/PMU]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,198 us, duration: 8,245 us
+	process6[DATA_PROCESSING/export/TASK]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,225 us, duration: 2,705 us
+	process7[DATA_PROCESSING/export/NPU_MEM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,260 us, duration: 73 us
+	process8[DATA_PROCESSING/export/NPU_MODULE_MEM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,285 us, duration: 109 us
+	process9[DATA_PROCESSING/export/API]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,324 us, duration: 5,279 us
+	process10[DATA_PROCESSING/export/FUSION_OP]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,329 us, duration: 61 us
+	process11[DATA_PROCESSING/export/MODEL_NAME]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,351 us, duration: 52 us
+	process12[DATA_PROCESSING/export/HOST_TASK]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,369 us, duration: 2,512 us
+-------------------------------------------------------------------------------
+level[3] generalResult:true, process num:10
+	process0[SUMMARY_GENERATION/export/PAGE_FAULT]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/PAGE_FAULT, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,421,988 us, duration: 22 us
+	process1[SUMMARY_GENERATION/export/STEP_TRACE]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/STEP_TRACE, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,422,475 us, duration: 44 us
+	process2[SUMMARY_GENERATION/export/COMMUNICATION_STATISTIC]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/COMMUNICATION_STATISTIC, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,432 us, duration: 53 us
+	process3[SUMMARY_GENERATION/export/HBM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/HBM, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,422 us, duration: 48 us
+	process4[DATA_PROCESSING/export/COMMUNICATION]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/HASH_INIT, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,421,342 us, duration: 216 us
+	process5[DATA_PROCESSING/export/COMPUTE_TASK_INFO]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/HASH_INIT, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,421,344 us, duration: 1,267 us
+	process6[SUMMARY_GENERATION/export/NPU_MEM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/NPU_MEM, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,422 us, duration: 65 us
+	process7[SUMMARY_GENERATION/export/NPU_MODULE_MEM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/NPU_MODULE_MEM, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,419,485 us, duration: 38 us
+	process8[SUMMARY_GENERATION/export/API]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/API, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,424,615 us, duration: 438 us
+	process9[SUMMARY_GENERATION/export/FUSION_OP]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/FUSION_OP, DATA_PROCESSING/export/MODEL_NAME, DATA_PROCESSING/export/HASH_INIT, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,421,349 us, duration: 99 us
+-------------------------------------------------------------------------------
+level[4] generalResult:true, process num:3
+	process0[DATA_PROCESSING/export/AICPU]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/TASK, DATA_PROCESSING/export/COMPUTE_TASK_INFO, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,422,638 us, duration: 144 us
+	process1[DATA_PROCESSING/export/TASK_ASSOCIATION]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/COMPUTE_TASK_INFO, DATA_PROCESSING/export/TASK, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,422,631 us, duration: 32 us
+	process2[SUMMARY_GENERATION/export/TASK_TIME_SUMMARY]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/COMPUTE_TASK_INFO, DATA_PROCESSING/export/HOST_TASK, DATA_PROCESSING/export/TASK, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,422,635 us, duration: 897 us
+-------------------------------------------------------------------------------
+level[5] generalResult:true, process num:3
+	process0[SUMMARY_GENERATION/export/OP_SUMMARY]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/TASK_ASSOCIATION, DATA_PROCESSING/export/COMMUNICATION, DATA_PROCESSING/export/PMU, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,427,457 us, duration: 562 us
+	process1[DATA_PROCESSING/export/OP_STATISTIC]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/TASK_ASSOCIATION, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,422,675 us, duration: 61 us
+	process2[SUMMARY_GENERATION/export/AICPU]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/AICPU, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,422,796 us, duration: 25 us
+-------------------------------------------------------------------------------
+level[6] generalResult:true, process num:1
+	process0[SUMMARY_GENERATION/export/OP_STATISTIC]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/OP_STATISTIC, FLOW_CONTROL/export/Export.Init, 
+		startTime:25,899,422,747 us, duration: 725 us
+-------------------------------------------------------------------------------
+level[7] generalResult:true, process num:1
+	process0[FLOW_CONTROL/export/Export.Finalize]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/profile/Environment.Load, SUMMARY_GENERATION/export/OP_SUMMARY, SUMMARY_GENERATION/export/COMMUNICATION_STATISTIC, SUMMARY_GENERATION/export/OP_STATISTIC, SUMMARY_GENERATION/export/NPU_MEM, SUMMARY_GENERATION/export/NPU_MODULE_MEM, SUMMARY_GENERATION/export/API, SUMMARY_GENERATION/export/FUSION_OP, SUMMARY_GENERATION/export/TASK_TIME_SUMMARY, SUMMARY_GENERATION/export/STEP_TRACE, SUMMARY_GENERATION/export/PAGE_FAULT, SUMMARY_GENERATION/export/AICPU, SUMMARY_GENERATION/export/HBM, 
+		startTime:25,899,428,116 us, duration: 1 us
+-------------------------------------------------------------------------------
+level[8] generalResult:true, process num:1
+	process0[FLOW_CONTROL/profile/Pipeline.Done]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Finalize, 
+		startTime:25,899,428,130 us, duration: 0 us
+
+

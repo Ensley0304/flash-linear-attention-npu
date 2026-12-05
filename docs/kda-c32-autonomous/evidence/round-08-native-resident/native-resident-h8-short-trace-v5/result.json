@@ -1,0 +1,466 @@
+{
+  "case": "h8-t16384-dense",
+  "heads": 8,
+  "tokens": 16384,
+  "diagnostic_tokens": null,
+  "weak": false,
+  "loaded": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_trace",
+    "file": "dgl_ab_off_o1_s1_p0.o",
+    "sha256": "991b11361047b76d861c5be8751209bea2edd96d1d523b7c4f16ef35697a2cba",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DNATIVE_ENTRY=chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_trace",
+      "-DKDA_NATIVE_VALUE_BANDS=1",
+      "-DKDA_C32_Y_FULL_FIX=true",
+      "-DKDA_NATIVE_TRACE=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_native_resident.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/native-resident-h8-trace-v5/dgl_ab_off_o1_s1_p0.o"
+    ]
+  },
+  "baseline": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "mode": "full",
+    "entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+    "file": "dgl_ab_off_o1_s1_p0/full.o",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DREPLAY_MODE=0",
+      "-DREPLAY_ENTRY=chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+      "-c",
+      "tests/compile/chunk_kda_c32_replay.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/dgl_ab_off_o1_s1_p0/full.o"
+    ],
+    "sha256": "e6a98582cbd410beeeef1d234c65de5841a66c8237e75d1a571950fd96e70961"
+  },
+  "physical_chip": 14,
+  "guard_card": 7,
+  "guard_chip": 0,
+  "soc": "Ascend910_9362",
+  "output_uint8_equal": false,
+  "state_uint8_equal": false,
+  "finite": true,
+  "poison_equal": true,
+  "workspace_bytes": 7492096,
+  "factor_bytes": 128,
+  "product_bytes": 0,
+  "dual": false,
+  "matrix_add": false,
+  "rank_update": false,
+  "pool": true,
+  "native_resident": true,
+  "value_bands": 1,
+  "math_changed": true,
+  "model_case": true,
+  "trace_enabled": true,
+  "native_diagnostic_cycles": [
+    {
+      "group": 0,
+      "role": "producer",
+      "cube_total": 98045,
+      "vector_total": [
+        98091,
+        98194
+      ],
+      "vector_free_wait": [
+        3420,
+        3985
+      ]
+    },
+    {
+      "group": 1,
+      "role": "producer",
+      "cube_total": 98005,
+      "vector_total": [
+        98070,
+        98139
+      ],
+      "vector_free_wait": [
+        3149,
+        4183
+      ]
+    },
+    {
+      "group": 2,
+      "role": "producer",
+      "cube_total": 98281,
+      "vector_total": [
+        98337,
+        98408
+      ],
+      "vector_free_wait": [
+        5686,
+        5311
+      ]
+    },
+    {
+      "group": 3,
+      "role": "producer",
+      "cube_total": 98299,
+      "vector_total": [
+        98351,
+        98432
+      ],
+      "vector_free_wait": [
+        5502,
+        5461
+      ]
+    },
+    {
+      "group": 4,
+      "role": "producer",
+      "cube_total": 97689,
+      "vector_total": [
+        97851,
+        97747
+      ],
+      "vector_free_wait": [
+        3351,
+        5443
+      ]
+    },
+    {
+      "group": 5,
+      "role": "producer",
+      "cube_total": 97685,
+      "vector_total": [
+        97828,
+        97724
+      ],
+      "vector_free_wait": [
+        3297,
+        4636
+      ]
+    },
+    {
+      "group": 6,
+      "role": "producer",
+      "cube_total": 98100,
+      "vector_total": [
+        98215,
+        98136
+      ],
+      "vector_free_wait": [
+        3556,
+        5721
+      ]
+    },
+    {
+      "group": 7,
+      "role": "producer",
+      "cube_total": 98122,
+      "vector_total": [
+        98286,
+        98178
+      ],
+      "vector_free_wait": [
+        4044,
+        5702
+      ]
+    },
+    {
+      "group": 8,
+      "role": "producer",
+      "cube_total": 97918,
+      "vector_total": [
+        98139,
+        97908
+      ],
+      "vector_free_wait": [
+        5150,
+        5355
+      ]
+    },
+    {
+      "group": 9,
+      "role": "producer",
+      "cube_total": 97886,
+      "vector_total": [
+        98098,
+        97876
+      ],
+      "vector_free_wait": [
+        4839,
+        4140
+      ]
+    },
+    {
+      "group": 10,
+      "role": "producer",
+      "cube_total": 98447,
+      "vector_total": [
+        98673,
+        98438
+      ],
+      "vector_free_wait": [
+        3591,
+        3752
+      ]
+    },
+    {
+      "group": 11,
+      "role": "producer",
+      "cube_total": 98486,
+      "vector_total": [
+        98719,
+        98478
+      ],
+      "vector_free_wait": [
+        3518,
+        3671
+      ]
+    },
+    {
+      "group": 12,
+      "role": "consumer",
+      "cube_total": 98373,
+      "vector_total": [
+        98362,
+        98359
+      ],
+      "cube_factor_wait": 6647,
+      "cube_gamma_wait": 13579,
+      "cube_solve_wait": 27081,
+      "cube_corr_retirement_wait": 32465
+    },
+    {
+      "group": 13,
+      "role": "consumer",
+      "cube_total": 98316,
+      "vector_total": [
+        98295,
+        98292
+      ],
+      "cube_factor_wait": 7498,
+      "cube_gamma_wait": 12156,
+      "cube_solve_wait": 31160,
+      "cube_corr_retirement_wait": 29167
+    },
+    {
+      "group": 14,
+      "role": "consumer",
+      "cube_total": 98749,
+      "vector_total": [
+        98723,
+        98724
+      ],
+      "cube_factor_wait": 7568,
+      "cube_gamma_wait": 11852,
+      "cube_solve_wait": 28628,
+      "cube_corr_retirement_wait": 31922
+    },
+    {
+      "group": 15,
+      "role": "consumer",
+      "cube_total": 98798,
+      "vector_total": [
+        98782,
+        98779
+      ],
+      "cube_factor_wait": 7720,
+      "cube_gamma_wait": 13722,
+      "cube_solve_wait": 27823,
+      "cube_corr_retirement_wait": 31368
+    },
+    {
+      "group": 16,
+      "role": "consumer",
+      "cube_total": 98288,
+      "vector_total": [
+        98239,
+        98234
+      ],
+      "cube_factor_wait": 6532,
+      "cube_gamma_wait": 12951,
+      "cube_solve_wait": 30997,
+      "cube_corr_retirement_wait": 29634
+    },
+    {
+      "group": 17,
+      "role": "consumer",
+      "cube_total": 98214,
+      "vector_total": [
+        98210,
+        98207
+      ],
+      "cube_factor_wait": 7734,
+      "cube_gamma_wait": 11890,
+      "cube_solve_wait": 36544,
+      "cube_corr_retirement_wait": 24056
+    },
+    {
+      "group": 18,
+      "role": "consumer",
+      "cube_total": 98612,
+      "vector_total": [
+        98581,
+        98579
+      ],
+      "cube_factor_wait": 7236,
+      "cube_gamma_wait": 10799,
+      "cube_solve_wait": 37361,
+      "cube_corr_retirement_wait": 25051
+    },
+    {
+      "group": 19,
+      "role": "consumer",
+      "cube_total": 98651,
+      "vector_total": [
+        98618,
+        98614
+      ],
+      "cube_factor_wait": 6662,
+      "cube_gamma_wait": 11651,
+      "cube_solve_wait": 36842,
+      "cube_corr_retirement_wait": 25070
+    }
+  ],
+  "trace_scope": "diagnostic; Corr adds MTE2_S; no timing acceptance, no cross-core clock subtraction or addition of local elapsed",
+  "validator_sha256": "7f577fa93588471ee0120698e01e6f080578380634ea003027ba4e2e3be4db5a",
+  "poison_initialization": "host copy; same bytes; outside timing",
+  "runtime_config": {
+    "heads": 8,
+    "chunks": 512,
+    "dual": false,
+    "initial": false,
+    "correctness_export": true,
+    "timing_export": false
+  },
+  "op_timeout_ms": 30000,
+  "reference_map_loaded": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull",
+    "file": "dgl_ab_off_o1_s1_p0.o",
+    "sha256": "cb71e6521666dc3556fa3dbe341df47aa44e0219a8e6eebfd4aa9108e53be16c",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DNATIVE_ENTRY=chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull",
+      "-DKDA_NATIVE_VALUE_BANDS=1",
+      "-DKDA_C32_Y_FULL_FIX=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_native_resident.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/native-resident-h8-yfull-v4/dgl_ab_off_o1_s1_p0.o"
+    ]
+  },
+  "reference_output_uint8_equal": true,
+  "reference_state_uint8_equal": true,
+  "timing_baseline_identity": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull",
+    "file": "dgl_ab_off_o1_s1_p0.o",
+    "sha256": "cb71e6521666dc3556fa3dbe341df47aa44e0219a8e6eebfd4aa9108e53be16c",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DNATIVE_ENTRY=chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull",
+      "-DKDA_NATIVE_VALUE_BANDS=1",
+      "-DKDA_C32_Y_FULL_FIX=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_native_resident.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/native-resident-h8-yfull-v4/dgl_ab_off_o1_s1_p0.o"
+    ]
+  },
+  "timing_order": "reference/candidate/reference",
+  "baseline_wall_us": [
+    2051.4099996944424
+  ],
+  "wall_us": [
+    2037.5999993120786
+  ],
+  "bracket_wall_us": [
+    2045.5000012589153
+  ],
+  "measurement_windows": [
+    {
+      "begin_monotonic": 24873.86434854,
+      "end_monotonic": 24873.90790577,
+      "scope": "baseline brackets, candidate, warmups and C64"
+    }
+  ],
+  "precision_pass": null
+}

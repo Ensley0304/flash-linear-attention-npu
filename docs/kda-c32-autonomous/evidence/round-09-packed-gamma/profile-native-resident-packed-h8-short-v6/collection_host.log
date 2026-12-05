@@ -1,0 +1,4 @@
+2026-12-06 00:11:18 [INFO] [msprof_cpp_pipeline.py:117] - Run full C pipeline for /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF.
+2026-12-06 00:11:18 [INFO] [msprof_cpp_pipeline.py:125] - Full C pipeline completed for /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF.
+2026-12-06 00:11:19 [INFO] [msprof_cpp_pipeline.py:117] - Run full C pipeline for /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF.
+2026-12-06 00:11:19 [INFO] [msprof_cpp_pipeline.py:125] - Full C pipeline completed for /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-packed-h8-short-v6/all-cases/PROF_000001_20261206001058433_02819001PPHBNDRF.

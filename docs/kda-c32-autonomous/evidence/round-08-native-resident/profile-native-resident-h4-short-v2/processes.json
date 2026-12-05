@@ -1,0 +1,14 @@
+[
+  {
+    "pid": 2636994,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-resident-v2 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-resident-paired-h4-short-v2 --case h4-t16384-dense --card 7 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --host-poison ",
+    "observed_monotonic": 24087.54285294
+  },
+  {
+    "pid": 2636994,
+    "own": true,
+    "command": "",
+    "observed_monotonic": 24090.12550898
+  }
+]

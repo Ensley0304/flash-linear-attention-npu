@@ -74,3 +74,16 @@ RNE、poison/finite。它的fixture是CPU产生，仍不是完整Native前向或
 可在每个cu边界重置片上H；该分支实现和fresh验收之前保留原G5，不用dense结果外推。
 所有准备和Y/H/O都在同一个raw14参MIX，禁止从CPU上传Gamma/M/A来冒充完整前向。
 最终八项各>=1.8、原精度、真实C64全三task和、正确fallback及正式报告全部仍必需。
+
+## Native original-Y resident FULL (round-08)
+
+V2 full online Gamma/Y/state-L1 implementation passes H4/H8 short original FP64/mixed;
+V3 H4 split64 is exact but no gain. V4 H8 full Y Fix is exact and fresh original
+precision passes. Same-context guarded forward/reverse C64/C32=1.518..1.531x on H8
+short dense, a single-row 1.5 milestone only. Full raw receipts and CSV in round-08;
+archive SHA dcaaf939e6f7069b265c464d876f043ec8851d3e6fbc3a1efd6bdca1241b4dea.
+V1's wrong D-scratch operand was hidden by zero initial H for one chunk; fixed inV2,
+and that V1 result is not accepted. Diagnostics V5 show large factor/Gamma/solve/Corr
+waits with little producer free-lease wait. Next variable: generate eight packed NZ
+Gamma diagonal fractals with supported Gather; Scatter is unsupported on installed
+SDK dav-c220 and was rejected before implementation. Eight-row1.8 remains active.

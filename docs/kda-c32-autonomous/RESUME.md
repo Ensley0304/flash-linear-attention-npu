@@ -1,4 +1,6 @@
-最新推进：原语三组640job均通过。CPU真实因子的Gamma单/dual对角递推在短/长/弱门控非零初态原mixed通过；仅CPU可行性。下一优先实现NATIVE-STATE-RESIDENT-DESIGN.md，直接保留原Y链并去掉W/U/B供给。Y整块FIX已编译，但首次等待后无结果且own worker已结束，未宣称通过；当前所有芯片被外部作业占用。默认仍G5。
+最新round-09：V6 packed-Gamma H8短原FP64/mixed及strict V4字节通过，guard过Task V4/V6/V4=2003.700/1836.443/2003.860us，C64=3040.000us，倍率1.655374，只有正向。V7 strided V原精度/strict V6过但无Task净益；V8 merged-ready原精度/strict V7过，首轮Task因foreign guard拒绝。下一结构设计NATIVE-PAIR-DESIGN.md，尚未编码，不外推成失败。默认G5不变，八项1.8仍active。
+
+最新round-08：Native Gamma/Y/L1真实FULL已实现，H4/H8短原CPU/mixed通过。H8 V4正反向完整C64/C32=1.518..1.531x，守卫过，仅单项1.5里程碑，八项1.8未成。H4 split64无益。当前V6 packed-Gamma已构建，等待672/full strict-V4及FP64；需核worker，勿重复启动。原G5路由不变。TLS推送改用命令局部http.sslBackend=openssl已成功推aa901d0a2，origin仍上游禁推。
 
 最新推进：原语三组640job均通过。CPU真实因子的Gamma单/dual对角递推在短/长/弱门控非零初态原mixed通过；仅CPU可行性。下一优先实现NATIVE-STATE-RESIDENT-DESIGN.md，直接保留原Y链并去掉W/U/B供给。Y整块FIX已编译，但首次等待后无结果且own worker已结束，未宣称通过；当前所有芯片被外部作业占用。默认仍G5。
 

@@ -1,0 +1,92 @@
+{
+  "scope": "private candidate registry; public routing unchanged; no extrapolation by common key",
+  "goal_complete": false,
+  "rows": [
+    {
+      "case": "h4-t16384-dense",
+      "current_route": "historical selected G5; unchanged",
+      "fallback_entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+      "candidate": {
+        "family": "native_resident",
+        "version": "V2",
+        "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0",
+        "object_sha256": "30e3b530423acc05933aed2605b5abc0666530bd5a0b462b1778267b31ee9ec8",
+        "blocks": 20,
+        "value_bands": 1,
+        "y_full_fix": false,
+        "packed_gamma": false,
+        "precision": "original CPU FP64/mixed pass",
+        "task_ratio_one_direction": 1.302292827662798,
+        "adopted": false,
+        "reason": "reverse/long/varlen not accepted",
+        "evidence": "evidence/round-08-native-resident"
+      },
+      "final_eight_acceptance": false
+    },
+    {
+      "case": "h4-t16384-varlen",
+      "current_route": "historical selected G5; unchanged",
+      "fallback_entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full",
+      "candidate": null,
+      "final_eight_acceptance": false
+    },
+    {
+      "case": "h4-t131072-dense",
+      "current_route": "historical selected G5; unchanged",
+      "fallback_entry": "chunk_kda_c32_g5_dgl_ab_on_o1_s1_p0_full",
+      "candidate": null,
+      "final_eight_acceptance": false
+    },
+    {
+      "case": "h4-t131072-varlen",
+      "current_route": "historical selected G5; unchanged",
+      "fallback_entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_full",
+      "candidate": null,
+      "final_eight_acceptance": false
+    },
+    {
+      "case": "h8-t16384-dense",
+      "current_route": "historical selected G5; unchanged",
+      "fallback_entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+      "candidate": {
+        "family": "native_resident",
+        "version": "V6",
+        "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_gp",
+        "object_sha256": "0b8da4ef33fcc8f12d8f7a359ee13e77e31a39dae7e5e365cd47de612a6a124e",
+        "blocks": 20,
+        "value_bands": 1,
+        "y_full_fix": true,
+        "packed_gamma": true,
+        "v_batch": false,
+        "merged_ready": false,
+        "precision": "original CPU FP64/mixed and strict V4 bytes pass",
+        "task_ratio_one_direction": 1.6553740028958155,
+        "adopted": false,
+        "reason": "reverse and remaining model rows/ATK still required",
+        "evidence": "evidence/round-09-packed-gamma"
+      },
+      "final_eight_acceptance": false
+    },
+    {
+      "case": "h8-t16384-varlen",
+      "current_route": "historical selected G5; unchanged",
+      "fallback_entry": "chunk_kda_c32_g5_l_ab_on_o0_s1_p0_full",
+      "candidate": null,
+      "final_eight_acceptance": false
+    },
+    {
+      "case": "h8-t131072-dense",
+      "current_route": "historical selected G5; unchanged",
+      "fallback_entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+      "candidate": null,
+      "final_eight_acceptance": false
+    },
+    {
+      "case": "h8-t131072-varlen",
+      "current_route": "historical selected G5; unchanged",
+      "fallback_entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_full",
+      "candidate": null,
+      "final_eight_acceptance": false
+    }
+  ]
+}

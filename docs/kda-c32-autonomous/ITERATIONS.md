@@ -242,3 +242,21 @@ C64=3011.720，V1倍率0.930970。均PID guard过、单方向、慢于G5，不�
 下一方向为F状态直接驻留L1，公开Fixpipe接口及9.3/2201实现确认支持float→BF16、NZ、32B步长。
 新的两步状态+立即投影probe已编译，正在等空卡验证；只是组件，未宣称完整路线或速度。
 设计STATE-MAP-RESIDENT-DESIGN。八项1.8×仍未达到，goal保持active。
+
+## Native original-Y resident FULL (round-08)
+
+V2 full online Gamma/Y/state-L1 implementation passes H4/H8 short original FP64/mixed;
+V3 H4 split64 is exact but no gain. V4 H8 full Y Fix is exact and fresh original
+precision passes. Same-context guarded forward/reverse C64/C32=1.518..1.531x on H8
+short dense, a single-row 1.5 milestone only. Full raw receipts and CSV in round-08;
+archive SHA dcaaf939e6f7069b265c464d876f043ec8851d3e6fbc3a1efd6bdca1241b4dea.
+V1's wrong D-scratch operand was hidden by zero initial H for one chunk; fixed inV2,
+and that V1 result is not accepted. Diagnostics V5 show large factor/Gamma/solve/Corr
+waits with little producer free-lease wait. Next variable: generate eight packed NZ
+Gamma diagonal fractals with supported Gather; Scatter is unsupported on installed
+SDK dav-c220 and was rejected before implementation. Eight-row1.8 remains active.
+
+
+## Packed Gamma controls (round-09)
+
+V6单向guard过的完整C64/C32=1.655374，原FP64/mixed、poison/finite、strict V4字节和实际packed Gamma audit过。V7 strided V无净收益。V8 merged-ready精度过，首轮性能因foreign PID拒绝，不报倍率。详round-09原始回执，下一优先双head交错完整闭环设计。

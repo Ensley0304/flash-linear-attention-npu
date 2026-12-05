@@ -1,0 +1,19 @@
+{
+  "windows": [
+    {
+      "begin_monotonic": 26080.45401138,
+      "end_monotonic": 26080.65733517,
+      "scope": "baseline brackets, candidate, warmups and C64"
+    }
+  ],
+  "policy": "existing guard; two-second padding",
+  "foreign_in_padded_windows": [
+    {
+      "pid": 2838146,
+      "own": false,
+      "command": "",
+      "observed_monotonic": 26080.84252866
+    }
+  ],
+  "no_foreign_observed_in_padded_windows": false
+}

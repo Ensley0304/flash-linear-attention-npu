@@ -6,6 +6,9 @@
 #ifndef KDA_C32_NEXT_INPUT_POLICY
 #define KDA_C32_NEXT_INPUT_POLICY 0
 #endif
+#ifndef KDA_C32_Y_FULL_FIX
+#define KDA_C32_Y_FULL_FIX false
+#endif
 static_assert(KDA_C32_NEXT_INPUT_POLICY>=0 && KDA_C32_NEXT_INPUT_POLICY<=2);
 #if defined(KDA_G5_TRACE)
 #include "chunk_kda_fwd_32_g5_trace.h"
@@ -344,7 +347,11 @@ public:
 #if defined(KDA_SLOT_SPARSE_TRACE)
         Mark(13);
 #endif
-        for(uint32_t col=0;col<N/16;++col) {
+        if constexpr(KDA_C32_Y_FULL_FIX) {
+            auto p=AscendC::FixpipeParamsV220(N,Chunk,Chunk,Chunk,false);
+            p.quantPre=QuantMode_t::F322BF16;
+            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(y,c_[Short1L0C/4],p);
+        } else for(uint32_t col=0;col<N/16;++col) {
             if constexpr (ColumnBand) {
                 auto p=AscendC::FixpipeParamsV220(16,Chunk,Chunk,Chunk,false);
                 p.quantPre=QuantMode_t::F322BF16;const uint32_t off=col*Chunk*16;

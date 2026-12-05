@@ -1,0 +1,29 @@
+[INFO] Start profiling....
+/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py:109: UserWarning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (Triggered internally at ../torch_npu/csrc/aten/common/TensorFactories.cpp:340.)
+  base_out=torch.empty_like(out);base_final=torch.empty_like(final)
+/root/a3_fla/lib/python3.12/site-packages/fla_npu/_guard.py:193: RuntimeWarning: fla_npu: detected torch_npu 2.10.0, below the recommended minimum 2.10.0.post2 for torch 2.10.0 (missing GDN fixes); import continues, but those operators may fail. See the README for the supported version matrix.
+  _check_versions(_compat())
+{"case": "h4-t16384-dense", "output_uint8_equal": false, "state_uint8_equal": false, "precision_pass": null, "dual": false, "wall_us": [1910.88000065065, 1891.0099970526062, 1907.7600009040907, 1923.039999383036, 1923.570001963526]}
+[INFO] Start export data in PROF_000001_20261205234054825_02636994EOAQDCMI.
+Sat 05 Dec 2026 23:41:12 [WARNING] [MSVP] [2640645] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Sat 05 Dec 2026 23:41:12 [INFO] [MSVP] [2640645] prof_parallel_scheduler.py: PROF discovery finished: valid=1, pending=1.
+Sat 05 Dec 2026 23:41:12 [INFO] [MSVP] [2640645] prof_parallel_scheduler.py: PROF execution mode: mode=SERIAL, workers=1, reason=SINGLE_TASK.
+Sat 05 Dec 2026 23:41:12 [INFO] [MSVP] [2640645] msprof_cpp_pipeline.py: Run full C pipeline.
+Sat 05 Dec 2026 23:41:12 [INFO] [MSVP] [2640645] msprof_cpp_pipeline.py: Full C pipeline completed.
+Sat 05 Dec 2026 23:41:13 [WARNING] [MSVP] [2640746] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Sat 05 Dec 2026 23:41:13 [INFO] [MSVP] [2640746] prof_parallel_scheduler.py: PROF discovery finished: valid=1, pending=1.
+Sat 05 Dec 2026 23:41:13 [INFO] [MSVP] [2640746] prof_parallel_scheduler.py: PROF execution mode: mode=SERIAL, workers=1, reason=SINGLE_TASK.
+Sat 05 Dec 2026 23:41:13 [INFO] [MSVP] [2640746] msprof_cpp_pipeline.py: Run full C pipeline.
+Sat 05 Dec 2026 23:41:13 [INFO] [MSVP] [2640746] msprof_cpp_pipeline.py: Full C pipeline completed.
+[INFO] Export all data in PROF_000001_20261205234054825_02636994EOAQDCMI done.
+[INFO] Start query data in PROF_000001_20261205234054825_02636994EOAQDCMI.
+Sat 05 Dec 2026 23:41:14 [WARNING] [MSVP] [2640798] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Job Info	Device ID	Dir Name 	Collection Time           	Model ID	Iteration Number	Top Time Iteration	Rank ID	
+
+NA      	         	host     	2026-12-05 23:41:06.361611	N/A     	N/A             	N/A               	-1     	
+
+NA      	14       	device_14	2026-12-05 23:41:06.366971	N/A     	N/A             	N/A               	-1     	
+
+[INFO] Query all data in PROF_000001_20261205234054825_02636994EOAQDCMI done.
+[INFO] Profiling finished.
+[INFO] Process profiling data complete. Data is saved in /tmp/codex-kda-c32-autonomous-a3-20261205/profile-native-resident-h4-short-v2/all-cases/PROF_000001_20261205234054825_02636994EOAQDCMI

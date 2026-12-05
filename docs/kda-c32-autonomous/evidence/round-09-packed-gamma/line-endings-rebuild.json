@@ -1,0 +1,9 @@
+{
+  "scope": "only whitespace/CRLF normalized in current native header; no new NPU run",
+  "object_sha256": "6907abf91dd9d4029ae1fc5e6db00c4798c9b2ed191339fa23073db01e18b0c0",
+  "binary_uint8_equal_by_sha256": true,
+  "original_receipt": "native-resident-h8-join-v8/map-build.json",
+  "normalized_receipt": "native-resident-h8-join-v8-lf/map-build.json",
+  "original_precision": "native-resident-h8-join-short-v8/result.json",
+  "note": "same complete binary as the measured V8; its Task remains rejected for foreign interference"
+}

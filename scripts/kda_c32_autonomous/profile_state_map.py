@@ -17,6 +17,7 @@ def main():
     p.add_argument('--reference-map-build',type=Path,help='same-context state-map A/B/A control instead of G5 timing')
     p.add_argument('--card',type=int,required=True);p.add_argument('--chip',type=int,required=True)
     p.add_argument('--dual',action='store_true')
+    p.add_argument('--reverse-bracket',action='store_true')
     p.add_argument('--host-poison',action='store_true',help='copy identical poison bytes from CPU outside timing; avoids AICPU Fill dependency')
     a=p.parse_args();a.output.mkdir(parents=True,exist_ok=True)
     for build in (a.build,a.reference_map_build):
@@ -36,6 +37,7 @@ def main():
         '--card',str(a.card),'--chip',str(a.chip),'--wait-idle-seconds','600','--clean-idle-seconds','2.1','--c64','--skip-fp64']
     if a.reference_map_build:command += ['--reference-map-build',str(a.reference_map_build)]
     if a.dual:command += ['--dual']
+    if a.reverse_bracket:command += ['--reverse-bracket']
     if a.host_poison:command += ['--host-poison']
     audit=collect(command,a.profile_dir,a.card,a.chip)
     result=json.loads((a.output/'result.json').read_text());windows=result['measurement_windows']
@@ -53,6 +55,7 @@ def main():
     if a.reference_map_build:
         ref=next(x for x in json.loads((a.reference_map_build/'map-build.json').read_text())['objects'] if x['key']==case['key'])
         summary += ['--baseline-entry',ref['entry'],'--baseline-blocks','20']
+    if a.reverse_bracket:summary+=['--reverse-bracket']
     subprocess.run(summary,check=True)
 
 

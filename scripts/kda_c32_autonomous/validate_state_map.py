@@ -24,6 +24,7 @@ def main():
     p.add_argument("--build",type=Path,required=True)
     p.add_argument("--baseline-build",type=Path,required=True)
     p.add_argument("--reference-map-build",type=Path,help="optional same-context complete state-map timing reference")
+    p.add_argument('--reverse-bracket',action='store_true',help='candidate/reference/candidate timing order; correctness unchanged')
     p.add_argument("--expect-reference-uint8",action="store_true",help="require unchanged arithmetic to match reference output and state exactly")
     p.add_argument("--case",default="h4-t16384-dense")
     p.add_argument("--dual",action="store_true")
@@ -70,18 +71,25 @@ def main():
         case=dict(case,tokens=a.diagnostic_tokens)
     h,t=case["heads"],case["tokens"];n=t//32
     receipt=json.loads((a.build/'map-build.json').read_text());matrix_add=receipt.get('matrix_add',False);rank_update=receipt.get('rank_update',False);pool=receipt.get('pool',False)
+    native=receipt.get('native_resident',False)
     assert not(rank_update and a.dual),'rank representation has no dual variant'
     PRODUCTS_OFFSET=0 if pool else receipt['products_offset']
     if not pool:assert PRODUCTS_OFFSET==BASE_PRODUCTS_OFFSET+(32768 if matrix_add or rank_update else 0)
-    product_bytes=(96 if rank_update else (120 if a.dual else 88) if matrix_add else (152 if a.dual else 120))*1024
+    product_bytes=0 if native else (96 if rank_update else (120 if a.dual else 88) if matrix_add else (152 if a.dual else 120))*1024
     assert product_bytes==receipt['product_bytes']['dual' if a.dual else 'bf16']
     products_end=PRODUCTS_OFFSET+n*h*product_bytes
     WORKSPACE=products_end+GROUPS*128
     if pool:
         value_bands=receipt.get('value_bands',1);assert value_bands in (1,2)
-        assert rank_update and not matrix_add and not receipt.get('trace_enabled')
-        assert receipt['pool_layout']==dict(slot_bytes=276*1024,head_bytes=4*277*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*value_bands,identity_bytes=32*1024)
-        WORKSPACE=h*(4*277*1024+(180*1024+3648)*value_bands)+32*1024
+        assert (rank_update or native) and not matrix_add and (native or not receipt.get('trace_enabled'))
+        if native:
+            assert not a.dual
+            assert receipt['pool_layout']==dict(slot_bytes=180*1024,head_bytes=4*181*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*value_bands+512,identity_bytes=32*1024)
+            WORKSPACE=h*(4*181*1024+(180*1024+3648)*value_bands+512)+32*1024
+            if receipt.get('trace_enabled'):WORKSPACE+=20*1024
+        else:
+            assert receipt['pool_layout']==dict(slot_bytes=276*1024,head_bytes=4*277*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*value_bands,identity_bytes=32*1024)
+            WORKSPACE=h*(4*277*1024+(180*1024+3648)*value_bands)+32*1024
     config=[h,n,int(a.dual),0,1,0]
     torch.manual_seed(20261201);shape=(1,t,h,128)
     def rand(shape,scale=1.,bias=0.,dtype=torch.float32):
@@ -142,6 +150,7 @@ def main():
         launch(candidate,args,GROUPS)
         snapshots.append((out.cpu().clone(),snapshot()))
     def capture_products():
+        if native:return dict(native_resident=True,packed_gamma=receipt.get('packed_gamma',False),pool_workspace=workspace.cpu(),pool_layout=receipt['pool_layout'],capture_scope='actual final resident slots; native Gamma/M/A, no rank products')
         if not pool:return dict(factors=factors.cpu(),products=workspace[PRODUCTS_OFFSET:products_end].cpu())
         # CPU layout normalization of final resident NPU slots, after FULL.
         raw=workspace.cpu();jobs=list(range(max(0,n-4)*h,n*h));ff=[];pp=[]
@@ -184,15 +193,21 @@ def main():
     result=dict(case=a.case,heads=h,tokens=t,diagnostic_tokens=a.diagnostic_tokens,weak=a.weak,loaded=identity,baseline=base_identity,
         physical_chip=int(selector),guard_card=a.card,guard_chip=a.chip,soc='Ascend910_9362',
         output_uint8_equal=output_equal,state_uint8_equal=state_equal,finite=True,poison_equal=True,
-        workspace_bytes=WORKSPACE,factor_bytes=factors.numel(),product_bytes=product_bytes,dual=a.dual,matrix_add=matrix_add,rank_update=rank_update,pool=pool,value_bands=receipt.get('value_bands',1))
+        workspace_bytes=WORKSPACE,factor_bytes=factors.numel(),product_bytes=product_bytes,dual=a.dual,matrix_add=matrix_add,rank_update=rank_update,pool=pool,native_resident=native,value_bands=receipt.get('value_bands',1))
     result.update(math_changed=True,model_case=not (a.weak or a.diagnostic_tokens))
     receipt=json.loads((a.build/"map-build.json").read_text())
     result['trace_enabled']=receipt.get('trace_enabled',False)
     if result['trace_enabled']:
-        rows=workspace[products_end:WORKSPACE].cpu().view(torch.uint32).reshape(GROUPS,32)[:,:4].tolist()
-        result['phase_endpoint_cycles']=rows
-        result['same_core_phase_cycles']=[[(r[i+1]-r[i])%2**32 for i in range(3)] for r in rows]
-        result['phase_names']=['online_prepare','online_products','state_attention']
+        if native:
+            rows=workspace[-20*1024:].cpu().view(torch.uint64).reshape(20,8,16)[:,:,0].tolist()
+            result['native_diagnostic_cycles']=[dict(group=i,role='producer' if i<20-h*value_bands else 'consumer',
+                cube_total=r[0],vector_total=r[6:8],**(dict(vector_free_wait=r[4:6]) if i<20-h*value_bands else dict(cube_factor_wait=r[1],cube_gamma_wait=r[2],cube_solve_wait=r[3],cube_corr_retirement_wait=r[4]))) for i,r in enumerate(rows)]
+            result['trace_scope']='diagnostic; Corr adds MTE2_S; no timing acceptance, no cross-core clock subtraction or addition of local elapsed'
+        else:
+            rows=workspace[products_end:WORKSPACE].cpu().view(torch.uint32).reshape(GROUPS,32)[:,:4].tolist()
+            result['phase_endpoint_cycles']=rows
+            result['same_core_phase_cycles']=[[(r[i+1]-r[i])%2**32 for i in range(3)] for r in rows]
+            result['phase_names']=['online_prepare','online_products','state_attention']
     result.update(validator_sha256=VALIDATOR_SHA256,
         poison_initialization='host copy; same bytes; outside timing' if a.host_poison else 'NPU Fill',
         runtime_config=dict(heads=h,chunks=n,dual=a.dual,initial=False,correctness_export=True,timing_export=False),
@@ -201,6 +216,7 @@ def main():
         reference,reference_identity=load(a.reference_map_build,'map-build.json')
         rr=json.loads((a.reference_map_build/'map-build.json').read_text())
         ref_bytes=h*(4*277*1024+(180*1024+3648)*rr.get('value_bands',1))+32*1024 if rr.get('pool') else rr['products_offset']+n*h*rr['product_bytes']['dual' if a.dual else 'bf16']+GROUPS*128
+        if rr.get('native_resident'):ref_bytes=h*(4*181*1024+(180*1024+3648)*rr.get('value_bands',1)+512)+32*1024
         reference_ws=torch.empty(ref_bytes,dtype=torch.uint8,device='npu');reference_out=torch.empty_like(out);reference_final=torch.empty_like(final)
         reference_factors=torch.empty(128 if rr.get('pool') else n*h*FACTOR_BYTES,dtype=torch.uint8,device='npu')
         reference_args=(ct.c_void_p*14)(*[z.data_ptr() for z in [*x,reference_ws,reference_out,reference_final,cfg,reference_factors]],sync.value)
@@ -222,13 +238,22 @@ def main():
     if a.reference_map_build:
         baseline=reference;base_args=reference_args;base_args[11]=timing_config.data_ptr();blocks=GROUPS
         result['timing_baseline_identity']=reference_identity
-    for _ in range(2):launch(baseline,base_args,blocks)
-    result["baseline_wall_us"]=[launch(baseline,base_args,blocks) for _ in range(a.repeat)]
-    for _ in range(2):launch(candidate,args,GROUPS)
-    result["wall_us"]=[launch(candidate,args,GROUPS) for _ in range(a.repeat)]
+    result['timing_order']='candidate/reference/candidate' if a.reverse_bracket else 'reference/candidate/reference'
+    if a.reverse_bracket:
+        for _ in range(2):launch(candidate,args,GROUPS)
+        result['wall_us']=[launch(candidate,args,GROUPS) for _ in range(a.repeat)]
+        for _ in range(2):launch(baseline,base_args,blocks)
+        result['baseline_wall_us']=[launch(baseline,base_args,blocks) for _ in range(a.repeat)]
+        for _ in range(2):launch(candidate,args,GROUPS)
+        result['candidate_after_wall_us']=[launch(candidate,args,GROUPS) for _ in range(a.repeat)]
+    else:
+        for _ in range(2):launch(baseline,base_args,blocks)
+        result["baseline_wall_us"]=[launch(baseline,base_args,blocks) for _ in range(a.repeat)]
+        for _ in range(2):launch(candidate,args,GROUPS)
+        result["wall_us"]=[launch(candidate,args,GROUPS) for _ in range(a.repeat)]
+        for _ in range(2):launch(baseline,base_args,blocks)
+        result["bracket_wall_us"]=[launch(baseline,base_args,blocks) for _ in range(a.repeat)]
     assert equal(actual,out.cpu()),"timing output differs"
-    for _ in range(2):launch(baseline,base_args,blocks)
-    result["bracket_wall_us"]=[launch(baseline,base_args,blocks) for _ in range(a.repeat)]
     if a.c64:
         from fla_npu.ops.ascendc import chunk_kda_fwd
         def c64():

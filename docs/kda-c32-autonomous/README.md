@@ -61,3 +61,13 @@ ASCEND_RT_VISIBLE_DEVICES=<idle-phy-id> python scripts/kda_c32_autonomous/valida
 A/B/A对比另一完整map对象，同时采完整C64三task逐调用和。trace对象明确拒绝作性能候选。
 工具保留±2秒PID guard；foreign进入窗口则整个采集失败，不回溯挑选样本。现有round-05
 profile即此类作废记录，不能作为新加速比。三个变体均未接入默认公开路由。
+
+
+最新Native完整原Y/Gamma/L1候选见`native-candidate-selection.json`：H4/H8短dense
+fresh原CPU/mixed通过；H8 V4正反向1.518..1.531×完成单项1.5阶段检查，V6 packed Gamma
+单方向1.655374×、guard过且严格V4字节通过。V7 strided V无净收益；V8 merged-ready
+精度过但首轮Task因foreign PID拒绝。原始对象/源码/上下文/CSV完整包及SHA见round-08/09。
+29个当前可达源码/构建器的git index与V8 LF重编receipt逐SHA相同；LF规范化前后
+完整.o逐字节相同（SHA6907abf9...），未把一次新NPU运行伪报成已跑。
+八项最终1.8、long/varlen和正式ATK均未完成，实际生产路由继续准确G5。
+下一结构见`NATIVE-PAIR-DESIGN.md`，两head交错完整流水尚未实现，不能据此报收益。

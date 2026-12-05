@@ -19,6 +19,7 @@ def main():
     p.add_argument("--card", type=int, required=True)
     p.add_argument("--chip", type=int, required=True)
     p.add_argument("--wait-idle-seconds",type=int,default=600)
+    p.add_argument('--host-poison',action='store_true')
     a = p.parse_args()
     if a.profile_dir.exists() and any(a.profile_dir.rglob("op_summary_*.csv")):
         raise RuntimeError("use a fresh profile directory; measured evidence is immutable")
@@ -29,6 +30,7 @@ def main():
     command = [sys.executable, str(Path(__file__).with_name("validate.py")), "--build", str(a.build),
                "--case", a.case, "--output", str(a.output), "--c64", "--skip-fp64"]
     command += ["--wait-idle-seconds",str(a.wait_idle_seconds)]
+    if a.host_poison:command += ['--host-poison']
     if a.baseline_build:
         command += ["--baseline-build", str(a.baseline_build)]
     if receipt.get("math_changed") or baseline_info.get("math_changed"):

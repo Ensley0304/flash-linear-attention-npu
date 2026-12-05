@@ -16,3 +16,8 @@ torch_custom/fla_npu/csrc/include/torch_stable_abi/** -text
 docs/kda-c32-autonomous/evidence/** -text whitespace=cr-at-eol
 # Raw profiler timestamps contain trailing TAB bytes; preserve their hashes.
 docs/kda-c32-autonomous/evidence/**/task_time_*.csv -whitespace
+# Preserve third-party profiler CSV/log whitespace exactly as captured.
+docs/kda-c32-autonomous/evidence/**/*.csv -whitespace
+docs/kda-c32-autonomous/evidence/**/*.log -whitespace
+# Frozen compiled sources retain even original blank-line whitespace.
+docs/kda-c32-autonomous/evidence/**/v4-exact-source/** -whitespace
