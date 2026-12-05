@@ -1,4 +1,29 @@
-最新 round-14：完整W/U+Gamma组合已编码/编译，私有native_wu_resident.h/raw14。
+最新round-15/16：W/U+Gamma V1、提前QH/GammaH的V2、M列beta缩放V3均完整NPU实测。
+H4短dense原FP64/mixed、poison/finite全过；V2还严格uint8等V1，V3新舍入只要求原精度。
+实际beta操作数/W/U点积界/Gamma审计与两份compact重审全过，辅助FP32末态旧strict仍单列。
+有效task-only完整倍率V1=1.139376(2126.480us)、V2=1.172074(2060.280us)、
+V3=1.185475(2026.580us)，均慢于当前最好V13约1530us，不采用；不外推其余七项。
+M-beta三组CPU短/长/弱非零原mixed过，仅数学可行性；V3完整NRMSE0.004078925036。
+完整包R15=8d3ee9cb87c546fc16e2ef79cff2ec2173e35f4ab03dc2a6bf7876a72d63db03，
+R16=d9b3c0354b665c54e30aa06acb2c8ed6ebb45f4847005cf026d16c2d84fd8de9。
+
+当前唯一NPU runner是 /tmp/codex-kda-c32-autonomous-a3-20261205/run_wu_mbeta_trace_v4_r3.py，
+本地session45908。首次/R2诊断均原精度/strict V3过，但实际poison快照窗口±2秒发现
+真实foreign，明确拒绝计数器归因，原目录保留。R2 foreign PID4145185位于结束后0.331秒，
+不是own validator。R3新目录native-wu-gamma-h4-mbeta-trace-short-v4-r3，观察连续15秒空闲后
+再启动，原双秒guard不变。已选selector1/card0/chip1，仍要核实时状态、不是预留芯片。
+先核该worker/日志，不重复启动。诊断采用trace=True，任何Task都不是加速比。
+producer新增真scalar退休后的score/WU/input wait局部计数，consumer为ProductsReady/
+Gamma/Y join；validator新增correctness_windows以保护实际捕获窗口，不借用后续计时窗口。
+关闭trace的新源码重编对象与已验V3逐字节同SHA2f0e0184556f28fd30cd05bd98fc03c1ca4e50b68f87aa2fd66ac8c4d649fd8a。
+
+下一高收益结构：H4三段cu当前4消费者顺序走三seq，准备P12/C8双流（每head最长seq2一流，
+seq0+1一流），producer必须长流提前、两流交错供给，不能先喂完短段再启动长段。
+尚未实现，不宣称速度；原数学、全history、真实cu与三段输出必须保留，八项1.8仍active。
+
+以下round-14为已完成的历史编译/等待记录，最新状态以上段为准。
+
+round-14：完整W/U+Gamma组合已编码/编译，私有native_wu_resident.h/raw14。
 --wu-gamma只支持单head/band、packed-Gamma/Y-full、score0/1，FP32 W@H。
 三次H4 batch编译对象逐字节同SHA，第三次-index精确源码同Git index实现；旧V13/V15实际compact
 审计器兼容回归过。新W/U实际beta操作数/点积界审计已接入，尚无新组合NPU精度/性能结论。

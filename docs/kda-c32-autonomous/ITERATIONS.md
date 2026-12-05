@@ -333,3 +333,23 @@ accepted精度/性能，后续继续最小→完整代表→fresh八项。不把
 新增WU选项后的默认V10全七对象再次重编，与八项使用对象逐字节同SHA。首轮最小
 运行等待600秒占用后退出，未开context，不判kernel失败。R2有界扫描任一空闲芯片，
 实际selector/card/chip交给原validator/profile守卫复核，原日志和脚本保存，不覆盖前轮。
+
+## 完整 W/U 与重排、M-beta 实际结果 (round-15/16)
+
+V1 H4 32/672/完整短dense原CPU FP64/mixed attention、poison/finite过，NRMSE
+0.004170927739，实际betaK/V/W/U/Gamma审计过。V13/V1/V13 Task=
+1529.980/2126.480/1529.340us，完整倍率1.139376，guard过，慢于最好。
+V2只提前独立QH/GammaH，原精度/strict V1输出及辅助态过；V1/V2/V1=
+2128.660/2060.280/2130.500us，完整倍率1.172074，guard过，改善约3.3%仍不采用。
+原始包8d3ee9cb87c546fc16e2ef79cff2ec2173e35f4ab03dc2a6bf7876a72d63db03。
+
+V3 beta从K/V移到M的列，1024元素替代8192；舍入变化先CPU短/长/弱非零原mixed过，
+再实际32/672/完整短模型原精度，NRMSE0.004078925036，实际Mb/rawV逐uint8与W/U dot界过。
+V1/V3/V1=2137.240/2026.580/2132.760us，完整倍率1.185475，guard过，约5%改善但仍慢。
+三版本都完整Prepare/WU/Y/Gamma/Delta/H/O，全history；未外推长/cu，也不判未做组合无效。
+原始包d9b3c0354b665c54e30aa06acb2c8ed6ebb45f4847005cf026d16c2d84fd8de9。
+
+V4诊断加producer真scalar退休的score/WU/input wait，与consumer ProductsReady/Y join
+计数。正确性快照窗口单独记录correctness_windows并用原±2秒PID规则保护；首次原精度/
+strict V3过，但快照窗口foreign拒绝，禁止归因。R2新目录重采。关闭trace当前重编逐字节
+同已验V3，不让插桩Task冒充性能。下一高收益：H4三段cu两独立consumer流、长seq提前供给。

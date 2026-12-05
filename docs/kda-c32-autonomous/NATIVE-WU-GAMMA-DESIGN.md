@@ -1,6 +1,10 @@
 # W/U 与片上 Gamma 状态组合
 
-本组合已完整编码并在 A3 编译，首个 H4 最小精度检查正等待空卡，尚无 NPU精度/速度结论。
+本组合已完整NPU实测：H4 32/672/原短dense原FP64/mixed、poison/finite、实际W/U审计过，
+但V1 Task2126.480µs慢于V13约1530µs，完整倍率1.139376。提前独立投影V2严格等V1，
+Task2060.280µs、1.172074；M列缩放V3原精度过、Task2026.580µs、1.185475，均不采用。
+见round-15/16及NATIVE-WU-MBETA-DESIGN.md。原先三组CPU可行性不是这些NPU结果的替代。
+当前正用独立guarded插桩定位生产/消费等待，不将插桩Task作为加速比。
 私有文件 native_wu_resident.h 和 raw14 wrapper保留在线Prepare/WU/Y/Gamma/Delta/H/O，
 原驻留/G5不变。builder使用 --wu-gamma，严格只允许单head/band、packed Gamma、Y-full
 及score-order0/1；强制W@H为FP32，原精度待验，不以CPU可行性替代。

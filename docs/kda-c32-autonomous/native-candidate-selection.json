@@ -44,7 +44,48 @@
         "c64_complete_task_us": 2391.452,
         "adopted": false,
         "evidence": "evidence/round-12-unified-eight-controls"
-      }
+      },
+      "wu_experiments": [
+        {
+          "name": "native-wu-gamma-h4-short-v1-r2",
+          "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg1_pb_on_wu",
+          "object_sha256": "b971e9524ccce9763a0c75b8a7620f21772ee61db522b6af2e45e246785f0254",
+          "original_attention_precision_pass": true,
+          "fp64_nrmse": 0.004170927739307143,
+          "c32_task_us": 2126.48,
+          "c64_complete_task_us": 2422.86,
+          "task_ratio_forward_only": 1.1393758699823182,
+          "adopted": false,
+          "reason": "slower than current best; not a final eight-row result",
+          "evidence": "evidence/round-15-wu-complete-controls"
+        },
+        {
+          "name": "native-wu-gamma-h4-early-short-v2",
+          "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg2_pb_on_wu_early",
+          "object_sha256": "b67654a0417522255e93a8cbc0ae898c58d48536a2363b110c7b411e161d1f91",
+          "original_attention_precision_pass": true,
+          "fp64_nrmse": 0.004170927739307143,
+          "c32_task_us": 2060.28,
+          "c64_complete_task_us": 2414.8,
+          "task_ratio_forward_only": 1.1720736987205622,
+          "adopted": false,
+          "reason": "slower than current best; not a final eight-row result",
+          "evidence": "evidence/round-15-wu-complete-controls"
+        },
+        {
+          "name": "native-wu-gamma-h4-mbeta-short-v3",
+          "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg3_pb_on_wu_mbeta",
+          "object_sha256": "2f0e0184556f28fd30cd05bd98fc03c1ca4e50b68f87aa2fd66ac8c4d649fd8a",
+          "original_attention_precision_pass": true,
+          "fp64_nrmse": 0.00407892503635673,
+          "c32_task_us": 2026.58,
+          "c64_complete_task_us": 2402.46,
+          "task_ratio_forward_only": 1.1854750367614406,
+          "adopted": false,
+          "reason": "slower than current best; not a final eight-row result",
+          "evidence": "evidence/round-16-wu-mbeta"
+        }
+      ]
     },
     {
       "case": "h4-t16384-varlen",

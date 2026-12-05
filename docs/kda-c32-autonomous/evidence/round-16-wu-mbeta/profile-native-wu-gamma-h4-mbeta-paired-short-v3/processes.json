@@ -1,0 +1,14 @@
+[
+  {
+    "pid": 4015631,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-mbeta-v3 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-mbeta-paired-short-v3 --case h4-t16384-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-v1-index --host-poison ",
+    "observed_monotonic": 38833.42190319
+  },
+  {
+    "pid": 4015631,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-mbeta-v3 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-mbeta-paired-short-v3 --case h4-t16384-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-v1-index --host-poison ",
+    "observed_monotonic": 38835.97484148
+  }
+]

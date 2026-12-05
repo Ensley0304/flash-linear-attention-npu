@@ -24,10 +24,16 @@
 #ifndef KDA_NATIVE_SINGLE_FREE
 #define KDA_NATIVE_SINGLE_FREE false
 #endif
+#ifndef KDA_NATIVE_WU_EARLY_PROJECT
+#define KDA_NATIVE_WU_EARLY_PROJECT false
+#endif
+#ifndef KDA_NATIVE_WU_M_BETA
+#define KDA_NATIVE_WU_M_BETA false
+#endif
 namespace KdaForward::Arch22::Chunk32::NativeWuResident {
 constexpr uint32_t Bands=KDA_NATIVE_VALUE_BANDS,Columns=128/Bands;
 static_assert(Bands==1 && KDA_NATIVE_PACKED_GAMMA && KDA_C32_Y_FULL_FIX);
-static_assert(KDA_C32_SCORE_ORDER!=2 && !KDA_D_BRIDGE_BF16 && !KDA_NATIVE_TRACE);
+static_assert(KDA_C32_SCORE_ORDER!=2 && !KDA_D_BRIDGE_BF16);
 constexpr uint32_t HeadBytes=WuHeadBytes;
 __aicore__ inline uint64_t Scratch(uint32_t h){return uint64_t(h)*HeadBytes;}
 __aicore__ inline uint64_t Flags(uint32_t h){return Scratch(h)+uint64_t(h)*Bands*RecordBytes;}
@@ -64,6 +70,30 @@ __aicore__ inline void Initialize(GM_ADDR workspace,uint32_t heads) {
 #endif
 }
 #if defined(__DAV_C220_VEC__)
+// M's columns receive beta once, instead of scaling two 32x128 operands.
+// Raw V and M_beta occupy disjoint UB regions; both real GM outputs retire
+// before the owner posts its W/U input token. Original M/A stay intact.
+__aicore__ inline void PrepareMbetaRawV(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    AscendC::GlobalTensor<bfloat16_t> v,AscendC::GlobalTensor<bfloat16_t> record,
+    AscendC::LocalTensor<float> beta,AscendC::LocalTensor<bfloat16_t> m,
+    uint32_t token,uint32_t head,uint32_t heads){
+    auto work=ub.GetWithOffset<float>(1024,WorkUb);
+    auto scaled=ub.GetWithOffset<bfloat16_t>(1024,WorkUb+8*KiB);
+    auto values=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+12*KiB);
+    AscendC::DataCopyParams cp{32,8,uint16_t((heads-1)*8),0};
+    AscendC::DataCopy(values,v[(uint64_t(token)*heads+head)*128],cp);
+    AscendC::Cast(work,m,AscendC::RoundMode::CAST_NONE,1024);AscendC::PipeBarrier<PIPE_V>();
+    // FP32 rows of32, each128B=4 blocks. beta's repeat stride0 broadcasts
+    // exactly the same32 columns; inactive mask lanes are never written.
+    AscendC::Mul(work,work,beta,32,32,{1,1,1,4,4,0});AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(scaled,work,AscendC::RoundMode::CAST_RINT,1024);
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::DataCopy(record[D/2],scaled,1024);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+    AscendC::DataCopy(record[Ccorr/2],values,4096);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+}
+
 template<uint32_t Heads,uint32_t Producers>
 __aicore__ inline uint64_t Prepare(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     AscendC::GlobalTensor<bfloat16_t> q,AscendC::GlobalTensor<bfloat16_t> k,AscendC::GlobalTensor<bfloat16_t> v,
@@ -139,6 +169,9 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
     pipe.InitBuffer(l1,L1Bytes);pipe.InitBuffer(l0a,32*KiB);pipe.InitBuffer(l0b,32*KiB);pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
     auto wuPublish=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
+    AscendC::TEventID traceRetire{};
+    uint64_t scoreCycles=0,inputCycles=0,wuCycles=0,stamp=0;
+    if constexpr(KDA_NATIVE_TRACE)traceRetire=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
 
 #elif defined(__DAV_C220_VEC__)
     const uint32_t lane=AscendC::GetSubBlockIdx();AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,UbBytes+(KDA_NATIVE_PACKED_GAMMA?8*KiB:0));
@@ -160,22 +193,41 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
 #if defined(__DAV_C220_CUBE__)
         AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(n,0));
+        if constexpr(KDA_NATIVE_TRACE){
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(traceRetire));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(traceRetire));
+            stamp=AscendC::GetSystemCycle();
+        }
         const uint32_t pb=bank*PFieldBytes/2;
         LoadScoreFactor32(nz[QscoreL1/2+pb],record[QscoreP/2]);LoadScoreFactor32(nz[KscorePlusL1/2+pb],record[KscorePlusP/2]);LoadScoreFactor32(nz[KscoreMinusL1/2+pb],record[KscoreMinusP/2]);
         ComputeScoreTriangular32(nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
         AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(n,0));
+        if constexpr(KDA_NATIVE_TRACE){
+            AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(wuPublish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(wuPublish));
+            scoreCycles+=AscendC::GetSystemCycle()-stamp;stamp=AscendC::GetSystemCycle();
+        }
         AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(WuPoolInputFlag(n));
+        if constexpr(KDA_NATIVE_TRACE){
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(traceRetire));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(traceRetire));
+            inputCycles+=AscendC::GetSystemCycle()-stamp;stamp=AscendC::GetSystemCycle();
+        }
         const uint32_t mb=bank*KiB;
         AscendC::GlobalTensor<bfloat16_t> wuW;AscendC::GlobalTensor<float> wuU,dummy;
         wuW.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec+WuWField));
         wuU.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+WuUField));dummy.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+D));
         AscendC::Nd2NzParams small{};small.ndNum=1;small.nValue=32;small.dValue=32;small.srcDValue=32;small.dstNzNStride=1;small.dstNzC0Stride=32;
-        AscendC::DataCopy(nz[ML1/2+mb],record[MA/2],small);
-        LoadProjectFactor32(nz[KplusL1/2+pb],record[D/2]);LoadProjectFactor32(nz[CcorrL1/2+pb],record[Ccorr/2]);
+        if constexpr(KDA_NATIVE_WU_M_BETA){
+            AscendC::DataCopy(nz[ML1/2+mb],record[D/2],small);
+            LoadProjectFactor32(nz[KplusL1/2+pb],record[KplusP/2]);
+        }else{
+            AscendC::DataCopy(nz[ML1/2+mb],record[MA/2],small);
+            LoadProjectFactor32(nz[KplusL1/2+pb],record[D/2]);
+        }
+        LoadProjectFactor32(nz[CcorrL1/2+pb],record[Ccorr/2]);
         WuProduct32<false>(nz[ML1/2+mb],nz[KplusL1/2+pb],aa,bb,cc[Short1L0C/4],dummy,wuW,true);
         WuProduct32(nz[ML1/2+mb],nz[CcorrL1/2+pb],aa,bb,cc[Short1L0C/4],wuU,wuW,false);
         // Only the Cube publishes ProductsReady after both real GM FIX writes.
         AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(wuPublish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(wuPublish));
+        if constexpr(KDA_NATIVE_TRACE)wuCycles+=AscendC::GetSystemCycle()-stamp;
         AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*Heads,slot,2*head+bank),int32_t(chunk/PcSlots+1));
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
 #elif defined(__DAV_C220_VEC__)
@@ -198,7 +250,8 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
             AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
             AscendC::DataCopy(record[MA/2],mo,1024);AscendC::DataCopy(record[MA/2+1024],ao,1024);
             AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-            WuPoolBetaOperands(ub,vg,record,betas,chunk*32,head,Heads);
+            if constexpr(KDA_NATIVE_WU_M_BETA)PrepareMbetaRawV(ub,vg,record,betas,mo,chunk*32,head,Heads);
+            else WuPoolBetaOperands(ub,vg,record,betas,chunk*32,head,Heads);
             AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(WuPoolInputFlag(n));
         }
 #endif
@@ -206,7 +259,10 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
     AscendC::PipeBarrier<PIPE_ALL>();
 #if defined(__DAV_C220_CUBE__)
     pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(wuPublish);
-    if constexpr(KDA_NATIVE_TRACE)Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);
+    if constexpr(KDA_NATIVE_TRACE){
+        Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,inputCycles);Trace(workspace,Heads,2,wuCycles);Trace(workspace,Heads,3,scoreCycles);
+        pipe.ReleaseEventID<AscendC::HardEvent::MTE2_S>(traceRetire);
+    }
 #elif defined(__DAV_C220_VEC__)
     if constexpr(KDA_NATIVE_TRACE){Trace(workspace,Heads,6+lane,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,4+lane,freeWait);}
 #endif
@@ -274,17 +330,46 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
         GM_ADDR rec=workspace+uint64_t(head)*HeadBytes+slot*WuRecordBytes;
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        // Unlike the original-Y family, factors alone cannot satisfy W/U.
-        PcWaitEpoch(PcSolveEpochPtr(flags,2*heads,slot,2*head+owner),epoch);
+        // Factors can protect Q/Gamma preparation, but never the W/U reads.
+        if constexpr(KDA_NATIVE_WU_EARLY_PROJECT)PcWaitEpoch(PcFactorEpochPtr(flags,2*heads,slot,2*head),epoch);
+        else PcWaitEpoch(PcSolveEpochPtr(flags,2*heads,slot,2*head+owner),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
 #if defined(__DAV_C220_CUBE__)
         const uint32_t oldH=(80+32*(chunk&1U))*KiB/2,newH=(112-32*(chunk&1U))*KiB/2;
         if(reset){AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(4);LoadProjectState128<Columns>(nz[oldH],state);}
+        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
+        if constexpr(KDA_NATIVE_WU_EARLY_PROJECT){
+            // E and Gamma*H need only the original factor/Gamma publications.
+            // H stays in L0B; aa[0] is disjoint from E's aa[8K] and Gamma's
+            // aa[32K], so the later W load overwrites no in-flight operand.
+            LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+            BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
+            AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+            AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
+            PcWaitEpoch(GammaEpoch(workspace,heads,head,slot),epoch);
+            AscendC::DataCopyParams diag{8,16,0,128};AscendC::DataCopy(nz[48*KiB/2],record[State/2],diag);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+            BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
+            AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+            mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
+            // Only ProductsReady, published by producer FIX_S, permits W.
+            PcWaitEpoch(PcSolveEpochPtr(flags,2*heads,slot,2*head+owner),epoch);
+            LoadProjectFactor32(nz,record[WuWField/2]);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+            BulkLeft<32,128>(aa,nz);
+            AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+            mm.m=32;AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
+            AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
+            auto p=AscendC::FixpipeParamsV220(Columns,32,32,Columns,false);p.quantPre=QuantMode_t::NoQuant;
+            AscendC::Fixpipe<float,float,ProjectNdOutput>(df,cc[32*KiB/4],p);
+            // This flag also proves U is ready to both AIV readers.
+            AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(MapCubeFlag(chunk,0));
+        }else{
         LoadProjectFactor32(nz,record[WuWField/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
         BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
         AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
         AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
         AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
         auto p=AscendC::FixpipeParamsV220(Columns,32,32,Columns,false);
@@ -303,6 +388,7 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
         BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
         AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
         mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
+        }
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
         PcWaitEpoch(PcSolveEpochPtr(flags,2*heads*Bands,slot,2*head*Bands+owner),epoch);
         if constexpr(KDA_NATIVE_TRACE)ws+=AscendC::GetSystemCycle()-at;

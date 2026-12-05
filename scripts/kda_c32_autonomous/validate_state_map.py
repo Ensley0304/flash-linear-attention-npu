@@ -161,12 +161,14 @@ def main():
     def fill(tensor,value):
         if a.host_poison:tensor.copy_(torch.full(tuple(tensor.shape),value,dtype=tensor.dtype,device='cpu'))
         else:tensor.fill_(value)
+    correctness_begin=time.monotonic()
     for poison in (0xa5,0x5a):
         fill(workspace,poison);fill(factors,poison);fill(out,float("nan"));fill(final,float("nan"))
         launch(candidate,args,GROUPS)
         snapshots.append((out.cpu().clone(),snapshot()))
+    correctness_end=time.monotonic()
     def capture_products():
-        if native:return dict(native_resident=True,wu_gamma=receipt.get('wu_gamma',False),packed_gamma=receipt.get('packed_gamma',False),pack_v=receipt.get('pack_v',False),cu_seqlens=cu if case['varlen'] else None,pool_workspace=workspace.cpu(),pool_layout=receipt['pool_layout'],capture_scope='actual final resident slots; native Gamma/M/A, no rank products')
+        if native:return dict(native_resident=True,wu_gamma=receipt.get('wu_gamma',False),wu_m_beta=receipt.get('wu_m_beta',False),packed_gamma=receipt.get('packed_gamma',False),pack_v=receipt.get('pack_v',False),cu_seqlens=cu if case['varlen'] else None,pool_workspace=workspace.cpu(),pool_layout=receipt['pool_layout'],capture_scope='actual final resident slots; native Gamma/M/A, no rank products')
         if not pool:return dict(factors=factors.cpu(),products=workspace[PRODUCTS_OFFSET:products_end].cpu())
         # CPU layout normalization of final resident NPU slots, after FULL.
         raw=workspace.cpu();jobs=list(range(max(0,n-4)*h,n*h));ff=[];pp=[]
@@ -210,7 +212,8 @@ def main():
         physical_chip=int(selector),guard_card=a.card,guard_chip=a.chip,soc='Ascend910_9362',
         output_uint8_equal=output_equal,state_uint8_equal=state_equal,finite=True,poison_equal=True,
         workspace_bytes=WORKSPACE,factor_bytes=factors.numel(),product_bytes=product_bytes,dual=a.dual,matrix_add=matrix_add,rank_update=rank_update,pool=pool,native_resident=native,value_bands=receipt.get('value_bands',1),head_group=receipt.get('head_group',1))
-    result.update(math_changed=True,model_case=not (a.weak or a.diagnostic_tokens),wu_gamma=receipt.get('wu_gamma',False))
+    result.update(math_changed=True,model_case=not (a.weak or a.diagnostic_tokens),wu_gamma=receipt.get('wu_gamma',False),wu_m_beta=receipt.get('wu_m_beta',False))
+    result['correctness_windows']=[dict(begin_monotonic=correctness_begin,end_monotonic=correctness_end,scope='both candidate poison launches and their captured diagnostic state')]
     receipt=json.loads((a.build/"map-build.json").read_text())
     result['trace_enabled']=receipt.get('trace_enabled',False)
     if result['trace_enabled']:
@@ -219,6 +222,9 @@ def main():
             result['native_diagnostic_cycles']=[dict(group=i,role='producer' if i<20-h*value_bands else 'consumer',
                 cube_total=r[0],vector_total=r[6:8],**(dict(vector_free_wait=r[4:6]) if i<20-h*value_bands else dict(cube_factor_wait=r[1],cube_gamma_wait=r[2],cube_solve_wait=r[3],cube_corr_retirement_wait=r[4]))) for i,r in enumerate(rows)]
             result['trace_scope']='diagnostic; Corr adds MTE2_S; no timing acceptance, no cross-core clock subtraction or addition of local elapsed'
+            if receipt.get('wu_gamma'):
+                result['native_diagnostic_cycles']=[dict(group=i,role='producer' if i<20-h else 'consumer',cube_total=r[0],vector_total=r[6:8],**(dict(cube_wu_input_wait=r[1],cube_wu_product_elapsed=r[2],cube_score_elapsed=r[3],vector_free_wait=r[4:6]) if i<20-h else dict(cube_products_wait=r[1],cube_gamma_wait=r[2],cube_redundant_solve_wait=r[3],cube_y_retirement_wait=r[4]))) for i,r in enumerate(rows)]
+                result['trace_scope']='diagnostic only; true scalar retirements added around score/input waits and Y join; compare local elapsed only, no timing acceptance'
         else:
             rows=workspace[products_end:WORKSPACE].cpu().view(torch.uint32).reshape(GROUPS,32)[:,:4].tolist()
             result['phase_endpoint_cycles']=rows

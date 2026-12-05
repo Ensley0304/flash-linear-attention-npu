@@ -1,0 +1,349 @@
+{
+  "scope": "actual final resident Gamma, online beta operands and W/U dot bounds; not every chunk or a speed result",
+  "context_sha256": "cf6c88554578f96428deb9bcab8a87222a5ae7284ece9d8177eb8b520be6fc92",
+  "auditor_sha256": "dbe3e4628eff45edaa7af2a513c846527cb0055bf0a85355a05a924c85107602",
+  "loaded_case": {
+    "id": "h4-t16384-dense",
+    "heads": 4,
+    "tokens": 16384,
+    "varlen": false,
+    "quartet": true,
+    "config": "gl_base_on",
+    "g4_order": 0,
+    "slots": true,
+    "policy": 0,
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+    "historical_object": {
+      "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
+      "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
+      "entry": "chunk_kda_c32_g3_gl_base_full"
+    }
+  },
+  "rows": [
+    {
+      "chunk": 508,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00029724836349487305,
+        "max_bound": 0.0008816270209589404,
+        "max_bound_ratio": 0.9919038342621475
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 6.51925802230835e-09,
+        "max_bound": 2.9310114751261685e-07,
+        "max_bound_ratio": 0.03020533395754245
+      }
+    },
+    {
+      "chunk": 508,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004787431098520756,
+        "max_bound": 0.000823854853136197,
+        "max_bound_ratio": 0.9897926482888747
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 5.587935447692871e-09,
+        "max_bound": 3.0750141819903414e-07,
+        "max_bound_ratio": 0.030295977018634367
+      }
+    },
+    {
+      "chunk": 508,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00031071901321411133,
+        "max_bound": 0.0006526329895410339,
+        "max_bound_ratio": 0.9882513168149415
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 6.51925802230835e-09,
+        "max_bound": 3.2435918844702385e-07,
+        "max_bound_ratio": 0.029401151053042102
+      }
+    },
+    {
+      "chunk": 508,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0002910818438977003,
+        "max_bound": 0.0008194895652135905,
+        "max_bound_ratio": 0.994580136851358
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 5.587935447692871e-09,
+        "max_bound": 2.9867008856244164e-07,
+        "max_bound_ratio": 0.03025033275902627
+      }
+    },
+    {
+      "chunk": 509,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004044072702527046,
+        "max_bound": 0.0006921682649574651,
+        "max_bound_ratio": 0.9786770556659601
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 7.450580596923828e-09,
+        "max_bound": 2.8774216780078646e-07,
+        "max_bound_ratio": 0.031576570468625394
+      }
+    },
+    {
+      "chunk": 509,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00047662947326898575,
+        "max_bound": 0.0006406453978997505,
+        "max_bound_ratio": 0.9934724818830393
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 6.05359673500061e-09,
+        "max_bound": 3.010885750345618e-07,
+        "max_bound_ratio": 0.03017530369580376
+      }
+    },
+    {
+      "chunk": 509,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0003463625907897949,
+        "max_bound": 0.000774763139630584,
+        "max_bound_ratio": 0.9870686690823091
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 5.587935447692871e-09,
+        "max_bound": 3.0813290204744754e-07,
+        "max_bound_ratio": 0.029403802511246826
+      }
+    },
+    {
+      "chunk": 509,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004138946533203125,
+        "max_bound": 0.0007604885086994857,
+        "max_bound_ratio": 0.9842886267372517
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 7.450580596923828e-09,
+        "max_bound": 3.24183090308137e-07,
+        "max_bound_ratio": 0.030120366681326033
+      }
+    },
+    {
+      "chunk": 510,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00023889541625976562,
+        "max_bound": 0.0006602661239216307,
+        "max_bound_ratio": 0.9599397302180004
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 4.889443516731262e-09,
+        "max_bound": 3.135493210333704e-07,
+        "max_bound_ratio": 0.030394973429102388
+      }
+    },
+    {
+      "chunk": 510,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00047315284609794617,
+        "max_bound": 0.0007525061651444928,
+        "max_bound_ratio": 0.9784650686579754
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 7.62520357966423e-09,
+        "max_bound": 3.0567802950060665e-07,
+        "max_bound_ratio": 0.029987018267597334
+      }
+    },
+    {
+      "chunk": 510,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00023823976516723633,
+        "max_bound": 0.0008699358923914635,
+        "max_bound_ratio": 0.9780016651795614
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 4.889443516731262e-09,
+        "max_bound": 3.030093622304003e-07,
+        "max_bound_ratio": 0.029554174121863286
+      }
+    },
+    {
+      "chunk": 510,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0003961622714996338,
+        "max_bound": 0.000843461349055956,
+        "max_bound_ratio": 0.9813190355527344
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 7.334165275096893e-09,
+        "max_bound": 3.1012790912631307e-07,
+        "max_bound_ratio": 0.03318642780351581
+      }
+    },
+    {
+      "chunk": 511,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004134327173233032,
+        "max_bound": 0.000532703643447586,
+        "max_bound_ratio": 0.9818324834885422
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 7.450580596923828e-09,
+        "max_bound": 2.9418594383612614e-07,
+        "max_bound_ratio": 0.030169399943204393
+      }
+    },
+    {
+      "chunk": 511,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00043889135122299194,
+        "max_bound": 0.000771682005464392,
+        "max_bound_ratio": 0.9863895158858776
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 6.05359673500061e-09,
+        "max_bound": 3.1634856099437217e-07,
+        "max_bound_ratio": 0.035380287027233816
+      }
+    },
+    {
+      "chunk": 511,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0003491714596748352,
+        "max_bound": 0.0005543137625119628,
+        "max_bound_ratio": 0.9732369743872844
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 7.450580596923828e-09,
+        "max_bound": 3.224210261166872e-07,
+        "max_bound_ratio": 0.03007934592352221
+      }
+    },
+    {
+      "chunk": 511,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_k_uint8_equal": true,
+      "beta_v_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00031182635575532913,
+        "max_bound": 0.0007010383680974377,
+        "max_bound_ratio": 0.9833424924587394
+      },
+      "U_fp32": {
+        "pass_bound": true,
+        "max_abs": 6.51925802230835e-09,
+        "max_bound": 3.1300144713019184e-07,
+        "max_bound_ratio": 0.031090166386622892
+      }
+    }
+  ],
+  "passed": true,
+  "gamma_storage": "eight packed NZ diagonal fractals only",
+  "operand_scaling": "Kplus/V rows",
+  "compact_context_sha256": "d70bf71a2fac0b2c09e12c90ef49d8e8936180e680037df61554c32af9008060"
+}

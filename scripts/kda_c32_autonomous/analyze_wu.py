@@ -44,7 +44,7 @@ def main():
     bf=lambda x:x.bfloat16().float()
     report=[]
     variants=a.variants.split(",")
-    assert all(x in ("original","wu_bf16","wu_float","wu_dual","wu_float_state","map_bf16","map_dual","map_float","map_bf16_b","map_dual_b","rank_r_bf16","gamma_diag","gamma_diag_dual","wu_gamma_diag") for x in variants)
+    assert all(x in ("original","wu_bf16","wu_float","wu_dual","wu_float_state","map_bf16","map_dual","map_float","map_bf16_b","map_dual_b","rank_r_bf16","gamma_diag","gamma_diag_dual","wu_gamma_diag","wu_mbeta_gamma_diag") for x in variants)
     for variant in variants:
         state=initial.float().reshape(h,128,128).clone() if d.get("has_initial") else torch.zeros((h,128,128));out=[]
         if variant!="wu_float_state":state=bf(state)
@@ -59,6 +59,11 @@ def main():
                 dd=kp@projected
                 if "d" in case["config"].split("_")[0] and not case["config"].startswith("old"):dd=bf(dd)
                 yy=bf(m@bf(weights*(vv-dd)))
+            elif variant=="wu_mbeta_gamma_diag":
+                # Move beta to M's columns, reducing online operand scaling
+                # from two 32x128 matrices to one 32x32 matrix. New rounding
+                # needs original precision; this is CPU feasibility only.
+                mb=bf(m*weights.transpose(1,2));uu=mb@vv;ww=bf(mb@kp);yy=bf(uu-ww@projected)
             elif variant in ("wu_bf16","rank_r_bf16","wu_gamma_diag") or variant.startswith("map_"):
                 uu=m@bf(weights*vv);ww=bf(m@bf(weights*kp));yy=bf(uu-ww@projected)
             else:
@@ -68,7 +73,7 @@ def main():
                 elif variant=="wu_float_state":yy=bf(uu-ww@projected)
                 else:yy=bf(uu-ww@projected)
             oo=bf(qp@projected+aa@yy);out.append(oo.permute(1,0,2))
-            if variant in ("gamma_diag","gamma_diag_dual","wu_gamma_diag"):
+            if variant in ("gamma_diag","gamma_diag_dual","wu_gamma_diag","wu_mbeta_gamma_diag"):
                 high=bf(gamma);delta=kr.transpose(1,2)@yy
                 state=high*projected
                 if variant=="gamma_diag_dual":state=state+bf(gamma-high)*projected

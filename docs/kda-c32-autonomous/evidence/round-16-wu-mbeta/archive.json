@@ -1,0 +1,206 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-wu-mbeta-actual-v3-evidence.tar.gz",
+  "archive_sha256": "d9b3c0354b665c54e30aa06acb2c8ed6ebb45f4847005cf026d16c2d84fd8de9",
+  "files": [
+    {
+      "file": "native-wu-gamma-h4-mbeta-short-v3/audit.json",
+      "archive_path": "native-wu-gamma-h4-mbeta-short-v3/audit.json",
+      "sha256": "cbe7671335e38b7ce3c11574ee6206eeb5604bddb0aef787965d19c67e701f11"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-short-v3/compact-audit.json",
+      "archive_path": "native-wu-gamma-h4-mbeta-short-v3/compact-audit.json",
+      "sha256": "41b0a87ad43816c56ead55c6f646150c50bbf83a259c013da71eb650eb200ae8"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-short-v3/result.json",
+      "archive_path": "native-wu-gamma-h4-mbeta-short-v3/result.json",
+      "sha256": "d73d473b7ccd071677f38a2b148a95c93637c4b9a1f4bef54ef4daf95ee99267"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-short-v3/validator.py",
+      "archive_path": "native-wu-gamma-h4-mbeta-short-v3/validator.py",
+      "sha256": "575c4ce9b947a774bcdfe6d5ed94ec1849c5596b258b22f6303da7eca512b426"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-chunk1-v3/audit.json",
+      "archive_path": "native-wu-gamma-h4-mbeta-chunk1-v3/audit.json",
+      "sha256": "ebdc05aad8ddf486cb23eecd418f25825436e8bcfc3199b2e67a4debf2e8e35e"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-chunk1-v3/result.json",
+      "archive_path": "native-wu-gamma-h4-mbeta-chunk1-v3/result.json",
+      "sha256": "d0888ab6959a2ac6e440cb69698ae22645a1de9f625016e235adfad831e9f6c6"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-chunk1-v3/validator.py",
+      "archive_path": "native-wu-gamma-h4-mbeta-chunk1-v3/validator.py",
+      "sha256": "575c4ce9b947a774bcdfe6d5ed94ec1849c5596b258b22f6303da7eca512b426"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-chunk21-v3/audit.json",
+      "archive_path": "native-wu-gamma-h4-mbeta-chunk21-v3/audit.json",
+      "sha256": "e9a1d3b1e4e38e1a0a9fb545919af990b2f44af3ac8ea786d76d11697c67b196"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-chunk21-v3/result.json",
+      "archive_path": "native-wu-gamma-h4-mbeta-chunk21-v3/result.json",
+      "sha256": "f263213d70f95b17d3c355f03f971902167eb9eda7d20d3a83e0a3ba6411664f"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-chunk21-v3/validator.py",
+      "archive_path": "native-wu-gamma-h4-mbeta-chunk21-v3/validator.py",
+      "sha256": "575c4ce9b947a774bcdfe6d5ed94ec1849c5596b258b22f6303da7eca512b426"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-v3/map-build.json",
+      "archive_path": "native-wu-gamma-h4-mbeta-v3/map-build.json",
+      "sha256": "8930f830f43a4615dc47a19b62748317fa813a015f13ea6363109309d85ab541"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-paired-short-v3/measurement-guard.json",
+      "archive_path": "native-wu-gamma-h4-mbeta-paired-short-v3/measurement-guard.json",
+      "sha256": "2ab9b55c4de4c974ac439f2212477e906cb0dff62ab606d959ce7917181aa137"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-paired-short-v3/profiler_driver.py",
+      "archive_path": "native-wu-gamma-h4-mbeta-paired-short-v3/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-paired-short-v3/result.json",
+      "archive_path": "native-wu-gamma-h4-mbeta-paired-short-v3/result.json",
+      "sha256": "762ae021d2a026986cc1c8f8ea6285179e0f562bdb57d8a2a7893ebcd710ac09"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-paired-short-v3/task-summary.json",
+      "archive_path": "native-wu-gamma-h4-mbeta-paired-short-v3/task-summary.json",
+      "sha256": "62454766f593b3ac8cddc9010a41c0f73170040b3f16233b669e4603c054d1cb"
+    },
+    {
+      "file": "native-wu-gamma-h4-mbeta-paired-short-v3/validator.py",
+      "archive_path": "native-wu-gamma-h4-mbeta-paired-short-v3/validator.py",
+      "sha256": "575c4ce9b947a774bcdfe6d5ed94ec1849c5596b258b22f6303da7eca512b426"
+    },
+    {
+      "file": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/device_0-sample.json",
+      "archive_path": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/all-cases/PROF_000001_20261206034651989_04015631RLNRJIIP/device_0/sample.json",
+      "sha256": "ad8aa0292d1acbd976bd1bf29f8f76e581f5b19badf63c647b98657ae34911f1"
+    },
+    {
+      "file": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/host-info.json",
+      "archive_path": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/all-cases/PROF_000001_20261206034651989_04015631RLNRJIIP/host/info.json",
+      "sha256": "141b23c562d89135ef6e1c029f4979ee15702e8a7f107631764c1c9c51bb770f"
+    },
+    {
+      "file": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/host-sample.json",
+      "archive_path": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/all-cases/PROF_000001_20261206034651989_04015631RLNRJIIP/host/sample.json",
+      "sha256": "b921f17d4b88ccb5728e3c5272e622535f57c2ed03f8e3b74aa5efc151f2c4a1"
+    },
+    {
+      "file": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/api_statistic_20261206034659.csv",
+      "archive_path": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/all-cases/PROF_000001_20261206034651989_04015631RLNRJIIP/mindstudio_profiler_output/api_statistic_20261206034659.csv",
+      "sha256": "fb1b7385440eaacae2044cf2d49bc51c8f520fcf8765a52d45fc5394f7731c57"
+    },
+    {
+      "file": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/msprof_20261206034658.json",
+      "archive_path": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/all-cases/PROF_000001_20261206034651989_04015631RLNRJIIP/mindstudio_profiler_output/msprof_20261206034658.json",
+      "sha256": "22a4e611313b734143e063d54de8d214a961d63769e56e29801caec526eb4bd3"
+    },
+    {
+      "file": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/op_summary_20261206034659.csv",
+      "archive_path": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/all-cases/PROF_000001_20261206034651989_04015631RLNRJIIP/mindstudio_profiler_output/op_summary_20261206034659.csv",
+      "sha256": "1159d3179ce98d8e10e5f6d1186a184c0de684f6059c59e270bbe79ec743b63b"
+    },
+    {
+      "file": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/task_time_20261206034659.csv",
+      "archive_path": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/all-cases/PROF_000001_20261206034651989_04015631RLNRJIIP/mindstudio_profiler_output/task_time_20261206034659.csv",
+      "sha256": "aef427550098d34c62f1e8083bfc8761ec0c0169bf4230cbb793a78257fc685d"
+    },
+    {
+      "file": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/collection-config.json",
+      "archive_path": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/collection-config.json",
+      "sha256": "5ba0177e1fc2d5933f870aecc5dd82f91262b2a19866616cc9019f7bfe70fd23"
+    },
+    {
+      "file": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/guard.py",
+      "archive_path": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/processes.json",
+      "archive_path": "profile-native-wu-gamma-h4-mbeta-paired-short-v3/processes.json",
+      "sha256": "3838b0eb84869fc947ea70be2f63b0bd01fdd6024f00692ea64e6aa118485e79"
+    },
+    {
+      "file": "artifacts/wu-mbeta-gamma-short-v1.json",
+      "archive_path": "artifacts/wu-mbeta-gamma-short-v1.json",
+      "sha256": "7144612b55e7b5125205b77c021ae5af910ed014434fdcb149b7634e5c77f524"
+    },
+    {
+      "file": "artifacts/wu-mbeta-gamma-long-v1.json",
+      "archive_path": "artifacts/wu-mbeta-gamma-long-v1.json",
+      "sha256": "2c0ffa266342a6c1649844d05adda8c62b89436fbaf7411d1d3574b760884857"
+    },
+    {
+      "file": "artifacts/native-wu-any-idle-v3-mbeta.json",
+      "archive_path": "artifacts/native-wu-any-idle-v3-mbeta.json",
+      "sha256": "1303c7003aa5e6380dc56e98d3c93fd2a7c62d76a0130935cf604e43abe40cbd"
+    },
+    {
+      "file": "artifacts/native-wu-gamma-h4-mbeta-paired-short-v3.log",
+      "archive_path": "artifacts/native-wu-gamma-h4-mbeta-paired-short-v3.log",
+      "sha256": "c6eb368fd00ae1e946182b1deb0edb479cb0427fbb7a4a63af319c07c12d1f5d"
+    },
+    {
+      "file": "artifacts/wu-mbeta-gamma-weak-nonzero-v1.json",
+      "archive_path": "artifacts/wu-mbeta-gamma-weak-nonzero-v1.json",
+      "sha256": "17c964e7671f5328983bb4bd4d7a2c0144257e6502219dbc4a77ff2248effd0e"
+    },
+    {
+      "file": "artifacts/native-wu-gamma-h4-mbeta-chunk21-v3.log",
+      "archive_path": "artifacts/native-wu-gamma-h4-mbeta-chunk21-v3.log",
+      "sha256": "74eb970b2a6591feffced2aae1f51b8ca9b41bc448ef3f2804ec150678c19316"
+    },
+    {
+      "file": "artifacts/native-wu-gamma-h4-mbeta-short-v3.log",
+      "archive_path": "artifacts/native-wu-gamma-h4-mbeta-short-v3.log",
+      "sha256": "800df0124ae46632ff07c1e53530be86eca829c74d65130d4e6c7a116f56b31b"
+    },
+    {
+      "file": "artifacts/native-wu-gamma-h4-mbeta-chunk1-v3.log",
+      "archive_path": "artifacts/native-wu-gamma-h4-mbeta-chunk1-v3.log",
+      "sha256": "d545d1270298aa53e7b1f7dc41fa5cd673633b205d2d822b3bb539f62558f4b2"
+    },
+    {
+      "file": "scripts/audit_native_context.py",
+      "archive_path": "scripts/audit_native_context.py",
+      "sha256": "dbe3e4628eff45edaa7af2a513c846527cb0055bf0a85355a05a924c85107602"
+    },
+    {
+      "file": "scripts/build_native_resident.py",
+      "archive_path": "scripts/build_native_resident.py",
+      "sha256": "3c276a8bdd49883cf3f7460c478add1f12c2f04992b3b5d7a4408ac3d88b48dd"
+    },
+    {
+      "file": "scripts/validate_state_map.py",
+      "archive_path": "scripts/validate_state_map.py",
+      "sha256": "575c4ce9b947a774bcdfe6d5ed94ec1849c5596b258b22f6303da7eca512b426"
+    },
+    {
+      "file": "scripts/analyze_wu.py",
+      "archive_path": "scripts/analyze_wu.py",
+      "sha256": "a44f511534d5aa011fb51eab4914ef4e3ae28bd9e7ee1d628baf68acb3ff2030"
+    },
+    {
+      "file": "orchestration/run_native_wu_mbeta_v3.py",
+      "archive_path": "orchestration/run_native_wu_mbeta_v3.py",
+      "sha256": "dee0b89efec5b659282b124333af6749be9b838940230bd5ac9e8135af5685c1"
+    },
+    {
+      "file": "orchestration/archive_wu_mbeta_actual_v3.py",
+      "archive_path": "orchestration/archive_wu_mbeta_actual_v3.py",
+      "sha256": "f31152b92fbabeb88305ccd2f4fccf393c75b187c157915718dc6f78638a035b"
+    }
+  ]
+}

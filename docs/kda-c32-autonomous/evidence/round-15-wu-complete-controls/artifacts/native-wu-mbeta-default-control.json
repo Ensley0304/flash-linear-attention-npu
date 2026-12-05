@@ -1,0 +1,5 @@
+{
+  "scope": "new M-beta disabled gives exactly the V2 tested early binary",
+  "sha256": "b67654a0417522255e93a8cbc0ae898c58d48536a2363b110c7b411e161d1f91",
+  "default_off_byte_identical": true
+}
