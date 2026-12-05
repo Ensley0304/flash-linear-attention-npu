@@ -1240,3 +1240,52 @@ h0 s0 dbf16  -2.862e-16 nz 8192 nan 0  <- 0xa5 填充值，说明压根没写过
 **下一轮第一件事**：确认 `deltaBf16` 的 GM 绑定地址与转储地址一致
 （在 kernel 里把 `deltaBf16` 的地址低 32 位写进 `factors` 尾部，再由 Python 读出来比对），
 这是唯一能一次性区分"没写"与"写到了别处"的办法。
+
+## 58. 第 18 轮：找到 M2b 的根因（名字遮蔽），数据通路终于正确
+
+**根因**：`DeltaBf16` 既是 `layout.h` 里的布局常量（180 KiB），**又是**
+`RunProducerConsumer` 的最后一个模板参数 `bool DeltaBf16`。于是在函数体里写
+`rec + DeltaBf16 + valuePart*16*KiB` 时，`DeltaBf16` 解析成**那个 bool**
+（`gl_ab_on` 配下为 false → 加 0 字节），delta 发布就写到了 **record 偏移 0..16 KiB**，
+正好是 `Qscore` 因子区——把上一层用到的 score 因子覆盖成自己低 32 位地址的内容，
+于是 state 从 chunk 0 起就 NaN、六个假设全部"改了没反应"。
+
+修法：布局常量改名 `DeltaBf16Field`（模板参数不动），`pc.h` 三处字段偏移随之改名。
+
+**修复后 dump（`dbg-h4-t128`，KDA_DBG_LAG=1）立刻变成正常值**：
+
+```
+h0 s0 state  -0.03931 .. 0.07324  nan 0
+h0 s0 scaled  0 .. 0               nan 0     <- chunk0: gamma*H(0)=0，正确
+h0 s0 dbf16  -0.03931 .. 0.07324  nan 0     <- 与 state 完全相同，正确
+h0 s1 scaled -0.03149 .. 0.03735  nan 0
+h0 s3 dbf16  -0.04834 .. 0.05347  nan 0
+```
+
+chunk 0 的恒等式 `state = BF16(scaled + delta) = dbf16` 逐值吻合，说明**数据通路已经正确**。
+
+## 59. 剩下的唯一问题：跨核可见性的握手，三种机制都被排除
+
+数据正确但 `attention-only timed output differs`（同一输入两次 launch 不一致），即读的时机没有保证。
+试了三种握手，全部失败，且失败原因都已查清：
+
+| 机制 | 结果 | 原因 |
+|---|---|---|
+| 额外 wait 现有 `StateReadyFlag(chunk-1)` | **deadlock** | 跨核 flag 是计数信号量，多一个 wait 没有对应的 set → 计数器欠账 |
+| 新增专用 flag id 6/7 | **deadlock** | 该方向只有 6 个可用 id（0..5），6/7 不被支持 |
+| 复用 `VecReadyFlag(·,2)` | **deadlock** | `(chunk*3+2)/15` 在小 chunk 上退化成 id 0，与 stage 0 撞车 |
+| GM epoch（`PcLagEpochPtr`） | **deadlock** | AIC 侧无法命名"发布该 slot 的 AIV lane"：`lagOwner` 是我猜的映射，等的 epoch 没人写 |
+
+**结论**：最后一步需要的不是机制，而是**`(head, pair, bank, lane, valuePart) ↔ AIV index` 的准确映射**。
+AIV 侧用 `index`（本身就是那个映射的结果）写 epoch，AIC 侧必须能算出同一个值。
+这个映射在 `pc.h` 里只以 `peer = quartet ? 8*head+4*bank+lane : ...` 的形式出现，
+我没有独立验证过它与 `index` 的关系，所以宁可停在这里也不去猜。
+
+## 60. 第 18 轮结论
+
+- **M2b 的实质障碍已清除**：名字遮蔽是六个失败的真因，已修；数据通路经 dump 逐值验证正确。
+- **只差一步**：把 `slot` 上的 lag 发布与"哪条 AIV lane 发布"对齐（epoch 的 producerIndex），
+  用 GM epoch 而非硬件 flag。所需信息是一行映射关系，确认后改动很小。
+- epoch 的读端目前**显式 `#if 0` 禁用**并写明原因；所有 lag 代码默认关闭。
+- 默认构建与出货 `a3-sel8` 在 3 个 case 上**逐 bit 相同**（本轮再次验证）。
+- 出货八项仍是 **1.186–1.353**，8/8 原 CPU FP64 + 原 mixed 通过。
