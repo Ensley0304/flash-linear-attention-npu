@@ -8,12 +8,13 @@ import struct
 
 # Mirror of chunk_kda_fwd_32_layout.h offsets that the harness needs. Keep these
 # in step with the C++ constants; both are asserted below where possible.
-RECORD_BYTES = 212 * 1024
+RECORD_BYTES = 244 * 1024
 METADATA_BYTES = 1024
 PC_SLOTS = 4
 STATE_OFFSET = 148 * 1024
 DELTA_OFFSET = 84 * 1024
 DELTA_BF16_OFFSET = 180 * 1024
+STATESCALED_OFFSET = 212 * 1024
 HEAD_BYTES = PC_SLOTS * (RECORD_BYTES + METADATA_BYTES)
 
 ROOT = Path(__file__).resolve().parents[2]

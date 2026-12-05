@@ -45,7 +45,12 @@ constexpr uint32_t State = 148 * KiB;
 // combined state. Unused (and unwritten) unless the state-lag path is enabled, so
 // the default record is unchanged behaviourally; only the allocation grows.
 constexpr uint32_t DeltaBf16 = 180 * KiB;
-constexpr uint32_t RecordBytes = 212 * KiB;
+// BF16(gamma_{j-1} * H(j-1)) as published during chunk j-1, before Delta(j-1) was
+// known. Together with DeltaBf16 this is the pair that lets a consumer form
+// D(j) = Kplus(j) @ StateScaled + Kplus(j) @ DeltaBf16 without waiting for the
+// combined state. Both fields are inert unless the state-lag path is enabled.
+constexpr uint32_t StateScaled = 212 * KiB;
+constexpr uint32_t RecordBytes = 244 * KiB;
 constexpr uint32_t RecordCount = 2;
 
 constexpr uint32_t QscoreL1 = 0;
@@ -86,7 +91,8 @@ static_assert(P + 48 * KiB == MA && MA + 4 * KiB == Ccorr);
 static_assert(KresP + PFieldBytes == MA && PHalfBytes == 4 * KiB);
 static_assert(Ccorr + 8 * KiB == Score && Score + 8 * KiB == D);
 static_assert(D + 16 * KiB == Delta && Delta + 64 * KiB == State);
-static_assert(State + 32 * KiB == DeltaBf16 && DeltaBf16 + 32 * KiB == RecordBytes);
+static_assert(State + 32 * KiB == DeltaBf16 && DeltaBf16 + 32 * KiB == StateScaled &&
+              StateScaled + 32 * KiB == RecordBytes);
 static_assert(StateL1 + 2 * 32 * KiB == L1Bytes);
 static_assert(UbBytes == 180 * KiB && UbBytes <= 192 * KiB);
 static_assert(DeltaL0C + 64 * KiB == L0CBytes);

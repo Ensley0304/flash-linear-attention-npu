@@ -331,6 +331,11 @@ __aicore__ inline void RunProducerConsumer(
     if constexpr (EarlyGamma) {if(role==1) scaledTraceEvent=pipe.AllocEventID<AscendC::HardEvent::V_S>();}
 #endif
     AscendC::GlobalTensor<bfloat16_t> qGm,kGm,vGm,p,ma,corr,state;
+#if defined(KDA_C32_STATE_LAG)
+    // State-lag publications: BF16(gamma*H_prev) and BF16(Delta), kept separate
+    // so a consumer can form D without waiting for the combined state.
+    AscendC::GlobalTensor<bfloat16_t> stateScaled,deltaBf16;
+#endif
     AscendC::GlobalTensor<float> gGm,bGm,aGm,dtGm,initialGm,score,finalGm,metadata;
     AscendC::GlobalTensor<typename PcBridgeType<DeltaBf16>::Type> delta;
     AscendC::GlobalTensor<typename PcBridgeType<DBf16>::Type> d;
@@ -975,6 +980,12 @@ __aicore__ inline void RunProducerConsumer(
                 rec+Ccorr+(quartet ? valuePart*4*KiB : 0U)));
             state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
                 rec+State+(quartet ? valuePart*16*KiB : 0U)));
+#if defined(KDA_C32_STATE_LAG)
+            stateScaled.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
+                rec+StateScaled+(quartet ? valuePart*16*KiB : 0U)));
+            deltaBf16.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
+                rec+DeltaBf16+(quartet ? valuePart*16*KiB : 0U)));
+#endif
             score.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(rec+Score));
             d.SetGlobalBuffer(reinterpret_cast<__gm__ typename PcBridgeType<DBf16>::Type *>(
                 rec+D+(quartet ? valuePart*8*KiB : 0U)));
@@ -1493,6 +1504,19 @@ __aicore__ inline void RunProducerConsumer(
                 auto rowScale7=ub.GetWithOffset<float>(512,W+64*KiB);
                     if(quartet) PrepareScaledState64<64>(currentState,gamma[lane*64],work7,rowScale7);
                     else PrepareScaledState64(currentState,gamma[lane*64],work7,rowScale7);
+#if defined(KDA_C32_STATE_LAG)
+                    // Publish BF16(gamma*H_prev) now: it does not depend on Delta, so a
+                    // consumer can start the next chunk's projection a full S6 earlier.
+                    {
+                        auto scaledOut=ub.GetWithOffset<bfloat16_t>(stateElems,W+84*KiB);
+                        AscendC::Cast(scaledOut,work7,AscendC::RoundMode::CAST_RINT,stateElems);
+                        AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+                        AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+                        AscendC::DataCopy(stateScaled[lane*stateElems],scaledOut,stateElems);
+                        AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
+                        AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
+                    }
+#endif
                     REPLAY_MARK(18);
 #if defined(KDA_BRIDGE_STATE_TRACE) && defined(KDA_REPLAY_SPARSE_TRACE)
                     if(replayTrace.sample<4) AscendC::SetFlag<AscendC::HardEvent::V_S>(scaledTraceEvent);
@@ -1526,6 +1550,17 @@ __aicore__ inline void RunProducerConsumer(
                     AscendC::Cast(d64,deltaInput,AscendC::RoundMode::CAST_NONE,stateElems);
                     AscendC::PipeBarrier<PIPE_V>();
                 } else AscendC::DataCopy(d64,delta[lane*stateElems],stateElems);
+#if defined(KDA_C32_STATE_LAG)
+                {
+                    auto deltaOut=ub.GetWithOffset<bfloat16_t>(stateElems,W+100*KiB);
+                    AscendC::Cast(deltaOut,d64,AscendC::RoundMode::CAST_RINT,stateElems);
+                    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+                    AscendC::DataCopy(deltaBf16[lane*stateElems],deltaOut,stateElems);
+                    AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
+                    AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
+                }
+#endif
                 REPLAY_MARK(9);
 #if defined(KDA_PC_STATE_TRACE)
                 if(stateTraceSample<4) stateTraceT2=AscendC::GetSystemCycle();
