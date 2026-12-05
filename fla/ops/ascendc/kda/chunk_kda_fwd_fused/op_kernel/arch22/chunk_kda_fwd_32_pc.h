@@ -634,6 +634,14 @@ __aicore__ inline void RunProducerConsumer(
 #endif
                 REPLAY_MARK(1);
                 AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(flagOrdinal,0));
+#if defined(KDA_C32_STATE_LAG)
+                // The lag fields of the previous slot are published before that slot's
+                // StateReadyFlag is set, so waiting on it is a sufficient (if
+                // conservative) ordering. Chunk 0 reads the zeroed slot instead.
+                if(chunk>0)
+                    AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(
+                        StateReadyFlag(flagOrdinal-1));
+#endif
 #if defined(KDA_FIXED_PREPARE_TRACE)
                 if(replayTrace.sample<4) {
                     AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(inputTraceEvent);
