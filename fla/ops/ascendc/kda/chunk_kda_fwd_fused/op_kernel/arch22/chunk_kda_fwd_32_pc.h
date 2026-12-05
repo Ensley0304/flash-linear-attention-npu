@@ -432,8 +432,28 @@ __aicore__ inline void RunProducerConsumer(
     const uint64_t pairStatsT0=AscendC::GetSystemCycle();
     uint32_t pairStatsChunks=0;
 #endif
-    for(uint32_t step=0;step<pairTasks;++step) {
+#if defined(KDA_C32_BALANCE_VARLEN)
+    // The stock heads==4 split hands one pair the single long sequence and the other
+    // pair the remaining two, which measured 2560 vs 1536 chunks (40% wall spread).
+    // Balance by chunk count instead: each pair owns half of the head's chunk range
+    // and every pair visits every sequence, taking only its overlapping slice.
+    const uint32_t balanceTasks=(balancedVarlen && heads==4) ? sequences : pairTasks;
+    uint32_t balanceBase=0,balanceHalfChunks=0,balanceTotalChunks=0;
+    if(balancedVarlen && heads==4) {
+        balanceBase=static_cast<uint32_t>(td->cuData[0]);
+        balanceTotalChunks=(static_cast<uint32_t>(td->cuData[sequences])-balanceBase)/Chunk;
+        balanceHalfChunks=balanceTotalChunks/2;
+    }
+#else
+    const uint32_t balanceTasks=pairTasks;
+#endif
+    for(uint32_t step=0;step<balanceTasks;++step) {
         uint32_t seq=step,head=quartet ? pair/2 : pair;
+#if defined(KDA_C32_BALANCE_VARLEN)
+        const bool balanceHere=(balancedVarlen && heads==4);
+        if(balanceHere) { head=pair % heads; seq=step; }
+        else
+#endif
         if(balancedVarlen) {
             if(heads==4) {
                 head=pair<4 ? pair : pair-4;
@@ -448,9 +468,18 @@ __aicore__ inline void RunProducerConsumer(
                 seq=step<2 ? 1U : 0U;
             }
         }
-        const uint32_t firstToken=static_cast<uint32_t>(td->cuData[seq]);
-        const uint32_t endToken=static_cast<uint32_t>(td->cuData[seq+1]);
-        const uint32_t chunks=(endToken-firstToken)/Chunk;
+        uint32_t firstToken=static_cast<uint32_t>(td->cuData[seq]);
+        uint32_t endToken=static_cast<uint32_t>(td->cuData[seq+1]);
+#if defined(KDA_C32_BALANCE_VARLEN)
+        if(balanceHere) {
+            const uint32_t cut=balanceBase+balanceHalfChunks*Chunk;
+            const uint32_t winFirst=(pair<heads) ? balanceBase : cut;
+            const uint32_t winEnd=(pair<heads) ? cut : balanceBase+balanceTotalChunks*Chunk;
+            if(firstToken<winFirst) firstToken=winFirst;
+            if(endToken>winEnd) endToken=winEnd;
+        }
+#endif
+        const uint32_t chunks=(endToken>firstToken) ? (endToken-firstToken)/Chunk : 0U;
 #if defined(KDA_C32_PAIR_STATS)
         pairStatsChunks+=chunks;
 #endif
