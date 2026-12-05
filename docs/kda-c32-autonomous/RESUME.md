@@ -2,6 +2,8 @@
 
 真实goal仍active，八项1.8×未达到。继续自主执行，不等主窗口或用户逐项批准。
 当前最好仍原cases.json选择；S2pack无收益、repair V1回退，都只作opt-in参考。
+本地origin指向上游，推送必须显式使用ensley-fork。首次checkpoint误用origin后，
+连续读回未发现对应上游分支；不要再向origin推送，也不要擅自删除任何远端分支。
 
 本地工作树即当前任务分支；A3独立目录`/data/codex-kda-c32-autonomous-a3-20261205`，
 source为归档后git index核对的任务树；venv引用只读旧output-lag包。
