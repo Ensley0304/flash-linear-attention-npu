@@ -67,6 +67,19 @@ __aicore__ inline __gm__ int32_t *PcSolveEpochPtr(
         (uint64_t(slot)*aivCount+producerIndex)*PcFreeEpochStride);
 }
 
+// State-lag publication epoch. Lives in the GM flag area after the solve epochs; a
+// hardware cross-core flag is not usable here (only six ids exist and both spare
+// candidates deadlocked), so this follows the same counter pattern as the others.
+__aicore__ inline __gm__ int32_t *PcLagEpochPtr(
+    GM_ADDR flagBase,uint32_t aivCount,uint32_t slot,uint32_t producerIndex)
+{
+    const uint64_t lagBase=2*PcSlots*aivCount*32ULL+
+        uint64_t(PcSlots)*aivCount*PcFreeEpochStride+aivCount*32ULL+
+        2ULL*uint64_t(PcSlots)*aivCount*PcFreeEpochStride;
+    return reinterpret_cast<__gm__ int32_t *>(flagBase+lagBase+
+        (uint64_t(slot)*aivCount+producerIndex)*PcFreeEpochStride);
+}
+
 __aicore__ inline void PcWaitEpoch(__gm__ int32_t *epoch,uint32_t expected)
 {
     while(AscendC::ReadGmBypassDCache<int32_t>(epoch)<int32_t(expected)) {
@@ -411,7 +424,7 @@ __aicore__ inline void RunProducerConsumer(
     if(balancedVarlen)
         AscendC::SyncAll<false>();
     uint32_t flagChunkBase=0,freeEpochBase=0,factorEpochBase=0,
-             solveEpochBase=0;
+             solveEpochBase=0,lagEpochBase=0;
     for(uint32_t step=0;step<pairTasks;++step) {
         uint32_t seq=step,head=quartet ? pair/2 : pair;
         if(balancedVarlen) {
@@ -1893,6 +1906,9 @@ __aicore__ inline void RunProducerConsumer(
         freeEpochBase+=chunks/PcSlots-1;
         factorEpochBase+=chunks/PcSlots;
         solveEpochBase+=chunks/PcSlots;
+#if defined(KDA_C32_STATE_LAG) && defined(KDA_C32_LAG_EPOCH)
+        lagEpochBase+=chunks/PcSlots;
+#endif
 #if defined(__DAV_C220_CUBE__)
         if(!Replay && ReplayMode!=4 && balancedVarlen && role==1 && step+1<pairTasks) {
             // The last StateReady wait has retired; AIC no longer references
