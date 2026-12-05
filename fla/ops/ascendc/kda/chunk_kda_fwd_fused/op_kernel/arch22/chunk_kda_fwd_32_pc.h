@@ -289,7 +289,12 @@ __aicore__ inline void RunProducerConsumer(
     AscendC::TBuf<AscendC::TPosition::B2> l0b;
     AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,L1Bytes);
+#if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
+    // The concat projection doubles K, so L0A needs 32*256*2 B = 16 KiB.
+    pipe.InitBuffer(l0a,SlotPipeline ? SlotsL0ABytes : 16*KiB);
+#else
     pipe.InitBuffer(l0a,SlotPipeline ? SlotsL0ABytes : 8*KiB);
+#endif
     pipe.InitBuffer(l0b,SlotPipeline ? SlotsL0BBytes : 32*KiB);
     pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>();
@@ -312,7 +317,7 @@ __aicore__ inline void RunProducerConsumer(
     if constexpr (SlotPipeline) {if(role==1) stages.Init(aa,bb,cc);}
     AscendC::GlobalTensor<bfloat16_t> p,ma,corr,state,out;
 #if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
-    AscendC::GlobalTensor<bfloat16_t> deltaBf16;
+    AscendC::GlobalTensor<bfloat16_t> deltaBf16,stateScaled;
 #endif
     AscendC::GlobalTensor<float> score;
     AscendC::GlobalTensor<typename PcBridgeType<DeltaBf16>::Type> delta;
@@ -673,9 +678,14 @@ __aicore__ inline void RunProducerConsumer(
                 REPLAY_MARK(2);
                 state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(previous));
 #if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
-                deltaBf16.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
-                    recordBase+((chunk==0 ? slot : (chunk-1)%PcSlots)*RecordBytes)+
-                    DeltaBf16+(quartet ? valuePart*16*KiB : 0U)));
+                {
+                    GM_ADDR prevRec=recordBase+
+                        ((chunk==0 ? slot : (chunk-1)%PcSlots)*RecordBytes);
+                    stateScaled.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
+                        prevRec+StateScaled+(quartet ? valuePart*16*KiB : 0U)));
+                    deltaBf16.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
+                        prevRec+DeltaBf16+(quartet ? valuePart*16*KiB : 0U)));
+                }
 #endif
                 if(!factorPrefetch || chunk==0) {
                     if constexpr (Output) LoadProjectFactor32(nz[QplusL1/2+pb],p[QplusP/2]);
@@ -691,11 +701,10 @@ __aicore__ inline void RunProducerConsumer(
                         stages.PreloadKres(nz[KresL1/2+pb]);
                     } else {
 #if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
-                    // Two-term D: the state arrives as BF16(gamma*H_prev) + BF16(Delta).
-#if !defined(KDA_C32_STATE_LAG_NO_DELTA_LOAD)
+                    // D = Kplus@StateScaled + Kplus@DeltaBf16 as one k=2K MMAD.
                     LoadProjectState128<64>(nz[StateDeltaL1/2+sb],deltaBf16);
-#endif
-                    ProjectState32TwoTerm<false,64,BulkCopy>(nz[KplusL1/2+pb],
+                    LoadProjectState128<64>(nz[StateL1/2+sb],stateScaled);
+                    ProjectState32ConcatK<false,64>(nz[KplusL1/2+pb],
                         nz[StateL1/2+sb],nz[StateDeltaL1/2+sb],
                         aa,bb,cc[Short0L0C/4],d);
 #else
