@@ -1,0 +1,86 @@
+[
+  {
+    "number": 833,
+    "url": "https://github.com/flashserve/flash-linear-attention-npu/pull/833",
+    "head": "9ec4253bc30e672d5d5d4a0d3f83bf4b817cd1bd",
+    "head_repo": "chen-linxin/flash-linear-attention-npu",
+    "title": "docs: 接入 CANNBot CATLASS C++ 算子开发流程",
+    "snapshots": [
+      {
+        "path": "docs/算子自动开发工作流.md",
+        "local": "docs/kda-c32-autonomous/references/pr833/docs/算子自动开发工作流.md",
+        "sha256": "0223acf58d9f7c623ea7d3481814a46b9797aa0b306971da1c934ce8de145f6a",
+        "source_url": "https://github.com/chen-linxin/flash-linear-attention-npu/blob/9ec4253bc30e672d5d5d4a0d3f83bf4b817cd1bd/docs/算子自动开发工作流.md"
+      },
+      {
+        "path": "tests/atk/README.md",
+        "local": "docs/kda-c32-autonomous/references/pr833/tests/atk/README.md",
+        "sha256": "5658cdea5ace09b6897bdf5aa5b05c00a8a179545d0297ae30ef7f92ae6c9a8e",
+        "source_url": "https://github.com/chen-linxin/flash-linear-attention-npu/blob/9ec4253bc30e672d5d5d4a0d3f83bf4b817cd1bd/tests/atk/README.md"
+      }
+    ]
+  },
+  {
+    "number": 1493,
+    "url": "https://github.com/flashserve/flash-linear-attention-npu/pull/1493",
+    "head": "dc30180a4635d19f4aaf13389f44cfe72b81ed93",
+    "head_repo": "seinage/flash-linear-attention-npu",
+    "title": "perf(gdn): chunk_fwd_h CP 切分引擎——B=1 长序列跨核前缀扫描（vs main 中位 1.25×，最大 7.24×）",
+    "snapshots": [
+      {
+        "path": "fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp",
+        "local": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp",
+        "sha256": "8852ec76c44af65920fa629eea88e3fc0e8d6ac14faea118f30efc4d437f7c47",
+        "source_url": "https://github.com/seinage/flash-linear-attention-npu/blob/dc30180a4635d19f4aaf13389f44cfe72b81ed93/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp"
+      },
+      {
+        "path": "fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.h",
+        "local": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.h",
+        "sha256": "9f5013f2b0fe3700c2a395c6d9bff0cd3c93021f864e756289f16c95e3a31812",
+        "source_url": "https://github.com/seinage/flash-linear-attention-npu/blob/dc30180a4635d19f4aaf13389f44cfe72b81ed93/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.h"
+      },
+      {
+        "path": "fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling_processor.h",
+        "local": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling_processor.h",
+        "sha256": "bbda50c85e10684ab4da4e8f6b54608d10b31b191510ae6ab215427ec5bd6d23",
+        "source_url": "https://github.com/seinage/flash-linear-attention-npu/blob/dc30180a4635d19f4aaf13389f44cfe72b81ed93/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling_processor.h"
+      },
+      {
+        "path": "fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_cp.h",
+        "local": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_cp.h",
+        "sha256": "ae311b7d4bf8975ddf76d9bba13a4001ce7bdba07d1b8cd4b1af19e6ff640500",
+        "source_url": "https://github.com/seinage/flash-linear-attention-npu/blob/dc30180a4635d19f4aaf13389f44cfe72b81ed93/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_cp.h"
+      },
+      {
+        "path": "fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_cube.h",
+        "local": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_cube.h",
+        "sha256": "b8069997f211a19005c6b8aa25a5c8687e96e5e831aa0e3001722bb165a85b9c",
+        "source_url": "https://github.com/seinage/flash-linear-attention-npu/blob/dc30180a4635d19f4aaf13389f44cfe72b81ed93/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_cube.h"
+      },
+      {
+        "path": "fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_vec.h",
+        "local": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_vec.h",
+        "sha256": "0707f2c5291c78477eb55044103ebe13681f41e2f5ffb8fb3f5e263ef61bd6aa",
+        "source_url": "https://github.com/seinage/flash-linear-attention-npu/blob/dc30180a4635d19f4aaf13389f44cfe72b81ed93/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_vec.h"
+      },
+      {
+        "path": "fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h.cpp",
+        "local": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h.cpp",
+        "sha256": "ebfc43bcbd3605e04a10e487d3a72261f9893f1d7586e3ad025c023044879816",
+        "source_url": "https://github.com/seinage/flash-linear-attention-npu/blob/dc30180a4635d19f4aaf13389f44cfe72b81ed93/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h.cpp"
+      },
+      {
+        "path": "fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_policy.h",
+        "local": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_policy.h",
+        "sha256": "18bc09611d58b81cb24641992b88e82b08a1b815bc62f65b41be94b9f037fa32",
+        "source_url": "https://github.com/seinage/flash-linear-attention-npu/blob/dc30180a4635d19f4aaf13389f44cfe72b81ed93/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_policy.h"
+      },
+      {
+        "path": "fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_struct.h",
+        "local": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_struct.h",
+        "sha256": "8e35e45f4f56124432de1f7773d96fa9d4cc79d72681692ee51e373a555217ce",
+        "source_url": "https://github.com/seinage/flash-linear-attention-npu/blob/dc30180a4635d19f4aaf13389f44cfe72b81ed93/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_struct.h"
+      }
+    ]
+  }
+]

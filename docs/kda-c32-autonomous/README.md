@@ -1,0 +1,33 @@
+# A3 KDA C32 自主优化起点
+
+本分支从历史准确快路径 `f04af582e3dbf3c8b7f70ff913a67990cf4817f2` 建立。生产算子源码保持该提交；新增加的是明确的八项策略选择、可重建的私有入口、验证/统计工具和自主优化提示词。历史完整倍率约1.06–1.32×，不是本次重新测量的数字，也不是默认公开路由自动选中的统一配置。
+
+- [完整新窗口提示词](PROMPT.md)：可直接复制，允许自主设计/自审/实测/迭代，不经过主协调逐项批准。
+- [八项入口和编译配置](cases.json)：7个唯一FULL实例、8个目标case。
+- [历史准确对象选择](historical-g5-selection.json)：包含原装载对象SHA；新重编不假定同SHA。
+- [同口径历史八项账](historical-matched-eight.json)：有原五样本和C64逐调用完整求和。
+- [已有正/负结果](HISTORY.md)：避免从头重复试验，不禁止有新机制时重新评估。
+- [参考快照与SHA](reference-manifest.json)：PR833工作流/ATK文档、PR1493完整9个变化文件，均固定commit。
+
+## 开始
+
+在已source正确CANN、安装torch/torch_npu及原ATK依赖的A3私有环境：
+
+```bash
+python scripts/kda_c32_autonomous/build_selected.py --output /data/<private>/selected-build --jobs 4
+ASCEND_RT_VISIBLE_DEVICES=<idle-phy-id> python scripts/kda_c32_autonomous/validate.py \
+  --build /data/<private>/selected-build --case h4-t16384-dense --output /data/<private>/check-one
+# 全八项 fresh CPU FP64 + 原mixed：
+ASCEND_RT_VISIBLE_DEVICES=<idle-phy-id> python scripts/kda_c32_autonomous/validate.py \
+  --build /data/<private>/selected-build --case all --output /data/<private>/check-eight
+```
+
+精度脚本使用实际私有FULL（原始输入→在线Prepare/H/O），显式14参hardware-sync-base，默认带原mixed pass/fail，失败退出非零。正确性阶段检查末态和poison稳定性；正式计时关闭可选末态导出。辅助FP32末态strict mixed旧失败单列，不当作原attention八项失败或伪报全接口通过。
+
+`--skip-fp64`只用于采时，`wall_us`不是msprof Task Duration。单case`--c64`采完整C64三任务后，用`summarize_msprof.py`逐调用求和；设备归属、加载的C64库/OPP、精度及反向A/B/A仍须另核。详见PROMPT。
+
+## 交付校验范围
+
+本交付没有新优化kernel/新性能宣称。原G5已有NPU证据沿历史回执；新增快捷工具在交付时做Python编译/帮助/manifest与原tiling和宏对照、原始CSV统计的正负夹具验证，**没有在此次分支发布中重跑八项NPU**。新窗口应先重建并复现一个代表基线，再做候选。这个区别也记录在`delivery-checks.json`。
+
+这是一条fork开发分支，不是上游合入或公开默认路由切换。现有A5同组与PR1493开发工作树完全独立。

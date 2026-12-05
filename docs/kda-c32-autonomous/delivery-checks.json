@@ -1,0 +1,11 @@
+{
+  "python_syntax_and_three_cli_help": true,
+  "eight_tilings_and_workspace_equal_original_AST": true,
+  "eight_macro_contracts_equal_original_build_logic": true,
+  "dry_run_seven_unique_full_14arg_builds": true,
+  "raw_task_sum_before_median_and_missing_task_mapping_negative_controls": true,
+  "eleven_pinned_reference_snapshots_sha_verified": true,
+  "new_NPU_run_performed": false,
+  "new_performance_claim": false,
+  "production_reference_and_original_mixed_unchanged_from_G5": true
+}

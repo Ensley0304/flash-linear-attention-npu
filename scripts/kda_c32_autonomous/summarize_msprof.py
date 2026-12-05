@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Summarize one-case validate.py --c64 profiling (not an occupancy certificate)."""
+import argparse
+import csv
+import json
+from pathlib import Path
+import statistics
+
+from selected_contract import read_cases
+
+
+def stats(values):
+    return dict(samples_us=values, median_us=statistics.median(values), min_us=min(values), max_us=max(values))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--csv", type=Path, required=True, help="one actual device's op_summary CSV, one model case only")
+    p.add_argument("--case", required=True)
+    p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--warmup", type=int, default=2)
+    p.add_argument("--repeat", type=int, default=5)
+    a = p.parse_args()
+    if a.warmup < 0 or a.repeat < 1:
+        p.error("invalid warmup/repeat")
+    case = next(c for c in read_cases()["cases"] if c["id"] == a.case)
+    with a.csv.open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    c32 = [r for r in rows if r["Op Name"] == case["entry"]]
+    count = a.warmup + a.repeat
+    assert len(c32) == 2 + count, ("expected two correctness launches plus timed sequence", len(c32))
+    stages = ("ChunkKdaFwdPrepare", "ChunkFwdH", "ChunkKdaFwdFinalize")
+    c64 = [r for r in rows if any(r["Op Name"].endswith("_" + s + "_" + s) for s in stages)]
+    assert len(c64) == 3 * count, ("C64 must be complete P/H/F for every call", len(c64))
+    assert all(r["Op Name"].endswith("_" + stages[i % 3] + "_" + stages[i % 3]) for i, r in enumerate(c64))
+    mapping = {(r["Device_id"], r["Block Num"], r["Mix Block Num"]) for r in c32}
+    assert len(mapping) == 1
+    device, blocks, mix = next(iter(mapping))
+    assert (blocks, mix) == (("20", "40") if case["heads"] == 8 and case["varlen"] else ("16", "32"))
+    assert {r["Device_id"] for r in c64} == {device}
+    c32_samples = [float(r["Task Duration(us)"]) for r in c32[-a.repeat:]]
+    # Sum corresponding P/H/F within each call BEFORE taking a median.
+    c64_samples = [sum(float(c64[3 * i + j]["Task Duration(us)"]) for j in range(3)) for i in range(a.warmup, count)]
+    assert all(v > 0 for v in c32_samples + c64_samples)
+    out = dict(case=a.case, C32=stats(c32_samples), C64_complete=stats(c64_samples),
+               C64_over_C32=statistics.median(c64_samples) / statistics.median(c32_samples), mapping=list(next(iter(mapping))),
+               occupancy_verified=False, original_precision_verified=False, target_accepted=False,
+               note="Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.")
+    a.output.parent.mkdir(parents=True, exist_ok=True)
+    a.output.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(out))
+
+
+if __name__ == "__main__":
+    main()

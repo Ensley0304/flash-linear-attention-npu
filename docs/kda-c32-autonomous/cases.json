@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "baseline_commit": "f04af582e3dbf3c8b7f70ff913a67990cf4817f2",
+  "seed": 20261201,
+  "near_target": 1.5,
+  "final_target": 1.8,
+  "cases": [
+    {
+      "id": "h4-t16384-dense",
+      "heads": 4,
+      "tokens": 16384,
+      "varlen": false,
+      "quartet": true,
+      "config": "gl_base_on",
+      "g4_order": 0,
+      "slots": true,
+      "policy": 0,
+      "key": "gl_base_on_o0_s1_p0",
+      "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+      "historical_object": {
+        "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
+        "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
+        "entry": "chunk_kda_c32_g3_gl_base_full"
+      }
+    },
+    {
+      "id": "h4-t16384-varlen",
+      "heads": 4,
+      "tokens": 16384,
+      "varlen": true,
+      "quartet": false,
+      "config": "g_ab_on",
+      "g4_order": 1,
+      "slots": true,
+      "policy": 1,
+      "key": "g_ab_on_o1_s1_p1",
+      "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full",
+      "historical_object": {
+        "path": "p1-v1/g_ab_on_o1_s1_p1/full.o",
+        "sha256": "9f54d212a56c2cd6a9eb5a4fa929852ab988a942dd507db6bc8eccfb5c7c531c",
+        "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full"
+      }
+    },
+    {
+      "id": "h4-t131072-dense",
+      "heads": 4,
+      "tokens": 131072,
+      "varlen": false,
+      "quartet": true,
+      "config": "dgl_ab_on",
+      "g4_order": 1,
+      "slots": true,
+      "policy": 0,
+      "key": "dgl_ab_on_o1_s1_p0",
+      "entry": "chunk_kda_c32_g5_dgl_ab_on_o1_s1_p0_full",
+      "historical_object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_on/full.o",
+        "sha256": "15a79c96dcd9a9afe976600f475b81a22d0da3c50ef3ca71b0e11e3b39697e6a",
+        "entry": "chunk_kda_c32_g4_dgl_ab_on_full"
+      }
+    },
+    {
+      "id": "h4-t131072-varlen",
+      "heads": 4,
+      "tokens": 131072,
+      "varlen": true,
+      "quartet": false,
+      "config": "old_base_off",
+      "g4_order": 1,
+      "slots": true,
+      "policy": 0,
+      "key": "old_base_off_o1_s1_p0",
+      "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_full",
+      "historical_object": {
+        "path": "p0-v1/old_base_off_o1_s1_p0/full.o",
+        "sha256": "08cf6c1c90cf0d7260ee26004b00572f7078e579a76a363f27557a0a0334c1f3",
+        "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_full"
+      }
+    },
+    {
+      "id": "h8-t16384-dense",
+      "heads": 8,
+      "tokens": 16384,
+      "varlen": false,
+      "quartet": false,
+      "config": "dgl_ab_off",
+      "g4_order": 1,
+      "slots": true,
+      "policy": 0,
+      "key": "dgl_ab_off_o1_s1_p0",
+      "entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+      "historical_object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+        "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+        "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+      }
+    },
+    {
+      "id": "h8-t16384-varlen",
+      "heads": 8,
+      "tokens": 16384,
+      "varlen": true,
+      "quartet": false,
+      "config": "l_ab_on",
+      "g4_order": 0,
+      "slots": true,
+      "policy": 0,
+      "key": "l_ab_on_o0_s1_p0",
+      "entry": "chunk_kda_c32_g5_l_ab_on_o0_s1_p0_full",
+      "historical_object": {
+        "path": "/data/codex-kda-c32-g3-20261205/g3-v1/l_ab/full.o",
+        "sha256": "3e324aa1857713212224037ebc6494d46b42f30a4079052609fa2d3ce49fbdb5",
+        "entry": "chunk_kda_c32_g3_l_ab_full"
+      }
+    },
+    {
+      "id": "h8-t131072-dense",
+      "heads": 8,
+      "tokens": 131072,
+      "varlen": false,
+      "quartet": false,
+      "config": "dgl_ab_off",
+      "g4_order": 1,
+      "slots": true,
+      "policy": 0,
+      "key": "dgl_ab_off_o1_s1_p0",
+      "entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+      "historical_object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+        "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+        "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+      }
+    },
+    {
+      "id": "h8-t131072-varlen",
+      "heads": 8,
+      "tokens": 131072,
+      "varlen": true,
+      "quartet": false,
+      "config": "old_base_off",
+      "g4_order": 0,
+      "slots": true,
+      "policy": 2,
+      "key": "old_base_off_o0_s1_p2",
+      "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_full",
+      "historical_object": {
+        "path": "p2-v1/old_base_off_o0_s1_p2/full.o",
+        "sha256": "15170ff9d80ba8a6d9e0227eeeea31e5bb1d1b199d5ef1a4d80799198b78e0bd",
+        "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_full"
+      }
+    }
+  ],
+  "notes": [
+    "Source rebuild identities are recorded independently; do not assume rebuilt objects equal historical binaries.",
+    "Public default route does not enable all private selected strategies; use the selected FULL entries.",
+    "Private FULL consumes raw inputs; capture/HO/H are diagnostics only.",
+    "Historical 1.06-1.32 range is not a newly measured claim."
+  ]
+}

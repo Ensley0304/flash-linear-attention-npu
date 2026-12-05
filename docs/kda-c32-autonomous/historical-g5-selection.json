@@ -1,0 +1,477 @@
+{
+  "status": "coordinator_accepted_private_three_small_selections_five_exact_G4",
+  "review_date": "2026-12-05",
+  "review_commit": "f04af582e3dbf3c8b7f70ff913a67990cf4817f2",
+  "review": "g5-coordinator-acceptance-20261205.md",
+  "implementation_base": "ec7ee888",
+  "source_controls": "78f1175d",
+  "case_selection": [
+    {
+      "case": "h4-t16384-dense-gl_base_on",
+      "config": "gl_base_on",
+      "g4_order": 0,
+      "g3_independent_y": true,
+      "slots": true,
+      "g5_input_policy": 0,
+      "choice": "exact G4",
+      "full_object": {
+        "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
+        "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
+        "entry": "chunk_kda_c32_g3_gl_base_full"
+      },
+      "g4_rollback_full_object": {
+        "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
+        "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
+        "entry": "chunk_kda_c32_g3_gl_base_full"
+      },
+      "g5_build_key": null,
+      "mapping": [
+        "15",
+        "16",
+        "32"
+      ],
+      "confidence": "unchanged",
+      "public_route_changed": false,
+      "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+      "paired_g4_us": 1975.801,
+      "selected_us": 1975.801,
+      "selected_samples_us": [
+        1973.141,
+        1964.461,
+        1976.721,
+        1976.08,
+        1975.801
+      ],
+      "C64_complete_samples_us": [
+        2473.03,
+        2432.311,
+        2425.351,
+        2462.291,
+        2418.1910000000003
+      ],
+      "C64_complete_us": 2432.311,
+      "C64_over_selected": 1.2310505966947078,
+      "paired_reference": "p1-eight-v2"
+    },
+    {
+      "case": "h4-t16384-varlen-g_ab_on",
+      "config": "g_ab_on",
+      "g4_order": 1,
+      "g3_independent_y": true,
+      "slots": true,
+      "g5_input_policy": 1,
+      "choice": "policy1",
+      "full_object": {
+        "path": "p1-v1/g_ab_on_o1_s1_p1/full.o",
+        "sha256": "9f54d212a56c2cd6a9eb5a4fa929852ab988a942dd507db6bc8eccfb5c7c531c",
+        "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full"
+      },
+      "g4_rollback_full_object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/g_ab_on/full.o",
+        "sha256": "920c10bb5840515b826b4c809803d310afd87e7cc3008cedf38cf3d8fffceed4",
+        "entry": "chunk_kda_c32_g4_g_ab_on_full"
+      },
+      "g5_build_key": "g_ab_on_o1_s1_p1",
+      "mapping": [
+        "15",
+        "16",
+        "32"
+      ],
+      "confidence": "low; overlapping ranges; reversible private development selection",
+      "public_route_changed": false,
+      "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+      "paired_g4_us": 1589.828,
+      "selected_us": 1583.708,
+      "selected_samples_us": [
+        1580.569,
+        1589.208,
+        1583.708,
+        1588.428,
+        1563.289
+      ],
+      "C64_complete_samples_us": [
+        2077.539,
+        2093.418,
+        2082.859,
+        2088.959,
+        2112.338
+      ],
+      "C64_complete_us": 2088.959,
+      "C64_over_selected": 1.3190304020690682,
+      "candidate_mode_objects": {
+        "full": {
+          "path": "p1-v1/g_ab_on_o1_s1_p1/full.o",
+          "sha256": "9f54d212a56c2cd6a9eb5a4fa929852ab988a942dd507db6bc8eccfb5c7c531c",
+          "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full"
+        },
+        "capture": {
+          "path": "p1-v1/g_ab_on_o1_s1_p1/capture.o",
+          "sha256": "c009b3008c6337ef2a285c052117ec770d879df820be0737d451b95193d7e243",
+          "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_capture"
+        },
+        "ho": {
+          "path": "p1-v1/g_ab_on_o1_s1_p1/ho.o",
+          "sha256": "b386b93da9893c47d65270e6f9f5238813733ee651be08f555c2fb58d315edfe",
+          "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_ho"
+        },
+        "h": {
+          "path": "p1-v1/g_ab_on_o1_s1_p1/h.o",
+          "sha256": "0332b89c018f710e0f42277eef4f8bd49c833e3af51526fdbf76707519687f21",
+          "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_h"
+        },
+        "prepare": {
+          "path": "p1-v1/g_ab_on_o1_s1_p1/prepare.o",
+          "sha256": "1d94f22558a73e8e203c89f5ea3ac08b8a2a66ca4457fe5d1a6b0a8afa3157e9",
+          "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_prepare"
+        }
+      },
+      "paired_reference": "p1-confirm-v4",
+      "attribution": "new P1 preload; about 0.2-0.4 percent, no guaranteed speedup"
+    },
+    {
+      "case": "h4-t131072-dense-dgl_ab_on",
+      "config": "dgl_ab_on",
+      "g4_order": 1,
+      "g3_independent_y": true,
+      "slots": true,
+      "g5_input_policy": 0,
+      "choice": "exact G4",
+      "full_object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_on/full.o",
+        "sha256": "15a79c96dcd9a9afe976600f475b81a22d0da3c50ef3ca71b0e11e3b39697e6a",
+        "entry": "chunk_kda_c32_g4_dgl_ab_on_full"
+      },
+      "g4_rollback_full_object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_on/full.o",
+        "sha256": "15a79c96dcd9a9afe976600f475b81a22d0da3c50ef3ca71b0e11e3b39697e6a",
+        "entry": "chunk_kda_c32_g4_dgl_ab_on_full"
+      },
+      "g5_build_key": null,
+      "mapping": [
+        "15",
+        "16",
+        "32"
+      ],
+      "confidence": "unchanged",
+      "public_route_changed": false,
+      "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+      "paired_g4_us": 15221.696,
+      "selected_us": 15221.696,
+      "selected_samples_us": [
+        15271.855,
+        15237.115,
+        15221.696,
+        15196.917,
+        15114.978
+      ],
+      "C64_complete_samples_us": [
+        19952.220999999998,
+        19558.25,
+        19877.903,
+        19859.923,
+        19557.668999999998
+      ],
+      "C64_complete_us": 19859.923,
+      "C64_over_selected": 1.3047115774746783,
+      "paired_reference": "p1-eight-v2"
+    },
+    {
+      "case": "h4-t131072-varlen-old_base_off",
+      "config": "old_base_off",
+      "g4_order": 1,
+      "g3_independent_y": false,
+      "slots": true,
+      "g5_input_policy": 0,
+      "choice": "C1 slots only",
+      "full_object": {
+        "path": "p0-v1/old_base_off_o1_s1_p0/full.o",
+        "sha256": "08cf6c1c90cf0d7260ee26004b00572f7078e579a76a363f27557a0a0334c1f3",
+        "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_full"
+      },
+      "g4_rollback_full_object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/old_base_off/full.o",
+        "sha256": "e06f5e7fdfe0f62b23fbfbd01451b52cff27af345b2037e41ab43f4315417db5",
+        "entry": "chunk_kda_c32_g4_old_base_off_full"
+      },
+      "g5_build_key": "old_base_off_o1_s1_p0",
+      "mapping": [
+        "15",
+        "16",
+        "32"
+      ],
+      "confidence": "medium; range overlap and/or between-round amplitude variation",
+      "public_route_changed": false,
+      "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+      "paired_g4_us": 14943.101,
+      "selected_us": 14742.246,
+      "selected_samples_us": [
+        14742.246,
+        14726.346,
+        14815.424,
+        14766.565,
+        14682.027
+      ],
+      "C64_complete_samples_us": [
+        16962.001,
+        16772.585,
+        16625.948,
+        16646.167,
+        17016.06
+      ],
+      "C64_complete_us": 16772.585,
+      "C64_over_selected": 1.1377225017137822,
+      "candidate_mode_objects": {
+        "full": {
+          "path": "p0-v1/old_base_off_o1_s1_p0/full.o",
+          "sha256": "08cf6c1c90cf0d7260ee26004b00572f7078e579a76a363f27557a0a0334c1f3",
+          "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_full"
+        },
+        "capture": {
+          "path": "p0-v1/old_base_off_o1_s1_p0/capture.o",
+          "sha256": "299c5062b4c6045674cca084e0c226343b7f01d55b3b7d4742cc303863646440",
+          "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_capture"
+        },
+        "ho": {
+          "path": "p0-v1/old_base_off_o1_s1_p0/ho.o",
+          "sha256": "ee24e6ce4de80aa053ef871b0aa9cc854fced00a026d98599bb37080a69ba9c1",
+          "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_ho"
+        },
+        "h": {
+          "path": "p0-v1/old_base_off_o1_s1_p0/h.o",
+          "sha256": "384ce5078d7646a1aba6e358620aa0807b3e16576d392c97727713fa3cccb19d",
+          "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_h"
+        },
+        "prepare": {
+          "path": "p0-v1/old_base_off_o1_s1_p0/prepare.o",
+          "sha256": "9d9b188ee506549cf0a96d646aff9be0531a052fec42162ae2d66d3d70521e28",
+          "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_prepare"
+        }
+      },
+      "paired_reference": "p0-reverse-v2",
+      "attribution": "C1 slots-only gain, not G5 prefetch; P1/P2 are slower than C1"
+    },
+    {
+      "case": "h8-t16384-dense-dgl_ab_off",
+      "config": "dgl_ab_off",
+      "g4_order": 1,
+      "g3_independent_y": false,
+      "slots": true,
+      "g5_input_policy": 0,
+      "choice": "exact G4",
+      "full_object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+        "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+        "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+      },
+      "g4_rollback_full_object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+        "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+        "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+      },
+      "g5_build_key": null,
+      "mapping": [
+        "15",
+        "16",
+        "32"
+      ],
+      "confidence": "unchanged",
+      "public_route_changed": false,
+      "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+      "paired_g4_us": 2561.789,
+      "selected_us": 2561.789,
+      "selected_samples_us": [
+        2555.549,
+        2569.989,
+        2556.109,
+        2569.849,
+        2561.789
+      ],
+      "C64_complete_samples_us": [
+        3042.479,
+        3061.779,
+        3057.199,
+        3057.359,
+        3046.9390000000003
+      ],
+      "C64_complete_us": 3057.199,
+      "C64_over_selected": 1.1933843888001705,
+      "paired_reference": "p1-eight-v2"
+    },
+    {
+      "case": "h8-t16384-varlen-l_ab_on",
+      "config": "l_ab_on",
+      "g4_order": 0,
+      "g3_independent_y": true,
+      "slots": true,
+      "g5_input_policy": 0,
+      "choice": "exact G4",
+      "full_object": {
+        "path": "/data/codex-kda-c32-g3-20261205/g3-v1/l_ab/full.o",
+        "sha256": "3e324aa1857713212224037ebc6494d46b42f30a4079052609fa2d3ce49fbdb5",
+        "entry": "chunk_kda_c32_g3_l_ab_full"
+      },
+      "g4_rollback_full_object": {
+        "path": "/data/codex-kda-c32-g3-20261205/g3-v1/l_ab/full.o",
+        "sha256": "3e324aa1857713212224037ebc6494d46b42f30a4079052609fa2d3ce49fbdb5",
+        "entry": "chunk_kda_c32_g3_l_ab_full"
+      },
+      "g5_build_key": null,
+      "mapping": [
+        "15",
+        "20",
+        "40"
+      ],
+      "confidence": "unchanged",
+      "public_route_changed": false,
+      "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+      "paired_g4_us": 2311.474,
+      "selected_us": 2311.474,
+      "selected_samples_us": [
+        2312.594,
+        2295.015,
+        2311.474,
+        2294.095,
+        2313.054
+      ],
+      "C64_complete_samples_us": [
+        2821.383,
+        2823.103,
+        2823.523,
+        2828.743,
+        2825.1839999999997
+      ],
+      "C64_complete_us": 2823.523,
+      "C64_over_selected": 1.2215248797953167,
+      "paired_reference": "p1-eight-v2"
+    },
+    {
+      "case": "h8-t131072-dense-dgl_ab_off",
+      "config": "dgl_ab_off",
+      "g4_order": 1,
+      "g3_independent_y": false,
+      "slots": true,
+      "g5_input_policy": 0,
+      "choice": "exact G4",
+      "full_object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+        "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+        "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+      },
+      "g4_rollback_full_object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+        "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+        "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+      },
+      "g5_build_key": null,
+      "mapping": [
+        "15",
+        "16",
+        "32"
+      ],
+      "confidence": "unchanged",
+      "public_route_changed": false,
+      "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+      "paired_g4_us": 20445.971,
+      "selected_us": 20445.971,
+      "selected_samples_us": [
+        20424.832,
+        20453.291,
+        20445.971,
+        20399.353,
+        20480.531
+      ],
+      "C64_complete_samples_us": [
+        23980.101,
+        24188.397,
+        24229.996,
+        24088.839,
+        24126.978
+      ],
+      "C64_complete_us": 24126.978,
+      "C64_over_selected": 1.1800358124346355,
+      "paired_reference": "p1-eight-v2"
+    },
+    {
+      "case": "h8-t131072-varlen-old_base_off",
+      "config": "old_base_off",
+      "g4_order": 0,
+      "g3_independent_y": false,
+      "slots": true,
+      "g5_input_policy": 2,
+      "choice": "policy2+slots",
+      "full_object": {
+        "path": "p2-v1/old_base_off_o0_s1_p2/full.o",
+        "sha256": "15170ff9d80ba8a6d9e0227eeeea31e5bb1d1b199d5ef1a4d80799198b78e0bd",
+        "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_full"
+      },
+      "g4_rollback_full_object": {
+        "path": "/data/codex-kda-c32-bulk-l0-20261204/replay-sync-build/full.o",
+        "sha256": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+        "entry": "chunk_kda_c32_replay_full"
+      },
+      "g5_build_key": "old_base_off_o0_s1_p2",
+      "mapping": [
+        "15",
+        "20",
+        "40"
+      ],
+      "confidence": "medium; range overlap and/or between-round amplitude variation",
+      "public_route_changed": false,
+      "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+      "paired_g4_us": 21371.073,
+      "selected_us": 20789.345,
+      "selected_samples_us": [
+        20789.345,
+        20796.625,
+        20779.224,
+        20788.185,
+        20793.045
+      ],
+      "C64_complete_samples_us": [
+        22588.789,
+        22594.190000000002,
+        22586.648,
+        22585.468999999997,
+        22595.55
+      ],
+      "C64_complete_us": 22588.789,
+      "C64_over_selected": 1.0865560699483316,
+      "candidate_mode_objects": {
+        "full": {
+          "path": "p2-v1/old_base_off_o0_s1_p2/full.o",
+          "sha256": "15170ff9d80ba8a6d9e0227eeeea31e5bb1d1b199d5ef1a4d80799198b78e0bd",
+          "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_full"
+        },
+        "capture": {
+          "path": "p2-v1/old_base_off_o0_s1_p2/capture.o",
+          "sha256": "a5a47989f33557af6e71dc3667a410e5f2569e6ea74f019a36cd4f25c12aa3ee",
+          "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_capture"
+        },
+        "ho": {
+          "path": "p2-v1/old_base_off_o0_s1_p2/ho.o",
+          "sha256": "4634395b873732f7d5623937e2a55d449d89efa5756217f124ca4946c84c2dda",
+          "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_ho"
+        },
+        "h": {
+          "path": "p2-v1/old_base_off_o0_s1_p2/h.o",
+          "sha256": "f9743c8e86a9267b21719bab68ea4d9cd4395a0f8ad96a363f74eb270128d3a7",
+          "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_h"
+        },
+        "prepare": {
+          "path": "p2-v1/old_base_off_o0_s1_p2/prepare.o",
+          "sha256": "9b688d76c7a8c6d90956e3234fee4715ef9e570f81b398c17473a83944e76ef3",
+          "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_prepare"
+        }
+      },
+      "paired_reference": "p2-confirm-v4",
+      "attribution": "slots+P2 composite; P2/C1 about 0.9972-0.9982, not the full 0.4-2.7 percent"
+    }
+  ],
+  "public_default_changed": false,
+  "p12_frozen_separate": true,
+  "double_head_deferred": true,
+  "new_intercore_balancing_deferred": true,
+  "goal1p8": false,
+  "precision_scope": "Strict uint8 output/state/fullT factors and scores; original mixed attention passed eight; fresh CPU two H8 dense P2 cases, other matching receipts reused; auxiliary FP32 final-state strict mixed remains failing",
+  "pipeline_scope": "12 valid integrated logical LOAD and completion-observed ownership datasets; no complete steady-state instruction trace or measured hidden fraction"
+}

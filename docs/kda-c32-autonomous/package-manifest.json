@@ -1,0 +1,123 @@
+{
+  "baseline_commit": "f04af582e3dbf3c8b7f70ff913a67990cf4817f2",
+  "fork": "Ensley0304/flash-linear-attention-npu",
+  "branch": "codex/kda-c32-autonomous-a3",
+  "production_kernel_diff": false,
+  "files": [
+    {
+      "path": "docs/kda-c32-autonomous/cases.json",
+      "sha256": "cb032e62d2c2f0a5042294e09c34af85125491c8fa834ac2f9f8a800371e56f2",
+      "bytes": 5035
+    },
+    {
+      "path": "docs/kda-c32-autonomous/delivery-checks.json",
+      "sha256": "3d9a60f6fa21e8bdb6105558348ff74a907b7861ab1af066c0d40c182e30f7d4",
+      "bytes": 491
+    },
+    {
+      "path": "docs/kda-c32-autonomous/historical-g5-selection.json",
+      "sha256": "db1786bb44a47502c4bc9e0b9dbfdf24a0f948db11e7b9e4dc6aaa3b2e887e45",
+      "bytes": 16767
+    },
+    {
+      "path": "docs/kda-c32-autonomous/historical-matched-eight.json",
+      "sha256": "f568d9b57816858d4e7836c3d57a1c4f1437c2107f7119bcc740559f38a6edaf",
+      "bytes": 39303
+    },
+    {
+      "path": "docs/kda-c32-autonomous/HISTORY.md",
+      "sha256": "06c51e1a901fa54d51d1ed652d59de0cc8c2e4ed96f5ccbe5f7321ca9eb6921a",
+      "bytes": 3474
+    },
+    {
+      "path": "docs/kda-c32-autonomous/PROMPT.md",
+      "sha256": "dae5349d9106eaab29c366283a1cc9b6c298011e30844de2aa824daa3e9c4f25",
+      "bytes": 14902
+    },
+    {
+      "path": "docs/kda-c32-autonomous/README.md",
+      "sha256": "3456cac2f6f1aa9e9d15dd13b4b36069dad1955935064567b87e4d81793c768f",
+      "bytes": 2831
+    },
+    {
+      "path": "docs/kda-c32-autonomous/reference-manifest.json",
+      "sha256": "b0363004449ca5affc43a36272616e5c0f04367dadbf1574efe7cdd280fa4a13",
+      "bytes": 6378
+    },
+    {
+      "path": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp",
+      "sha256": "8852ec76c44af65920fa629eea88e3fc0e8d6ac14faea118f30efc4d437f7c47",
+      "bytes": 15758
+    },
+    {
+      "path": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.h",
+      "sha256": "9f5013f2b0fe3700c2a395c6d9bff0cd3c93021f864e756289f16c95e3a31812",
+      "bytes": 2436
+    },
+    {
+      "path": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling_processor.h",
+      "sha256": "bbda50c85e10684ab4da4e8f6b54608d10b31b191510ae6ab215427ec5bd6d23",
+      "bytes": 16882
+    },
+    {
+      "path": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_cp.h",
+      "sha256": "ae311b7d4bf8975ddf76d9bba13a4001ce7bdba07d1b8cd4b1af19e6ff640500",
+      "bytes": 19027
+    },
+    {
+      "path": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_cube.h",
+      "sha256": "b8069997f211a19005c6b8aa25a5c8687e96e5e831aa0e3001722bb165a85b9c",
+      "bytes": 41823
+    },
+    {
+      "path": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/arch22/chunk_fwd_h_vec.h",
+      "sha256": "0707f2c5291c78477eb55044103ebe13681f41e2f5ffb8fb3f5e263ef61bd6aa",
+      "bytes": 72717
+    },
+    {
+      "path": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h.cpp",
+      "sha256": "ebfc43bcbd3605e04a10e487d3a72261f9893f1d7586e3ad025c023044879816",
+      "bytes": 6279
+    },
+    {
+      "path": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_policy.h",
+      "sha256": "18bc09611d58b81cb24641992b88e82b08a1b815bc62f65b41be94b9f037fa32",
+      "bytes": 10671
+    },
+    {
+      "path": "docs/kda-c32-autonomous/references/pr1493/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_kernel/chunk_fwd_h_struct.h",
+      "sha256": "8e35e45f4f56124432de1f7773d96fa9d4cc79d72681692ee51e373a555217ce",
+      "bytes": 2422
+    },
+    {
+      "path": "docs/kda-c32-autonomous/references/pr833/docs/算子自动开发工作流.md",
+      "sha256": "0223acf58d9f7c623ea7d3481814a46b9797aa0b306971da1c934ce8de145f6a",
+      "bytes": 10397
+    },
+    {
+      "path": "docs/kda-c32-autonomous/references/pr833/tests/atk/README.md",
+      "sha256": "5658cdea5ace09b6897bdf5aa5b05c00a8a179545d0297ae30ef7f92ae6c9a8e",
+      "bytes": 21575
+    },
+    {
+      "path": "scripts/kda_c32_autonomous/build_selected.py",
+      "sha256": "007f543a2fca5099f9cd35deb4303a202752697581e93d02106ece80ca662c18",
+      "bytes": 4301
+    },
+    {
+      "path": "scripts/kda_c32_autonomous/selected_contract.py",
+      "sha256": "62ae638876b6245ec46e58183fc26c60730a978c567e08cbd2833ddec623e89e",
+      "bytes": 2196
+    },
+    {
+      "path": "scripts/kda_c32_autonomous/summarize_msprof.py",
+      "sha256": "b36632773377c2fcc7775500155426a103f63704b2749a7028ad8011d45610cc",
+      "bytes": 2895
+    },
+    {
+      "path": "scripts/kda_c32_autonomous/validate.py",
+      "sha256": "288c0f11840a7388ee53ed560fda0521fa9df2c47478fcc74bb9e81398a283d4",
+      "bytes": 11975
+    }
+  ]
+}

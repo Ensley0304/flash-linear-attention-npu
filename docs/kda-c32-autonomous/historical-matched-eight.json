@@ -1,0 +1,1348 @@
+{
+  "rows": [
+    {
+      "case": "h8-t131072-dense-dgl_ab_off",
+      "source_batch": "first-long-v1",
+      "mapping": [
+        "15",
+        "16",
+        "32"
+      ],
+      "FULL": {
+        "samples_us": [
+          20423.632,
+          20480.411,
+          20535.83,
+          20482.331,
+          20481.291
+        ],
+        "median_us": 20481.291,
+        "min_us": 20423.632,
+        "max_us": 20535.83
+      },
+      "bracket": {
+        "samples_us": [
+          20487.971,
+          20420.352,
+          20473.511,
+          20523.99,
+          20488.431
+        ],
+        "median_us": 20487.971,
+        "min_us": 20420.352,
+        "max_us": 20523.99
+      },
+      "HO": {
+        "samples_us": [
+          19641.427,
+          19453.291,
+          19539.13,
+          19502.13,
+          19567.629
+        ],
+        "median_us": 19539.13,
+        "min_us": 19453.291,
+        "max_us": 19641.427
+      },
+      "H": {
+        "samples_us": [
+          18345.853,
+          18349.674,
+          18181.577,
+          18305.854,
+          18280.295
+        ],
+        "median_us": 18305.854,
+        "min_us": 18181.577,
+        "max_us": 18349.674
+      },
+      "C64_stages_samples": {
+        "P": [
+          6495.93,
+          6485.07,
+          6483.33,
+          6481.211,
+          6484.891
+        ],
+        "H": [
+          15705.347,
+          15640.407,
+          15495.351,
+          15684.566,
+          15611.528
+        ],
+        "F": [
+          1646.267,
+          1638.488,
+          1644.208,
+          1642.948,
+          1639.287
+        ]
+      },
+      "C64_full": {
+        "samples_us": [
+          23847.544,
+          23763.965,
+          23622.889,
+          23808.725000000002,
+          23735.706
+        ],
+        "median_us": 23763.965,
+        "min_us": 23622.889,
+        "max_us": 23847.544
+      },
+      "C64_stage_medians": {
+        "P": 6484.891,
+        "H": 15640.407,
+        "F": 1642.948
+      },
+      "object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+        "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+        "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+      },
+      "tuple": {
+        "case": "h8-t131072-dense-dgl_ab_off",
+        "config": "dgl_ab_off",
+        "g4_order": 1,
+        "g3_independent_y": false,
+        "slots": true,
+        "g5_input_policy": 0,
+        "choice": "exact G4",
+        "full_object": {
+          "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+          "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+          "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+        },
+        "g4_rollback_full_object": {
+          "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+          "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+          "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+        },
+        "g5_build_key": null,
+        "mapping": [
+          "15",
+          "16",
+          "32"
+        ],
+        "confidence": "unchanged",
+        "public_route_changed": false,
+        "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+        "paired_g4_us": 20445.971,
+        "selected_us": 20445.971,
+        "selected_samples_us": [
+          20424.832,
+          20453.291,
+          20445.971,
+          20399.353,
+          20480.531
+        ],
+        "C64_complete_samples_us": [
+          23980.101,
+          24188.397,
+          24229.996,
+          24088.839,
+          24126.978
+        ],
+        "C64_complete_us": 24126.978,
+        "C64_over_selected": 1.1800358124346355,
+        "paired_reference": "p1-eight-v2"
+      },
+      "C64full_over_FULL": 1.1602767130255607,
+      "C64H_over_V2H": 0.854393736560993,
+      "target_us": 13202.202777777777,
+      "need_reduce_us": 7279.088222222224,
+      "need_reduce_fraction": 0.3554018260969108,
+      "replay_H_over_target": 1.3865757334687205,
+      "precision_reference": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\segmented-state-g6-20261205\\evidence-final\\fresh-fp64-eight\\h8-t131072-dense-dgl_ab_off.json",
+      "precision_reuse": "G6 fresh CPU, exact same seed/input/tuple + G6 uint8 equality to this exact G5 SHA; no new CPU run"
+    },
+    {
+      "case": "h4-t16384-dense-gl_base_on",
+      "source_batch": "eight-v2",
+      "mapping": [
+        "14",
+        "16",
+        "32"
+      ],
+      "FULL": {
+        "samples_us": [
+          1985.181,
+          1956.661,
+          1982.7,
+          1964.56,
+          1971.801
+        ],
+        "median_us": 1971.801,
+        "min_us": 1956.661,
+        "max_us": 1985.181
+      },
+      "bracket": {
+        "samples_us": [
+          1971.18,
+          1962.681,
+          1984.28,
+          1958.86,
+          1987.84
+        ],
+        "median_us": 1971.18,
+        "min_us": 1958.86,
+        "max_us": 1987.84
+      },
+      "HO": {
+        "samples_us": [
+          1787.124,
+          1789.724,
+          1788.444,
+          1773.444,
+          1783.024
+        ],
+        "median_us": 1787.124,
+        "min_us": 1773.444,
+        "max_us": 1789.724
+      },
+      "H": {
+        "samples_us": [
+          1785.384,
+          1787.044,
+          1788.684,
+          1788.585,
+          1772.885
+        ],
+        "median_us": 1787.044,
+        "min_us": 1772.885,
+        "max_us": 1788.684
+      },
+      "C64_stages_samples": {
+        "P": [
+          437.571,
+          434.712,
+          436.851,
+          434.611,
+          436.051
+        ],
+        "H": [
+          1865.703,
+          1876.482,
+          1863.983,
+          1867.123,
+          1870.423
+        ],
+        "F": [
+          73.919,
+          73.719,
+          74.278,
+          74.898,
+          74.118
+        ]
+      },
+      "C64_full": {
+        "samples_us": [
+          2377.193,
+          2384.913,
+          2375.112,
+          2376.632,
+          2380.592
+        ],
+        "median_us": 2377.193,
+        "min_us": 2375.112,
+        "max_us": 2384.913
+      },
+      "C64_stage_medians": {
+        "P": 436.051,
+        "H": 1867.123,
+        "F": 74.118
+      },
+      "object": {
+        "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
+        "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
+        "entry": "chunk_kda_c32_g3_gl_base_full"
+      },
+      "tuple": {
+        "case": "h4-t16384-dense-gl_base_on",
+        "config": "gl_base_on",
+        "g4_order": 0,
+        "g3_independent_y": true,
+        "slots": true,
+        "g5_input_policy": 0,
+        "choice": "exact G4",
+        "full_object": {
+          "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
+          "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
+          "entry": "chunk_kda_c32_g3_gl_base_full"
+        },
+        "g4_rollback_full_object": {
+          "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
+          "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
+          "entry": "chunk_kda_c32_g3_gl_base_full"
+        },
+        "g5_build_key": null,
+        "mapping": [
+          "15",
+          "16",
+          "32"
+        ],
+        "confidence": "unchanged",
+        "public_route_changed": false,
+        "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+        "paired_g4_us": 1975.801,
+        "selected_us": 1975.801,
+        "selected_samples_us": [
+          1973.141,
+          1964.461,
+          1976.721,
+          1976.08,
+          1975.801
+        ],
+        "C64_complete_samples_us": [
+          2473.03,
+          2432.311,
+          2425.351,
+          2462.291,
+          2418.1910000000003
+        ],
+        "C64_complete_us": 2432.311,
+        "C64_over_selected": 1.2310505966947078,
+        "paired_reference": "p1-eight-v2"
+      },
+      "C64full_over_FULL": 1.205594783652103,
+      "C64H_over_V2H": 1.04481087203225,
+      "target_us": 1320.6627777777778,
+      "need_reduce_us": 651.1382222222221,
+      "need_reduce_fraction": 0.33022512019327616,
+      "replay_H_over_target": 1.3531417937037507,
+      "precision_reference": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\segmented-state-g6-20261205\\evidence-final\\fresh-fp64-eight\\h4-t16384-dense-gl_base_on.json",
+      "precision_reuse": "G6 fresh CPU, exact same seed/input/tuple + G6 uint8 equality to this exact G5 SHA; no new CPU run"
+    },
+    {
+      "case": "h4-t16384-varlen-g_ab_on",
+      "source_batch": "eight-v2",
+      "mapping": [
+        "14",
+        "16",
+        "32"
+      ],
+      "FULL": {
+        "samples_us": [
+          1585.029,
+          1573.608,
+          1579.568,
+          1560.209,
+          1581.089
+        ],
+        "median_us": 1579.568,
+        "min_us": 1560.209,
+        "max_us": 1585.029
+      },
+      "bracket": {
+        "samples_us": [
+          1580.689,
+          1559.468,
+          1581.329,
+          1563.369,
+          1584.608
+        ],
+        "median_us": 1580.689,
+        "min_us": 1559.468,
+        "max_us": 1584.608
+      },
+      "HO": {
+        "samples_us": [
+          1474.89,
+          1481.231,
+          1489.69,
+          1495.63,
+          1479.69
+        ],
+        "median_us": 1481.231,
+        "min_us": 1474.89,
+        "max_us": 1495.63
+      },
+      "H": {
+        "samples_us": [
+          1421.832,
+          1416.971,
+          1415.272,
+          1422.032,
+          1429.511
+        ],
+        "median_us": 1421.832,
+        "min_us": 1415.272,
+        "max_us": 1429.511
+      },
+      "C64_stages_samples": {
+        "P": [
+          434.352,
+          437.771,
+          435.471,
+          435.832,
+          439.691
+        ],
+        "H": [
+          1501.37,
+          1522.529,
+          1486.39,
+          1538.689,
+          1499.25
+        ],
+        "F": [
+          96.559,
+          98.998,
+          99.258,
+          98.458,
+          99.518
+        ]
+      },
+      "C64_full": {
+        "samples_us": [
+          2032.281,
+          2059.2980000000002,
+          2021.1190000000001,
+          2072.9790000000003,
+          2038.459
+        ],
+        "median_us": 2038.459,
+        "min_us": 2021.1190000000001,
+        "max_us": 2072.9790000000003
+      },
+      "C64_stage_medians": {
+        "P": 435.832,
+        "H": 1501.37,
+        "F": 98.998
+      },
+      "object": {
+        "path": "/data/codex-kda-c32-g5-20261205/p1-v1/g_ab_on_o1_s1_p1/full.o",
+        "sha256": "9f54d212a56c2cd6a9eb5a4fa929852ab988a942dd507db6bc8eccfb5c7c531c",
+        "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full"
+      },
+      "tuple": {
+        "case": "h4-t16384-varlen-g_ab_on",
+        "config": "g_ab_on",
+        "g4_order": 1,
+        "g3_independent_y": true,
+        "slots": true,
+        "g5_input_policy": 1,
+        "choice": "policy1",
+        "full_object": {
+          "path": "p1-v1/g_ab_on_o1_s1_p1/full.o",
+          "sha256": "9f54d212a56c2cd6a9eb5a4fa929852ab988a942dd507db6bc8eccfb5c7c531c",
+          "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full"
+        },
+        "g4_rollback_full_object": {
+          "path": "/data/codex-kda-c32-g4-20261205/a-v1/g_ab_on/full.o",
+          "sha256": "920c10bb5840515b826b4c809803d310afd87e7cc3008cedf38cf3d8fffceed4",
+          "entry": "chunk_kda_c32_g4_g_ab_on_full"
+        },
+        "g5_build_key": "g_ab_on_o1_s1_p1",
+        "mapping": [
+          "15",
+          "16",
+          "32"
+        ],
+        "confidence": "low; overlapping ranges; reversible private development selection",
+        "public_route_changed": false,
+        "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+        "paired_g4_us": 1589.828,
+        "selected_us": 1583.708,
+        "selected_samples_us": [
+          1580.569,
+          1589.208,
+          1583.708,
+          1588.428,
+          1563.289
+        ],
+        "C64_complete_samples_us": [
+          2077.539,
+          2093.418,
+          2082.859,
+          2088.959,
+          2112.338
+        ],
+        "C64_complete_us": 2088.959,
+        "C64_over_selected": 1.3190304020690682,
+        "candidate_mode_objects": {
+          "full": {
+            "path": "p1-v1/g_ab_on_o1_s1_p1/full.o",
+            "sha256": "9f54d212a56c2cd6a9eb5a4fa929852ab988a942dd507db6bc8eccfb5c7c531c",
+            "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full"
+          },
+          "capture": {
+            "path": "p1-v1/g_ab_on_o1_s1_p1/capture.o",
+            "sha256": "c009b3008c6337ef2a285c052117ec770d879df820be0737d451b95193d7e243",
+            "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_capture"
+          },
+          "ho": {
+            "path": "p1-v1/g_ab_on_o1_s1_p1/ho.o",
+            "sha256": "b386b93da9893c47d65270e6f9f5238813733ee651be08f555c2fb58d315edfe",
+            "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_ho"
+          },
+          "h": {
+            "path": "p1-v1/g_ab_on_o1_s1_p1/h.o",
+            "sha256": "0332b89c018f710e0f42277eef4f8bd49c833e3af51526fdbf76707519687f21",
+            "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_h"
+          },
+          "prepare": {
+            "path": "p1-v1/g_ab_on_o1_s1_p1/prepare.o",
+            "sha256": "1d94f22558a73e8e203c89f5ea3ac08b8a2a66ca4457fe5d1a6b0a8afa3157e9",
+            "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_prepare"
+          }
+        },
+        "paired_reference": "p1-confirm-v4",
+        "attribution": "new P1 preload; about 0.2-0.4 percent, no guaranteed speedup"
+      },
+      "C64full_over_FULL": 1.2905167742066186,
+      "C64H_over_V2H": 1.0559405049260389,
+      "target_us": 1132.4772222222223,
+      "need_reduce_us": 447.0907777777777,
+      "need_reduce_fraction": 0.28304623655187855,
+      "replay_H_over_target": 1.2555060464792278,
+      "precision_reference": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\segmented-state-g6-20261205\\evidence-final\\fresh-fp64-eight\\h4-t16384-varlen-g_ab_on.json",
+      "precision_reuse": "G6 fresh CPU, exact same seed/input/tuple + G6 uint8 equality to this exact G5 SHA; no new CPU run"
+    },
+    {
+      "case": "h4-t131072-dense-dgl_ab_on",
+      "source_batch": "eight-v2",
+      "mapping": [
+        "14",
+        "16",
+        "32"
+      ],
+      "FULL": {
+        "samples_us": [
+          14909.583,
+          14893.223,
+          14958.881,
+          15006.62,
+          14975.941
+        ],
+        "median_us": 14958.881,
+        "min_us": 14893.223,
+        "max_us": 15006.62
+      },
+      "bracket": {
+        "samples_us": [
+          14981.401,
+          14910.622,
+          14899.362,
+          14961.741,
+          15005.42
+        ],
+        "median_us": 14961.741,
+        "min_us": 14899.362,
+        "max_us": 15005.42
+      },
+      "HO": {
+        "samples_us": [
+          14077.679,
+          14148.017,
+          14157.917,
+          14204.136,
+          14173.717
+        ],
+        "median_us": 14157.917,
+        "min_us": 14077.679,
+        "max_us": 14204.136
+      },
+      "H": {
+        "samples_us": [
+          14200.316,
+          14098.118,
+          14165.216,
+          14191.216,
+          14210.236
+        ],
+        "median_us": 14191.216,
+        "min_us": 14098.118,
+        "max_us": 14210.236
+      },
+      "C64_stages_samples": {
+        "P": [
+          3256.455,
+          3253.775,
+          3246.775,
+          3249.035,
+          3252.895
+        ],
+        "H": [
+          15572.369,
+          15676.587,
+          15664.087,
+          15572.589,
+          15629.507
+        ],
+        "F": [
+          852.603,
+          849.643,
+          847.903,
+          848.823,
+          852.863
+        ]
+      },
+      "C64_full": {
+        "samples_us": [
+          19681.427,
+          19780.005,
+          19758.765,
+          19670.447,
+          19735.265
+        ],
+        "median_us": 19735.265,
+        "min_us": 19670.447,
+        "max_us": 19780.005
+      },
+      "C64_stage_medians": {
+        "P": 3252.895,
+        "H": 15629.507,
+        "F": 849.643
+      },
+      "object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_on/full.o",
+        "sha256": "15a79c96dcd9a9afe976600f475b81a22d0da3c50ef3ca71b0e11e3b39697e6a",
+        "entry": "chunk_kda_c32_g4_dgl_ab_on_full"
+      },
+      "tuple": {
+        "case": "h4-t131072-dense-dgl_ab_on",
+        "config": "dgl_ab_on",
+        "g4_order": 1,
+        "g3_independent_y": true,
+        "slots": true,
+        "g5_input_policy": 0,
+        "choice": "exact G4",
+        "full_object": {
+          "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_on/full.o",
+          "sha256": "15a79c96dcd9a9afe976600f475b81a22d0da3c50ef3ca71b0e11e3b39697e6a",
+          "entry": "chunk_kda_c32_g4_dgl_ab_on_full"
+        },
+        "g4_rollback_full_object": {
+          "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_on/full.o",
+          "sha256": "15a79c96dcd9a9afe976600f475b81a22d0da3c50ef3ca71b0e11e3b39697e6a",
+          "entry": "chunk_kda_c32_g4_dgl_ab_on_full"
+        },
+        "g5_build_key": null,
+        "mapping": [
+          "15",
+          "16",
+          "32"
+        ],
+        "confidence": "unchanged",
+        "public_route_changed": false,
+        "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+        "paired_g4_us": 15221.696,
+        "selected_us": 15221.696,
+        "selected_samples_us": [
+          15271.855,
+          15237.115,
+          15221.696,
+          15196.917,
+          15114.978
+        ],
+        "C64_complete_samples_us": [
+          19952.220999999998,
+          19558.25,
+          19877.903,
+          19859.923,
+          19557.668999999998
+        ],
+        "C64_complete_us": 19859.923,
+        "C64_over_selected": 1.3047115774746783,
+        "paired_reference": "p1-eight-v2"
+      },
+      "C64full_over_FULL": 1.3193008888833329,
+      "C64H_over_V2H": 1.1013507933358213,
+      "target_us": 10964.03611111111,
+      "need_reduce_us": 3994.844888888889,
+      "need_reduce_fraction": 0.2670550617314817,
+      "replay_H_over_target": 1.294342325780779,
+      "precision_reference": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\segmented-state-g6-20261205\\evidence-final\\fresh-fp64-eight\\h4-t131072-dense-dgl_ab_on.json",
+      "precision_reuse": "G6 fresh CPU, exact same seed/input/tuple + G6 uint8 equality to this exact G5 SHA; no new CPU run"
+    },
+    {
+      "case": "h4-t131072-varlen-old_base_off",
+      "source_batch": "eight-v2",
+      "mapping": [
+        "14",
+        "16",
+        "32"
+      ],
+      "FULL": {
+        "samples_us": [
+          14829.324,
+          14828.604,
+          14874.202,
+          14872.363,
+          14850.984
+        ],
+        "median_us": 14850.984,
+        "min_us": 14828.604,
+        "max_us": 14874.202
+      },
+      "bracket": {
+        "samples_us": [
+          14870.663,
+          14839.863,
+          14828.484,
+          14882.342,
+          14885.482
+        ],
+        "median_us": 14870.663,
+        "min_us": 14828.484,
+        "max_us": 14885.482
+      },
+      "HO": {
+        "samples_us": [
+          13293.834,
+          13224.816,
+          13173.396,
+          13197.836,
+          13283.855
+        ],
+        "median_us": 13224.816,
+        "min_us": 13173.396,
+        "max_us": 13293.834
+      },
+      "H": {
+        "samples_us": [
+          12474.571,
+          12497.991,
+          12464.491,
+          12407.512,
+          12443.132
+        ],
+        "median_us": 12464.491,
+        "min_us": 12407.512,
+        "max_us": 12497.991
+      },
+      "C64_stages_samples": {
+        "P": [
+          3269.194,
+          3269.415,
+          3270.734,
+          3263.954,
+          3263.355
+        ],
+        "H": [
+          12605.648,
+          12625.388,
+          12525.87,
+          12511.43,
+          12764.685
+        ],
+        "F": [
+          848.203,
+          846.663,
+          846.563,
+          845.123,
+          841.983
+        ]
+      },
+      "C64_full": {
+        "samples_us": [
+          16723.045,
+          16741.466,
+          16643.167,
+          16620.507,
+          16870.023
+        ],
+        "median_us": 16723.045,
+        "min_us": 16620.507,
+        "max_us": 16870.023
+      },
+      "C64_stage_medians": {
+        "P": 3269.194,
+        "H": 12605.648,
+        "F": 846.563
+      },
+      "object": {
+        "path": "/data/codex-kda-c32-g5-20261205/p0-v1/old_base_off_o1_s1_p0/full.o",
+        "sha256": "08cf6c1c90cf0d7260ee26004b00572f7078e579a76a363f27557a0a0334c1f3",
+        "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_full"
+      },
+      "tuple": {
+        "case": "h4-t131072-varlen-old_base_off",
+        "config": "old_base_off",
+        "g4_order": 1,
+        "g3_independent_y": false,
+        "slots": true,
+        "g5_input_policy": 0,
+        "choice": "C1 slots only",
+        "full_object": {
+          "path": "p0-v1/old_base_off_o1_s1_p0/full.o",
+          "sha256": "08cf6c1c90cf0d7260ee26004b00572f7078e579a76a363f27557a0a0334c1f3",
+          "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_full"
+        },
+        "g4_rollback_full_object": {
+          "path": "/data/codex-kda-c32-g4-20261205/a-v1/old_base_off/full.o",
+          "sha256": "e06f5e7fdfe0f62b23fbfbd01451b52cff27af345b2037e41ab43f4315417db5",
+          "entry": "chunk_kda_c32_g4_old_base_off_full"
+        },
+        "g5_build_key": "old_base_off_o1_s1_p0",
+        "mapping": [
+          "15",
+          "16",
+          "32"
+        ],
+        "confidence": "medium; range overlap and/or between-round amplitude variation",
+        "public_route_changed": false,
+        "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+        "paired_g4_us": 14943.101,
+        "selected_us": 14742.246,
+        "selected_samples_us": [
+          14742.246,
+          14726.346,
+          14815.424,
+          14766.565,
+          14682.027
+        ],
+        "C64_complete_samples_us": [
+          16962.001,
+          16772.585,
+          16625.948,
+          16646.167,
+          17016.06
+        ],
+        "C64_complete_us": 16772.585,
+        "C64_over_selected": 1.1377225017137822,
+        "candidate_mode_objects": {
+          "full": {
+            "path": "p0-v1/old_base_off_o1_s1_p0/full.o",
+            "sha256": "08cf6c1c90cf0d7260ee26004b00572f7078e579a76a363f27557a0a0334c1f3",
+            "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_full"
+          },
+          "capture": {
+            "path": "p0-v1/old_base_off_o1_s1_p0/capture.o",
+            "sha256": "299c5062b4c6045674cca084e0c226343b7f01d55b3b7d4742cc303863646440",
+            "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_capture"
+          },
+          "ho": {
+            "path": "p0-v1/old_base_off_o1_s1_p0/ho.o",
+            "sha256": "ee24e6ce4de80aa053ef871b0aa9cc854fced00a026d98599bb37080a69ba9c1",
+            "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_ho"
+          },
+          "h": {
+            "path": "p0-v1/old_base_off_o1_s1_p0/h.o",
+            "sha256": "384ce5078d7646a1aba6e358620aa0807b3e16576d392c97727713fa3cccb19d",
+            "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_h"
+          },
+          "prepare": {
+            "path": "p0-v1/old_base_off_o1_s1_p0/prepare.o",
+            "sha256": "9d9b188ee506549cf0a96d646aff9be0531a052fec42162ae2d66d3d70521e28",
+            "entry": "chunk_kda_c32_g5_old_base_off_o1_s1_p0_prepare"
+          }
+        },
+        "paired_reference": "p0-reverse-v2",
+        "attribution": "C1 slots-only gain, not G5 prefetch; P1/P2 are slower than C1"
+      },
+      "C64full_over_FULL": 1.126056360979178,
+      "C64H_over_V2H": 1.011324730388108,
+      "target_us": 9290.580555555554,
+      "need_reduce_us": 5560.403444444446,
+      "need_reduce_fraction": 0.3744131327893455,
+      "replay_H_over_target": 1.3416267073370909,
+      "precision_reference": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\segmented-state-g6-20261205\\evidence-final\\fresh-fp64-eight\\h4-t131072-varlen-old_base_off.json",
+      "precision_reuse": "G6 fresh CPU, exact same seed/input/tuple + G6 uint8 equality to this exact G5 SHA; no new CPU run"
+    },
+    {
+      "case": "h8-t16384-dense-dgl_ab_off",
+      "source_batch": "eight-v2",
+      "mapping": [
+        "14",
+        "16",
+        "32"
+      ],
+      "FULL": {
+        "samples_us": [
+          2550.989,
+          2544.609,
+          2546.789,
+          2537.329,
+          2552.369
+        ],
+        "median_us": 2546.789,
+        "min_us": 2537.329,
+        "max_us": 2552.369
+      },
+      "bracket": {
+        "samples_us": [
+          2548.989,
+          2547.05,
+          2550.589,
+          2539.949,
+          2545.189
+        ],
+        "median_us": 2547.05,
+        "min_us": 2539.949,
+        "max_us": 2550.589
+      },
+      "HO": {
+        "samples_us": [
+          2385.412,
+          2371.933,
+          2387.612,
+          2393.692,
+          2385.312
+        ],
+        "median_us": 2385.412,
+        "min_us": 2371.933,
+        "max_us": 2393.692
+      },
+      "H": {
+        "samples_us": [
+          2214.116,
+          2215.196,
+          2203.656,
+          2219.376,
+          2210.256
+        ],
+        "median_us": 2214.116,
+        "min_us": 2203.656,
+        "max_us": 2219.376
+      },
+      "C64_stages_samples": {
+        "P": [
+          838.683,
+          846.763,
+          839.143,
+          842.903,
+          840.944
+        ],
+        "H": [
+          1958.081,
+          1960.74,
+          1962.161,
+          1959.481,
+          1966.221
+        ],
+        "F": [
+          220.636,
+          220.496,
+          218.876,
+          219.556,
+          218.916
+        ]
+      },
+      "C64_full": {
+        "samples_us": [
+          3017.4,
+          3027.9990000000003,
+          3020.1800000000003,
+          3021.94,
+          3026.081
+        ],
+        "median_us": 3021.94,
+        "min_us": 3017.4,
+        "max_us": 3027.9990000000003
+      },
+      "C64_stage_medians": {
+        "P": 840.944,
+        "H": 1960.74,
+        "F": 219.556
+      },
+      "object": {
+        "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+        "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+        "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+      },
+      "tuple": {
+        "case": "h8-t16384-dense-dgl_ab_off",
+        "config": "dgl_ab_off",
+        "g4_order": 1,
+        "g3_independent_y": false,
+        "slots": true,
+        "g5_input_policy": 0,
+        "choice": "exact G4",
+        "full_object": {
+          "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+          "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+          "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+        },
+        "g4_rollback_full_object": {
+          "path": "/data/codex-kda-c32-g4-20261205/a-v1/dgl_ab_off/full.o",
+          "sha256": "f0c7304a5c6da08c036b19271085331f7f61cff895697a648f60a9714bd745c3",
+          "entry": "chunk_kda_c32_g4_dgl_ab_off_full"
+        },
+        "g5_build_key": null,
+        "mapping": [
+          "15",
+          "16",
+          "32"
+        ],
+        "confidence": "unchanged",
+        "public_route_changed": false,
+        "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+        "paired_g4_us": 2561.789,
+        "selected_us": 2561.789,
+        "selected_samples_us": [
+          2555.549,
+          2569.989,
+          2556.109,
+          2569.849,
+          2561.789
+        ],
+        "C64_complete_samples_us": [
+          3042.479,
+          3061.779,
+          3057.199,
+          3057.359,
+          3046.9390000000003
+        ],
+        "C64_complete_us": 3057.199,
+        "C64_over_selected": 1.1933843888001705,
+        "paired_reference": "p1-eight-v2"
+      },
+      "C64full_over_FULL": 1.1865686556679802,
+      "C64H_over_V2H": 0.8855633580173758,
+      "target_us": 1678.8555555555556,
+      "need_reduce_us": 867.9334444444446,
+      "need_reduce_fraction": 0.3407951912955665,
+      "replay_H_over_target": 1.318824596120373,
+      "precision_reference": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\segmented-state-g6-20261205\\evidence-final\\fresh-fp64-eight\\h8-t16384-dense-dgl_ab_off.json",
+      "precision_reuse": "G6 fresh CPU, exact same seed/input/tuple + G6 uint8 equality to this exact G5 SHA; no new CPU run"
+    },
+    {
+      "case": "h8-t16384-varlen-l_ab_on",
+      "source_batch": "eight-v2",
+      "mapping": [
+        "14",
+        "20",
+        "40"
+      ],
+      "FULL": {
+        "samples_us": [
+          2280.994,
+          2279.295,
+          2281.455,
+          2275.995,
+          2285.735
+        ],
+        "median_us": 2280.994,
+        "min_us": 2275.995,
+        "max_us": 2285.735
+      },
+      "bracket": {
+        "samples_us": [
+          2279.675,
+          2275.395,
+          2282.154,
+          2276.514,
+          2281.994
+        ],
+        "median_us": 2279.675,
+        "min_us": 2275.395,
+        "max_us": 2282.154
+      },
+      "HO": {
+        "samples_us": [
+          2151.997,
+          2149.077,
+          2151.097,
+          2151.117,
+          2152.497
+        ],
+        "median_us": 2151.117,
+        "min_us": 2149.077,
+        "max_us": 2152.497
+      },
+      "H": {
+        "samples_us": [
+          2065.078,
+          2064.299,
+          2063.019,
+          2066.078,
+          2062.479
+        ],
+        "median_us": 2064.299,
+        "min_us": 2062.479,
+        "max_us": 2066.078
+      },
+      "C64_stages_samples": {
+        "P": [
+          848.603,
+          851.463,
+          849.203,
+          849.043,
+          850.143
+        ],
+        "H": [
+          1738.125,
+          1735.425,
+          1736.585,
+          1738.765,
+          1736.965
+        ],
+        "F": [
+          221.635,
+          221.676,
+          222.816,
+          223.096,
+          221.556
+        ]
+      },
+      "C64_full": {
+        "samples_us": [
+          2808.363,
+          2808.564,
+          2808.604,
+          2810.904,
+          2808.6639999999998
+        ],
+        "median_us": 2808.604,
+        "min_us": 2808.363,
+        "max_us": 2810.904
+      },
+      "C64_stage_medians": {
+        "P": 849.203,
+        "H": 1736.965,
+        "F": 221.676
+      },
+      "object": {
+        "path": "/data/codex-kda-c32-g3-20261205/g3-v1/l_ab/full.o",
+        "sha256": "3e324aa1857713212224037ebc6494d46b42f30a4079052609fa2d3ce49fbdb5",
+        "entry": "chunk_kda_c32_g3_l_ab_full"
+      },
+      "tuple": {
+        "case": "h8-t16384-varlen-l_ab_on",
+        "config": "l_ab_on",
+        "g4_order": 0,
+        "g3_independent_y": true,
+        "slots": true,
+        "g5_input_policy": 0,
+        "choice": "exact G4",
+        "full_object": {
+          "path": "/data/codex-kda-c32-g3-20261205/g3-v1/l_ab/full.o",
+          "sha256": "3e324aa1857713212224037ebc6494d46b42f30a4079052609fa2d3ce49fbdb5",
+          "entry": "chunk_kda_c32_g3_l_ab_full"
+        },
+        "g4_rollback_full_object": {
+          "path": "/data/codex-kda-c32-g3-20261205/g3-v1/l_ab/full.o",
+          "sha256": "3e324aa1857713212224037ebc6494d46b42f30a4079052609fa2d3ce49fbdb5",
+          "entry": "chunk_kda_c32_g3_l_ab_full"
+        },
+        "g5_build_key": null,
+        "mapping": [
+          "15",
+          "20",
+          "40"
+        ],
+        "confidence": "unchanged",
+        "public_route_changed": false,
+        "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+        "paired_g4_us": 2311.474,
+        "selected_us": 2311.474,
+        "selected_samples_us": [
+          2312.594,
+          2295.015,
+          2311.474,
+          2294.095,
+          2313.054
+        ],
+        "C64_complete_samples_us": [
+          2821.383,
+          2823.103,
+          2823.523,
+          2828.743,
+          2825.1839999999997
+        ],
+        "C64_complete_us": 2823.523,
+        "C64_over_selected": 1.2215248797953167,
+        "paired_reference": "p1-eight-v2"
+      },
+      "C64full_over_FULL": 1.2313070529777805,
+      "C64H_over_V2H": 0.8414309167421967,
+      "target_us": 1560.3355555555554,
+      "need_reduce_us": 720.6584444444447,
+      "need_reduce_fraction": 0.31594052612345525,
+      "replay_H_over_target": 1.322984016258611,
+      "precision_reference": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\segmented-state-g6-20261205\\evidence-final\\fresh-fp64-eight\\h8-t16384-varlen-l_ab_on.json",
+      "precision_reuse": "G6 fresh CPU, exact same seed/input/tuple + G6 uint8 equality to this exact G5 SHA; no new CPU run"
+    },
+    {
+      "case": "h8-t131072-varlen-old_base_off",
+      "source_batch": "eight-v2",
+      "mapping": [
+        "14",
+        "20",
+        "40"
+      ],
+      "FULL": {
+        "samples_us": [
+          20901.223,
+          20899.622,
+          20895.642,
+          20898.903,
+          20902.763
+        ],
+        "median_us": 20899.622,
+        "min_us": 20895.642,
+        "max_us": 20902.763
+      },
+      "bracket": {
+        "samples_us": [
+          20893.902,
+          20901.202,
+          20889.202,
+          20896.522,
+          20893.862
+        ],
+        "median_us": 20893.902,
+        "min_us": 20889.202,
+        "max_us": 20901.202
+      },
+      "HO": {
+        "samples_us": [
+          18906.682,
+          18905.142,
+          18886.283,
+          18903.202,
+          18891.263
+        ],
+        "median_us": 18903.202,
+        "min_us": 18886.283,
+        "max_us": 18906.682
+      },
+      "H": {
+        "samples_us": [
+          17793.364,
+          17802.284,
+          17792.385,
+          17797.845,
+          17793.925
+        ],
+        "median_us": 17793.925,
+        "min_us": 17792.385,
+        "max_us": 17802.284
+      },
+      "C64_stages_samples": {
+        "P": [
+          6509.45,
+          6514.41,
+          6497.97,
+          6485.89,
+          6492.93
+        ],
+        "H": [
+          13982.98,
+          13975.58,
+          13984.581,
+          13985.141,
+          13988.921
+        ],
+        "F": [
+          1655.367,
+          1657.827,
+          1664.887,
+          1664.906,
+          1651.827
+        ]
+      },
+      "C64_full": {
+        "samples_us": [
+          22147.797,
+          22147.817,
+          22147.438000000002,
+          22135.936999999998,
+          22133.678
+        ],
+        "median_us": 22147.438000000002,
+        "min_us": 22133.678,
+        "max_us": 22147.817
+      },
+      "C64_stage_medians": {
+        "P": 6497.97,
+        "H": 13984.581,
+        "F": 1657.827
+      },
+      "object": {
+        "path": "/data/codex-kda-c32-g5-20261205/p2-v1/old_base_off_o0_s1_p2/full.o",
+        "sha256": "15170ff9d80ba8a6d9e0227eeeea31e5bb1d1b199d5ef1a4d80799198b78e0bd",
+        "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_full"
+      },
+      "tuple": {
+        "case": "h8-t131072-varlen-old_base_off",
+        "config": "old_base_off",
+        "g4_order": 0,
+        "g3_independent_y": false,
+        "slots": true,
+        "g5_input_policy": 2,
+        "choice": "policy2+slots",
+        "full_object": {
+          "path": "p2-v1/old_base_off_o0_s1_p2/full.o",
+          "sha256": "15170ff9d80ba8a6d9e0227eeeea31e5bb1d1b199d5ef1a4d80799198b78e0bd",
+          "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_full"
+        },
+        "g4_rollback_full_object": {
+          "path": "/data/codex-kda-c32-bulk-l0-20261204/replay-sync-build/full.o",
+          "sha256": "d780712db690de2a146b600fc38374608f7f65798a5b99577aeddcae49016869",
+          "entry": "chunk_kda_c32_replay_full"
+        },
+        "g5_build_key": "old_base_off_o0_s1_p2",
+        "mapping": [
+          "15",
+          "20",
+          "40"
+        ],
+        "confidence": "medium; range overlap and/or between-round amplitude variation",
+        "public_route_changed": false,
+        "timing_scope": "A3 physical15 same-row session paired device Task Duration us; warm2/repeat5; final-state export false",
+        "paired_g4_us": 21371.073,
+        "selected_us": 20789.345,
+        "selected_samples_us": [
+          20789.345,
+          20796.625,
+          20779.224,
+          20788.185,
+          20793.045
+        ],
+        "C64_complete_samples_us": [
+          22588.789,
+          22594.190000000002,
+          22586.648,
+          22585.468999999997,
+          22595.55
+        ],
+        "C64_complete_us": 22588.789,
+        "C64_over_selected": 1.0865560699483316,
+        "candidate_mode_objects": {
+          "full": {
+            "path": "p2-v1/old_base_off_o0_s1_p2/full.o",
+            "sha256": "15170ff9d80ba8a6d9e0227eeeea31e5bb1d1b199d5ef1a4d80799198b78e0bd",
+            "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_full"
+          },
+          "capture": {
+            "path": "p2-v1/old_base_off_o0_s1_p2/capture.o",
+            "sha256": "a5a47989f33557af6e71dc3667a410e5f2569e6ea74f019a36cd4f25c12aa3ee",
+            "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_capture"
+          },
+          "ho": {
+            "path": "p2-v1/old_base_off_o0_s1_p2/ho.o",
+            "sha256": "4634395b873732f7d5623937e2a55d449d89efa5756217f124ca4946c84c2dda",
+            "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_ho"
+          },
+          "h": {
+            "path": "p2-v1/old_base_off_o0_s1_p2/h.o",
+            "sha256": "f9743c8e86a9267b21719bab68ea4d9cd4395a0f8ad96a363f74eb270128d3a7",
+            "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_h"
+          },
+          "prepare": {
+            "path": "p2-v1/old_base_off_o0_s1_p2/prepare.o",
+            "sha256": "9b688d76c7a8c6d90956e3234fee4715ef9e570f81b398c17473a83944e76ef3",
+            "entry": "chunk_kda_c32_g5_old_base_off_o0_s1_p2_prepare"
+          }
+        },
+        "paired_reference": "p2-confirm-v4",
+        "attribution": "slots+P2 composite; P2/C1 about 0.9972-0.9982, not the full 0.4-2.7 percent"
+      },
+      "C64full_over_FULL": 1.0597051946681142,
+      "C64H_over_V2H": 0.785918845898249,
+      "target_us": 12304.132222222222,
+      "need_reduce_us": 8595.489777777777,
+      "need_reduce_fraction": 0.4112748918510477,
+      "replay_H_over_target": 1.4461747223313142,
+      "precision_reference": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\segmented-state-g6-20261205\\evidence-final\\fresh-fp64-eight\\h8-t131072-varlen-old_base_off.json",
+      "precision_reuse": "G6 fresh CPU, exact same seed/input/tuple + G6 uint8 equality to this exact G5 SHA; no new CPU run"
+    }
+  ],
+  "active_source": "f04af582",
+  "C32_ABI_parameters": 14,
+  "scope": "attention-only; warm2/repeat5; each row same device/session; C64 ordered P/H/F sum",
+  "coordinator_independently_equal": true
+}
