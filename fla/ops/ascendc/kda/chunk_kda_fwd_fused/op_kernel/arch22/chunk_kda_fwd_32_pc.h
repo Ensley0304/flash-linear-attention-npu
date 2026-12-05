@@ -289,7 +289,7 @@ __aicore__ inline void RunProducerConsumer(
     AscendC::TBuf<AscendC::TPosition::B2> l0b;
     AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,L1Bytes);
-#if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
+#if defined(KDA_C32_STATE_LAG)
     // The concat projection doubles K, so L0A needs 32*256*2 B = 16 KiB.
     pipe.InitBuffer(l0a,SlotPipeline ? SlotsL0ABytes : 16*KiB);
 #else
@@ -316,7 +316,7 @@ __aicore__ inline void RunProducerConsumer(
     ConsumerL0Slots stages;
     if constexpr (SlotPipeline) {if(role==1) stages.Init(aa,bb,cc);}
     AscendC::GlobalTensor<bfloat16_t> p,ma,corr,state,out;
-#if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
+#if defined(KDA_C32_STATE_LAG)
     AscendC::GlobalTensor<bfloat16_t> deltaBf16,stateScaled;
 #endif
     AscendC::GlobalTensor<float> score;
@@ -522,11 +522,11 @@ __aicore__ inline void RunProducerConsumer(
             AscendC::DataCopy(state[lane*stateLaneElems],oldState,stateLaneElems);
             AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
             AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-#if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
+#if defined(KDA_C32_STATE_LAG)
             if(quartet) {
                 // Chunk 0 reads slot 0 of both lag fields before this lane publishes
                 // anything, so they must start from zero, exactly like the state does.
-                auto zeroLag=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+84*KiB);
+                auto zeroLag=ub.GetWithOffset<bfloat16_t>(4096,StateUb+(bank^1)*16*KiB);
                 AscendC::Duplicate(zeroLag,static_cast<bfloat16_t>(0),4096);
                 AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
                 AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
@@ -680,7 +680,7 @@ __aicore__ inline void RunProducerConsumer(
                     (quartet ? valuePart*16*KiB : 0U);
                 REPLAY_MARK(2);
                 state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(previous));
-#if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
+#if defined(KDA_C32_STATE_LAG)
                 {
                     GM_ADDR prevRec=recordBase+
                         ((chunk==0 ? slot : (chunk-1)%PcSlots)*RecordBytes);
@@ -697,7 +697,7 @@ __aicore__ inline void RunProducerConsumer(
                 }
                 REPLAY_MARK(3);
                 if(quartet) {
-#if !(defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA)
+#if !defined(KDA_C32_STATE_LAG)
                     // Under the state-lag path StateL1 is filled from StateScaled instead;
                     // loading both into the same L1 region raced and produced garbage.
                     LoadProjectState128<64>(nz[StateL1/2+sb],state);
@@ -707,7 +707,7 @@ __aicore__ inline void RunProducerConsumer(
                         stages.IssueD<64,Output>(d);
                         stages.PreloadKres(nz[KresL1/2+pb]);
                     } else {
-#if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA
+#if defined(KDA_C32_STATE_LAG)
                     // D = Kplus@StateScaled + Kplus@DeltaBf16 as one k=2K MMAD.
                     LoadProjectState128<64>(nz[StateDeltaL1/2+sb],deltaBf16);
                     LoadProjectState128<64>(nz[StateL1/2+sb],stateScaled);
@@ -1561,7 +1561,9 @@ __aicore__ inline void RunProducerConsumer(
                     // Publish BF16(gamma*H_prev) now: it does not depend on Delta, so a
                     // consumer can start the next chunk's projection a full S6 earlier.
                     {
-                        auto scaledOut=ub.GetWithOffset<bfloat16_t>(stateElems,W+84*KiB);
+                        // nextState is not written until FinishState64 below, so it is a
+                        // safe cast target here; the work slots are live on alternate chunks.
+                        auto scaledOut=nextState;
                         AscendC::Cast(scaledOut,work7,AscendC::RoundMode::CAST_RINT,stateElems);
                         AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
                         AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
@@ -1610,7 +1612,7 @@ __aicore__ inline void RunProducerConsumer(
                 } else AscendC::DataCopy(d64,delta[lane*stateElems],stateElems);
 #if defined(KDA_C32_STATE_LAG)
                 {
-                    auto deltaOut=ub.GetWithOffset<bfloat16_t>(stateElems,W+100*KiB);
+                    auto deltaOut=nextState;
                     AscendC::Cast(deltaOut,d64,AscendC::RoundMode::CAST_RINT,stateElems);
                     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
                     AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
