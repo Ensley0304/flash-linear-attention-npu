@@ -97,9 +97,9 @@ def main():
             prev = (s - 1) % Slots        # slot of the previous chunk
             cur = rec[(h, s)]
             old = rec[(h, prev)]
-            # self-check: reconstruct D_old for the previous chunk and compare with the record
-            recon = bf16_round(cur["kplus"]) @ bf16_round(cur["state"])
-            # D of the current chunk is what the record holds; rebuild it from prev state+delta
+            # The State field of slot s is the state written during that chunk, i.e. H(j+1),
+            # so D(j) uses the previous slot's State. That is exactly what the self-check tests.
+            recon = bf16_round(cur["kplus"]) @ bf16_round(old["state"])
             d_new = (bf16_round(cur["kplus"] * old["gamma"][None, :]) @ bf16_round(old["state"])
                      + bf16_round(cur["kplus"]) @ bf16_round(old["delta"]))
             d_rec = cur["d"]
