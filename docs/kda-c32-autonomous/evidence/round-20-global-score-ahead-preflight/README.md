@@ -1,0 +1,12 @@
+# Score前看编译与关闭回退证明
+
+独立GlobalWuAhead完整实现下一块Score先于当前WU操作数等待，原数学/输入/输出不变。
+V3已实际编译，默认关闭后重编与R19/R21使用的Global V1逐字节同SHA。
+最初在原header里提helper的V2编译过，但关闭后的对象SHA变化；该版本未上NPU、未继承V1验收。
+随后恢复原GlobalWu源并使用独立header，关闭对象完全一致；保留两份V2和真实比较false结果。
+
+本包只证明编译、源码和默认回退，NPU结果另归档。31个实际可达源与当时Git index相符，
+原V7校验器、V6审计器及四轮原始证据的index字节哈希核对通过。
+后续增加distance参数的当前源码证明应从round-22读取，不移植此轮source SHA。
+
+归档SHA256：71e7ab02a43a5b1cbf46b9b248f44b793a07f16ff013753a8a9bcf65bb466a4c。

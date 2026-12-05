@@ -13,7 +13,14 @@ strict 单列失败。H4 短 dense 的 V13 生产批处理+V64 为 1.565×，尚
 均已完成H4短原精度与完整Task实测，倍率1.139/1.172/1.185，仍慢于当前最好，未采用。
 [round-15](evidence/round-15-wu-complete-controls/README.md)和
 [round-16](evidence/round-16-wu-mbeta/README.md)保留实际产品/compact/原始计时。
-分阶段插桩正在重采，首轮foreign拒绝；插桩不计速度。下一结构针对H4三段cu的长流并行供给。
+有效退休[诊断V4](evidence/round-17-wu-retirement-trace/README.md)已经取得；两次foreign捕获拒绝归因。
+[V5/V6完整实测](evidence/round-18-wu-prune-cube-y/README.md)：删重复查询无净益，
+[Cube/L1 Y](NATIVE-WU-CUBE-Y-DESIGN.md)完整H4短原精度过，1777.340us、1.342309×，
+相对WU改善约12.6%但仍慢于V13，未采用。双band/H8正验证。
+[全部40 AIV供给](GLOBAL-WU-DESIGN.md)完整H4/H8原精度通过，但三个配置均回退，见
+[round-21](evidence/round-21-global-wu-complete-actual/README.md)。完整score前看V3已过原精度，
+H8 bands2从约6441降至3225us，仍慢于C64；更大安全距离和其他核数配比继续实测。
+H4三段cu双流调度仅完成纯索引CPU覆盖，未把局部夹具当完整方案结论。
 
 本窗口迭代状态见 [ITERATIONS.md](ITERATIONS.md)，分段精确修复设计见
 [EXACT-REPAIR-DESIGN.md](EXACT-REPAIR-DESIGN.md)。目标仍为八项各自完整1.8×，未完成。

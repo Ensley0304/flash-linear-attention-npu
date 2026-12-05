@@ -353,3 +353,49 @@ V4诊断加producer真scalar退休的score/WU/input wait，与consumer ProductsR
 计数。正确性快照窗口单独记录correctness_windows并用原±2秒PID规则保护；首次原精度/
 strict V3过，但快照窗口foreign拒绝，禁止归因。R2新目录重采。关闭trace当前重编逐字节
 同已验V3，不让插桩Task冒充性能。下一高收益：H4三段cu两独立consumer流、长seq提前供给。
+
+## 真实退休与完整Cube Y (round-17/18)
+
+V4第三次捕获原精度/strict V3及实际poison窗口原±2秒foreign guard通过。
+消费本核Y退休等待37.18%，重复Gamma/Solve等待9.79%；生产Vector等Free67.43%。
+仅是插桩局部elapsed，不能相加、扣除或直接外推Task速度；首轮/R2 foreign捕获保留但不归因。
+原包35793dff59a2d19ad004d411e0ad991eeae0d771b24606910e2e513287cfe183。
+
+V5只删被最终ProductsReady支配的查询，H4 672/完整原精度与strict V3通过。
+Task V3/V5/V3=2031.980/2032.860/2030.920us，无可测净益，不能把9.79%查询直接当提速。
+V6完整在线负Wn、BF16 Ub、精确I32，Cube WnH+I32Ub直接BF16 Fix L1 Y，
+保留真实Gamma/Delta/状态/全部输出历史，移除消费AIV逐块D/U/Y往返。
+CPU短/长/弱非零先通过；NPU H4 32/672/完整原FP64/mixed、poison/finite与实际产品审计通过。
+Task V5/V6/V5=2030.960/1777.340/2039.040us，C64完整2385.740us，1.342309×，guard通过。
+约12.6%改善仍慢于最好V13，不采用；不是八项/反向/ATK验收。辅助态strict失败仍单列。
+原包69ffe3649a21398eab9a4291de4026a761e51c95a93557846b85a2932c17a6ba。
+
+V7单独扩展Cube Y bands2真实ProductsReady索引和Ub全128源stride，H4 32/672原精度、
+strict V6及实际审计过，完整模型/H8同一runner继续。GlobalWu独立新入口完整实现所有40 AIV
+供给、GM四阶段真实退休、仅export=true辅助导出尾barrier；H4/H8编译过，尚无NPU结论。
+新CU调度实际纯header CPU覆盖6case/18600唯一job通过，不等于完整CU并行kernel完成。
+
+## Cube Y跨配置、全AIV供给与Score前看 (round-19至22)
+
+V7 H4 bands2与H8 bands1的32/672/16384原精度、实际审计通过，H4还strict V6过。
+guarded Task分别1786.620/1998.660us，完整倍率1.345076/1.523951，都慢于已留最好，不采用。
+原包50bb664e434733b1aee12b8fb77594928cea1dcc182ff6f1cb5c84f963844cbc。
+
+独立GlobalWu让全部40 AIV以job=2group+lane+40n处理Prepare/Solve，Cube分工不变，
+四个GM真实退休epoch保护全链。辅助态只在export=true时尾barrier后导出，模型无尾barrier。
+H4 bands2/H8 bands1、2的全部小/整模型原精度、strict V7/对应完整路径与产品审计通过。
+guarded Task1958.260/2318.340/6450.080us，完整倍率1.230899/1.318055/0.472769，全部回退。
+不从40 AIV数量宣称重叠有效。原包3be2cb51cf9563e57768445d719febdf6ada15b4617f036ac9814beec5a3e701。
+
+V3独立Score前看在当前WU等待前计算下一真实Score，原数学不变。
+H8 bands2全部原精度/strict V1与实际审计过，guarded Task3224.560us，参考6440.340/6442.960us。
+实际约2x净益但完整C64倍率0.933734，仍不采用，后续原始结果单独归档。
+V2原文件helper重排虽编译通过却使关闭对象SHA变化，未上NPU；已恢复原源、独立header，
+关闭后逐字节同V1。原编译负结果和31源index证明在round-20。
+
+V4同数学仅加大队列距离，D=min(request,floor(3H/P))，未来Free依赖严格早于当前chunk。
+H8 bands2允许D6，bands1允许D2，H4 bands2允许D1；Score已FIX_S退休才复用双bank。
+默认D1当前重编逐字节同已用V3，当前源31可达文件与实际编译hash一致，见round-22。
+V4全部原精度/strict V3/产品审计已过；首次Task真实foreign拒绝，保留原目录，不报该速度。
+当前run_global_wu_v5.py先在新目录重测V4 Task，再H8 bands1/D2、H4 bands2/D1原精度和Task。
+所有实现完整真实FULL，默认G5与正确回退不变，八项1.8目标仍active。

@@ -45,10 +45,18 @@ def main():
                     bk=bf(68*1024,32,128)
                     row['beta_k_uint8_equal']=torch.equal(bk.view(torch.uint8),(kp.float()*beta[:,None]).bfloat16().view(torch.uint8))
                     row['beta_v_uint8_equal']=torch.equal(bv.view(torch.uint8),(original.float()*beta[:,None]).bfloat16().view(torch.uint8))
-                for name,actual,right in [('W_bf16',bf(180*1024,32,128),bk),('U_fp32',raw[base+188*1024:base+204*1024].view(torch.float32).reshape(32,128),bv)]:
-                    right=right.double();value=m@right;uf=2**-24;ub=2**-8
-                    bound=(32*uf/(1-32*uf))*(m.abs()@right.abs())
-                    if name=='W_bf16':bound=(1+ub)*bound+ub*value.abs()+2**-134
+                left_w=m
+                if ctx.get('wu_cube_y',False):
+                    assert ctx.get('wu_m_beta')
+                    negative=bf(70*1024,32,32)
+                    row['negative_beta_m_uint8_equal']=torch.equal(negative.view(torch.uint8),(-mb).view(torch.uint8))
+                    left_w=negative.double()
+                    products=[('W_bf16',bf(180*1024,32,128),left_w,bk),('U_bf16',bf(188*1024,32,128),m,bv)]
+                else:products=[('W_bf16',bf(180*1024,32,128),left_w,bk),('U_fp32',raw[base+188*1024:base+204*1024].view(torch.float32).reshape(32,128),m,bv)]
+                for name,actual,left,right in products:
+                    right=right.double();value=left@right;uf=2**-24;ub=2**-8
+                    bound=(32*uf/(1-32*uf))*(left.abs()@right.abs())
+                    if name.endswith('_bf16'):bound=(1+ub)*bound+ub*value.abs()+2**-134
                     delta=(actual.double()-value).abs();passed=bool(torch.isfinite(actual).all()) and bool((delta<=bound+torch.finfo(torch.float32).tiny).all())
                     row[name]=dict(pass_bound=passed,max_abs=float(delta.max()),max_bound=float(bound.max()),max_bound_ratio=float((delta/bound.clamp_min(1e-300)).max()))
             rows.append(row)
@@ -58,14 +66,24 @@ def main():
     report['gamma_storage']='eight packed NZ diagonal fractals only' if ctx.get('packed_gamma',False) else 'dense ND diagonal'
     if ctx.get('wu_gamma',False):
         report['scope']='actual final resident Gamma, online beta operands and W/U dot bounds; not every chunk or a speed result'
-        report['passed'] &= all((r['beta_m_uint8_equal'] and r['raw_v_uint8_equal'] if ctx.get('wu_m_beta',False) else r['beta_k_uint8_equal'] and r['beta_v_uint8_equal']) and r['W_bf16']['pass_bound'] and r['U_fp32']['pass_bound'] for r in rows)
+        u_key='U_bf16' if ctx.get('wu_cube_y',False) else 'U_fp32'
+        report['passed'] &= all((r['beta_m_uint8_equal'] and r['raw_v_uint8_equal'] if ctx.get('wu_m_beta',False) else r['beta_k_uint8_equal'] and r['beta_v_uint8_equal']) and r['W_bf16']['pass_bound'] and r[u_key]['pass_bound'] and r.get('negative_beta_m_uint8_equal',True) for r in rows)
         report['operand_scaling']='M columns' if ctx.get('wu_m_beta',False) else 'Kplus/V rows'
+    if ctx.get('wu_cube_y',False):
+        assert ctx['pool_layout']['identity_bytes']==34*1024
+        identity_at=raw.numel()-34*1024
+        eye=raw[identity_at+32*1024:identity_at+34*1024].view(torch.bfloat16).reshape(32,32)
+        report['cube_identity_uint8_equal']=torch.equal(eye.view(torch.uint8),torch.eye(32).bfloat16().view(torch.uint8))
+        report['gamma_zero_matrix_uint8_equal']=bool((raw[identity_at:identity_at+32*1024]==0).all())
+        report['passed'] &= report['cube_identity_uint8_equal'] and report['gamma_zero_matrix_uint8_equal']
+        report['products']='negative BF16 W and BF16 U; no FP32 U export'
     if a.compact_output:
         item={k:ctx[k] for k in ('case','native_resident','capture_scope','pool_workspace','pool_layout','candidate_output','candidate_state')}
         item['packed_gamma']=ctx.get('packed_gamma',False)
         item['pack_v']=ctx.get('pack_v',False)
         item['wu_gamma']=ctx.get('wu_gamma',False)
         item['wu_m_beta']=ctx.get('wu_m_beta',False)
+        item['wu_cube_y']=ctx.get('wu_cube_y',False)
         item['cu_seqlens']=ctx.get('cu_seqlens')
         if ctx.get('pack_v',False) or ctx.get('wu_gamma',False):
             item['resident_input_v']=torch.stack([ctx['inputs'][2][0,c*32:(c+1)*32,head,:].contiguous() for c in range(max(0,n-4),n) for head in range(h)])

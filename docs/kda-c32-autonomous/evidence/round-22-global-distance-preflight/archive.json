@@ -1,0 +1,66 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\global-wu-distance6-preflight-v4.tar.gz",
+  "archive_sha256": "6ca0a026b7adda1c0dc7ff198257837c63b9fc8fe492ae64858cca93ba54c209",
+  "files": [
+    {
+      "file": "global-wu-h8-b2-distance6-v4/map-build.json",
+      "archive_path": "global-wu-h8-b2-distance6-v4/map-build.json",
+      "sha256": "6b72ef6ce73ec242e83f0114b32b390555970cf73c23a9e5842221bd46a20a82"
+    },
+    {
+      "file": "global-wu-h8-b2-distance6-v4/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "global-wu-h8-b2-distance6-v4/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "global-wu-h8-b2-distance6-v4/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "global-wu-h8-b2-distance6-v4/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "ca1d9b68ead33faede5a069285dc52a7667c075b99eca2dd7edaacd94fb1039e"
+    },
+    {
+      "file": "global-wu-h8-b2-distance6-v4/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "global-wu-h8-b2-distance6-v4/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "global-wu-h8-b2-distance6-v4/frozen-source/chunk_kda_c32_global_wu_ahead.cpp",
+      "archive_path": "global-wu-h8-b2-distance6-v4/sources/tests/compile/chunk_kda_c32_global_wu_ahead.cpp",
+      "sha256": "17a9247e0a693e56911f60c0b0a21ae6ecab804ad5e50664d747251400eaaea7"
+    },
+    {
+      "file": "global-wu-h8-b2-distance1-default-control-v4/map-build.json",
+      "archive_path": "global-wu-h8-b2-distance1-default-control-v4/map-build.json",
+      "sha256": "32bd8402a17268d57e28b4ef326c76be9a462c2ad43a534f34b7e299613b6cf1"
+    },
+    {
+      "file": "global-wu-h8-b2-distance1-default-control-v4/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "global-wu-h8-b2-distance1-default-control-v4/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "global-wu-h8-b2-distance1-default-control-v4/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "global-wu-h8-b2-distance1-default-control-v4/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "ca1d9b68ead33faede5a069285dc52a7667c075b99eca2dd7edaacd94fb1039e"
+    },
+    {
+      "file": "global-wu-h8-b2-distance1-default-control-v4/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "global-wu-h8-b2-distance1-default-control-v4/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "global-wu-h8-b2-distance1-default-control-v4/frozen-source/chunk_kda_c32_global_wu_ahead.cpp",
+      "archive_path": "global-wu-h8-b2-distance1-default-control-v4/sources/tests/compile/chunk_kda_c32_global_wu_ahead.cpp",
+      "sha256": "17a9247e0a693e56911f60c0b0a21ae6ecab804ad5e50664d747251400eaaea7"
+    },
+    {
+      "file": "global-wu-distance-preflight-v4.json",
+      "archive_path": "global-wu-distance-preflight-v4.json",
+      "sha256": "614651c38e570cbdabc1d23c498ed237812dccbcde1458d224855618c04c7d08"
+    },
+    {
+      "file": "orchestration/archive_global_distance_v4.py",
+      "archive_path": "orchestration/archive_global_distance_v4.py",
+      "sha256": "617cc3d78f7e44b280503ebbebc91bef740749e0852ad3bd70a06ca14803c171"
+    }
+  ]
+}

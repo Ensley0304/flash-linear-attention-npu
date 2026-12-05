@@ -1,0 +1,326 @@
+[
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43008.42166244
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43010.96503498
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43013.52083838
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43016.05406862
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43018.59188397
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43021.13706002
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43023.68283
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43026.216995
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43028.75833803
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43031.30607526
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43033.84765464
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43036.39118551
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43038.93552739
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43041.49296955
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43044.03177431
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43046.57065733
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43049.12720612
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43051.72241607
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43054.30019151
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43056.83357205
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43059.36837058
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43061.89902401
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43064.4358233
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43066.96520001
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43069.4994549
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43072.02603673
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43074.56754373
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43077.12503058
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43079.66795396
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43082.21783281
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43084.76107008
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43087.31080092
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43089.8448259
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43092.38313221
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43094.91490294
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43097.45039249
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43099.9911221
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43102.53113443
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43105.07162146
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43107.61606506
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43110.16998309
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43112.71578318
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43115.27253821
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43117.84670776
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43120.40585601
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43122.95262022
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43125.58769589
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43128.13865872
+  },
+  {
+    "pid": 48464,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43130.68038765
+  },
+  {
+    "pid": 49750,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-prune-v5 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-prune-paired-short-v5 --case h4-t16384-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-mbeta-v3 --host-poison ",
+    "observed_monotonic": 43151.0880559
+  },
+  {
+    "pid": 67262,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43153.63072076
+  },
+  {
+    "pid": 49750,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-prune-v5 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-prune-paired-short-v5 --case h4-t16384-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-wu-gamma-h4-mbeta-v3 --host-poison ",
+    "observed_monotonic": 43153.63104931
+  },
+  {
+    "pid": 67262,
+    "own": false,
+    "command": "/home/s00870334/anaconda3/envs/dhn/bin/python -B -c from multiprocessing.forkserver import main; main(101, 102, ['__main__'], **{'sys_path': ['/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv/core', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/focused', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix', '/usr/local/Ascend/cann-9.3.0/python/site-packages', '/usr/local/Ascend/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe', '/data/dhn/megaMoe/pushCode/ops-transformer/.work/atk_pr17607_8015e8c7a/matrix/rdv', '/home/s00870334/anaconda3/envs/dhn/lib/python311.zip', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/lib-dynload', '/home/s00870334/anaconda3/envs/dhn/lib/python3.11/site-packages']}) ",
+    "observed_monotonic": 43156.17763105
+  },
+  {
+    "pid": 67262,
+    "own": false,
+    "command": "unknown post-run process",
+    "observed_monotonic": 43158.72158478
+  }
+]

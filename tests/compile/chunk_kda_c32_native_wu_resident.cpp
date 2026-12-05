@@ -14,5 +14,6 @@ extern "C" __global__ __aicore__ void NATIVE_ENTRY(
     const auto* cfg=reinterpret_cast<const __gm__ NativeWuResident::Config*>(config);
     if((cfg->heads!=4 && cfg->heads!=8) || cfg->chunks==0 || cfg->dual)return;
     if(cfg->hasInitial && cfg->reserved>1)return; // private prototype: model zero-init varlen only
+    if constexpr(KDA_NATIVE_WU_CUBE_Y)if(cfg->reserved>3)return; // at most two preposted cu resets
     NativeWuResident::Run(q,k,v,g,beta,alog,dt,initial,workspace,output,final,config,unused);
 }

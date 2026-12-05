@@ -1,0 +1,22 @@
+Device_id,kernel_name,kernel_type,stream_id,task_id,task_time(us),task_start(us),task_stop(us)
+0,N/A,PROFILING_ENABLE,46,2,0.000,1796501312994419.325	,1796501312994419.325	
+0,N/A,KERNEL_AICPU,46,3,156.240,1796501312999535.665	,1796501312999691.905	
+0,N/A,KERNEL_AICPU,46,4,82.260,1796501312999808.625	,1796501312999890.885	
+0,N/A,TASK_TIMEOUT_SET,46,5,109.720,1796501313008373.865	,1796501313008483.585	
+0,N/A,TASK_TIMEOUT_SET,46,6,118.440,1796501313424176.905	,1796501313424295.345	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_trace_gp_wg4_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,0,2091.480,1796501313427461.205	,1796501313429552.685	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_trace_gp_wg4_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,1,2032.360,1796501313432667.805	,1796501313434700.165	
+0,chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full,KERNEL_MIX_AIC,45,2,1971.780,1796501313478411.625	,1796501313480383.405	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg3_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,3,2041.740,1796501313484146.705	,1796501313486188.445	
+0,IsFinite_b7bc55b48bdf94d74b955b3c42bf74f0_high_performance_2590,KERNEL_AIVEC,45,4,11.180,1796501313727383.665	,1796501313727394.845	
+0,ReduceAll_4f12aca806ed482b082e86983ec4bb6f_high_performance_1100400,KERNEL_MIX_AIV,45,5,11.740,1796501313740382.185	,1796501313740393.925	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg3_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,6,2038.820,1796501313754198.145	,1796501313756236.965	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg3_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,7,2030.820,1796501313756318.305	,1796501313758349.125	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg3_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,8,2030.800,1796501313758452.445	,1796501313760483.245	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_trace_gp_wg4_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,9,2036.120,1796501313760564.805	,1796501313762600.925	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_trace_gp_wg4_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,10,2031.440,1796501313762679.925	,1796501313764711.365	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_trace_gp_wg4_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,11,2034.280,1796501313764790.545	,1796501313766824.825	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg3_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,12,2044.480,1796501313766900.565	,1796501313768945.045	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg3_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,13,2037.500,1796501313769027.325	,1796501313771064.825	
+0,chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg3_pb_on_wu_mbeta,KERNEL_MIX_AIC,45,14,2037.900,1796501313771141.785	,1796501313773179.685	
+0,N/A,PROFILING_DISABLE,46,7,0.020,1796501317446242.505	,1796501317446242.525	

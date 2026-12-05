@@ -1,0 +1,368 @@
+{
+  "scope": "actual final resident Gamma, online beta operands and W/U dot bounds; not every chunk or a speed result",
+  "context_sha256": "589b015f389ecff56d265975002f8add1d13bfdf7cc1e1523d8e6479f0316fe5",
+  "auditor_sha256": "7eecbc491233fea2bc01bc30d6fba5446bc41698b95f4b43797b8ad4707c0264",
+  "loaded_case": {
+    "id": "h4-t16384-dense",
+    "heads": 4,
+    "tokens": 16384,
+    "varlen": false,
+    "quartet": true,
+    "config": "gl_base_on",
+    "g4_order": 0,
+    "slots": true,
+    "policy": 0,
+    "key": "gl_base_on_o0_s1_p0",
+    "entry": "chunk_kda_c32_g5_gl_base_on_o0_s1_p0_full",
+    "historical_object": {
+      "path": "/data/codex-kda-c32-g3-20261205/g3-v1/gl_base/full.o",
+      "sha256": "df0952ed767dba1cc68021d57c74b3ae607f2b6a1193af87dc527f5e84520ec9",
+      "entry": "chunk_kda_c32_g3_gl_base_full"
+    }
+  },
+  "rows": [
+    {
+      "chunk": 508,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004000067710876465,
+        "max_bound": 0.0008826109796876893,
+        "max_bound_ratio": 0.9839179750743116
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004596305079758167,
+        "max_bound": 0.0005607351621592525,
+        "max_bound_ratio": 0.9938734076720851
+      }
+    },
+    {
+      "chunk": 508,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00045827776193618774,
+        "max_bound": 0.0008226436534197024,
+        "max_bound_ratio": 0.9720644426799887
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004430447588674724,
+        "max_bound": 0.0005525427335537007,
+        "max_bound_ratio": 0.9810615876026271
+      }
+    },
+    {
+      "chunk": 508,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.000453948974609375,
+        "max_bound": 0.0006549438017070348,
+        "max_bound_ratio": 0.992978859224077
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0003890076477546245,
+        "max_bound": 0.0006291930322801494,
+        "max_bound_ratio": 0.9835005819546577
+      }
+    },
+    {
+      "chunk": 508,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00038909912109375,
+        "max_bound": 0.0008204664307400828,
+        "max_bound_ratio": 0.9855605520774743
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004319567233324051,
+        "max_bound": 0.0005946315560691232,
+        "max_bound_ratio": 0.9923327885710244
+      }
+    },
+    {
+      "chunk": 509,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.000396728515625,
+        "max_bound": 0.000690763836915615,
+        "max_bound_ratio": 0.9867763451944371
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00048305466771125793,
+        "max_bound": 0.0005440358497679604,
+        "max_bound_ratio": 0.972870840559032
+      }
+    },
+    {
+      "chunk": 509,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004752352833747864,
+        "max_bound": 0.0006425379942860618,
+        "max_bound_ratio": 0.9845458971378047
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00039111822843551636,
+        "max_bound": 0.0005673625652857951,
+        "max_bound_ratio": 0.98255997829163
+      }
+    },
+    {
+      "chunk": 509,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004566013813018799,
+        "max_bound": 0.0007769695925374753,
+        "max_bound_ratio": 0.9865335926821301
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0003981590270996094,
+        "max_bound": 0.0006228086775292415,
+        "max_bound_ratio": 0.968174573437403
+      }
+    },
+    {
+      "chunk": 509,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00040465593338012695,
+        "max_bound": 0.0007597683643793108,
+        "max_bound_ratio": 0.9725993532821716
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004245862364768982,
+        "max_bound": 0.0006399050005323577,
+        "max_bound_ratio": 0.984983933278225
+      }
+    },
+    {
+      "chunk": 510,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.000484466552734375,
+        "max_bound": 0.0006615929773588829,
+        "max_bound_ratio": 0.9833211122489198
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00045806169509887695,
+        "max_bound": 0.0006231269862940047,
+        "max_bound_ratio": 0.9879964594366378
+      }
+    },
+    {
+      "chunk": 510,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00048785842955112457,
+        "max_bound": 0.0007514831392592154,
+        "max_bound_ratio": 0.9890623145215353
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004470327403396368,
+        "max_bound": 0.0005849665522313728,
+        "max_bound_ratio": 0.9653805945302858
+      }
+    },
+    {
+      "chunk": 510,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.000392913818359375,
+        "max_bound": 0.0008701132813211774,
+        "max_bound_ratio": 0.9714326747379457
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00048041529953479767,
+        "max_bound": 0.0005975411899832279,
+        "max_bound_ratio": 0.9783763320487051
+      }
+    },
+    {
+      "chunk": 510,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004852861166000366,
+        "max_bound": 0.0008426712003798395,
+        "max_bound_ratio": 0.9762493777428305
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004479304188862443,
+        "max_bound": 0.0006063084715533214,
+        "max_bound_ratio": 0.9812218525837463
+      }
+    },
+    {
+      "chunk": 511,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.000392913818359375,
+        "max_bound": 0.0005330023368850715,
+        "max_bound_ratio": 0.9911100663013753
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00046475796261802316,
+        "max_bound": 0.0005569729628046599,
+        "max_bound_ratio": 0.9866436231807997
+      }
+    },
+    {
+      "chunk": 511,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.000484466552734375,
+        "max_bound": 0.0007739025511380271,
+        "max_bound_ratio": 0.994805819790399
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004866011440753937,
+        "max_bound": 0.0006177347448346311,
+        "max_bound_ratio": 0.9950038229826679
+      }
+    },
+    {
+      "chunk": 511,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004730224609375,
+        "max_bound": 0.0005520339045801698,
+        "max_bound_ratio": 0.9807903655102307
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00037243496626615524,
+        "max_bound": 0.0006343982985424245,
+        "max_bound_ratio": 0.982655013729857
+      }
+    },
+    {
+      "chunk": 511,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "beta_m_uint8_equal": true,
+      "raw_v_uint8_equal": true,
+      "negative_beta_m_uint8_equal": true,
+      "W_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.00044260174036026,
+        "max_bound": 0.0006996069990446689,
+        "max_bound_ratio": 0.9722812268727961
+      },
+      "U_bf16": {
+        "pass_bound": true,
+        "max_abs": 0.0004766331985592842,
+        "max_bound": 0.000596444492499499,
+        "max_bound_ratio": 0.9848104540478674
+      }
+    }
+  ],
+  "passed": true,
+  "gamma_storage": "eight packed NZ diagonal fractals only",
+  "operand_scaling": "M columns",
+  "cube_identity_uint8_equal": true,
+  "gamma_zero_matrix_uint8_equal": true,
+  "products": "negative BF16 W and BF16 U; no FP32 U export",
+  "compact_context_sha256": "c84f38c91dbd290a575d8b7140b9be349fafee2bdedced48245778b29c28e460"
+}

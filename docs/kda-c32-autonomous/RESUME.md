@@ -1,3 +1,52 @@
+当前唯一NPU runner /tmp/run_global_wu_v5.py，PID314253，local session45642。
+先重测V4 Task新目录global-wu-h8-b2-distance6-paired-short-v4-r2（首次真实foreign拒绝），
+再H8 bands1/D2与H4 bands2/D1：global-wu-h8-b1-distance2-v5、global-wu-h4-b2-distance1-v5，
+分别32/672/完整原FP64/mixed、strict已验Global V1、实际审计，再Task-only+C64。
+先核ps/log，勿重复启动；所有芯片非预占。V7/session18711、Global V1/session85882、
+V3/session17885、V4/session30790均已终止，不是仍待续worker。
+
+已完成最新事实：V7两case原精度过，H4 b2=1786.620us/H8 b1=1998.660us，无净益。
+Global V1 H4b2/H8b1/H8b2所有原精度/strict/实际审计过，但Task1958.260/2318.340/6450.080us，
+全部慢，不采用。V3 Score前看1已完整原精度/strict V1/实际审计过，guard过Task3224.560us，
+对照6440.340/6442.960us，约2x净益仍慢于C64，完整倍率0.933734，不报目标达成。
+V4 D6已过32/672/16384原精度/strict V3及实际审计，首次Task foreign拒绝等待r2。
+
+源码当前完整GlobalWu+独立GlobalWuAhead，D=min(request,floor(3H/P))，所有产物FULL在线，
+模型export=false无辅助尾barrier。R20曾在原文件提helper导致关闭对象SHA变化，V2未上NPU；
+恢复原源后独立header关闭重编逐字节等V1，当前D1重编逐字节等V3。31源index匹配实际V4编译。
+准确CPU初态/分布/原mixed未改，辅助末态strict旧失败仍单列。
+R19包50bb664e434733b1aee12b8fb77594928cea1dcc182ff6f1cb5c84f963844cbc；
+R20包71e7ab02a43a5b1cbf46b9b248f44b793a07f16ff013753a8a9bcf65bb466a4c；
+R21包3be2cb51cf9563e57768445d719febdf6ada15b4617f036ac9814beec5a3e701；
+R22包6ca0a026b7adda1c0dc7ff198257837c63b9fc8fe492ae64858cca93ba54c209。
+V3/V4真实原始证据仍在A3任务私有目录，尚待单独打包下载，不可丢失。
+当前最好仍V13 H4约1530、Native V10/V6 H8约1840；不被慢新路径替换。
+公开G5未改。八项各1.8、fresh最终路由/反向/正式ATK仍未完成，goal保持active。
+
+以下为历史恢复点，以最新段和实际ps为准。
+
+最新round-17/18：有效WU退休诊断、V5删查询和V6完整Cube/L1 Y已归档。
+V5 H4原精度/strict V3过，2032.860us无净益；V6 H4 32/672/16384原FP64/mixed、
+poison/finite、实际产品审计全过，1777.340us，C64完整2385.740us，1.342309。
+相对V5约12.6%下降但仍慢于最好V13，不采用，不外推其余七项。
+R3诊断guard真；首轮/R2 foreign拒绝不归因，trace计数不是Task速度。
+完整包R17=35793dff59a2d19ad004d411e0ad991eeae0d771b24606910e2e513287cfe183；
+R18=69ffe3649a21398eab9a4291de4026a761e51c95a93557846b85a2932c17a6ba。
+
+当前唯一NPU runner /tmp/run_native_wu_cube_y_v7.py，local session18711，PID192546。
+V7 H4 bands2已过32/672原精度、strict V6与实际审计，完整模型等待/运行；
+后续同runner才跑配对Task和H8。不要重复启动，先核ps和原日志；芯片不预留。
+所有16chip反复被别人的EP16作业占用，守卫不变、未杀/重置别人任务。
+
+新独立GlobalWu完整在线路径已实现并编译H4 bands2/H8 bands1和2：
+全部40 AIV独立Prepare/Solve，Cube角色维持，GM真实退休epoch对接，数学同V6。
+详GLOBAL-WU-DESIGN.md；尚无NPU结果，必须等V7 runner终止后单独验收。
+构建global-wu-h4-b2-v1/global-wu-h8-b1-v1/global-wu-h8-b2-v1。
+纯CU调度header的CPU覆盖6case/18600唯一job通过，仅索引证明，完整CU并行kernel未实现。
+目标仍active，八项各1.8、最终路由/正式ATK未完成。
+
+以下均为历史记录；当前状态以上段和ps为准。
+
 最新round-15/16：W/U+Gamma V1、提前QH/GammaH的V2、M列beta缩放V3均完整NPU实测。
 H4短dense原FP64/mixed、poison/finite全过；V2还严格uint8等V1，V3新舍入只要求原精度。
 实际beta操作数/W/U点积界/Gamma审计与两份compact重审全过，辅助FP32末态旧strict仍单列。

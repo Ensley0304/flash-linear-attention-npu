@@ -1,0 +1,26 @@
+{
+  "scope": "instrumented local elapsed only, no speed or cross-core clock differences",
+  "accepted_diagnostic": true,
+  "summary": {
+    "producer": {
+      "median_cube_total": 100304.0,
+      "median_vector_total": 100128.0,
+      "local_fraction": {
+        "cube_wu_input_wait": 0.23481999428386885,
+        "cube_wu_product_elapsed": 0.06265014524036713,
+        "cube_score_elapsed": 0.06153341525235497
+      },
+      "median_vector_free_fraction": 0.6742880964092604
+    },
+    "consumer": {
+      "median_cube_total": 100799.5,
+      "median_vector_total": 100797.5,
+      "local_fraction": {
+        "cube_products_wait": 0.30461758313800996,
+        "cube_gamma_wait": 0.04499516356704751,
+        "cube_redundant_solve_wait": 0.052914702937152974,
+        "cube_y_retirement_wait": 0.3718023884584112
+      }
+    }
+  }
+}

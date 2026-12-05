@@ -84,6 +84,58 @@
           "adopted": false,
           "reason": "slower than current best; not a final eight-row result",
           "evidence": "evidence/round-16-wu-mbeta"
+        },
+        {
+          "name": "native-wu-gamma-h4-prune-short-v5",
+          "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg5_pb_on_wu_mbeta_ready",
+          "object_sha256": "a013d82c4df2a94ccf328bcb027f2f16af6b9c04be49c0f2d3fc7d1c3df5cc2a",
+          "original_attention_precision_pass": true,
+          "fp64_nrmse": 0.00407892503635673,
+          "c32_task_us": 2032.86,
+          "c64_complete_task_us": 2376.56,
+          "task_ratio_forward_only": 1.169072144663184,
+          "adopted": false,
+          "reason": "slower than current best; not final eight acceptance",
+          "evidence": "evidence/round-18-wu-prune-cube-y"
+        },
+        {
+          "name": "native-wu-gamma-h4-cube-y-short-v6",
+          "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_yfull_gp_wg6_pb_on_wu_mbeta_ready_cy",
+          "object_sha256": "2a1001229d2b353c9bb9ddff6f36efa47f347eb62e331001196822f76eb67d45",
+          "original_attention_precision_pass": true,
+          "fp64_nrmse": 0.004418815000604261,
+          "c32_task_us": 1777.34,
+          "c64_complete_task_us": 2385.7400000000002,
+          "task_ratio_forward_only": 1.3423092936635648,
+          "adopted": false,
+          "reason": "slower than current best; not final eight acceptance",
+          "evidence": "evidence/round-18-wu-prune-cube-y"
+        },
+        {
+          "name": "native-wu-gamma-h4-cube-y-b2-short-v7",
+          "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_vb2_yfull_gp_wg7_pb_on_wu_mbeta_ready_cy",
+          "object_sha256": "d92c8f3d0405224128fa065b806829b8c980426471716649133bf6078ef8bfb5",
+          "original_attention_precision_pass": true,
+          "fp64_nrmse": 0.004418815000604261,
+          "c32_task_us": 1786.62,
+          "c64_complete_task_us": 2403.14,
+          "task_ratio_forward_only": 1.3450761773628417,
+          "adopted": false,
+          "reason": "slower than current best; not final eight acceptance",
+          "evidence": "evidence/round-19-cube-y-bands-global-builds"
+        },
+        {
+          "name": "global-wu-h4-b2-short-v1",
+          "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_vb2_yfull_gp_gw1_pb_on_wu_mbeta_ready_cy_av40",
+          "object_sha256": "641a6e9cfc2755ec2b7aaa07eeb0305bd93195e060a0c655a19477029ca64ddd",
+          "original_attention_precision_pass": true,
+          "fp64_nrmse": 0.004418815000604261,
+          "c32_task_us": 1958.26,
+          "c64_complete_task_us": 2410.42,
+          "task_ratio_forward_only": 1.230898859191323,
+          "adopted": false,
+          "reason": "slower than current best; not final eight acceptance",
+          "evidence": "evidence/round-21-global-wu-complete-actual"
         }
       ]
     },
@@ -219,7 +271,48 @@
         "precision_result": "native-unified-h8-t16384-dense-v10",
         "performance_result": "native-unified-taskonly-h8-t16384-dense-v10"
       },
-      "final_eight_acceptance": false
+      "final_eight_acceptance": false,
+      "wu_experiments": [
+        {
+          "name": "native-wu-gamma-h8-cube-y-short-v7",
+          "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_gp_wg7_pb_on_wu_mbeta_ready_cy",
+          "object_sha256": "39f32fe0c80b5e4c34145bd29f00aa51473418254f82f62913270774458d18b8",
+          "original_attention_precision_pass": true,
+          "fp64_nrmse": 0.004538551319054686,
+          "c32_task_us": 1998.66,
+          "c64_complete_task_us": 3045.86,
+          "task_ratio_forward_only": 1.523951047201625,
+          "adopted": false,
+          "reason": "slower than current best; not final eight acceptance",
+          "evidence": "evidence/round-19-cube-y-bands-global-builds"
+        },
+        {
+          "name": "global-wu-h8-b1-short-v1",
+          "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_gp_gw1b1_pb_on_wu_mbeta_ready_cy_av40",
+          "object_sha256": "d1ec3322c1e114bd73bdf8dd2baed2d57082b7a903d653b83c278c90a0011d9c",
+          "original_attention_precision_pass": true,
+          "fp64_nrmse": 0.004538551319054686,
+          "c32_task_us": 2318.34,
+          "c64_complete_task_us": 3055.7,
+          "task_ratio_forward_only": 1.3180551601576989,
+          "adopted": false,
+          "reason": "slower than current best; not final eight acceptance",
+          "evidence": "evidence/round-21-global-wu-complete-actual"
+        },
+        {
+          "name": "global-wu-h8-b2-short-v1",
+          "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_gp_gw1b2_pb_on_wu_mbeta_ready_cy_av40",
+          "object_sha256": "6091a358bca7b5d1675f6422d180d2683a08f2502ac3bc2e50fda726d0880ea7",
+          "original_attention_precision_pass": true,
+          "fp64_nrmse": 0.004538551319054686,
+          "c32_task_us": 6450.08,
+          "c64_complete_task_us": 3049.4,
+          "task_ratio_forward_only": 0.4727693299928063,
+          "adopted": false,
+          "reason": "slower than current best; not final eight acceptance",
+          "evidence": "evidence/round-21-global-wu-complete-actual"
+        }
+      ]
     },
     {
       "case": "h8-t16384-varlen",
