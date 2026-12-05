@@ -952,3 +952,58 @@ D(j) = Kplus(j) @ StateScaled(slot j-1)   ← 现有 MMAD（cmatrixInitVal=true�
 
 M2b 之后**不可能逐 bit 等价**（把"相加后再舍入"改成"两加数各自舍入"），必须重跑
 原 CPU FP64 + 原 mixed；若 mixed 失败或净收益为负，立即回退到 `5ccb09fd3`。
+
+## 45. 第 12 轮 / M2b：两次 MMAD 累加同一 L0C 在设备上 abort，已二分定位
+
+按 M2b 计划把 AIC 的 S3（D）改成两项累加，实现在
+`ProjectState32TwoTerm`（`projection.h`，opt-in），L1 的 delta 操作数放在 quartet 状态 bank
+的**上半区**（`StateDeltaL1 = StateL1 + 16 KiB`；state bank 是 32 KiB，但 quartet 只填前 16 KiB，
+所以 152..168 与 184..200 两段是空的）。
+
+**结果：设备 abort**（`error code 507015 The aicore execution is abnormal`，两次都是 exception 而非 timeout）。
+逐层二分（全部在 `SLOT_PIPELINE=false` 下，基线 `m2b-v0` = 1875.7 µs / ×1.281 正常）：
+
+| 变体 | 内容 | 结果 |
+|---|---|---|
+| A | `STATE_LAG` + 关掉第二项 | **正常**（`precision_pass=null`，`--skip-fp64`） |
+| B | `STATE_LAG` 全开（两项 + 新操作数） | abort |
+| C（无效） | 以为能用 `NO_TERM2`+`MMAD2_FROM_STATE` 分离，实际 `NO_TERM2` 把第二项整块关掉了 | 正常，等同 A |
+| D | 第二项使能但读**同一个 state L1 缓冲**、跳过 delta L1 装载 | **abort** |
+
+D 排除了"新操作数/delta L1 装载"这一支，结论是：
+**在这条 kernel 里，对同一个 L0C 连续发两个 MMAD（第二个 `cmatrixInitVal=false` 累加）会 abort**，
+与新增的 GM 字段、L1 位置、`BulkRight` 都无关。二分开关（`KDA_C32_STATE_LAG_NO_TERM2`、
+`KDA_C32_STATE_LAG_NO_DELTA_LOAD`、`KDA_C32_STATE_LAG_MMAD2_FROM_STATE`）已留在代码里，
+默认关闭，供下一轮继续用。
+
+## 46. 下一轮的正确实现方向：沿 K 拼接成一个 MMAD，而不是累加
+
+两项其实可以合成**一个** MMAD：
+
+```
+D = Kplus @ U + Kplus @ Delta = [Kplus | Kplus] (32x256) @ [U ; Delta] (256x64)
+```
+
+即把 `Kplus` 在 L0A 里放两份（k=0..127 与 k=128..255 各一份）、把 `U` 与 `Delta` 在 L0B 里
+上下堆叠成 256×64，然后一次 `m=32, n=64, k=256` 的 MMAD。这样：
+- 不需要 L0C 累加，绕开本轮的 abort；
+- Fixpipe 仍然只发一次；
+- 代价从"多一个 MMAD"变成"k 翻倍"，MAC 数相同。
+
+容量核对：L0A 现在只 `InitBuffer(l0a, 8*KiB)`，k=256 需要 `32*256*2 B = 16 KiB` → 需把 L0A
+扩到 16 KiB（L0A 物理 64 KiB，`SlotsL0ABytes` 也是按 slot 算的，需一起核对）；
+L0B 需要 `256*64*2 B = 32 KiB`，正好等于现有 32 KiB ✓。
+`LoadProjectState128` 的两段可以分别装到 L1 的两个空位（状态上半区 + delta 区），
+L0B 的堆叠用两次 `LoadDataWithTranspose` 到 `l0b` 的 k=0 与 k=128 偏移。
+
+## 47. 第 12 轮结论
+
+- **M1、M2a 已完成并验证**（两次发布、数值惰性、通道可行；M2a 本身 +4.7%，待偿还）。
+- **M2b 未完成**：两次 L0C 累加方式被设备拒绝，已定位到"累加"本身；
+  下一轮改用沿 K 拼接的单 MMAD 形式（不需要累加、不需要新算子）。
+- 当前出货仍是 `a3-sel6`（八项 1.184–1.320，8/8 精度通过），因为所有 D 的改动都在
+  `KDA_C32_STATE_LAG` 之下、默认关闭；默认构建与 `a3-sel6` 输出逐 bit 相同（本轮已验证）。
+- 顺带发现一条独立线索：本轮 `SLOT_PIPELINE=false` 的基线在 `h4-t16384-dense` 上测得
+  1845–1878 µs（×1.281–1.310），比出货的 ×1.258 好约 2–4%。这与第 17 节的早期结论
+  （SLOT 关掉对该 case 中性）不一致，**需要按新规矩（≥3 样本）复核**；若成立，
+  两个 H4-dense case 可能还有 2–4% 的现成收益。
