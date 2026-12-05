@@ -32,6 +32,12 @@ __aicore__ inline void ActivateSafeGatePrefix32(
         }
         AscendC::PipeBarrier<PIPE_V>();
     }
+#if defined(KDA_C32_ABLATE_GATE_BODY)
+    // Diagnostic only: removes the whole sigmoid-style activation body so its
+    // cost can be isolated. Output is wrong by construction, never a candidate.
+    AscendC::Duplicate(gate, 0.0F, count);
+    AscendC::PipeBarrier<PIPE_V>();
+#else
     AscendC::Muls(scratch, gate, -eig, count);
     AscendC::PipeBarrier<PIPE_V>();
 #if defined(KDA_C32_ABLATE_GATE_EXP)
@@ -46,8 +52,18 @@ __aicore__ inline void ActivateSafeGatePrefix32(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Duplicate(gate, lowerBound, count);
     AscendC::PipeBarrier<PIPE_V>();
+#if defined(KDA_C32_ABLATE_GATE_DIV)
+    // Diagnostic only: prices the FP32 vector divide.
+    AscendC::Muls(gate, scratch, -1.0F, count);
+#else
     AscendC::Div(gate, gate, scratch, count);
+#endif
     AscendC::PipeBarrier<PIPE_V>();
+#endif
+#if defined(KDA_C32_ABLATE_GATE_SCAN) || defined(KDA_C32_ABLATE_GATE_BODY)
+    // Diagnostic only: drops the 31-step dependent prefix chain so its cost can
+    // be isolated. Output is wrong by construction, never a candidate.
+#else
     // The 32-row prefix is 31 dependent plain Adds. Removing the in-loop
     // barrier is only correct if PIPE_V keeps issue order for plain vector
     // adds; that is exactly what this opt-in diagnostic tests.
@@ -58,6 +74,7 @@ __aicore__ inline void ActivateSafeGatePrefix32(
         AscendC::PipeBarrier<PIPE_V>();
 #endif
     }
+#endif
 }
 
 __aicore__ inline void BuildGateMetadata32(
