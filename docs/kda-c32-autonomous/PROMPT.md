@@ -104,8 +104,18 @@ python scripts/kda_c32_autonomous/summarize_msprof.py \
 
 ## 服务器与并行隔离
 
-本机既有A3授权是公钥`root@199.211.3.2`；先hostname/whoami/pwd，使用自己`/data`私有目录、私有venv/OPP/编译产物，不安装共享wheel。设备实时核空闲，另两个开发窗口也在用A3；不把它们以前用的Phy13/15当长期预占或自有。未知PID先避开，不能杀别人的进程、重置卡或重启服务。不要存储/打印/索取服务器密码。
+完整账号、入口、历史环境、容器约束和来源见同目录 **[SERVERS.md](SERVERS.md)**。本任务最新指令：**旧`a2-server`不可用，连同其同址别名`gdn-group`/`192.168.9.221`一律停用，不连接、不重试、不回退到它。** 旧AGENTS/历史文档如仍写“A2仅a2-server”，本任务按这条最新用户纠正执行。
 
-其他服务器遵守用户AGENTS：246仅`server-246`，开发在个人Docker `admin123-gdn`内`/workspace`；247仅`server-247`，在Docker `cann`内`/data`；A2仅`a2-server`（蓝区910B3另为`blue-910b3-server`）；A5私人`a5-ensley`并`conda activate wys_gdn`，不默认共享A5账号；每次验证身份。不要访问BMC。A2/A5只作各自平台验证，不能混成A3倍速。
+| 平台 | 已授权入口 | 用途 |
+|---|---|---|
+| A3 | `root@199.211.3.2` | 本项目正式精度/性能主目标；历史Ascend910_9362 / CANN9.3P009 |
+| A2 | `chenlinxin@179.166.1.3` | 较新C32验证记录：Ascend910B3 / CANN9.2 |
+| A2 | `wys@179.162.5.2` | 历史C64 fwd_h验证：Ascend910B3 / CANN9.3 |
+| A2 | `wys@179.183.2.2` | 历史A2/Triton对照备用；实际环境重查 |
+| A2蓝区 | `blue-910b3-server`，`192.168.9.234`，用户`admin123` | 旧别名`a2-backup-server`；不要受本机旧root配置误导，见SERVERS |
+
+246/247也是已授权入口，但必须进入指定容器、在持久目录开发，不能从别名猜测芯片；详见SERVERS。A2只能作本平台机制/精度/性能证据，不与A3跨卡求倍率。本轮整理并未宣称这些服务器现在在线或卡空闲；新窗口连接前必须现场核验。
+
+每台先hostname/whoami/pwd，再查芯片、CANN、Python/torch_npu/ATK和物理→逻辑映射。A3用自己`/data`私有目录/venv/OPP/编译产物，不安装共享wheel。另两个开发窗口也在用A3，设备实时核空闲；不把Phy13/15等历史卡号当长期预占。未知PID先避开，不杀他人进程、不重置卡/驱动/服务。只用既有公钥，认证失败报告，不存储/打印/索取密码，不访问BMC。
 
 现在直接开始：核分支/脚本与原精度合同、复现一个代表快baseline、读上述参考，形成自己的最高收益候选并编码实测，持续迭代。无需回原主协调窗口等待下一项。

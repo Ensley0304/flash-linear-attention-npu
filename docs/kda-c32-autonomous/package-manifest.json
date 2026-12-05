@@ -31,13 +31,13 @@
     },
     {
       "path": "docs/kda-c32-autonomous/PROMPT.md",
-      "sha256": "dae5349d9106eaab29c366283a1cc9b6c298011e30844de2aa824daa3e9c4f25",
-      "bytes": 14902
+      "sha256": "ed9730bb06113072a0abdf4c35bddca54a56d2d0f7da34bc6fa3dfe7fd831c37",
+      "bytes": 15777
     },
     {
       "path": "docs/kda-c32-autonomous/README.md",
-      "sha256": "3456cac2f6f1aa9e9d15dd13b4b36069dad1955935064567b87e4d81793c768f",
-      "bytes": 2831
+      "sha256": "82f9c3ee78eb03a4304b9fee408a1a461b35da64006f1cc4c7b5fc1f1801dc48",
+      "bytes": 2976
     },
     {
       "path": "docs/kda-c32-autonomous/reference-manifest.json",
@@ -98,6 +98,11 @@
       "path": "docs/kda-c32-autonomous/references/pr833/tests/atk/README.md",
       "sha256": "5658cdea5ace09b6897bdf5aa5b05c00a8a179545d0297ae30ef7f92ae6c9a8e",
       "bytes": 21575
+    },
+    {
+      "path": "docs/kda-c32-autonomous/SERVERS.md",
+      "sha256": "d763d36ac12a09e7ae4841e04b5d3479ebdd2d0c6aa30754350d2fdabb76512a",
+      "bytes": 7590
     },
     {
       "path": "scripts/kda_c32_autonomous/build_selected.py",
