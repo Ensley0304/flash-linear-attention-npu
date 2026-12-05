@@ -137,6 +137,21 @@ def main():
             if not torch.equal(left.contiguous().view(torch.uint8), right.contiguous().view(torch.uint8)):
                 raise RuntimeError("same-input poisoned FULL launches differ")
         actual, state = copies[-1]
+        if os.getenv("KDA_DBG_LAG"):
+            # Diagnostic: inspect the state-lag fields the kernel left in workspace.
+            import selected_contract as _sc
+            w = workspace.cpu()
+            for hd in range(int(case["heads"])):
+                for slot in range(_sc.PC_SLOTS):
+                    for name, off in (("state", _sc.STATE_OFFSET),
+                                      ("scaled", _sc.STATESCALED_OFFSET),
+                                      ("dbf16", _sc.DELTA_BF16_OFFSET)):
+                        base = hd * _sc.HEAD_BYTES + slot * _sc.RECORD_BYTES + off
+                        raw = w[base:base + 16 * 1024]
+                        seg = raw.view(torch.bfloat16).float()
+                        print("  h%d s%d %-6s min %10.4g max %10.4g nz %5d nan %d" % (
+                            hd, slot, name, seg.min().item(), seg.max().item(),
+                            int((seg != 0).sum().item()), int(torch.isnan(seg).sum().item())))
         if check_finite(actual) or check_finite(state):
             raise RuntimeError("nonfinite FULL output/state")
         timing_words, _, _, _ = tiling_words(case, export_state=False)
