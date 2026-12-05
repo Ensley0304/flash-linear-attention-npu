@@ -540,7 +540,7 @@ __aicore__ inline void RunProducerConsumer(
                 zScaled.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
                     recordBase+StateScaled+valuePart*16*KiB));
                 zDelta.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
-                    recordBase+DeltaBf16+valuePart*16*KiB));
+                    recordBase+DeltaBf16Field+valuePart*16*KiB));
 #if defined(KDA_C32_LAG_SENTINEL)
                 AscendC::DataCopy(zDelta,zeroLag,4096);
                 AscendC::Duplicate(zeroLag,static_cast<bfloat16_t>(0),4096);
@@ -701,7 +701,7 @@ __aicore__ inline void RunProducerConsumer(
                     stateScaled.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
                         prevRec+StateScaled+(quartet ? valuePart*16*KiB : 0U)));
                     deltaBf16.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
-                        prevRec+DeltaBf16+(quartet ? valuePart*16*KiB : 0U)));
+                        prevRec+DeltaBf16Field+(quartet ? valuePart*16*KiB : 0U)));
                 }
 #endif
                 if(!factorPrefetch || chunk==0) {
@@ -1051,7 +1051,7 @@ __aicore__ inline void RunProducerConsumer(
             stateScaled.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
                 rec+StateScaled+(quartet ? valuePart*16*KiB : 0U)));
             deltaBf16.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t *>(
-                rec+DeltaBf16+(quartet ? valuePart*16*KiB : 0U)));
+                rec+DeltaBf16Field+(quartet ? valuePart*16*KiB : 0U)));
 #endif
             score.SetGlobalBuffer(reinterpret_cast<__gm__ float *>(rec+Score));
             d.SetGlobalBuffer(reinterpret_cast<__gm__ typename PcBridgeType<DBf16>::Type *>(
