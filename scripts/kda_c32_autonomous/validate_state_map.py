@@ -92,8 +92,10 @@ def main():
         assert (rank_update or native) and not matrix_add and (native or not receipt.get('trace_enabled'))
         if native:
             assert not a.dual
-            assert receipt['pool_layout']==dict(slot_bytes=180*1024,head_bytes=4*181*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*value_bands+512,identity_bytes=32*1024)
-            WORKSPACE=h*(4*181*1024+(180*1024+3648)*value_bands+512)+32*1024
+            wu_gamma=receipt.get('wu_gamma',False)
+            assert not wu_gamma or value_bands==1
+            assert receipt['pool_layout']==dict(slot_bytes=(204 if wu_gamma else 180)*1024,head_bytes=4*(205 if wu_gamma else 181)*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*value_bands+512,identity_bytes=32*1024)
+            WORKSPACE=h*(4*(205 if wu_gamma else 181)*1024+(180*1024+3648)*value_bands+512)+32*1024
             if receipt.get('dynamic_consumers'):
                 assert receipt['state_transfer_epoch_bytes_per_logical_head']==128
                 WORKSPACE+=h*value_bands*128
@@ -164,7 +166,7 @@ def main():
         launch(candidate,args,GROUPS)
         snapshots.append((out.cpu().clone(),snapshot()))
     def capture_products():
-        if native:return dict(native_resident=True,packed_gamma=receipt.get('packed_gamma',False),pack_v=receipt.get('pack_v',False),cu_seqlens=cu if case['varlen'] else None,pool_workspace=workspace.cpu(),pool_layout=receipt['pool_layout'],capture_scope='actual final resident slots; native Gamma/M/A, no rank products')
+        if native:return dict(native_resident=True,wu_gamma=receipt.get('wu_gamma',False),packed_gamma=receipt.get('packed_gamma',False),pack_v=receipt.get('pack_v',False),cu_seqlens=cu if case['varlen'] else None,pool_workspace=workspace.cpu(),pool_layout=receipt['pool_layout'],capture_scope='actual final resident slots; native Gamma/M/A, no rank products')
         if not pool:return dict(factors=factors.cpu(),products=workspace[PRODUCTS_OFFSET:products_end].cpu())
         # CPU layout normalization of final resident NPU slots, after FULL.
         raw=workspace.cpu();jobs=list(range(max(0,n-4)*h,n*h));ff=[];pp=[]
@@ -208,7 +210,7 @@ def main():
         physical_chip=int(selector),guard_card=a.card,guard_chip=a.chip,soc='Ascend910_9362',
         output_uint8_equal=output_equal,state_uint8_equal=state_equal,finite=True,poison_equal=True,
         workspace_bytes=WORKSPACE,factor_bytes=factors.numel(),product_bytes=product_bytes,dual=a.dual,matrix_add=matrix_add,rank_update=rank_update,pool=pool,native_resident=native,value_bands=receipt.get('value_bands',1),head_group=receipt.get('head_group',1))
-    result.update(math_changed=True,model_case=not (a.weak or a.diagnostic_tokens))
+    result.update(math_changed=True,model_case=not (a.weak or a.diagnostic_tokens),wu_gamma=receipt.get('wu_gamma',False))
     receipt=json.loads((a.build/"map-build.json").read_text())
     result['trace_enabled']=receipt.get('trace_enabled',False)
     if result['trace_enabled']:
@@ -231,7 +233,7 @@ def main():
         rr=json.loads((a.reference_map_build/'map-build.json').read_text())
         assert not case['varlen'] or rr.get('native_varlen_supported',False),'varlen reference must implement cu resets'
         ref_bytes=h*(4*277*1024+(180*1024+3648)*rr.get('value_bands',1))+32*1024 if rr.get('pool') else rr['products_offset']+n*h*rr['product_bytes']['dual' if a.dual else 'bf16']+GROUPS*128
-        if rr.get('native_resident'):ref_bytes=h*(4*181*1024+(180*1024+3648)*rr.get('value_bands',1)+512)+32*1024
+        if rr.get('native_resident'):ref_bytes=h*(4*(205 if rr.get('wu_gamma') else 181)*1024+(180*1024+3648)*rr.get('value_bands',1)+512)+32*1024
         if rr.get('dynamic_consumers'):ref_bytes+=h*rr.get('value_bands',1)*128
         reference_ws=torch.empty(ref_bytes,dtype=torch.uint8,device='npu');reference_out=torch.empty_like(out);reference_final=torch.empty_like(final)
         reference_factors=torch.empty(128 if rr.get('pool') else n*h*FACTOR_BYTES,dtype=torch.uint8,device='npu')

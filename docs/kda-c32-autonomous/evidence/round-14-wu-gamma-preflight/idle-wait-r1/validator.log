@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py", line 324, in <module>
+    try:main()
+        ^^^^^^
+  File "/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py", line 64, in main
+    raise RuntimeError("target chip occupied after imports; no NPU context opened")
+RuntimeError: target chip occupied after imports; no NPU context opened
+[ERROR] 2026-12-06-03:16:04 (PID:3879514, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception

@@ -9,6 +9,9 @@ strict 单列失败。H4 短 dense 的 V13 生产批处理+V64 为 1.565×，尚
 [round-12](evidence/round-12-unified-eight-controls/README.md)。
 [可调消费者 V14/V15](NATIVE-DYNAMIC-DESIGN.md) 已完整实测、精度通过但明显回退，不采用。
 默认 G5 及正确回退未变，八项各自 1.8× 的真实 goal 仍 active。
+后续[W/U+Gamma](NATIVE-WU-GAMMA-DESIGN.md)已完整编码并在A3编译，首个最小精度运行
+等待空卡；[round-14 preflight](evidence/round-14-wu-gamma-preflight/README.md)仅编译与CPU证据，
+不计作新组合 NPU 精度/速度通过。
 
 本窗口迭代状态见 [ITERATIONS.md](ITERATIONS.md)，分段精确修复设计见
 [EXACT-REPAIR-DESIGN.md](EXACT-REPAIR-DESIGN.md)。目标仍为八项各自完整1.8×，未完成。

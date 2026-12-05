@@ -1,0 +1,10 @@
+{
+  "scope": "complete W/U+Gamma compiled source preflight only; no accepted NPU precision/performance in this bundle",
+  "time_utc": "2026-12-05T19:14:21.327007+00:00",
+  "goal_complete": false,
+  "private_only": true,
+  "object_sha256": "b971e9524ccce9763a0c75b8a7620f21772ee61db522b6af2e45e246785f0254",
+  "comment_only_rebuild_byte_identical": true,
+  "precision_status": "pending, see separate NPU runs",
+  "occupancy": "\tProcess id:3878871 Process name:python            Process memory(MB):8518\n"
+}

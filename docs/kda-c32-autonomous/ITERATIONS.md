@@ -311,3 +311,25 @@ selector0/card0/chip0继续；未碰外部进程。旧中断和新目录均保�
 完整包 de2758996f5b34f8e83491be763d2321a917e2a762971dfe2491419b0520c92a。
 同次当前源码全七个V10对象重编与实际八项使用对象逐字节相同，29个可达源+builder
 逐项对Git index，V15原型31个可达源也对齐。下一完整W/U+Gamma组合，公开路由不变。
+
+## 完整 W/U+Gamma 已编码/编译 (round-14 preflight)
+
+新增独立 native_wu_resident.h/raw14 MIX，在线Prepare/Score/Solve/beta/W/U/Y/Gamma/
+Delta/H/O闭环。采用已验证WuPoolBetaOperands batch和WuProduct32，不生成F/B/NegK，
+保留原Gamma/Delta Cube累加和L1状态；Y直接从AIV BF16送Cube，移除M×Corr/Y-local-FIX。
+peer join早于future lease，只有Cube经FIX_S发布ProductsReady；Free等两AIV U读者闭合。
+四槽204KiB/head820KiB/consumer scratch180KiB，metadata位置、workspace和cu/reset
+都按实际新布局接入。builder禁止未支持组合，不改公开G5/驻留路径。
+
+H4 batch单band三次编译同对象SHA。源码核验发现第二回执仍含旧注释，第三次按
+Git index精确字节重传/重编后29个可达源+builder通过，旧回执保存、不改SHA。
+新实际产品审计器支持原布局及204KiB布局、betaK/V逐字节和W/U点积界；原V13/V15
+真实compact回归过。三份真实因子CPU组合可行性仍仅CPU，不作为NPU FULL通过。
+first32 NPU原精度进程正在有界空卡等待，原时全部16颗芯片被外部作业占用，无新组合
+accepted精度/性能，后续继续最小→完整代表→fresh八项。不把未测组合判失败。
+编译preflight完整包 e1ef50a33e49a48836b40d8c5daa67729a05e82d4f03c77fe72545fadf8ca7cf。
+精确index包 71e77ccd96dc7b8fb729251c49646ac83bfc73efc8ba2e7cd613495aa9a5d1ff。
+
+新增WU选项后的默认V10全七对象再次重编，与八项使用对象逐字节同SHA。首轮最小
+运行等待600秒占用后退出，未开context，不判kernel失败。R2有界扫描任一空闲芯片，
+实际selector/card/chip交给原validator/profile守卫复核，原日志和脚本保存，不覆盖前轮。

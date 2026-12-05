@@ -1,6 +1,11 @@
 # W/U 与片上 Gamma 状态组合
 
-这是下一项完整架构候选，尚无该组合的 NPU 实现或速度结论。旧 W/U FULL 回归不作
+本组合已完整编码并在 A3 编译，首个 H4 最小精度检查正等待空卡，尚无 NPU精度/速度结论。
+私有文件 native_wu_resident.h 和 raw14 wrapper保留在线Prepare/WU/Y/Gamma/Delta/H/O，
+原驻留/G5不变。builder使用 --wu-gamma，严格只允许单head/band、packed Gamma、Y-full
+及score-order0/1；强制W@H为FP32，原精度待验，不以CPU可行性替代。
+
+旧 W/U FULL 回归不作
 本组合的结论：这里保留已经实测的 Gamma/Delta Cube 累加及 BF16 L1 状态驻留，
 移除消费链上的 beta correction 和 M×Corr/Y-local-Fix。优先 H4，因为当前 H4 的
 完整 C64/C32 较低：统一版两cu约1.119/1.148，短dense新V13为1.565。

@@ -1,0 +1,86 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-wu-gamma-preflight-v1-index-evidence.tar.gz",
+  "archive_sha256": "71e77ccd96dc7b8fb729251c49646ac83bfc73efc8ba2e7cd613495aa9a5d1ff",
+  "files": [
+    {
+      "file": "native-wu-gamma-h4-v1/map-build.json",
+      "archive_path": "native-wu-gamma-h4-v1/map-build.json",
+      "sha256": "a8faab316cb63c05d94e12725bc05db79125a45ab986ad14c38d6f6aaa1bafb9"
+    },
+    {
+      "file": "native-wu-gamma-h4-v1-current/map-build.json",
+      "archive_path": "native-wu-gamma-h4-v1-current/map-build.json",
+      "sha256": "f7c7a7f6743710dc4c24c22b94755be745359c7086ef1ec9c49a47f407553c94"
+    },
+    {
+      "file": "native-wu-gamma-h4-v1-index/map-build.json",
+      "archive_path": "native-wu-gamma-h4-v1-index/map-build.json",
+      "sha256": "263952cf11bf4cac4b7a1e94981dcc047a550161abc9d02adc2c8422630d63cb"
+    },
+    {
+      "file": "artifacts/native-wu-preflight-v1-index.json",
+      "archive_path": "artifacts/native-wu-preflight-v1-index.json",
+      "sha256": "9d07f0562e0e812a66edbc64632ed7b2bc3d57bab5382b1782cf1faf86589111"
+    },
+    {
+      "file": "artifacts/native-wu-preflight-v1.json",
+      "archive_path": "artifacts/native-wu-preflight-v1.json",
+      "sha256": "d5a84a95d096407fb8735205088e9002498c49e96234d98b36a2e50807c36e7f"
+    },
+    {
+      "file": "artifacts/audit-native-wu-layout-backcompat-v13.json",
+      "archive_path": "artifacts/audit-native-wu-layout-backcompat-v13.json",
+      "sha256": "581b5fd2eaa1c0da29d98ce43de5a06eb9980deb2452a6423db464586b62b775"
+    },
+    {
+      "file": "artifacts/wu-gamma-short-v1.json",
+      "archive_path": "artifacts/wu-gamma-short-v1.json",
+      "sha256": "6e2df406570f47c9d042e2f3f524bf777641da8b357a1ab91fe929418201e03f"
+    },
+    {
+      "file": "artifacts/wu-gamma-weak-nonzero-v1.json",
+      "archive_path": "artifacts/wu-gamma-weak-nonzero-v1.json",
+      "sha256": "ebb5de4adabcba4b1f937054c5b56e65539b78c8f698567b7d5ff2efd0b5b52b"
+    },
+    {
+      "file": "artifacts/wu-gamma-long-v1.json",
+      "archive_path": "artifacts/wu-gamma-long-v1.json",
+      "sha256": "5496a23b48e7f3eb6b487f69d3a5416eb11477b8ac73bd36b693f13f8ed0c9e3"
+    },
+    {
+      "file": "artifacts/audit-native-wu-layout-backcompat-v15.json",
+      "archive_path": "artifacts/audit-native-wu-layout-backcompat-v15.json",
+      "sha256": "5d4a2adcd15aaff85c96b79e54aa50f3b65b6b6ec01f22692086b9370611a1eb"
+    },
+    {
+      "file": "scripts/build_native_resident.py",
+      "archive_path": "scripts/build_native_resident.py",
+      "sha256": "daa53b100886a126291d635bbd2b3feb275549d03670ca34e1415a8a81e5b935"
+    },
+    {
+      "file": "scripts/validate_state_map.py",
+      "archive_path": "scripts/validate_state_map.py",
+      "sha256": "6dd9dc9c11a5a67c376f55648a0d5c757d96b245cdbbba3dcb3645091654bdb5"
+    },
+    {
+      "file": "scripts/audit_native_context.py",
+      "archive_path": "scripts/audit_native_context.py",
+      "sha256": "362b8b04fc5820621b90599390728ee69f38480c749f12c077bbc2e49199beb5"
+    },
+    {
+      "file": "scripts/analyze_wu.py",
+      "archive_path": "scripts/analyze_wu.py",
+      "sha256": "915e71737241fd2f597d1e93d1005c28592251f2c0bc0c50ffda0f222e7a4c7d"
+    },
+    {
+      "file": "orchestration/run_native_wu_round.py",
+      "archive_path": "orchestration/run_native_wu_round.py",
+      "sha256": "ff6ddf11e1cd1e36bdd305a97a343f21b2fdd0c13f1431343cad38bebcaa34da"
+    },
+    {
+      "file": "orchestration/archive_native_wu_index_preflight.py",
+      "archive_path": "orchestration/archive_native_wu_index_preflight.py",
+      "sha256": "b4c2a4008e719dccffcbd32268488e7a1448ff43f1f443dce38d74facc6d4a46"
+    }
+  ]
+}

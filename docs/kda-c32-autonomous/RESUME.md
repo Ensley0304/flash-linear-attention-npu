@@ -1,4 +1,24 @@
-最新 round-12：统一驻留 V10 全八项 fresh 原 CPU FP64/mixed attention、poison/finite
+最新 round-14：完整W/U+Gamma组合已编码/编译，私有native_wu_resident.h/raw14。
+--wu-gamma只支持单head/band、packed-Gamma/Y-full、score0/1，FP32 W@H。
+三次H4 batch编译对象逐字节同SHA，第三次-index精确源码同Git index实现；旧V13/V15实际compact
+审计器兼容回归过。新W/U实际beta操作数/点积界审计已接入，尚无新组合NPU精度/性能结论。
+首轮 run_native_wu_round.py /session25450 已因600秒芯片占用退出，未开context；
+原日志及冻结validator保留在round-14/idle-wait-r1，不是新kernel失败。
+当前唯一runner /tmp/codex-kda-c32-autonomous-a3-20261205/run_native_wu_any_idle_r2.py，
+本地exec session42060。read-only扫描任一空闲A3芯片（每轮有界600秒），按实际selector
+传入card/chip/env，再由原validator/profile守卫复核；不预留芯片、不放宽guard。
+先32、672、完整H4原FP64/mixed，再同context V13/WU/V13完整Task+C64。
+先核worker/日志，别重复启动；所有16芯片曾被
+同批外部作业占用，未停止别人/重置卡。日志 artifacts/native-wu-gamma-h4-*-v1.log，
+R2日志/结果均增加-r2后缀；availability artifacts/native-wu-any-idle-r2.json。
+结果同名目录，R2用精确index重编 native-wu-gamma-h4-v1-index
+与原build对象同SHA。若等待600秒失败，保存原失败目录，重新核空卡后用新目录继续。
+编译preflight包 e1ef50a33e49a48836b40d8c5daa67729a05e82d4f03c77fe72545fadf8ca7cf。
+精确index包 71e77ccd96dc7b8fb729251c49646ac83bfc73efc8ba2e7cd613495aa9a5d1ff。
+新增WU选项后默认V10全七对象再次重编，与八项已验对象逐字节相同，回执在round-14/default-v10-rebuild。
+仍无新组合 accepted NPU结果；不要把此前八项V10通过移植到本组合。
+
+round-12：统一驻留 V10 全八项 fresh 原 CPU FP64/mixed attention、poison/finite
 通过，完整 task-only 正向倍率依 cases 顺序为 1.330140/1.119439/1.388693/1.148312/
 1.662793/1.520219/1.625944/1.278566。H4短varlen 原/r2 真 foreign 拒绝，r3 guard过；
 不要混淆 task-summary 的保守 occupancy_verified=false 与独立 guard 结果。
@@ -20,7 +40,7 @@ selector14/card7/chip0近期持续被外部作业占用，确认自己的等待�
 该进程并保存日志，改用实时空闲的selector0/card0/chip0，所有NPU身份/guard再次核验。
 所有芯片均非预占；下一轮继续先实时核验占用，不假设0或14空闲。
 HReady 额外 workspace 已由 builder/validator 准确记录，非纯片上状态，不得隐瞒GM成本。
-下一优先完整 W/U+Gamma 组合，目前只有三组真实因子 CPU 可行性，尚无 NPU组合实现/性能；见相应设计。
+完整 W/U+Gamma 组合最新进度见本文件首段；CPU三组仅可行性，NPU精度/性能仍待验。
 所有候选仍 private、默认 G5 不变，八项各1.8真实goal保持active。
 
 round-10/11：双head完整 V1、波前V2、V64波前V3 均过原短模型精度，但 H8 Task

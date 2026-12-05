@@ -22,16 +22,20 @@ def main():
     p.add_argument('--prepare-batch',choices=('route','on','off'),default='route',help='explicit norm/factor batching override; route preserves historical case flags')
     p.add_argument('--dynamic-consumers',type=int,default=0,help='cyclic head schedule with two projected jobs per consumer and online BF16 GM state transfer')
     p.add_argument('--dynamic-opportunistic',action='store_true',help='project a second chain only when its state and factors are already available')
+    p.add_argument('--wu-gamma',action='store_true',help='complete online W/U producer and original Gamma/Delta L1 state; Y=BF16(U-WH)')
     a=p.parse_args();home=Path(os.environ['ASCEND_HOME_PATH']);a.output.mkdir(parents=True,exist_ok=True)
     if a.head_group==2 and (a.trace or a.v_batch or a.merged_ready or a.pack_v or a.single_free or not a.y_full_fix or not a.packed_gamma):
         p.error('head-group2 requires packed-gamma and y-full-fix; trace/v-batch/merged-ready are separate unsupported controls')
     if a.pair_wavefront and a.head_group!=2:p.error('pair-wavefront requires head-group2')
     if a.dynamic_opportunistic and not a.dynamic_consumers:p.error('dynamic-opportunistic requires dynamic-consumers')
+    if a.wu_gamma and (a.head_group!=1 or a.value_bands!=1 or a.dynamic_consumers or a.trace or a.v_batch or a.merged_ready or a.pack_v or a.single_free or not a.y_full_fix or not a.packed_gamma):
+        p.error('W/U+Gamma requires packed-gamma/y-full-fix, single head/band and unmodified scheduling controls')
     if a.dynamic_consumers and (a.head_group!=1 or a.trace or a.v_batch or a.merged_ready or a.pack_v or a.single_free or not a.y_full_fix or not a.packed_gamma):
         p.error('dynamic schedule requires packed-gamma/y-full-fix and separate unmodified producer controls')
     if a.variant_tag and not re.fullmatch('[a-z0-9_]+',a.variant_tag):p.error('variant-tag must use lowercase letters, digits or underscore')
     source='tests/compile/chunk_kda_c32_native_pair.cpp' if a.head_group==2 else 'tests/compile/chunk_kda_c32_native_resident.cpp'
     if a.dynamic_consumers:source='tests/compile/chunk_kda_c32_native_dynamic.cpp'
+    if a.wu_gamma:source='tests/compile/chunk_kda_c32_native_wu_resident.cpp'
     cases={c['key']:c for c in read_cases()['cases'] if a.case in ('all',c['id'])}
     if not cases:p.error('unknown H4/H8 case')
     if a.dynamic_consumers and any(not 0<a.dynamic_consumers<c['heads']*a.value_bands for c in cases.values()):
@@ -53,6 +57,7 @@ def main():
         if a.prepare_batch!='route':entry+='_pb_'+a.prepare_batch
         if a.dynamic_consumers:entry+=f'_dc{a.dynamic_consumers}'
         if a.dynamic_opportunistic:entry+='_opp'
+        if a.wu_gamma:entry+='_wu'
         options=dict(build_options(case),NATIVE_ENTRY=entry,KDA_NATIVE_VALUE_BANDS=a.value_bands,KDA_C32_Y_FULL_FIX=a.y_full_fix,KDA_NATIVE_TRACE=a.trace)
         options['KDA_NATIVE_PACKED_GAMMA']=a.packed_gamma
         options['KDA_NATIVE_V_BATCH']=a.v_batch
@@ -67,6 +72,10 @@ def main():
         if a.prepare_batch!='route':
             options['KDA_C32_PREPARE_QK_BATCH']=a.prepare_batch=='on'
             options['KDA_C32_FACTOR_SUB_BATCH']=a.prepare_batch=='on'
+        if a.wu_gamma:
+            if options['KDA_C32_SCORE_ORDER']==2:p.error('W/U producer has its own Solve publication; score-order2 is unsupported')
+            options['KDA_D_BRIDGE_BF16']=False
+            options['KDA_WU_BETA_BATCH']=True
         cmd=['bisheng','-xcce','-std=c++17','-O2','--cce-aicore-arch=dav-c220','--cce-aicore-only']
         cmd+=['-I'+str(home/x) for x in ('asc','asc/include','asc/include/basic_api','aarch64-linux/ascendc/include/highlevel_api')]
         cmd+=[f'-D{k}={str(v).lower() if isinstance(v,bool) else v}' for k,v in options.items()]
@@ -79,9 +88,9 @@ def main():
     paths+=[ROOT/source,Path(__file__).resolve()]
     for source in paths:
         dest=a.output/'sources'/source.relative_to(ROOT);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,dest)
-    receipt=dict(objects=rows,family='native_resident',native_resident=True,math_changed=True,blocks=20,
+    receipt=dict(objects=rows,family='native_wu_gamma' if a.wu_gamma else 'native_resident',native_resident=True,wu_gamma=a.wu_gamma,math_changed=True,blocks=20,
         trace_enabled=a.trace,matrix_add=False,rank_update=False,pool=True,value_bands=a.value_bands,y_full_fix=a.y_full_fix,packed_gamma=a.packed_gamma,v_batch=a.v_batch,merged_ready=a.merged_ready,head_group=a.head_group,pair_wavefront=a.pair_wavefront,pack_v=a.pack_v,native_varlen_supported=a.head_group==1,variant_tag=a.variant_tag,single_free=a.single_free,prepare_batch=a.prepare_batch,
-        pool_layout=dict(slot_bytes=180*1024,head_bytes=4*181*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*a.value_bands+512,identity_bytes=32*1024),
+        pool_layout=dict(slot_bytes=(204 if a.wu_gamma else 180)*1024,head_bytes=4*(205 if a.wu_gamma else 181)*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*a.value_bands+512,identity_bytes=32*1024),
         dynamic_consumers=a.dynamic_consumers,dynamic_opportunistic=a.dynamic_opportunistic,state_transfer_epoch_bytes_per_logical_head=128 if a.dynamic_consumers else 0,
         products_offset=None,product_bytes=dict(bf16=0,dual=None),
         head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),

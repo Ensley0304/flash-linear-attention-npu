@@ -12,7 +12,9 @@ def main():
     h=ctx['case']['heads'];n=ctx['case']['tokens']//32;raw=ctx['pool_workspace'];rows=[]
     for chunk in range(max(0,n-4),n):
         for head in range(h):
-            slot=chunk%4;base=head*4*181*1024+slot*180*1024;meta=head*4*181*1024+4*180*1024+slot*1024
+            layout=ctx['pool_layout'];slot_bytes=layout['slot_bytes'];head_bytes=layout['head_bytes']
+            assert slot_bytes in (180*1024,204*1024) and head_bytes==4*(slot_bytes+1024)
+            slot=chunk%4;base=head*head_bytes+slot*slot_bytes;meta=head*head_bytes+4*slot_bytes+slot*1024
             g=raw[meta+128:meta+640].view(torch.float32).to(torch.bfloat16)
             if ctx.get('packed_gamma',False):
                 actual=raw[base+148*1024:base+152*1024].view(torch.bfloat16).reshape(8,16,16)
@@ -27,17 +29,36 @@ def main():
                 packed=raw[base+52*1024:base+60*1024].view(torch.bfloat16).reshape(32,128)
                 original=ctx['inputs'][2][0,chunk*32:(chunk+1)*32,head,:].contiguous() if 'inputs' in ctx else ctx['resident_input_v'][len(rows)]
                 row['raw_v_uint8_equal']=torch.equal(packed.view(torch.uint8),original.view(torch.uint8))
+            if ctx.get('wu_gamma',False):
+                assert slot_bytes==204*1024
+                def bf(at,r,c):return raw[base+at:base+at+r*c*2].view(torch.bfloat16).reshape(r,c)
+                m=bf(48*1024,32,32).double();kp=bf(32*1024,32,128)
+                bk,bv=bf(68*1024,32,128),bf(52*1024,32,128)
+                beta=raw[meta:meta+128].view(torch.float32)
+                original=ctx['inputs'][2][0,chunk*32:(chunk+1)*32,head,:].contiguous() if 'inputs' in ctx else ctx['resident_input_v'][len(rows)]
+                row['beta_k_uint8_equal']=torch.equal(bk.view(torch.uint8),(kp.float()*beta[:,None]).bfloat16().view(torch.uint8))
+                row['beta_v_uint8_equal']=torch.equal(bv.view(torch.uint8),(original.float()*beta[:,None]).bfloat16().view(torch.uint8))
+                for name,actual,right in [('W_bf16',bf(180*1024,32,128),bk),('U_fp32',raw[base+188*1024:base+204*1024].view(torch.float32).reshape(32,128),bv)]:
+                    right=right.double();value=m@right;uf=2**-24;ub=2**-8
+                    bound=(32*uf/(1-32*uf))*(m.abs()@right.abs())
+                    if name=='W_bf16':bound=(1+ub)*bound+ub*value.abs()+2**-134
+                    delta=(actual.double()-value).abs();passed=bool(torch.isfinite(actual).all()) and bool((delta<=bound+torch.finfo(torch.float32).tiny).all())
+                    row[name]=dict(pass_bound=passed,max_abs=float(delta.max()),max_bound=float(bound.max()),max_bound_ratio=float((delta/bound.clamp_min(1e-300)).max()))
             rows.append(row)
     report=dict(scope='actual final resident Gamma only; not every chunk and not a speed result',
         context_sha256=hashlib.sha256(a.context.read_bytes()).hexdigest(),auditor_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         loaded_case=ctx['case'],rows=rows,passed=all(r['gamma_diagonal_uint8_equal'] and r['finite'] and r.get('raw_v_uint8_equal',True) for r in rows))
     report['gamma_storage']='eight packed NZ diagonal fractals only' if ctx.get('packed_gamma',False) else 'dense ND diagonal'
+    if ctx.get('wu_gamma',False):
+        report['scope']='actual final resident Gamma, online beta operands and W/U dot bounds; not every chunk or a speed result'
+        report['passed'] &= all(r['beta_k_uint8_equal'] and r['beta_v_uint8_equal'] and r['W_bf16']['pass_bound'] and r['U_fp32']['pass_bound'] for r in rows)
     if a.compact_output:
         item={k:ctx[k] for k in ('case','native_resident','capture_scope','pool_workspace','pool_layout','candidate_output','candidate_state')}
         item['packed_gamma']=ctx.get('packed_gamma',False)
         item['pack_v']=ctx.get('pack_v',False)
+        item['wu_gamma']=ctx.get('wu_gamma',False)
         item['cu_seqlens']=ctx.get('cu_seqlens')
-        if ctx.get('pack_v',False):
+        if ctx.get('pack_v',False) or ctx.get('wu_gamma',False):
             item['resident_input_v']=torch.stack([ctx['inputs'][2][0,c*32:(c+1)*32,head,:].contiguous() for c in range(max(0,n-4),n) for head in range(h)])
         item['input_identity']=[dict(shape=list(z.shape),dtype=str(z.dtype),sha256=hashlib.sha256(z.contiguous().view(torch.uint8).numpy().tobytes()).hexdigest()) for z in ctx['inputs']]
         item['original_context_sha256']=report['context_sha256']
