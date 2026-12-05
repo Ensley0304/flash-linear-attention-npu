@@ -1984,7 +1984,11 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_C32_PAIR_STATS)
     {
         const int32_t busy=static_cast<int32_t>(AscendC::GetSystemCycle()-pairStatsT0);
-        const uint32_t unit=pair*2U+role;
+#if defined(__DAV_C220_CUBE__)
+        const uint32_t unit=pair*4U+role*2U;          // AIC has no lane
+#else
+        const uint32_t unit=pair*4U+role*2U+lane;     // per-AIV-lane probe
+#endif
         AscendC::WriteGmBypassDCache<int32_t>(
             reinterpret_cast<__gm__ int32_t *>(factorStream+uint64_t(unit)*32),busy);
         AscendC::WriteGmBypassDCache<int32_t>(

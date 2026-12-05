@@ -144,16 +144,17 @@ def main():
             # execution unit into the unused factors stream.
             fs = factors.cpu().view(torch.int32)
             rows = []
-            for unit in range(16):
+            for unit in range(40):
                 busy = int(fs[unit * 8])
                 chunk = int(fs[unit * 8 + 4])
                 if busy:
-                    rows.append((unit // 2, unit % 2, busy, chunk))
+                    rows.append((unit // 4, (unit // 2) % 2, unit % 2, busy, chunk))
             if rows:
-                b = [r[2] for r in rows]
-                print("  pairs(unit=2p+r): p/r/busy_us/chunks")
-                for pair, role, busy, chunk in rows:
-                    print("    %d/%d  %8.1f us  %5d chunks" % (pair, role, busy * 0.02, chunk))
+                b = [r[3] for r in rows]
+                print("  unit=pair/role/lane")
+                for pair, role, lane, busy, chunk in rows:
+                    print("    %d/%d/%d  %8.1f us  %5d chunks" % (
+                        pair, role, lane, busy * 0.02, chunk))
                 print("  busy spread: %.1f%% (max %.1f us, min %.1f us)" % (
                     100.0 * (max(b) - min(b)) / max(b), max(b) * 0.02, min(b) * 0.02))
             else:
