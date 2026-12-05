@@ -1193,3 +1193,50 @@ M2b 已用掉 6 轮，六次失败都卡在"跨核可见性"这一层，而**我
 - **(D2)** 换 `msprof op simulator` 之外的 trace 手段（如果 A3 上能跑起来，我可以试着让它
   给出 abort/数据不一致时的那条指令）。
 - **(D3)** 冻结 D：把当前 1.186–1.353 固化成完整交付（文档已 55 节），D 作为后续分支留着。
+
+## 56. 第 17 轮：建成毫秒级复现 + 字段转储，查出两个真 bug
+
+**复现用例**：新增 `dbg-h4-t128`（T=128，即 **4 个 chunk，正好绕满 4 个 slot 一圈**，
+其余配置与 `h4-t16384-dense` 相同）。基线在该 case 上 `precision_pass=true`，lag 路径失败，
+单次运行毫秒级。`read_cases` 的断言改为"非 `dbg-` 的 case 必须恰好 8 个"，
+`dbg-*` 永不进入验收口径（已写进 notes）。
+
+**字段转储**：`validate.py` 加 `KDA_DBG_LAG=1`，跑完直接打印 workspace 里
+`State / StateScaled / DeltaBf16` 每个 head×slot 的 min/max/非零数/NaN 数。第一次拿到真数据：
+
+```
+h0 s0 state  nan  nz 8192 nan 1408
+h0 s0 scaled  0    nz    0 nan 0      <- chunk0 的 gamma*0 = 0，正确
+h0 s1 scaled nan  nz 8192 nan 1408
+h0 s0 dbf16  -2.862e-16 nz 8192 nan 0  <- 0xa5 填充值，说明压根没写过
+```
+
+`dbf16` 全是 `0xa5`（workspace 的初始填充），说明**我的 delta 发布和 slot-0 清零都没执行**。
+
+**由此查出两个真 bug**：
+
+1. **守卫写死了**：`#if defined(KDA_C32_STATE_LAG) && KDA_EARLY_GAMMA` 在本仓的
+   `-DKDA_EARLY_GAMMA=true` 下**求值为假**（预处理器把 `true` 当未定义标识符→0），
+   所以凡是用这个复合守卫的代码（AIC 的两项式、slot-0 清零等 6 处）从来没被编译进对象。
+   已全部改成只用 `defined(KDA_C32_STATE_LAG)`（块内部本来就有 `if constexpr (EarlyGamma)`）。
+2. **scratch 落在另一个活着的 work slot 上**：我把 cast 的临时缓冲放在 `W+84 KiB` / `W+100 KiB`，
+   但 `WorkSlots=2`、两个 68 KiB 的 work slot 是**按 chunk 奇偶交替使用**的，
+   `W+68..136` 属于另一个 slot，正在被用。已改用 `nextState`
+   （`FinishState64` 之后才写它，且发布时已 `WaitFlag<MTE3_V>`），slot-0 清零改用 `WorkUb`
+   （循环前别无它用；`bank` 在 setup 作用域里不可见，编译报错过了第一个选择）。
+
+修完两个 bug 后**仍然**：`dbf16` 全 0xa5、`state` 从 chunk 0 起就 NaN。
+也就是说 delta 发布那段代码（第 1614–1627 行，结构上无条件、已在 `defined` 守卫内、
+编译通过）在实际运行里没有产生可见写入——这是下一轮要查的第一件事。
+
+## 57. 第 17 轮结论
+
+- **工具链建成了**：毫秒级复现 + 字段转储，从此不必再靠盲猜（这是本轮最大的进展）。
+- 查出并修掉 **2 个真 bug**（死守卫、work-slot 别名），都写进了提交历史。
+- M2b 仍未通：`DeltaBf16` 未写入、`state` 从 chunk 0 起 NaN。
+- 默认构建仍与出货 `a3-sel8` 逐 bit 相同（本轮开始时验证过 3 个 case）；
+  所有 lag 代码默认关闭；出货八项 **1.186–1.353** 不变。
+
+**下一轮第一件事**：确认 `deltaBf16` 的 GM 绑定地址与转储地址一致
+（在 kernel 里把 `deltaBf16` 的地址低 32 位写进 `factors` 尾部，再由 Python 读出来比对），
+这是唯一能一次性区分"没写"与"写到了别处"的办法。
