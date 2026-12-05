@@ -211,8 +211,6 @@ S1(score)+S2(solve) 只在 chunk j 自己的时间窗内生产，而 j+1 的因�
 舍入点的变化 —— 后者正是历史 W/U 全链路失败的位置，必须先单独验证这一舍入点能否过原 mixed。
 这属于多轮工作量的重写，不是本轮能收口的调参。
 
-## 13. 复现 A2 口径
-
 ## 13. 另外两条已验证的结论（同轮）
 
 **(a) 默认路径未被消融宏扰动。** 用 `build_selected.py --keys gl_base_on_o0_s1_p0` 在 A2 重编，
@@ -238,3 +236,27 @@ A2 msprof：C32 **1841.1 µs** vs 基线 1852.9 µs（**−0.6%，噪声内**）
 所以先做一个**有界数值可行性实验**（不重写调度）：
 在私有诊断构建里同时算出 `D_old` 与 `D_new`，逐 chunk 比较 FP32 差与最终 attention 输出的原 mixed，
 确认可行再动协议。若该判据不通过，则 1.8× 在当前精度合同下没有已知路径，需要用户改约束。
+
+## 15. 复现 A2 口径
+
+```bash
+cd /home/chenlinxin/dsh-kda-c32-20261205/source
+source /usr/local/Ascend/cann-9.2.0/set_env.sh
+export ASCEND_RT_VISIBLE_DEVICES=7
+python scripts/kda_c32_autonomous/build_selected.py --output ../build/selected-build --jobs 8
+# 逐 case 的火炬口径：C32 一个 op，C64 三个 op（P/H/F）先求和再取中位
+msprof --task-time=l0 --output=../profile/<case> \
+  --application="<venv>/bin/python scripts/kda_c32_autonomous/validate.py \
+   --build ../build/selected-build --case <case> --output ../accuracy/prof-<case> \
+   --c64 --skip-fp64 --allow-soc Ascend910B3"
+python scripts/kda_c32_autonomous/summarize_msprof.py \
+  --csv <PROF>/mindstudio_profiler_output/op_summary_*.csv \
+  --case <case> --output ../accuracy/eight/<case>.json
+# 逐 case 覆盖一个编译选项（例：开 D 的 BF16 桥）
+python scripts/kda_c32_autonomous/build_selected.py --output ../build/br --jobs 4 \
+  --keys gl_base_on_o0_s1_p0 --set KDA_D_BRIDGE_BF16=true
+```
+
+注意：A2 无 GitHub/A3 出口，同步走本机 `tar` + `scp`；`build_selected.py` 在没有 `.git`
+的平铺源码树下会用 `KDA_SOURCE_REV` 记录身份。
+
