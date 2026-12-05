@@ -1659,7 +1659,7 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE) && defined(__DAV_C220_CUBE__)
         const bool traceEnabled=
 #if defined(KDA_PC_TRACE_SAFE)
-            quartet && td->outputFinalState;
+            td->outputFinalState;  // diagnostic build: also covers non-quartet
         const uint64_t cubeRow=0;
         GM_ADDR cubeTraceBase=finalState+uint64_t(group*3)*256;
 #else
@@ -1691,7 +1691,7 @@ __aicore__ inline void RunProducerConsumer(
 #if defined(KDA_PC_TRACE) && defined(__DAV_C220_VEC__)
         const bool traceEnabled=
 #if defined(KDA_PC_TRACE_SAFE)
-            quartet && td->outputFinalState;
+            td->outputFinalState;  // diagnostic build: also covers non-quartet
         const uint64_t row=0;
         GM_ADDR vecTraceBase=finalState+uint64_t(group*3+1+lane)*256;
 #else
