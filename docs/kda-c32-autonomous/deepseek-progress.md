@@ -1145,3 +1145,51 @@ lane 1 写 64..127 行），所以 AIC 必须等**两条 lane 各自的** epoch�
 BF16 结果写进同一 slot 的两半（本来就是），然后用一次 `CrossCoreSetFlag`/`WaitFlag` 在
 pair 内同步，由 `maOwner` lane 统一写 epoch。这样 AIC 只需等一个 epoch，与现有
 `solveEpoch` 的使用方式完全对称。
+
+## 54. 第 16 轮：M2b 六次尝试全部失败，判定需要换工具或换方案
+
+本轮又排除了两个具体缺陷，但仍然 `attention-only timed output differs`（同一输入两次 launch 不一致）：
+
+- **加了 DDR fence**（两条发布 + slot-0 清零之后）：仍然不一致。
+- **发现并修掉一个真实的 L1 竞争**：原有 `LoadProjectState128(nz[StateL1/2+sb], state)` 与新的
+  `LoadProjectState128(nz[StateL1/2+sb], stateScaled)` 写**同一块 L1 区域**，两次异步 MTE2 无等待→
+  后者可能先落盘。已改成 lag 路径下不再装合并 state。仍然不一致。
+
+累计六种假设、六次失败：
+
+| # | 尝试 | 结果 |
+|---|---|---|
+| 1 | 表放 180 KiB 末尾（cached gather） | 崩溃 |
+| 2 | 两次 L0C 累加 MMAD | `aicore exception` abort |
+| 3 | k=2K 拼接单 MMAD | `nonfinite` |
+| 4 | k=128 退化（只第一项） | 有限但**不确定** |
+| 5 | + DDR fence | 仍不确定 |
+| 6 | + 修掉 L1 双重装载竞争 | 仍不确定 |
+
+**这一轮建立的正确认知**（有价值，写下来）：
+- AIC 在 chunk j 的 S3 之前等的是 `VecReadyFlag(chunk j)`（第 619 行），而该 flag 由 AIV 在
+  自己的 chunk j 开头（第 1420 行）设置。由于 AIV 是顺序执行，这等于"AIV 已完成 chunk j-1 的
+  S7"——**这就是 `wait_state` 的真实来源**，也是整条链的关键。
+- AIV 侧的 `StateReadyFlag`（第 1699 行）与 AIC 的 `CrossCoreWaitFlag(StateReadyFlag)`（第 982 行）
+  构成另一条顺序，两者叠加才保证 state 可见。
+- 我新增的两个字段只落在第一条顺序（`VecReadyFlag`）的保护下，**而这正是 AIC 想摆脱的那条依赖**——
+  所以"既想早读、又被这条 flag 保护"本身就是矛盾的：一旦放开，保护就没了。要真正实现滞后，
+  必须新造一个**更早的** flag，而不是复用现有顺序。
+
+## 55. 结论与建议
+
+M2b 已用掉 6 轮，六次失败都卡在"跨核可见性"这一层，而**我没有指令级 trace 工具来定位**
+（`msprof op simulator` 在这一版只跑得出约 420 µs 的片段，且此前 A3 的 msprof 长期不可用）。
+继续盲猜的期望收益很低。
+
+**现状是安全的**：本轮又验证了默认构建与出货 `a3-sel8` 在 3 个 case 上**逐 bit 相同**，
+所有 D 的代码都在 `KDA_C32_STATE_LAG`（及 3 个诊断子开关）之下默认关闭，
+出货八项仍是 **1.186–1.353**、8/8 原 CPU FP64 + 原 mixed 通过。
+
+**我建议的下一步（需要用户选）**：
+- **(D1)** 继续 D，但换方法：先做一个**只跑 4 个 chunk 的最小复现 kernel**（把 chunk 数压到 4、
+  单 head、单 pair），在极小规模上把"更早的 flag"这条逻辑调通，再放回全尺寸。
+  这是工程上正确的做法，但预计还要 4–8 轮。
+- **(D2)** 换 `msprof op simulator` 之外的 trace 手段（如果 A3 上能跑起来，我可以试着让它
+  给出 abort/数据不一致时的那条指令）。
+- **(D3)** 冻结 D：把当前 1.186–1.353 固化成完整交付（文档已 55 节），D 作为后续分支留着。
