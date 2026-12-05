@@ -1377,3 +1377,67 @@ recordBase = workspace + (quartet ? pair/2 : pair)*PcHeadBytes
 1. 换 AIC/AIV 配比或更多核（外部条件）；
 2. 重新审视频率/带宽层面的东西（例如让 C32 的产物布局更利于 DMA 合并），但我在第 28 节已经
    用硬件计数说明 kernel 是**延迟/协议**受限，单纯 kernel 内改动空间很小。
+
+## 65. 第 21 轮：交付固化成一条命令，并跑通验证
+
+新增 `scripts/kda_c32_autonomous/verify_deliverable.sh [passes] [tag]`：
+拉分支 → 重建出货对象 → 对**出货对象本身**跑原 CPU FP64 + 原 mixed 门槛 →
+八项 `msprof --task-time=l0`（warmup2/repeat5、每 call 三项和取 median）→ 打印表格。
+所有产物落在 `$KDA_BASE`（默认 `/data/deepseek-kda-c32-20261205`）。
+
+**A3 上端到端跑通（commit `0a00cddb`）**：
+
+```
+== commit 0a00cddb...
+== build  {"objects": 7}
+== precision gate on the shipped objects: original CPU FP64 + original mixed
+   cases 9  precision_pass True  mixed_pass n/a     <- 当时 --case all 还包含 dbg case
+   runner exit: 0
+== measured pass 1 / 2 / 3
+
+case                   C32 med us C64 med us    ratio spread%      n needs<=1.5
+h4-t16384-dense            1925.2     2409.3    1.251     3.7      3     1606.2
+h4-t16384-varlen           1598.9     2042.1    1.277     2.1      3     1361.4
+h4-t131072-dense          15105.4    19619.6    1.299     3.3      3    13079.7
+h4-t131072-varlen         12690.2    16654.6    1.312     0.4      3    11103.1
+h8-t16384-dense            2549.2     3021.2    1.185     1.8      3     2014.1
+h8-t16384-varlen           2224.4     2821.4    1.268     1.1      3     1880.9
+h8-t131072-dense          20341.5    23911.1    1.175     1.7      3    15940.7
+h8-t131072-varlen         18198.1    22228.8    1.221     0.3      3    14819.2
+
+>=1.5x: 0/8   >=1.8x: 0/8
+```
+
+顺手修掉一处：`--case all` 之前把 `dbg-h4-t128` 也算进去了（所以显示 cases 9），现在只取八项。
+
+## 66. 关于跨 session 的绝对电平漂移（必须写清）
+
+同一次运行内 `C32/C64` 是配对的，**倍率可比**；但**绝对时间在 session 之间会漂 3–4%**：
+
+| case | 第 13 轮（`s8` 三轮） | 本轮（`final` 三轮） | 漂移 |
+|---|---:|---:|---:|
+| h4-t16384-dense | 1867.5 µs | 1925.2 µs | +3.1% |
+| h4-t131072-dense | 14696.1 µs | 15105.4 µs | +2.8% |
+| h8-t131072-dense | 20303.1 µs | 20341.5 µs | +0.2% |
+| h4-t131072-varlen | 12670.4 µs | 12690.2 µs | +0.2% |
+
+只有两个 H4-dense case 漂了约 3%，其余基本不变——本轮这两项的 spread 也偏大（3.7%、3.3%，
+而第 13 轮是 1.9%、2.0%），所以更像是**设备状态/邻居负载**在这两个 case 上更敏感。
+
+**因此交付口径应写成**：八项 **1.18–1.35**（三轮中位，同一运行内配对），
+单次运行内 spread 0.3–3.7%，跨 session 绝对电平可漂约 3%。
+之前我报的 1.292/1.353 与今天的 1.251/1.299 都在这个区间内，不是新结论冲突。
+
+**配置改动的依据一直是"同 session 配对 A/B"**（每侧 ≥3 样本）：
+qk 批处理、`EARLY_GAMMA`、`SCORE_ORDER`、`LagOutput`、`SLOT_PIPELINE=false` 都是这样定的；
+绝对电平会漂，但这些配对结论没有反证。
+
+## 67. 交付物清单
+
+- 分支 `deepseek/kda-c32-autonomous-a3`，工作树 `flan/kda-c32-autonomous-a3-deepseek`，
+  远端 `ensley-fork`，HEAD 见 `git log`。
+- 一条命令验收：`bash scripts/kda_c32_autonomous/verify_deliverable.sh 3 final`
+- 路由表：`docs/kda-c32-autonomous/cases.json`（八个验收 case + 一个 `dbg-h4-t128` 复现 case）
+- 完整证据与全部否决项：`docs/kda-c32-autonomous/deepseek-progress.md`（67 节）
+- 回退：把 `cases.json` 里的 `lag_output` / `slots` 改回默认（`false`/`true`）即回到 1.067–1.312；
+  kernel 内所有实验开关（含 D 路线的全部代码）默认关闭。
