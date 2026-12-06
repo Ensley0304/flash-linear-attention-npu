@@ -122,5 +122,8 @@ def main():
         mapped_libraries=mapped,formal_performance=False,clock_unit='GetSystemCycle raw ticks; no core-frequency conversion',
         sampling='each wait: chunk<2 or chunk%64==0; call count includes unsampled waits; max is sampled maximum',
         python_executable=sys.executable,torch=torch.__version__,torch_npu=torch_npu.__version__))
-    mark('complete');time.sleep(3)
+    mark('unload private binaries')
+    acl.aclrtBinaryUnLoad.argtypes=[ct.c_void_p];acl.aclrtBinaryUnLoad.restype=ct.c_int
+    for handle,fn in entries.values():assert acl.aclrtBinaryUnLoad(handle)==0
+    mark('complete');print('ROLE_PROBE_APPLICATION_COMPLETE',flush=True);time.sleep(3)
 if __name__=='__main__':main()

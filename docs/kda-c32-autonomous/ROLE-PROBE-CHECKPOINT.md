@@ -98,3 +98,51 @@ Remote root: `/data/codex-kda-c32-coreplan-a3-20261206`.
 Production core, valid PMU, failed candidates and pending diagnostics have
 separate paths/identities. No S2 final acceptance or original goal completion
 is claimed by this checkpoint.
+
+## Main-control delivery update
+
+The coordinator explicitly separated the extra wait diagnosis from main S2
+acceptance. The main20 block is ready for independent acceptance; the pending
+diagnostic does not indefinitely gate S3. S3 still requires the coordinator's
+explicit main-control acceptance first. Real24 remains pending by the user's
+decision.
+
+`freeze_core_control_handoff.py` archived the exact9685 Git blobs at9011ac0,
+the existing complete build tree/generated inputs/third_party/history (20318
+file or symlink records), compiler identities and actual measured wheel,
+without rebuilding. Every production source matches9011ac0; only the current
+extra-diagnostic runner differs in that measured source tree.
+
+Delivery root: `C:/Users/w00929470/Documents/ChatGPT/flan/outputs/kda-c32-s2-v5`.
+It contains the actual17545253B wheel (SHA ea593098...),987 RECORD/49object
+local verification, source/build archives and `source-build-wheel-binding.json`.
+The actual SDK `data_struct_size_constant.py` and `struct_decoder.py` are
+downloaded, SHA respectively297f434b... and a1b42913...; actual SDK uses
+`=4HQ4HQ12Q` and `=4HQ2HBBHLHH12Q`, both128B. Actual A3 is little endian,
+so the independent '<' decoder is byte-equivalent, not a native-aligned 'L'.
+
+`index_tensor_storages.py` independently opened all26 actual containers
+(14.9756GB) and44 unique original input/FP64 containers (15.7052GB), using
+restricted pickle metadata and streamed actual ZIP storage bytes, no torch
+import/NPU context. All actual/frozen/C64/FP64 logical storage hashes and all
+seven actual input hashes agree with prior receipts. `actual-storage-index.json`
+includes exact member/key/dtype/shape/stride/offset/bytes/file and storage SHA
+chains, with original remote paths. Large tensors remain immutable at source;
+they were not redumped or copied into another giant package.
+
+Extra wait v3c did execute35 calls and pass output bytewise original/production,
+original whole mixed, NF0, all60 actor/job counts and stats/output/workspace
+canaries. However msprof reported the application terminated by signal9 after
+writing its actual result. Device task raw data/op_summary is missing. This is
+an incomplete rejected diagnostic profile, not a valid kernel perturbation
+measurement. The cause of signal9 is unproven. Original actual stats and logs
+are retained in `role-extra-checkpoint-v2.tar.gz` / its path map. The strict
+analyzer rejects missing task CSV; `--stats-only` is explicitly a rejected-profile
+inspection mode with null kernel times and all_raw_tasks_accounted=false.
+
+The next private driver records the shell's actual app exit code, explicitly
+unloads its own private binaries and requires clean exit + complete task CSV.
+That v3d process only reached the bounded CPU idle precheck because all16 chips
+became occupied again; the precheck was stopped at the coordinator's explicit
+offline-only instruction, with PID/starttick recorded. No NPU context was held
+waiting, and no main-control NPU cases were repeated.

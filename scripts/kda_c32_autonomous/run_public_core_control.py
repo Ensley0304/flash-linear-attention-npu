@@ -33,7 +33,10 @@ def main():
         if selector is None:time.sleep(.5)
     (a.output/'availability.json').write_text(json.dumps(observations,indent=2)+'\n')
     os.environ['ASCEND_RT_VISIBLE_DEVICES']=str(selector)
-    wrapper=a.output/'python.sh';wrapper.write_text('#!/bin/bash\nexec '+shlex.quote(str(a.python))+' "$@"\n')
+    wrapper=a.output/'python.sh'
+    if a.role_probe_build:
+        wrapper.write_text('#!/bin/bash\n'+shlex.quote(str(a.python))+' "$@"\nstatus=$?\nprintf \'%s\\n\' "$status" > '+shlex.quote(str(a.output/'application-exit-code.txt'))+'\nexit "$status"\n')
+    else:wrapper.write_text('#!/bin/bash\nexec '+shlex.quote(str(a.python))+' "$@"\n')
     command=['bash',str(wrapper),str(Path(__file__).with_name('validate_public_core_control.py')),
         '--matrix',str(a.matrix),'--expected-package',str(a.expected_package),'--output',str(a.output/'cases')]
     if a.role_probe_build:
@@ -49,7 +52,9 @@ def main():
     audit=collect(command,a.output/'profile',selector//2,selector%2,timeout=1800,profiler_options=options)
     if a.role_probe_build:
         from c32_profile_guard import interference
+        assert (a.output/'application-exit-code.txt').read_text().strip()=='0','application did not exit cleanly'
         result=json.loads((a.output/'cases/result.json').read_text());assert not interference(audit,result['calls'])
+        assert len(list((a.output/'profile').rglob('op_summary_*.csv')))==1,'missing or ambiguous raw task CSV'
         print('ROLE_PROBE_COMPLETE',len(result['calls']),flush=True);return
     from analyze_public_core_control import analyze
     analyze(a.output,matrix,a.expected_package,a.output/'analysis')
