@@ -23,6 +23,7 @@ docs/kda-c32-autonomous/evidence/**/*.log -whitespace
 docs/kda-c32-autonomous/evidence/**/v4-exact-source/** -whitespace
 # Frozen compilation inputs retain original blank-line spaces for SHA evidence.
 docs/kda-c32-autonomous/evidence/**/frozen-source/** -whitespace
+docs/kda-c32-autonomous/evidence/round-51-final-candidate-current-source/**/src/** -whitespace
 # Raw msprof help/README text retains the installed tool's whitespace.
 docs/kda-c32-autonomous/evidence/**/profile-*/README.txt -whitespace
 docs/kda-c32-autonomous/evidence/round-11-cu-taskonly/orchestration/msprof-help-task-only.txt -whitespace

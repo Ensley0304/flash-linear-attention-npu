@@ -1,0 +1,101 @@
+{
+  "scope": "read-only availability; selector0 skipped after own B4 first-case hardware fault; no reset or reservation",
+  "observations": [
+    {
+      "time_utc": "2026-12-06T02:37:53.697107+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:38:06.756462+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:38:26.923742+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:38:47.152864+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:39:16.804375+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:39:42.117236+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:40:04.914711+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:40:17.802171+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:40:37.989308+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:41:06.166459+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:41:35.265147+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:42:00.555432+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:42:25.833636+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:42:40.823874+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:43:00.977760+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:43:23.701390+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:44:08.381838+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:44:36.222101+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:45:04.068998+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:45:18.902138+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:45:39.083626+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:46:01.825352+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:46:48.488857+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:47:16.291329+00:00",
+      "occupied_selectors": []
+    }
+  ]
+}

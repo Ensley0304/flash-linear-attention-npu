@@ -1,0 +1,36 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-h4-compact-slots8-roundtrip-v2-evidence.tar.gz",
+  "archive_sha256": "4b375e9a9c1b7748ab67c32db53f31507e8bcb2190985685297916ffcd3e2cb3",
+  "files": [
+    {
+      "file": "native-h4-cube-compact-slots8-roundtrip-v2/long-from-compact.json",
+      "archive_path": "native-h4-cube-compact-slots8-roundtrip-v2/long-from-compact.json",
+      "sha256": "5b11ce44a38f5f8f29c89600f7aa4dd719cfd03c5dccff91ca977c4b9d17b9ea"
+    },
+    {
+      "file": "native-h4-cube-compact-slots8-roundtrip-v2/long-from-raw.json",
+      "archive_path": "native-h4-cube-compact-slots8-roundtrip-v2/long-from-raw.json",
+      "sha256": "2c77f2569e705dfff6ed2b1259e8c82f143892b436f51e63ca2c99f24529ec4e"
+    },
+    {
+      "file": "native-h4-cube-compact-slots8-roundtrip-v2/short-from-compact.json",
+      "archive_path": "native-h4-cube-compact-slots8-roundtrip-v2/short-from-compact.json",
+      "sha256": "9a233e988ad5e69bcb3f4f4263acec65fe66a3f1c29d109b90021793ae824a45"
+    },
+    {
+      "file": "native-h4-cube-compact-slots8-roundtrip-v2/short-from-raw.json",
+      "archive_path": "native-h4-cube-compact-slots8-roundtrip-v2/short-from-raw.json",
+      "sha256": "bdbec76f68914b38e37c6a8b06a182b291dedf88093da751bdb30bbb2806bcf0"
+    },
+    {
+      "file": "tools/audit_native_context.py",
+      "archive_path": "tools/audit_native_context.py",
+      "sha256": "8275dc9f0bdffaf42a102863a9ff51e35d406b16c86b6a1158d36e7db162c531"
+    },
+    {
+      "file": "orchestration/check_h4_compact_slots8.py",
+      "archive_path": "orchestration/check_h4_compact_slots8.py",
+      "sha256": "58638eeb08b3344c838b143b67a377a37dec6fff92f278b5fbd5f4f723810892"
+    }
+  ]
+}

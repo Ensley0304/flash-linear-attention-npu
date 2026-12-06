@@ -1,0 +1,3 @@
+# 八槽压缩context重放修复
+
+原始操作数审计按实际slot=local%slots读取，既有H4 B2两项原audit结论正确。压缩辅助分支保存resident_kplus时残留local%4，导致八槽压缩context无法独立重放同一审计。现在改成local%slots；保留所有旧raw/compact与报告，不篡改历史。短、长实际raw重新审计为passed，生成v2 compact后独立重新审计passed且32行报告逐项相同。仅CPU读取已保留NPU输出，没有新NPU launch、原CPU数学或阈值变化。原始包SHA256见archive.json。

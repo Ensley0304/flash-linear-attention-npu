@@ -1,0 +1,29 @@
+{
+  "scope": "read-only availability; selector0 skipped after own B4 first-case hardware fault; no reset or reservation",
+  "observations": [
+    {
+      "time_utc": "2026-12-06T02:28:50.480768+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:29:18.232231+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:29:35.603145+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:30:15.463653+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:30:55.398275+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T02:31:20.652960+00:00",
+      "occupied_selectors": []
+    }
+  ]
+}

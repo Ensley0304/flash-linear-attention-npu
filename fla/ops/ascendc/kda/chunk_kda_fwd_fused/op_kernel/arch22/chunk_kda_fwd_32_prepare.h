@@ -14,6 +14,9 @@
 #ifndef KDA_C32_SCORE_ORDER
 #define KDA_C32_SCORE_ORDER 0
 #endif
+#ifndef KDA_NATIVE_GATE_PREINDEX
+#define KDA_NATIVE_GATE_PREINDEX false
+#endif
 
 namespace KdaForward::Arch22::Chunk32 {
 static_assert(KDA_C32_SCORE_ORDER>=0 && KDA_C32_SCORE_ORDER<=2);
@@ -53,11 +56,11 @@ __aicore__ inline void PrepareGatePrefix32(
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
     AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
-    auto betaIndices=ub.GetWithOffset<uint32_t>(Chunk,W+16*KiB);
+    auto betaIndices=ub.GetWithOffset<uint32_t>(Chunk,KDA_NATIVE_GATE_PREINDEX?UbBytes+8*KiB:W+16*KiB);
     if constexpr(KDA_C32_GATE_INPUT_BATCH) {
         // gateScratch is not live until activation below. Retire Gather
         // before that scratch alias is written by gate activation.
-        for(uint32_t row=0;row<Chunk;++row)
+        if constexpr(!KDA_NATIVE_GATE_PREINDEX)for(uint32_t row=0;row<Chunk;++row)
             betaIndices.SetValue(row,(row*heads+head)*sizeof(float));
     } else {
         for (uint32_t row = 0; row < Chunk; ++row)

@@ -3,6 +3,7 @@
 #include "chunk_kda_fwd_32_wu_pool.h"
 #include "chunk_kda_fwd_32_state_map.h"
 #include "chunk_kda_fwd_32_repair_contract.h"
+#include "chunk_kda_fwd_32_native_owner_head.h"
 #ifndef KDA_NATIVE_VALUE_BANDS
 #define KDA_NATIVE_VALUE_BANDS 1
 #endif
@@ -139,12 +140,19 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
 
 #elif defined(__DAV_C220_VEC__)
-    const uint32_t lane=AscendC::GetSubBlockIdx();AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,UbBytes+(KDA_NATIVE_PACKED_GAMMA?8*KiB:0));
+    const uint32_t lane=AscendC::GetSubBlockIdx();AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,UbBytes+(KDA_NATIVE_PACKED_GAMMA?8*KiB:0)+(KDA_NATIVE_GATE_PREINDEX?128:0));
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
         auto indices=ub.GetWithOffset<uint32_t>(2048,UbBytes);
         AscendC::Duplicate(indices,uint32_t(512),2048);
         AscendC::SetFlag<AscendC::HardEvent::V_S>(0);AscendC::WaitFlag<AscendC::HardEvent::V_S>(0);
         for(uint32_t b=0;b<8;++b)for(uint32_t r=0;r<16;++r)indices.SetValue(b*256+r*17,(b*16+r)*4);
+        AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+    }
+    if constexpr(KDA_NATIVE_GATE_PREINDEX){
+        static_assert((2*Producers)%Heads==0 && KDA_C32_GATE_INPUT_BATCH && KDA_NATIVE_PACKED_GAMMA);
+        auto indices=ub.GetWithOffset<uint32_t>(Chunk,UbBytes+8*KiB);
+        const uint32_t head=NativeOwnerHead::Head(Heads,Producers,group,lane);
+        for(uint32_t row=0;row<Chunk;++row)indices.SetValue(row,(row*Heads+head)*sizeof(float));
         AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
     }
     AscendC::GlobalTensor<bfloat16_t> qg,kg,vg;AscendC::GlobalTensor<float> gg,bg,ag,dg;

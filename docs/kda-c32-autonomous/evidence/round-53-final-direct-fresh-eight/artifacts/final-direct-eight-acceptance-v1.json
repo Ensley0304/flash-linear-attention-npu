@@ -1,0 +1,126 @@
+{
+  "scope": "fresh direct acceptance: current canonical source seven byte-equal objects, eight original CPU FP64/mixed, same-chip G5 brackets and complete C64 task-sum median with original guards and reverse. Public adaptation/ATK still pending",
+  "goal_complete": false,
+  "rows": [
+    {
+      "case": "h4-t16384-dense",
+      "config": "h4-dense-short",
+      "entry": "chunk_kda_c32_native_resident_gl_base_on_o0_s1_p0_vb2_yfull_gp_h4cc2v1_pb_on_h4cube",
+      "object_sha256": "8a5d94550fa2a7a3174801199dc0056f733f2d1493f93aac5802c4639105937a",
+      "original_attention_precision_pass": true,
+      "original_pid_guard_pass": true,
+      "ratios": [
+        2.8218230675587685,
+        2.856822659952782,
+        2.8566198266426057
+      ],
+      "ratio_min": 2.8218230675587685,
+      "goal_complete": false
+    },
+    {
+      "case": "h4-t131072-dense",
+      "config": "h4-dense-long",
+      "entry": "chunk_kda_c32_native_resident_dgl_ab_on_o1_s1_p0_vb2_yfull_gp_h4ccl2v1_pb_on_h4cube",
+      "object_sha256": "df1cf071b765d227de601d3fae6ed87b9cad53b55779e542eb24c6bc2cc0bf54",
+      "original_attention_precision_pass": true,
+      "original_pid_guard_pass": true,
+      "ratios": [
+        2.8555035380907072,
+        2.8654491659706673,
+        2.8635105924738355
+      ],
+      "ratio_min": 2.8555035380907072,
+      "goal_complete": false
+    },
+    {
+      "case": "h4-t16384-varlen",
+      "config": "h4-cu-short",
+      "entry": "chunk_kda_c32_native_resident_g_ab_on_o1_s1_p1_yfull_gp_cu1_pb_on_cu8",
+      "object_sha256": "aeffc7c756ca7026328a684442c0e52859dc8c8b8999bee96a023965e8ba950a",
+      "original_attention_precision_pass": true,
+      "original_pid_guard_pass": true,
+      "ratios": [
+        1.8399479086313761,
+        1.837753896075169,
+        1.8245113962718758
+      ],
+      "ratio_min": 1.8245113962718758,
+      "goal_complete": false
+    },
+    {
+      "case": "h4-t131072-varlen",
+      "config": "h4-cu-long",
+      "entry": "chunk_kda_c32_native_resident_old_base_off_o1_s1_p0_yfull_gp_cu1long_pb_on_cu8",
+      "object_sha256": "00350ef727b75d10f5f831a8c878620f5054508ec55d75fa6b02b8f4805a67f3",
+      "original_attention_precision_pass": true,
+      "original_pid_guard_pass": true,
+      "ratios": [
+        1.8937868078900162,
+        1.8806853354426312,
+        1.9009413717421682
+      ],
+      "ratio_min": 1.8806853354426312,
+      "goal_complete": false
+    },
+    {
+      "case": "h8-t16384-dense",
+      "config": "h8-dense",
+      "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_gp_npidx1_sf_pb_on",
+      "object_sha256": "409fdbfaa0b61f0e90a5d6837410463d2bdaecdc023672e45a89bc0e6541f5d4",
+      "original_attention_precision_pass": true,
+      "original_pid_guard_pass": true,
+      "ratios": [
+        1.8582489533903381,
+        1.863646663244509,
+        1.8529989840504373
+      ],
+      "ratio_min": 1.8529989840504373,
+      "goal_complete": false
+    },
+    {
+      "case": "h8-t131072-dense",
+      "config": "h8-dense",
+      "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_yfull_gp_npidx1_sf_pb_on",
+      "object_sha256": "409fdbfaa0b61f0e90a5d6837410463d2bdaecdc023672e45a89bc0e6541f5d4",
+      "original_attention_precision_pass": true,
+      "original_pid_guard_pass": true,
+      "ratios": [
+        1.829837905015669,
+        1.840014929493667,
+        1.840540242364502
+      ],
+      "ratio_min": 1.829837905015669,
+      "goal_complete": false
+    },
+    {
+      "case": "h8-t16384-varlen",
+      "config": "h8-cu-short",
+      "entry": "chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_gp_cucc1_pb_on_cuav32_ahead_early_cube_corr",
+      "object_sha256": "8f4ad12b7d50cf73e54e6ea9c9034cc6db6243e3e12451079d5c39dee1bd9455",
+      "original_attention_precision_pass": true,
+      "original_pid_guard_pass": true,
+      "ratios": [
+        1.888639226994059,
+        1.8757434275416742,
+        1.8747153348759362
+      ],
+      "ratio_min": 1.8747153348759362,
+      "goal_complete": false
+    },
+    {
+      "case": "h8-t131072-varlen",
+      "config": "h8-cu-long",
+      "entry": "chunk_kda_c32_native_resident_old_base_off_o0_s1_p2_yfull_gp_cuccl1_pb_on_cuav32_ahead_early_cube_corr",
+      "object_sha256": "7032097d73448fbdbadb9575affd7d6af5ed97f3fcfba949fdd8115e9d367db7",
+      "original_attention_precision_pass": true,
+      "original_pid_guard_pass": true,
+      "ratios": [
+        1.8572534750841019,
+        1.8628914245788064,
+        1.863413899067807
+      ],
+      "ratio_min": 1.8572534750841019,
+      "goal_complete": false
+    }
+  ]
+}

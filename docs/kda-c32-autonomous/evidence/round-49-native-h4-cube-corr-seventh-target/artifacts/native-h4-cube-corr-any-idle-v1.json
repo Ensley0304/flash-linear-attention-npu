@@ -1,0 +1,29 @@
+{
+  "scope": "read-only availability, not a reservation or measurement guard",
+  "observations": [
+    {
+      "time_utc": "2026-12-06T01:52:52.573263+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T01:53:10.110839+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T01:53:27.184476+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T01:53:46.191917+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T01:54:06.367765+00:00",
+      "occupied_selectors": []
+    },
+    {
+      "time_utc": "2026-12-06T01:54:26.560204+00:00",
+      "occupied_selectors": []
+    }
+  ]
+}

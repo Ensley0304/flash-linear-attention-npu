@@ -1,0 +1,14 @@
+[
+  {
+    "pid": 845136,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-slots8-h4-b2-ginput-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-slots8-h4-b2-ginput-paired-short-reverse-v1 --case h4-t16384-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-h4-b2-ginput-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 59170.59130875
+  },
+  {
+    "pid": 845136,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-slots8-h4-b2-ginput-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-slots8-h4-b2-ginput-paired-short-reverse-v1 --case h4-t16384-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-h4-b2-ginput-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 59173.14082599
+  }
+]

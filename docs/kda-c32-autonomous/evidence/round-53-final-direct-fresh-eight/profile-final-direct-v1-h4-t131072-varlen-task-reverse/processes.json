@@ -1,0 +1,20 @@
+[
+  {
+    "pid": 988492,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/final-candidates-v1/h4-cu-long --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/final-direct-v1-h4-t131072-varlen-task-reverse --case h4-t131072-varlen --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reverse-bracket --host-poison ",
+    "observed_monotonic": 63752.01353277
+  },
+  {
+    "pid": 988492,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/final-candidates-v1/h4-cu-long --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/final-direct-v1-h4-t131072-varlen-task-reverse --case h4-t131072-varlen --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reverse-bracket --host-poison ",
+    "observed_monotonic": 63754.56324948
+  },
+  {
+    "pid": 988492,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/final-candidates-v1/h4-cu-long --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/final-direct-v1-h4-t131072-varlen-task-reverse --case h4-t131072-varlen --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reverse-bracket --host-poison ",
+    "observed_monotonic": 63757.10591962
+  }
+]

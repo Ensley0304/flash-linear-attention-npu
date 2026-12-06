@@ -20,7 +20,8 @@ def main():
             assert reference['pool_layout']['head_bytes']==ctx['pool_layout']['head_bytes'] and reference['pool_layout']['slot_bytes']==ctx['pool_layout']['slot_bytes']
             if ctx.get('cu_parallel'):
                 assert reference.get('cu_parallel') and reference['pool_layout']['tasks']==ctx['pool_layout']['tasks'],'per-sequence CubeCorr audit requires actual per-sequence reference slots; final-only Native slots cannot prove all sequences'
-    jobs=[(c,c,0) for c in range(max(0,n-4),n)]
+    slots=ctx['pool_layout'].get('slots',4);assert slots in (4,8)
+    jobs=[(c,c,0) for c in range(max(0,n-slots),n)]
     if ctx.get('cu_parallel',False):
         assert h in (4,8) and ctx['pool_layout']['tasks']==3*h and ctx['pool_layout']['consumers']==(16 if ctx.get('cu_av_roles') else 8 if h==4 else 12)
         cuts=[int(x)//32 for x in ctx['cu_seqlens']];assert len(cuts)==4 and cuts[0]==0 and cuts[-1]==n
@@ -28,9 +29,9 @@ def main():
     for chunk,local,sequence in jobs:
         for head in range(h):
             layout=ctx['pool_layout'];slot_bytes=layout['slot_bytes'];head_bytes=layout['head_bytes']
-            assert slot_bytes in (180*1024,204*1024) and head_bytes==4*(slot_bytes+1024)
+            assert slot_bytes in (180*1024,204*1024) and head_bytes==slots*(slot_bytes+1024)
             logical=sequence*h+head if ctx.get('cu_parallel',False) else head
-            slot=local%4;base=logical*head_bytes+slot*slot_bytes;meta=logical*head_bytes+4*slot_bytes+slot*1024
+            slot=local%slots;base=logical*head_bytes+slot*slot_bytes;meta=logical*head_bytes+slots*slot_bytes+slot*1024
             g=raw[meta+128:meta+640].view(torch.float32).to(torch.bfloat16)
             if ctx.get('packed_gamma',False):
                 actual=raw[base+148*1024:base+152*1024].view(torch.bfloat16).reshape(8,16,16)
@@ -124,7 +125,7 @@ def main():
             item['resident_input_v']=torch.stack([ctx['inputs'][2][0,c*32:(c+1)*32,head,:].contiguous() for c in range(max(0,n-4),n) for head in range(h)])
         if cube_corr:
             item['resident_input_v']=torch.stack([ctx['inputs'][2][0,c*32:(c+1)*32,head,:].contiguous() for c,local,seq in jobs for head in range(h)])
-            item['resident_kplus']=torch.stack([reference['pool_workspace'][((seq*h+head)*ctx['pool_layout']['head_bytes']+(local%4)*ctx['pool_layout']['slot_bytes'])+32*1024:((seq*h+head)*ctx['pool_layout']['head_bytes']+(local%4)*ctx['pool_layout']['slot_bytes'])+40*1024].view(torch.bfloat16).reshape(32,128) for c,local,seq in jobs for head in range(h)])
+            item['resident_kplus']=torch.stack([reference['pool_workspace'][((seq*h+head)*ctx['pool_layout']['head_bytes']+(local%slots)*ctx['pool_layout']['slot_bytes'])+32*1024:((seq*h+head)*ctx['pool_layout']['head_bytes']+(local%slots)*ctx['pool_layout']['slot_bytes'])+40*1024].view(torch.bfloat16).reshape(32,128) for c,local,seq in jobs for head in range(h)])
         item['input_identity']=[dict(shape=list(z.shape),dtype=str(z.dtype),sha256=hashlib.sha256(z.contiguous().view(torch.uint8).numpy().tobytes()).hexdigest()) for z in ctx['inputs']]
         item['original_context_sha256']=report['context_sha256']
         torch.save(item,a.compact_output)

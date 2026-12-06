@@ -1,0 +1,32 @@
+[
+  {
+    "pid": 834949,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-gate-preindex-h8-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-gate-preindex-long-h8-paired-long-reverse-v1 --case h8-t131072-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-single-free-repeat-ginput-h8-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 58942.77155344
+  },
+  {
+    "pid": 834949,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-gate-preindex-h8-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-gate-preindex-long-h8-paired-long-reverse-v1 --case h8-t131072-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-single-free-repeat-ginput-h8-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 58945.30497424
+  },
+  {
+    "pid": 834949,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-gate-preindex-h8-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-gate-preindex-long-h8-paired-long-reverse-v1 --case h8-t131072-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-single-free-repeat-ginput-h8-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 58947.84191812
+  },
+  {
+    "pid": 834949,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-gate-preindex-h8-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-gate-preindex-long-h8-paired-long-reverse-v1 --case h8-t131072-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-single-free-repeat-ginput-h8-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 58950.39879128
+  },
+  {
+    "pid": 834949,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-gate-preindex-h8-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-gate-preindex-long-h8-paired-long-reverse-v1 --case h8-t131072-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-single-free-repeat-ginput-h8-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 58952.93333407
+  }
+]

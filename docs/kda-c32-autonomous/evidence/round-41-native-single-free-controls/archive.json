@@ -1,0 +1,561 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-single-free-merged-ginput-h8-actual-v1-evidence.tar.gz",
+  "archive_sha256": "2032b98502e5ad4c0e04c0c911653299e0aad397a21e7153d1a3c9085eefa860",
+  "files": [
+    {
+      "file": "native-single-free-ginput-h8-chunk1-v1/audit.json",
+      "archive_path": "native-single-free-ginput-h8-chunk1-v1/audit.json",
+      "sha256": "c4442a3c1db4ff6b05beb640f7a101a9aaec1c17165ea4e2a2ac660f6229ffb9"
+    },
+    {
+      "file": "native-single-free-ginput-h8-chunk1-v1/result.json",
+      "archive_path": "native-single-free-ginput-h8-chunk1-v1/result.json",
+      "sha256": "581943096aa10a960595aa2607c682473480dc7139cc55e40afa5a431e0ae1b6"
+    },
+    {
+      "file": "native-single-free-ginput-h8-chunk1-v1/validator.py",
+      "archive_path": "native-single-free-ginput-h8-chunk1-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "artifacts/native-single-free-ginput-h8-chunk1-v1.log",
+      "archive_path": "artifacts/native-single-free-ginput-h8-chunk1-v1.log",
+      "sha256": "79e8227b52a7be1b28002dc5a1a9c0996ca5aa003442abddbf6d3451189ee1c2"
+    },
+    {
+      "file": "native-single-free-ginput-h8-wrap-v1/audit.json",
+      "archive_path": "native-single-free-ginput-h8-wrap-v1/audit.json",
+      "sha256": "d8caa3eb5244d8ebd445a5c095c9caf1d6200cc72a4dc933af70fa34a0aac6e9"
+    },
+    {
+      "file": "native-single-free-ginput-h8-wrap-v1/result.json",
+      "archive_path": "native-single-free-ginput-h8-wrap-v1/result.json",
+      "sha256": "5b8c5f6c67ca45190d65f5043c9fb58f8371b8b2fa8f1cf592f4122967f4a3c9"
+    },
+    {
+      "file": "native-single-free-ginput-h8-wrap-v1/validator.py",
+      "archive_path": "native-single-free-ginput-h8-wrap-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "artifacts/native-single-free-ginput-h8-wrap-v1.log",
+      "archive_path": "artifacts/native-single-free-ginput-h8-wrap-v1.log",
+      "sha256": "180794c8a9be06fbf32c70075a5622f9e6e4fce870ae9840e3af233284bcb264"
+    },
+    {
+      "file": "native-single-free-ginput-h8-short-v1/audit.json",
+      "archive_path": "native-single-free-ginput-h8-short-v1/audit.json",
+      "sha256": "8ac2db86d4b0521fc4a553a483126a122e3d46a9c3be54f6a3056f9e81ab35f4"
+    },
+    {
+      "file": "native-single-free-ginput-h8-short-v1/result.json",
+      "archive_path": "native-single-free-ginput-h8-short-v1/result.json",
+      "sha256": "61919f46a2f82a2c26a3c4d98712759d8c8c74c7c12e9b2955952b3889a90d1e"
+    },
+    {
+      "file": "native-single-free-ginput-h8-short-v1/validator.py",
+      "archive_path": "native-single-free-ginput-h8-short-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "artifacts/native-single-free-ginput-h8-short-v1.log",
+      "archive_path": "artifacts/native-single-free-ginput-h8-short-v1.log",
+      "sha256": "bea4b1779bc3c33678d593583e454068a22e96ae6270717c1dd06edd5820b958"
+    },
+    {
+      "file": "native-single-free-ginput-h8-paired-short-v1/measurement-guard.json",
+      "archive_path": "native-single-free-ginput-h8-paired-short-v1/measurement-guard.json",
+      "sha256": "5f7a05bfa3e9589bdde8bd4c3c570ce71e1549c3fe49ecdbb57dab244c8a9ef1"
+    },
+    {
+      "file": "native-single-free-ginput-h8-paired-short-v1/profiler_driver.py",
+      "archive_path": "native-single-free-ginput-h8-paired-short-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-single-free-ginput-h8-paired-short-v1/result.json",
+      "archive_path": "native-single-free-ginput-h8-paired-short-v1/result.json",
+      "sha256": "9f40a963fdc001f52a97ec23b2e9fb6fb6a806d17abd75b5d6c367b61f9cff38"
+    },
+    {
+      "file": "native-single-free-ginput-h8-paired-short-v1/task-summary.json",
+      "archive_path": "native-single-free-ginput-h8-paired-short-v1/task-summary.json",
+      "sha256": "f246a172f80d41921f2eeec5914bd950db6de96a4634944b70c542f127cc3fc5"
+    },
+    {
+      "file": "native-single-free-ginput-h8-paired-short-v1/validator.py",
+      "archive_path": "native-single-free-ginput-h8-paired-short-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-v1/device_0-sample.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206085650279_00766351KJMKNGDB/device_0/sample.json",
+      "sha256": "e78597e0d6c54b1fb3d558d290c76349936a89572226d9ae1809462a30d61ef8"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-v1/host-info.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206085650279_00766351KJMKNGDB/host/info.json",
+      "sha256": "8fd19da86d8a825054caccde5583878447e8eb85c0f268937e2c607a6d191bb7"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-v1/host-sample.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206085650279_00766351KJMKNGDB/host/sample.json",
+      "sha256": "c64cfcdb485bf18d3ff20d5f93f32bd6f55330f9bf452411e93642ed071101bb"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-v1/api_statistic_20261206085656.csv",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206085650279_00766351KJMKNGDB/mindstudio_profiler_output/api_statistic_20261206085656.csv",
+      "sha256": "077c4afe8cbe25535e803a5a2f640f2793a7a975bc7c1390faf8069683b72f16"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-v1/msprof_20261206085655.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206085650279_00766351KJMKNGDB/mindstudio_profiler_output/msprof_20261206085655.json",
+      "sha256": "4ab16106e884e7acf29169ec231cd333ce661ad2645ac1fd8e18d567bf7dd4eb"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-v1/op_summary_20261206085656.csv",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206085650279_00766351KJMKNGDB/mindstudio_profiler_output/op_summary_20261206085656.csv",
+      "sha256": "a646f2535448e660aec7b50b16ccd3e7c5cf6b1f145b9c6e5e2df478ba58e5c0"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-v1/task_time_20261206085656.csv",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206085650279_00766351KJMKNGDB/mindstudio_profiler_output/task_time_20261206085656.csv",
+      "sha256": "e8e857f81389e898d34a133e4496ea1851e208bfa9a24e3c122c4267440e1b3f"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-v1/collection-config.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-v1/collection-config.json",
+      "sha256": "9615d3e29194d074e7292225a508d6cc8d74d38feafc2efcad369ae4a5eead84"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-v1/guard.py",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-v1/processes.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-v1/processes.json",
+      "sha256": "2785738f9ccbbc1b04b2ed87c761f8d07a61bdeb5e34cf3e038c1d7a4a01aa1b"
+    },
+    {
+      "file": "artifacts/native-single-free-ginput-h8-paired-short-v1.log",
+      "archive_path": "artifacts/native-single-free-ginput-h8-paired-short-v1.log",
+      "sha256": "1e59676cdb4325079c064ee3700945ce72f60bfec61dc461461aad0cab370fd4"
+    },
+    {
+      "file": "native-single-free-ginput-h8-paired-short-reverse-v1/measurement-guard.json",
+      "archive_path": "native-single-free-ginput-h8-paired-short-reverse-v1/measurement-guard.json",
+      "sha256": "1fe337e4d0263779f3133f2bd8c882aed1de0fd27d058bbe4850fa3e2d44c1e9"
+    },
+    {
+      "file": "native-single-free-ginput-h8-paired-short-reverse-v1/profiler_driver.py",
+      "archive_path": "native-single-free-ginput-h8-paired-short-reverse-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-single-free-ginput-h8-paired-short-reverse-v1/result.json",
+      "archive_path": "native-single-free-ginput-h8-paired-short-reverse-v1/result.json",
+      "sha256": "bc8ec1ea0a8adc7ae64bdb036f0a41ae7d9a886a2338d0b4e634db049decaba0"
+    },
+    {
+      "file": "native-single-free-ginput-h8-paired-short-reverse-v1/task-summary.json",
+      "archive_path": "native-single-free-ginput-h8-paired-short-reverse-v1/task-summary.json",
+      "sha256": "16d6441724b67b70612e715d143bb65e6bc50b60306f1141c828cd6121c159a4"
+    },
+    {
+      "file": "native-single-free-ginput-h8-paired-short-reverse-v1/validator.py",
+      "archive_path": "native-single-free-ginput-h8-paired-short-reverse-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/device_0-sample.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206085715471_00767797LBEPGKHE/device_0/sample.json",
+      "sha256": "47e9972aafcd74686dba5a619d5c8026811c21409054d754c3e7a3ba0ecb9a89"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/host-info.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206085715471_00767797LBEPGKHE/host/info.json",
+      "sha256": "04822fa0f11ac935c6210fe8a863e4984a9e5937bf22cce310f302c445f27f62"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/host-sample.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206085715471_00767797LBEPGKHE/host/sample.json",
+      "sha256": "a020a607e421c36b17228166a925e52207ae19a72631101a0be0b21be40e93c7"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/api_statistic_20261206085723.csv",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206085715471_00767797LBEPGKHE/mindstudio_profiler_output/api_statistic_20261206085723.csv",
+      "sha256": "eac156439e030073a23133f4b1d5633d434da0d7f518609094a3cf183ee405c6"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/msprof_20261206085722.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206085715471_00767797LBEPGKHE/mindstudio_profiler_output/msprof_20261206085722.json",
+      "sha256": "b5b4e550911fa7d45dda783068754b7402f054f2d188e5e2f66e77ec4e042a1e"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/op_summary_20261206085723.csv",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206085715471_00767797LBEPGKHE/mindstudio_profiler_output/op_summary_20261206085723.csv",
+      "sha256": "cf022b0acb31709c1cb339547eac103f8f26ed2737ac4e2017e549ea2bf361c1"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/task_time_20261206085723.csv",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206085715471_00767797LBEPGKHE/mindstudio_profiler_output/task_time_20261206085723.csv",
+      "sha256": "e63c759c0baf12d427c5278a7968cece938f82c9a61eceff613e3a4a61a46ee8"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/collection-config.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/collection-config.json",
+      "sha256": "2b57611e0318f1e4288b1f2fa01df70dc8e4f5ed8bcdce57e915b9dfcd5b30cc"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/guard.py",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/processes.json",
+      "archive_path": "profile-native-single-free-ginput-h8-paired-short-reverse-v1/processes.json",
+      "sha256": "68b0a055783ddb9c9e218aa6fe70730cc1ec23501fb95a608df87824b9d69ed0"
+    },
+    {
+      "file": "artifacts/native-single-free-ginput-h8-paired-short-reverse-v1.log",
+      "archive_path": "artifacts/native-single-free-ginput-h8-paired-short-reverse-v1.log",
+      "sha256": "cb1207ce8f2184cdb215bc9925d05d8c1bc7f5ceb50e2004b4c1a2ab2dc24756"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/map-build.json",
+      "archive_path": "native-single-free-ginput-h8-v1/map-build.json",
+      "sha256": "70008af991e9fa876af5b055d27b6d54d6f888c488100da61330e3e1726f7be1"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "f52e0aff1f4778f926b973bc9d0e62a39a1a314870ea02f85cc5665ed7fcb5fb"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_resident.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_resident.h",
+      "sha256": "c37591cdec3001c7009293e213e24623b852f135301b01e41cc7b1fbd95feef8"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_prepare.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_prepare.h",
+      "sha256": "06ffb9ff57a0d8f50c93cc2f5949343c4820bdf1cdf60fcab7834b4e8a63c9fc"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_c32_native_resident.cpp",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/tests/compile/chunk_kda_c32_native_resident.cpp",
+      "sha256": "cab00228524c4ca73cdf500a981f5680078a724b378537ddc54383c26c764b19"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-chunk1-v1/audit.json",
+      "archive_path": "native-single-free-merged-ginput-h8-chunk1-v1/audit.json",
+      "sha256": "254cf5a0c5861f5bdc6c02eaa49799401495a9632b92c8f942e4d2822ac580cc"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-chunk1-v1/result.json",
+      "archive_path": "native-single-free-merged-ginput-h8-chunk1-v1/result.json",
+      "sha256": "1fe5463cd5cc7cce557b17350078c043c14efe65f95c471312e921cdc1b8bca1"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-chunk1-v1/validator.py",
+      "archive_path": "native-single-free-merged-ginput-h8-chunk1-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "artifacts/native-single-free-merged-ginput-h8-chunk1-v1.log",
+      "archive_path": "artifacts/native-single-free-merged-ginput-h8-chunk1-v1.log",
+      "sha256": "396822e7c82b2497a47f930962324744efb301a6ac86fea0ff8b8fb4e3adb744"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-wrap-v1/audit.json",
+      "archive_path": "native-single-free-merged-ginput-h8-wrap-v1/audit.json",
+      "sha256": "b9a814a6c9b572b25a82d383a338e1d1e82438e7c9f4cace7d6fb249f4b3aed7"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-wrap-v1/result.json",
+      "archive_path": "native-single-free-merged-ginput-h8-wrap-v1/result.json",
+      "sha256": "72f7826d41abbeb5c6db3186e072028462844b6e712f5c21bcb1f9755351328b"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-wrap-v1/validator.py",
+      "archive_path": "native-single-free-merged-ginput-h8-wrap-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "artifacts/native-single-free-merged-ginput-h8-wrap-v1.log",
+      "archive_path": "artifacts/native-single-free-merged-ginput-h8-wrap-v1.log",
+      "sha256": "c95683b438895b6a609ede49b4917532639167dfcf3d44e7ec62a67cc0b743d3"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-short-v1/audit.json",
+      "archive_path": "native-single-free-merged-ginput-h8-short-v1/audit.json",
+      "sha256": "b66764c9b5eaed166d91f8aeb61ffb0db28a0abde0f87a6c6089a03bbe626027"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-short-v1/result.json",
+      "archive_path": "native-single-free-merged-ginput-h8-short-v1/result.json",
+      "sha256": "787355024a7ed4bb7c843f845264d95b8c1f773c3ded6b6d4cc719ee4c4a0c82"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-short-v1/validator.py",
+      "archive_path": "native-single-free-merged-ginput-h8-short-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "artifacts/native-single-free-merged-ginput-h8-short-v1.log",
+      "archive_path": "artifacts/native-single-free-merged-ginput-h8-short-v1.log",
+      "sha256": "288f8d326cbf914bfc7a6ed2c624417d7e4bfc03c26ac48b49e07ff7785ed114"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-paired-short-v1/measurement-guard.json",
+      "archive_path": "native-single-free-merged-ginput-h8-paired-short-v1/measurement-guard.json",
+      "sha256": "7ff089ef5581cac7a868b55f305fbbeb327e0d60ab5c22f8c2381b5aa2046e80"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-paired-short-v1/profiler_driver.py",
+      "archive_path": "native-single-free-merged-ginput-h8-paired-short-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-paired-short-v1/result.json",
+      "archive_path": "native-single-free-merged-ginput-h8-paired-short-v1/result.json",
+      "sha256": "365c364609cf139dfad42d9b5a27bb4d82c6da9b7f880ea5795c049d8d6578e8"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-paired-short-v1/task-summary.json",
+      "archive_path": "native-single-free-merged-ginput-h8-paired-short-v1/task-summary.json",
+      "sha256": "b6f29e11983e9373aedc800a8a43f58d7c2d786c3cbabb8cdb526b5dff231709"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-paired-short-v1/validator.py",
+      "archive_path": "native-single-free-merged-ginput-h8-paired-short-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-v1/device_0-sample.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206090026933_00774839RGGANHAJ/device_0/sample.json",
+      "sha256": "6ea9f500eccc230fc533fc1776a0d67a7a3985e3e9d7919be473d2166a33d3ce"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-v1/host-info.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206090026933_00774839RGGANHAJ/host/info.json",
+      "sha256": "73c05f3045aeb678cc8954ed92b0e04b97b5c615d25e56f77cc892da44a08faf"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-v1/host-sample.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206090026933_00774839RGGANHAJ/host/sample.json",
+      "sha256": "f06741e686da6f4787db583628fc701e524fe2e092af0fd971f77341b966a64f"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-v1/api_statistic_20261206090034.csv",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206090026933_00774839RGGANHAJ/mindstudio_profiler_output/api_statistic_20261206090034.csv",
+      "sha256": "0ca728394344f7ca00d70fdee7bdc208843b21caf7cbc787fc4c60084cd815e8"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-v1/msprof_20261206090033.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206090026933_00774839RGGANHAJ/mindstudio_profiler_output/msprof_20261206090033.json",
+      "sha256": "4657d66b70b25a8b87e29bfa23517aad12875b7627e5ad0e712779123330af9f"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-v1/op_summary_20261206090034.csv",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206090026933_00774839RGGANHAJ/mindstudio_profiler_output/op_summary_20261206090034.csv",
+      "sha256": "ade9945a6a0034bf33f6c6ba512205ff8377ee8badae24cb0ba74afbf4e5a4bb"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-v1/task_time_20261206090034.csv",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-v1/all-cases/PROF_000001_20261206090026933_00774839RGGANHAJ/mindstudio_profiler_output/task_time_20261206090034.csv",
+      "sha256": "19d61e6a0ee1e525d1e44b77cedc4d82ee5b4bd8f148c9b1378f1429ecda03df"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-v1/collection-config.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-v1/collection-config.json",
+      "sha256": "411bf20142efc1e6aad8cc248898e236af96225b45e25257bb2e691fc6407981"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-v1/guard.py",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-v1/processes.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-v1/processes.json",
+      "sha256": "c88455091032e2ff9472ef35ee7c41183b0059af4143944d1af4c105118d12e1"
+    },
+    {
+      "file": "artifacts/native-single-free-merged-ginput-h8-paired-short-v1.log",
+      "archive_path": "artifacts/native-single-free-merged-ginput-h8-paired-short-v1.log",
+      "sha256": "89d9479ea06637b7cd4b1938beb4ee5e8d9693b647125d7222cfc0b31a449b6b"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-paired-short-reverse-v1/measurement-guard.json",
+      "archive_path": "native-single-free-merged-ginput-h8-paired-short-reverse-v1/measurement-guard.json",
+      "sha256": "090fc97148301b003a7df8424c6faf299a9872c56c70455ed219435ef2b32f9c"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-paired-short-reverse-v1/profiler_driver.py",
+      "archive_path": "native-single-free-merged-ginput-h8-paired-short-reverse-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-paired-short-reverse-v1/result.json",
+      "archive_path": "native-single-free-merged-ginput-h8-paired-short-reverse-v1/result.json",
+      "sha256": "5a957fb4892670108d6408165e0dc4fa346581225652ffbc35563172326dbc54"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-paired-short-reverse-v1/task-summary.json",
+      "archive_path": "native-single-free-merged-ginput-h8-paired-short-reverse-v1/task-summary.json",
+      "sha256": "dd8d4cefaa11ce6871c72183e558b5429202f7731833c79e17318622dd62e086"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-paired-short-reverse-v1/validator.py",
+      "archive_path": "native-single-free-merged-ginput-h8-paired-short-reverse-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/device_0-sample.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206090049632_00775957GGKBDPIM/device_0/sample.json",
+      "sha256": "1057db76aef0ea3edb27419521aeb648b6b22ecd990fd1b62167b0eb8fb4dd42"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/host-info.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206090049632_00775957GGKBDPIM/host/info.json",
+      "sha256": "e0f0b3262033a255028a8594bf7127d78d4842530f13ff914a7fe3b9e552f3b9"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/host-sample.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206090049632_00775957GGKBDPIM/host/sample.json",
+      "sha256": "8499acee8dc59088949f3b0cae227a807fd762f85fbd0239405b56d437ebd9ca"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/api_statistic_20261206090056.csv",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206090049632_00775957GGKBDPIM/mindstudio_profiler_output/api_statistic_20261206090056.csv",
+      "sha256": "9d6b75487741a67df3d140200a8622273ed4fae376b44eec64a4ef069b83374d"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/msprof_20261206090055.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206090049632_00775957GGKBDPIM/mindstudio_profiler_output/msprof_20261206090055.json",
+      "sha256": "01f3660b7d26511d0e2eddce4bef64272235510e7fe683124a59ac2ad3fa31ee"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/op_summary_20261206090056.csv",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206090049632_00775957GGKBDPIM/mindstudio_profiler_output/op_summary_20261206090056.csv",
+      "sha256": "c892f635d6769253eee658c1d1058b763b5eda167d00fff62c0f9d7abac4e8ae"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/task_time_20261206090056.csv",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206090049632_00775957GGKBDPIM/mindstudio_profiler_output/task_time_20261206090056.csv",
+      "sha256": "14426a72862098f2d972d3222e03521e2435dc152673c68b1998e9bbec263a3e"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/collection-config.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/collection-config.json",
+      "sha256": "984e0402c19f01b459d3dc550dddb1e8f7c3403b3d922ff1d78e52eeba34025f"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/guard.py",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/processes.json",
+      "archive_path": "profile-native-single-free-merged-ginput-h8-paired-short-reverse-v1/processes.json",
+      "sha256": "efc87408f889b7a32431c72dff0a3daffe593fd87c5bed141b20ca7e9055ad54"
+    },
+    {
+      "file": "artifacts/native-single-free-merged-ginput-h8-paired-short-reverse-v1.log",
+      "archive_path": "artifacts/native-single-free-merged-ginput-h8-paired-short-reverse-v1.log",
+      "sha256": "18e15478f97dc1ecab8f7010c6ba38bdf5d8a266fa04bc6227d9584f9261897b"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-v1/map-build.json",
+      "archive_path": "native-single-free-merged-ginput-h8-v1/map-build.json",
+      "sha256": "c2c819b4467f9057a244d7f88409da865e858019a0918eca607715627adca65e"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-single-free-merged-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "f52e0aff1f4778f926b973bc9d0e62a39a1a314870ea02f85cc5665ed7fcb5fb"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_resident.h",
+      "archive_path": "native-single-free-merged-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_resident.h",
+      "sha256": "c37591cdec3001c7009293e213e24623b852f135301b01e41cc7b1fbd95feef8"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-single-free-merged-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_prepare.h",
+      "archive_path": "native-single-free-merged-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_prepare.h",
+      "sha256": "06ffb9ff57a0d8f50c93cc2f5949343c4820bdf1cdf60fcab7834b4e8a63c9fc"
+    },
+    {
+      "file": "native-single-free-merged-ginput-h8-v1/frozen-source/chunk_kda_c32_native_resident.cpp",
+      "archive_path": "native-single-free-merged-ginput-h8-v1/sources/tests/compile/chunk_kda_c32_native_resident.cpp",
+      "sha256": "cab00228524c4ca73cdf500a981f5680078a724b378537ddc54383c26c764b19"
+    },
+    {
+      "file": "native-dense-cube-corr-h8-control-v1/map-build.json",
+      "archive_path": "native-dense-cube-corr-h8-control-v1/map-build.json",
+      "sha256": "bbc819fdeedd75482d73817800e3a16caf78c0b81ca4db24a2a8dc4d790f4a6c"
+    },
+    {
+      "file": "native-dense-cube-corr-h8-control-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-dense-cube-corr-h8-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "f52e0aff1f4778f926b973bc9d0e62a39a1a314870ea02f85cc5665ed7fcb5fb"
+    },
+    {
+      "file": "native-dense-cube-corr-h8-control-v1/frozen-source/chunk_kda_fwd_32_native_resident.h",
+      "archive_path": "native-dense-cube-corr-h8-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_resident.h",
+      "sha256": "c37591cdec3001c7009293e213e24623b852f135301b01e41cc7b1fbd95feef8"
+    },
+    {
+      "file": "native-dense-cube-corr-h8-control-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-dense-cube-corr-h8-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-dense-cube-corr-h8-control-v1/frozen-source/chunk_kda_fwd_32_prepare.h",
+      "archive_path": "native-dense-cube-corr-h8-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_prepare.h",
+      "sha256": "06ffb9ff57a0d8f50c93cc2f5949343c4820bdf1cdf60fcab7834b4e8a63c9fc"
+    },
+    {
+      "file": "native-dense-cube-corr-h8-control-v1/frozen-source/chunk_kda_c32_native_resident.cpp",
+      "archive_path": "native-dense-cube-corr-h8-control-v1/sources/tests/compile/chunk_kda_c32_native_resident.cpp",
+      "sha256": "cab00228524c4ca73cdf500a981f5680078a724b378537ddc54383c26c764b19"
+    },
+    {
+      "file": "artifacts/native-single-free-ginput-any-idle-v1.json",
+      "archive_path": "artifacts/native-single-free-ginput-any-idle-v1.json",
+      "sha256": "953d8c6873fb014f154d49c0376e02983aca5cc1043321f746d07e2e6e8d9a57"
+    },
+    {
+      "file": "artifacts/native-single-free-merged-ginput-any-idle-v1.json",
+      "archive_path": "artifacts/native-single-free-merged-ginput-any-idle-v1.json",
+      "sha256": "ae54a3c45ab2b6722d84ec0bceb16c2ca71ac52e97e00414f180c94bb7074670"
+    },
+    {
+      "file": "orchestration/run_single_free_ginput_v1.py",
+      "archive_path": "orchestration/run_single_free_ginput_v1.py",
+      "sha256": "b32b8d4ba373e51f9a1446c8146ca0c3886c558332d2b4aef9acb49882668dbe"
+    },
+    {
+      "file": "orchestration/run_single_free_merged_ginput_v1.py",
+      "archive_path": "orchestration/run_single_free_merged_ginput_v1.py",
+      "sha256": "6623b40bd448c792cb015a16a9a3620a5a84965376b6918a5b255b439cf544a3"
+    },
+    {
+      "file": "orchestration/archive_single_free_controls.py",
+      "archive_path": "orchestration/archive_single_free_controls.py",
+      "sha256": "81706f0316eae53a08d909f04261364985619ce0b45c2483583246424b82b133"
+    }
+  ]
+}

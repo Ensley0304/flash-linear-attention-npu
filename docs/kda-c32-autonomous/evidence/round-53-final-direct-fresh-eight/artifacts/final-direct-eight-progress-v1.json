@@ -1,0 +1,14 @@
+{
+  "completed": [
+    "h4-t16384-dense",
+    "h4-t131072-dense",
+    "h4-t16384-varlen",
+    "h4-t131072-varlen",
+    "h8-t16384-dense",
+    "h8-t131072-dense",
+    "h8-t16384-varlen",
+    "h8-t131072-varlen"
+  ],
+  "scope": "fresh direct candidate acceptance; public adaptation and ATK pending",
+  "goal_complete": false
+}

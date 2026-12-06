@@ -1,0 +1,1 @@
+PASS CPU-only shared H4 CubeCorr job/value coverage, jobs=37040; no NPU precision/speed claim

@@ -1,0 +1,5 @@
+# round-44-native-preindex-preflight
+
+Native固定owner-head共享CPU45056个job通过。preindex只把每chunk的32个beta Gather索引写移到AIV初始化，增加128B持久UB，不改数学。关闭开关重编对象逐字节等round42已验对象；包含两个编译receipt、CPU和冻结工具，尚无本包内NPU收益。
+
+原始包SHA256：`ed999c0b9303e096e4738aba01f90b7a7aded774f333aef69b1edc64a0f5ec96`。archive.json保留原路径和逐文件字节hash；对象/PT/完整profile留在忽略的原始包及A3任务私有目录。统计中的target_accepted=false原样保留，正式路由、fresh八项及ATK未在本轮宣称完成。

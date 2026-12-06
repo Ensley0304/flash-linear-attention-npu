@@ -1,0 +1,20 @@
+[
+  {
+    "pid": 963626,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b2-long-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b2-paired-long-reverse-v1 --case h4-t131072-dense --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b2-long-control-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 63112.12965221
+  },
+  {
+    "pid": 963626,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b2-long-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b2-paired-long-reverse-v1 --case h4-t131072-dense --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b2-long-control-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 63114.67160195
+  },
+  {
+    "pid": 963626,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b2-long-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b2-paired-long-reverse-v1 --case h4-t131072-dense --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b2-long-control-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 63117.23276779
+  }
+]

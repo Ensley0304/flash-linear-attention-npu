@@ -1,0 +1,63 @@
+{
+  "case": "h8-t16384-dense",
+  "C32": {
+    "samples_us": [
+      1676.6,
+      1677.06,
+      1673.12,
+      1678.16,
+      1674.74
+    ],
+    "median_us": 1676.6,
+    "min_us": 1673.12,
+    "max_us": 1678.16
+  },
+  "C64_complete": {
+    "samples_us": [
+      3026.6800000000003,
+      3013.38,
+      3031.6,
+      3018.0,
+      3037.9
+    ],
+    "median_us": 3026.6800000000003,
+    "min_us": 3013.38,
+    "max_us": 3037.9
+  },
+  "C64_over_C32": 1.8052487176428489,
+  "mapping": [
+    "0",
+    "20",
+    "40"
+  ],
+  "occupancy_verified": false,
+  "original_precision_verified": false,
+  "target_accepted": false,
+  "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+  "baseline_before": {
+    "samples_us": [
+      1697.64,
+      1695.7,
+      1698.9,
+      1697.3,
+      1694.24
+    ],
+    "median_us": 1697.3,
+    "min_us": 1694.24,
+    "max_us": 1698.9
+  },
+  "baseline_after": {
+    "samples_us": [
+      1700.04,
+      1699.22,
+      1695.34,
+      1695.96,
+      1695.24
+    ],
+    "median_us": 1695.96,
+    "min_us": 1695.24,
+    "max_us": 1700.04
+  },
+  "before_over_candidate": 1.012346415364428,
+  "after_over_candidate": 1.0115471788142671
+}

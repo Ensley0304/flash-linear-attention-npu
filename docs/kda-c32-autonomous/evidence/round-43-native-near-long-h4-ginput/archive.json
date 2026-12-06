@@ -1,0 +1,1606 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-near-long-h4-ginput-v1-evidence.tar.gz",
+  "archive_sha256": "f0d35e0bb0261f7aec19dfdd3be3b952edbbcb3271c99e6f9421dc73f334eb58",
+  "files": [
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-wrap-long-config-v1/audit.json",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-wrap-long-config-v1/audit.json",
+      "sha256": "dcfac9310d19191df6348214b1261797c041d4f41acea85fc324d254f370aac0"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-wrap-long-config-v1/result.json",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-wrap-long-config-v1/result.json",
+      "sha256": "3edfc8e2992c5561289397b5aeaf85e580262762b9c3544c42d4f3e2d3d0ae90"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-wrap-long-config-v1/validator.py",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-wrap-long-config-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "artifacts/native-single-free-repeat-ginput-long-h8-wrap-long-config-v1.log",
+      "archive_path": "artifacts/native-single-free-repeat-ginput-long-h8-wrap-long-config-v1.log",
+      "sha256": "4ea01504739689b281446f5367bc1095a177da893ee9606fba2c53ef82a06a19"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-long-v1/audit.json",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-long-v1/audit.json",
+      "sha256": "11b112c92785b617d0d0d10357f4990348b65f7beb4a1d187f171cb06eca8d95"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-long-v1/result.json",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-long-v1/result.json",
+      "sha256": "e5cf14c893e16245f74516c31a33f2b84816f3ed5795efdeaa51bb799090db50"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-long-v1/validator.py",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-long-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "artifacts/native-single-free-repeat-ginput-long-h8-long-v1.log",
+      "archive_path": "artifacts/native-single-free-repeat-ginput-long-h8-long-v1.log",
+      "sha256": "40ec114dae923011392b8ad9ffb6598eee879afaafd1b8f351956d825fd97e1e"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-paired-long-v1/measurement-guard.json",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-paired-long-v1/measurement-guard.json",
+      "sha256": "8f9d64a34436958e953a6f9039e975e24b8971d040699fcc3496c086f65edd50"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-paired-long-v1/profiler_driver.py",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-paired-long-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-paired-long-v1/result.json",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-paired-long-v1/result.json",
+      "sha256": "9d883ca4c7c34273541c0fdf03e363f4426b3513d8c250833c0122215ca7c6cf"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-paired-long-v1/task-summary.json",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-paired-long-v1/task-summary.json",
+      "sha256": "d00e8ce84106695677bc47011ac7914891540525bcd72fb39fa03d9eb53c6ac5"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-paired-long-v1/validator.py",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-paired-long-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/device_0-sample.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/all-cases/PROF_000001_20261206090859445_00794218OODIFOCC/device_0/sample.json",
+      "sha256": "d4fa38dfa24247e3fa89226c8f58d35deb188372b3a5485c61c1b779eff9f1d8"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/host-info.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/all-cases/PROF_000001_20261206090859445_00794218OODIFOCC/host/info.json",
+      "sha256": "61d8fa63c5d4bb383c83695cf65cc19284c8cd2ce7a426911ad38e130015674e"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/host-sample.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/all-cases/PROF_000001_20261206090859445_00794218OODIFOCC/host/sample.json",
+      "sha256": "251608b91c0cca7accfb17b81c655619815dc229d78b01f9ef6d474b0f605ce8"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/api_statistic_20261206090914.csv",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/all-cases/PROF_000001_20261206090859445_00794218OODIFOCC/mindstudio_profiler_output/api_statistic_20261206090914.csv",
+      "sha256": "d5be71fc0040f3ed0937d33344ab90261cb748b65c7cac550a8e2abbaaad8d5f"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/msprof_20261206090913.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/all-cases/PROF_000001_20261206090859445_00794218OODIFOCC/mindstudio_profiler_output/msprof_20261206090913.json",
+      "sha256": "7356549591f7e69af368d8021df2bc6d1aea302f47661ddb2a9ae75d5e5957f9"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/op_summary_20261206090914.csv",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/all-cases/PROF_000001_20261206090859445_00794218OODIFOCC/mindstudio_profiler_output/op_summary_20261206090914.csv",
+      "sha256": "c5174c69a696d39143014df6b8e81fef134de11d2c47bbcad8529239f23c126e"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/task_time_20261206090914.csv",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/all-cases/PROF_000001_20261206090859445_00794218OODIFOCC/mindstudio_profiler_output/task_time_20261206090914.csv",
+      "sha256": "fb742bbe9bb4f7bc09aff5e4a3faee4058a1bc5b9ccea070a60098ed78ab27de"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/collection-config.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/collection-config.json",
+      "sha256": "8ee3a967e9153bb1ff26e662a1c1941ba75e35597c0c0914a8383b78baf21a80"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/guard.py",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/processes.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-v1/processes.json",
+      "sha256": "fe62457bf745ea278dab7ee637d9e419f2e488f10500229a412c8d8d253da271"
+    },
+    {
+      "file": "artifacts/native-single-free-repeat-ginput-long-h8-paired-long-v1.log",
+      "archive_path": "artifacts/native-single-free-repeat-ginput-long-h8-paired-long-v1.log",
+      "sha256": "a284909e92bac47113fe350cf460898e19c324ee58b41015082947bb75c726ee"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/measurement-guard.json",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/measurement-guard.json",
+      "sha256": "01de8eba17833ba75f682b7b5638d10495753e0b964809b004bacc9a4ccdc8e5"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/profiler_driver.py",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/result.json",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/result.json",
+      "sha256": "ca02c10d39fb4a157925b75bca28a7dcff912d4e352f3bebd934174cd1134074"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/task-summary.json",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/task-summary.json",
+      "sha256": "856fd513378fdc91b2ee3c551cd6a043ea43e5c66b33f694f5562644250e5e56"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/validator.py",
+      "archive_path": "native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/device_0-sample.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/all-cases/PROF_000001_20261206090927164_00795998OJLMMFRB/device_0/sample.json",
+      "sha256": "400de9c6a8b2f5bae1673d9f2af9db4e24f21be1450863869f88c23ffabf8cf2"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/host-info.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/all-cases/PROF_000001_20261206090927164_00795998OJLMMFRB/host/info.json",
+      "sha256": "9f0382d9170faba07ad57994806d449dc4719c2fcffeb3c9686696b4d524ed98"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/host-sample.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/all-cases/PROF_000001_20261206090927164_00795998OJLMMFRB/host/sample.json",
+      "sha256": "6bd39d661e26072faa717412e1c35cd30d21ce4c2895dacb10abb654cf243394"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/api_statistic_20261206090940.csv",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/all-cases/PROF_000001_20261206090927164_00795998OJLMMFRB/mindstudio_profiler_output/api_statistic_20261206090940.csv",
+      "sha256": "bbd71716cc1a392fc1476817b10d79fb82b49dbc62d3cf63cef5db1aa7389a77"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/msprof_20261206090939.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/all-cases/PROF_000001_20261206090927164_00795998OJLMMFRB/mindstudio_profiler_output/msprof_20261206090939.json",
+      "sha256": "97aaa0d231625df65379a869e118ee42e32c05deb0c262cd8f1765ab5c561054"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/op_summary_20261206090940.csv",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/all-cases/PROF_000001_20261206090927164_00795998OJLMMFRB/mindstudio_profiler_output/op_summary_20261206090940.csv",
+      "sha256": "d6a1aabd9d4fc382bb085b13862823d004ba34aa4ac498b864dcfd39ceccdd78"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/task_time_20261206090940.csv",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/all-cases/PROF_000001_20261206090927164_00795998OJLMMFRB/mindstudio_profiler_output/task_time_20261206090940.csv",
+      "sha256": "c5a989c4fa00667fe156f8832b330b688f534c02a5a26a10a391d7599f057d9a"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/collection-config.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/collection-config.json",
+      "sha256": "f76d8c326976b026d228bc09afa233d32f81968b9832ecd5f48f2806b7f507af"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/guard.py",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/processes.json",
+      "archive_path": "profile-native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1/processes.json",
+      "sha256": "5e35f8e814803e6b7456edfbac5aecd57ca3a60b9355dfc43bebdf02e42d7d06"
+    },
+    {
+      "file": "artifacts/native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1.log",
+      "archive_path": "artifacts/native-single-free-repeat-ginput-long-h8-paired-long-reverse-v1.log",
+      "sha256": "13307b879e37b6b1c940ba9ec390c53e7e047e301d08ab8fed6314fdf5d322a0"
+    },
+    {
+      "file": "artifacts/native-single-free-repeat-ginput-long-any-idle-v1.json",
+      "archive_path": "artifacts/native-single-free-repeat-ginput-long-any-idle-v1.json",
+      "sha256": "8b715fde65b3c45e47b8740ce4f39d3c2c620d586735eeed01ac3c8f9b7bd50e"
+    },
+    {
+      "file": "orchestration/run_native_h8_dense_long_v1.py",
+      "archive_path": "orchestration/run_native_h8_dense_long_v1.py",
+      "sha256": "1eed42a462408d431b4c8d1492035856fcb0e4a975e60cf4ed973f11bccaf94e"
+    },
+    {
+      "file": "native-h4-b2-ginput-chunk1-v1/audit.json",
+      "archive_path": "native-h4-b2-ginput-chunk1-v1/audit.json",
+      "sha256": "b0318f5016a9def142fa191c453793ca115749e20af980dc2dea4b2a3570f495"
+    },
+    {
+      "file": "native-h4-b2-ginput-chunk1-v1/result.json",
+      "archive_path": "native-h4-b2-ginput-chunk1-v1/result.json",
+      "sha256": "a34cedae173b858846174187bbd1295840926c928ea2bae6519a9ebfff1678cc"
+    },
+    {
+      "file": "native-h4-b2-ginput-chunk1-v1/validator.py",
+      "archive_path": "native-h4-b2-ginput-chunk1-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "artifacts/native-h4-b2-ginput-chunk1-v1.log",
+      "archive_path": "artifacts/native-h4-b2-ginput-chunk1-v1.log",
+      "sha256": "094e86c241098d5c279fe406d3085620308ca0b06c7096f3b82457c1e9944b07"
+    },
+    {
+      "file": "native-h4-b2-ginput-wrap-v1/audit.json",
+      "archive_path": "native-h4-b2-ginput-wrap-v1/audit.json",
+      "sha256": "c77068f0de23cab931ab924da4caf1fb1d0fe40c226d48cb6ec8569bf223bd7d"
+    },
+    {
+      "file": "native-h4-b2-ginput-wrap-v1/result.json",
+      "archive_path": "native-h4-b2-ginput-wrap-v1/result.json",
+      "sha256": "0bc443928abb5346856fa5a277011713058465de4b71922833a392474f00a60c"
+    },
+    {
+      "file": "native-h4-b2-ginput-wrap-v1/validator.py",
+      "archive_path": "native-h4-b2-ginput-wrap-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "artifacts/native-h4-b2-ginput-wrap-v1.log",
+      "archive_path": "artifacts/native-h4-b2-ginput-wrap-v1.log",
+      "sha256": "2d9171085b350477d78485e73a59f4d5f6f1c2e5f6a80ca783f3d8426183c723"
+    },
+    {
+      "file": "native-h4-b2-ginput-short-v1/audit.json",
+      "archive_path": "native-h4-b2-ginput-short-v1/audit.json",
+      "sha256": "1661e92b993a5d863f4938e9add0f9fed02a7b8964f63f23b03dfeae268dca35"
+    },
+    {
+      "file": "native-h4-b2-ginput-short-v1/result.json",
+      "archive_path": "native-h4-b2-ginput-short-v1/result.json",
+      "sha256": "536c97e7f5a0d292b2e670e61a912e8d08156ca62ae7e39a7e1a12c0f0d646c4"
+    },
+    {
+      "file": "native-h4-b2-ginput-short-v1/validator.py",
+      "archive_path": "native-h4-b2-ginput-short-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "artifacts/native-h4-b2-ginput-short-v1.log",
+      "archive_path": "artifacts/native-h4-b2-ginput-short-v1.log",
+      "sha256": "51514072d808a121105013199e5a1f25b95061ea256093d967cbb1ca90730fc4"
+    },
+    {
+      "file": "native-h4-b2-ginput-paired-short-v1/measurement-guard.json",
+      "archive_path": "native-h4-b2-ginput-paired-short-v1/measurement-guard.json",
+      "sha256": "7facac71bafd61718683ac24f113a3fd9c5c11997f847658ff80571b7b04b0c5"
+    },
+    {
+      "file": "native-h4-b2-ginput-paired-short-v1/profiler_driver.py",
+      "archive_path": "native-h4-b2-ginput-paired-short-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-h4-b2-ginput-paired-short-v1/result.json",
+      "archive_path": "native-h4-b2-ginput-paired-short-v1/result.json",
+      "sha256": "7f362c5b9f135ad788afd62e5ddf5e2bc972303d80223a4d9bc8c1cccd76cac0"
+    },
+    {
+      "file": "native-h4-b2-ginput-paired-short-v1/task-summary.json",
+      "archive_path": "native-h4-b2-ginput-paired-short-v1/task-summary.json",
+      "sha256": "7bb0bd5f319599f01dec545bf63952491a7cf07d4ac753d4651efa1687185393"
+    },
+    {
+      "file": "native-h4-b2-ginput-paired-short-v1/validator.py",
+      "archive_path": "native-h4-b2-ginput-paired-short-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-v1/device_0-sample.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-v1/all-cases/PROF_000001_20261206091142564_00801952HAIIPGIP/device_0/sample.json",
+      "sha256": "af04c0b74656e7fdbf4de8c12ec7d1aee0cde407d33e385c8ae34e22d2f16388"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-v1/host-info.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-v1/all-cases/PROF_000001_20261206091142564_00801952HAIIPGIP/host/info.json",
+      "sha256": "4fda3494fba3af6dd02118e7d4c79b64c9de2466fc9d292f8534bb67a6ea9805"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-v1/host-sample.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-v1/all-cases/PROF_000001_20261206091142564_00801952HAIIPGIP/host/sample.json",
+      "sha256": "ed459ddf72f81736372f4ec307a2c240eb8bc21a41c2361701cbdb0b6c669ca7"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-v1/api_statistic_20261206091149.csv",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-v1/all-cases/PROF_000001_20261206091142564_00801952HAIIPGIP/mindstudio_profiler_output/api_statistic_20261206091149.csv",
+      "sha256": "523b68423f112061bdbeaf2a64d5886906b6d2bc9e8a0155262a707f10ba5c77"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-v1/msprof_20261206091148.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-v1/all-cases/PROF_000001_20261206091142564_00801952HAIIPGIP/mindstudio_profiler_output/msprof_20261206091148.json",
+      "sha256": "e36cfca1d876b1abe9abaa949ce544544db109382f5c1409942bb914c44b0a30"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-v1/op_summary_20261206091149.csv",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-v1/all-cases/PROF_000001_20261206091142564_00801952HAIIPGIP/mindstudio_profiler_output/op_summary_20261206091149.csv",
+      "sha256": "42e9d07213c409b879a4da82639cb26bfaf60c034b30e2f5e9b9a5b0058f9857"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-v1/task_time_20261206091149.csv",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-v1/all-cases/PROF_000001_20261206091142564_00801952HAIIPGIP/mindstudio_profiler_output/task_time_20261206091149.csv",
+      "sha256": "2b2b27fdcf5d9219c9a227e3b4b4438c712b01958368b74a4b4d5d53259b10d4"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-v1/collection-config.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-v1/collection-config.json",
+      "sha256": "218b2755497f6dcc4dee99b8152d61feb8514556dc9a23c024d6108e6564e8b7"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-v1/guard.py",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-v1/processes.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-v1/processes.json",
+      "sha256": "ebd5300331ab8703030b9861340d0adaa8afc858e201571c7d200f0bb6426d7d"
+    },
+    {
+      "file": "artifacts/native-h4-b2-ginput-paired-short-v1.log",
+      "archive_path": "artifacts/native-h4-b2-ginput-paired-short-v1.log",
+      "sha256": "4f132b0ad772e8f9acb34cde7debc25a7ee329a08afdfc160bb091e1ef4a96f7"
+    },
+    {
+      "file": "native-h4-b2-ginput-paired-short-reverse-v1/measurement-guard.json",
+      "archive_path": "native-h4-b2-ginput-paired-short-reverse-v1/measurement-guard.json",
+      "sha256": "65157435d482a23b95408655a6aed8ad05803fd9c59c8b6ce0ca9163804a566d"
+    },
+    {
+      "file": "native-h4-b2-ginput-paired-short-reverse-v1/profiler_driver.py",
+      "archive_path": "native-h4-b2-ginput-paired-short-reverse-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-h4-b2-ginput-paired-short-reverse-v1/result.json",
+      "archive_path": "native-h4-b2-ginput-paired-short-reverse-v1/result.json",
+      "sha256": "0f748585455c2e0437d0414eee683e145621dd73c528d28dc0bae7427a8ecc96"
+    },
+    {
+      "file": "native-h4-b2-ginput-paired-short-reverse-v1/task-summary.json",
+      "archive_path": "native-h4-b2-ginput-paired-short-reverse-v1/task-summary.json",
+      "sha256": "3200ff89448c4072d6add64d17e8f2fe61f04063aa150b9a5714d57ddc22c5b0"
+    },
+    {
+      "file": "native-h4-b2-ginput-paired-short-reverse-v1/validator.py",
+      "archive_path": "native-h4-b2-ginput-paired-short-reverse-v1/validator.py",
+      "sha256": "7fa3184adee2cd78f3eeff56fddfaf530e9aceeb6b78a6c9563a25022eac8bb1"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-reverse-v1/device_0-sample.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-reverse-v1/all-cases/PROF_000001_20261206091202642_00803103NKLOLLHR/device_0/sample.json",
+      "sha256": "93a2438bfedd6e5766a47f4093cbe7c4d0586d2ae1e333ca04513c423d4bf097"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-reverse-v1/host-info.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-reverse-v1/all-cases/PROF_000001_20261206091202642_00803103NKLOLLHR/host/info.json",
+      "sha256": "c50e24e5d820793a60fe0baa9ea5429bd790e00e9b2ce55f02f859203fcf0e93"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-reverse-v1/host-sample.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-reverse-v1/all-cases/PROF_000001_20261206091202642_00803103NKLOLLHR/host/sample.json",
+      "sha256": "598eaeb2870ef4aefe341e9c80988df9a4dbeaa5480fec3e7bf7f1e1d9beb278"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-reverse-v1/api_statistic_20261206091208.csv",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-reverse-v1/all-cases/PROF_000001_20261206091202642_00803103NKLOLLHR/mindstudio_profiler_output/api_statistic_20261206091208.csv",
+      "sha256": "50ea022a1f975048d64d3578f08835fa870176f13158183572ce4c559e522c79"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-reverse-v1/msprof_20261206091207.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-reverse-v1/all-cases/PROF_000001_20261206091202642_00803103NKLOLLHR/mindstudio_profiler_output/msprof_20261206091207.json",
+      "sha256": "676e62ab4da09f7e4de3d54bf882d2f024095592b41f617896e074cc15fa7d88"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-reverse-v1/op_summary_20261206091208.csv",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-reverse-v1/all-cases/PROF_000001_20261206091202642_00803103NKLOLLHR/mindstudio_profiler_output/op_summary_20261206091208.csv",
+      "sha256": "391e69f79afb45244bcdc49983e26cbf53e7f25a1471985814205aac7cca22c0"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-reverse-v1/task_time_20261206091208.csv",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-reverse-v1/all-cases/PROF_000001_20261206091202642_00803103NKLOLLHR/mindstudio_profiler_output/task_time_20261206091208.csv",
+      "sha256": "4020bb919f6cfa555a60cd5d9fe7c8ff528749af25253a3f5b35797eb128f64a"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-reverse-v1/collection-config.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-reverse-v1/collection-config.json",
+      "sha256": "a4a0fd23fa16ae3e1a9b2df0396435cba40e985d5fcd79f5faf9f4074557db46"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-reverse-v1/guard.py",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-reverse-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-h4-b2-ginput-paired-short-reverse-v1/processes.json",
+      "archive_path": "profile-native-h4-b2-ginput-paired-short-reverse-v1/processes.json",
+      "sha256": "f9d3f363cf373a0e03d2bb7aebe562f4c0b5781c610de32ca207212ab5ed8e5c"
+    },
+    {
+      "file": "artifacts/native-h4-b2-ginput-paired-short-reverse-v1.log",
+      "archive_path": "artifacts/native-h4-b2-ginput-paired-short-reverse-v1.log",
+      "sha256": "80f5ecbfdb748046aac26e0654e7f5f47428047b5df744d86113ecd658c92755"
+    },
+    {
+      "file": "artifacts/native-h4-b2-ginput-any-idle-v1.json",
+      "archive_path": "artifacts/native-h4-b2-ginput-any-idle-v1.json",
+      "sha256": "881f7bf523f2fb74b50e57d08292ad423b2efc580c2719fe69894b48be9039c5"
+    },
+    {
+      "file": "orchestration/run_native_h4_ginput_v1.py",
+      "archive_path": "orchestration/run_native_h4_ginput_v1.py",
+      "sha256": "4239771c0fad8c9472122a075ce47dfbded348d944945978c89fe708afe15701"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/map-build.json",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/map-build.json",
+      "sha256": "0372827d5a6d60ba8b0b6dfb7a38971e62020ad0b370a38ce1f8638233965580"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32.h",
+      "sha256": "0edfdf1cc340d2e600e51bf1bc2e00378c70c7b2d925005bcb392bed6e365b7e"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_bulk_copy.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_bulk_copy.h",
+      "sha256": "71877dc5e3a6940da5aa3f439eeb5ceae94aacb0d20cf437c5d4dd82df2c6353"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cp_contract.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_contract.h",
+      "sha256": "ef724726277c1ccc4ac271373b4a59d6edbb7bd697ef01cbea11a5a0bdec1e35"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cp_merge.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_merge.h",
+      "sha256": "4bd3bfae67d3fd407f929b09400d7fa39e301c71e64c05a237b8c6824a117fba"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cp_segment.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_segment.h",
+      "sha256": "213e977b93b8bdaafe7b863d3966bde16dd433d1b2ef41baacb4ec9a910bf7a7"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "sha256": "3a5d5446c7d8991516fd41105099993467b89e60108fbdd22fa9b764d9f9743c"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cu_schedule.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h",
+      "sha256": "277251b5cfa15d366a8ae68463aaaec9a33645346ecd7b20155eb9602f1d078f"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cu_split_schedule.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h",
+      "sha256": "9c667f9d6263c988b1ba7ad8de1615073177d2110b09e8a6ec027bdf4b94305b"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_delta.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_delta.h",
+      "sha256": "96aef20c9280a8136a506dfe96d87a6df7d1f23f54e4608058bfe2f102b314a1"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_factors.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_factors.h",
+      "sha256": "8b0f3dbb3b377c56c0079421d3dea83db0aa0c5bcb1023b5b292edcb980f5446"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_g4_trace.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g4_trace.h",
+      "sha256": "c9d0dd07e99332563630841eaeacce7437123338697ceca3f48fb9c62d7999c4"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_g5_trace.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g5_trace.h",
+      "sha256": "6bb843a5df51f15b2eb0322bb433188f909ad035b319a2258018674cb907c9be"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "f52e0aff1f4778f926b973bc9d0e62a39a1a314870ea02f85cc5665ed7fcb5fb"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_inverse.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_inverse.h",
+      "sha256": "e8e4a32da8710e977bc1dd0f3043b3b0c49af419624c4d5197cb9e0527d4f39f"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_layout.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_layout.h",
+      "sha256": "664a8ce2485c6912d97c885363a9e462568385a368db0713d5d4e22f9990f019"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_map_full.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_full.h",
+      "sha256": "e3a6a92c922912369cfe2df51289766b81485990283a25b78b9e7962fc468f7e"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_map_pool.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_pool.h",
+      "sha256": "421826812bfc9335326211bf69278b7694e9ee84d7a9c2032129da908428191a"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_map_pool_contract.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_pool_contract.h",
+      "sha256": "a673da7c3d184940a3e29f3e8cc54b714d82d06af5f05b286888c20ca8f639c2"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_map_rank.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_rank.h",
+      "sha256": "7e93c2d76107466eefb44ec6a31184457cbd71d0f0d33d857c2ba49ef1b8fead"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_ahead.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_ahead.h",
+      "sha256": "74fc59b5f8e18f1763a51c6166c115945cb9feef2ce0742342bd49a564359c22"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_early.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_early.h",
+      "sha256": "649dffc31b87db7e69078bf654e3c25f7a3c4d76453ffa901d4e4559f6e9ade1"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "sha256": "4bdf249fa1f19d9b1a59a5c6e255c68798de9990127fc621b05c481a1057118a"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_cube_corr.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_cube_corr.h",
+      "sha256": "405bcdeda31baff86969bfa6edd4c65a994c7ee76a7b48683b15ec9eba1d2282"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "sha256": "b11814bd9dc7d2201698f4ff36777c1cfe588532a149c88deae9261c58c6fc82"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_parallel.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h",
+      "sha256": "058ace37ec17b0fc1142430801efbf77e5d52a9b51355039fc2afcd696e20ce7"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "sha256": "a5a584cf63a59e745312ed1e4f07b3b0ba8ed4b344b5f38b775d267573542c90"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_dense_cube_corr.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_cube_corr.h",
+      "sha256": "dc5632d55521d315a891fb7ab3e106a417ca408cdb1ee5ab7d4451a4f30f3c55"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_dynamic.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dynamic.h",
+      "sha256": "29839b5e2aaa55e90f07e8aa264e82051b57741b23235b02294c3edf2abb7f62"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_pair.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_pair.h",
+      "sha256": "05660de7d13fd20b9cb59acfeba032662b7c0bed07acaefe07887b44884e2d34"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_resident.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_resident.h",
+      "sha256": "c37591cdec3001c7009293e213e24623b852f135301b01e41cc7b1fbd95feef8"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_norm.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_norm.h",
+      "sha256": "a264318b4dab4d3292d9ecabb8e39d94521194bc0556dd2bf72f8aec7cf33b1a"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_pc.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pc.h",
+      "sha256": "dc9b529e9d8aacb703ce64f714cf75b73c4601a82e38c17621c93ac865fb66d8"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_pool.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool.h",
+      "sha256": "86a26343eb89877f9fbd66f26ade62ff8f2151e277a94bd6d24816b5ab369000"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_pool_causal_trace.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_causal_trace.h",
+      "sha256": "ca11937e0b461e7949bf3840672c374278337a5027c6f5765b7c458174f6d453"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_pool_schedule.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_schedule.h",
+      "sha256": "d45cff07d9546a9eb1227ef1df801c08649e36bf928b1aa53ae691770d6f83b1"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_pool_score_trace.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_score_trace.h",
+      "sha256": "01e0519c333651225beae26a43f7c933ba0e4dd3fdcc0e22f8decc4545c7377b"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_prepare.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_prepare.h",
+      "sha256": "06ffb9ff57a0d8f50c93cc2f5949343c4820bdf1cdf60fcab7834b4e8a63c9fc"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_projection.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_projection.h",
+      "sha256": "4cb4552a0cc9b329c62951232be494013f03f8295b2fc349ac5df1842f9a91d2"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_repair_contract.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_contract.h",
+      "sha256": "6782224a5ca40ce777b846c49080a400d2d6135770d2784b3177726a07d46b68"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_repair_prepare.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_prepare.h",
+      "sha256": "c4c6f97fdef9fa03fdfb3bd693ae24ffb58f87f93d3495653d6246a31f830eb7"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_repair_segment.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_segment.h",
+      "sha256": "5aac2cbc1f40ababf294bc711817a2868a79f0a92fd490adf253e3e1ce2e1539"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_replay_trace.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_replay_trace.h",
+      "sha256": "30bb3c89667383bea1baffe265e49e232628310ba0509165055c08240c0ff14b"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_score.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_score.h",
+      "sha256": "dadd67792bbba26198318fd4376a5903989d175e3414231201da4bf3417d6aa9"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_slots.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_slots.h",
+      "sha256": "0b5f0577828215ffa432120c287681d987eb4d2785f2933239c3c02403a108df"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_solve.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_solve.h",
+      "sha256": "e432d7b221f91bc4ea11ef010f07f85d24bb05dd43865296055124ca917b7320"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_state_map.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_state_map.h",
+      "sha256": "bbf5454d6de93611d2513fe9e83d7381ea2111601f82dcfbeddbebc685b67898"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_supply_trace.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_supply_trace.h",
+      "sha256": "8e5f2815761e4feb27c546dbba73c994b606edf46404d1a05a90f4a4a2886e5f"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_update.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_update.h",
+      "sha256": "0b6201d3f8297a41a857f7f6aef8b1923a90cd9280c8d38c52195c425aa86534"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_wu.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu.h",
+      "sha256": "bd09be5a81433ac7bfe624fcb86420ae15688175988575a8b2e49ba3e59c39ea"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_wu_pool.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu_pool.h",
+      "sha256": "f00f8a004d99ebb9f151327ea7529fe99b9e61c72517ffed2b36194ef726bf1e"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_y.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y.h",
+      "sha256": "8947a2c7570f02f0635dce907c549c32c989557f6f408d940a77dcfff5c08b5a"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_y_inputs_trace.h",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y_inputs_trace.h",
+      "sha256": "a44cbfa963605a8f181826881c58a5216b7c9503bbc35a1c25be4a16eebb3f9f"
+    },
+    {
+      "file": "native-single-free-repeat-ginput-h8-v1/frozen-source/chunk_kda_c32_native_resident.cpp",
+      "archive_path": "native-single-free-repeat-ginput-h8-v1/sources/tests/compile/chunk_kda_c32_native_resident.cpp",
+      "sha256": "cab00228524c4ca73cdf500a981f5680078a724b378537ddc54383c26c764b19"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/map-build.json",
+      "archive_path": "native-single-free-ginput-h8-v1/map-build.json",
+      "sha256": "70008af991e9fa876af5b055d27b6d54d6f888c488100da61330e3e1726f7be1"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32.h",
+      "sha256": "0edfdf1cc340d2e600e51bf1bc2e00378c70c7b2d925005bcb392bed6e365b7e"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_bulk_copy.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_bulk_copy.h",
+      "sha256": "71877dc5e3a6940da5aa3f439eeb5ceae94aacb0d20cf437c5d4dd82df2c6353"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cp_contract.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_contract.h",
+      "sha256": "ef724726277c1ccc4ac271373b4a59d6edbb7bd697ef01cbea11a5a0bdec1e35"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cp_merge.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_merge.h",
+      "sha256": "4bd3bfae67d3fd407f929b09400d7fa39e301c71e64c05a237b8c6824a117fba"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cp_segment.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_segment.h",
+      "sha256": "213e977b93b8bdaafe7b863d3966bde16dd433d1b2ef41baacb4ec9a910bf7a7"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "sha256": "3a5d5446c7d8991516fd41105099993467b89e60108fbdd22fa9b764d9f9743c"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cu_schedule.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h",
+      "sha256": "277251b5cfa15d366a8ae68463aaaec9a33645346ecd7b20155eb9602f1d078f"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cu_split_schedule.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h",
+      "sha256": "9c667f9d6263c988b1ba7ad8de1615073177d2110b09e8a6ec027bdf4b94305b"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_delta.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_delta.h",
+      "sha256": "96aef20c9280a8136a506dfe96d87a6df7d1f23f54e4608058bfe2f102b314a1"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_factors.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_factors.h",
+      "sha256": "8b0f3dbb3b377c56c0079421d3dea83db0aa0c5bcb1023b5b292edcb980f5446"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_g4_trace.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g4_trace.h",
+      "sha256": "c9d0dd07e99332563630841eaeacce7437123338697ceca3f48fb9c62d7999c4"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_g5_trace.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g5_trace.h",
+      "sha256": "6bb843a5df51f15b2eb0322bb433188f909ad035b319a2258018674cb907c9be"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "f52e0aff1f4778f926b973bc9d0e62a39a1a314870ea02f85cc5665ed7fcb5fb"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_inverse.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_inverse.h",
+      "sha256": "e8e4a32da8710e977bc1dd0f3043b3b0c49af419624c4d5197cb9e0527d4f39f"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_layout.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_layout.h",
+      "sha256": "664a8ce2485c6912d97c885363a9e462568385a368db0713d5d4e22f9990f019"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_map_full.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_full.h",
+      "sha256": "e3a6a92c922912369cfe2df51289766b81485990283a25b78b9e7962fc468f7e"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_map_pool.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_pool.h",
+      "sha256": "421826812bfc9335326211bf69278b7694e9ee84d7a9c2032129da908428191a"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_map_pool_contract.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_pool_contract.h",
+      "sha256": "a673da7c3d184940a3e29f3e8cc54b714d82d06af5f05b286888c20ca8f639c2"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_map_rank.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_rank.h",
+      "sha256": "7e93c2d76107466eefb44ec6a31184457cbd71d0f0d33d857c2ba49ef1b8fead"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_ahead.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_ahead.h",
+      "sha256": "74fc59b5f8e18f1763a51c6166c115945cb9feef2ce0742342bd49a564359c22"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_early.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_early.h",
+      "sha256": "649dffc31b87db7e69078bf654e3c25f7a3c4d76453ffa901d4e4559f6e9ade1"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "sha256": "4bdf249fa1f19d9b1a59a5c6e255c68798de9990127fc621b05c481a1057118a"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_cube_corr.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_cube_corr.h",
+      "sha256": "405bcdeda31baff86969bfa6edd4c65a994c7ee76a7b48683b15ec9eba1d2282"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "sha256": "b11814bd9dc7d2201698f4ff36777c1cfe588532a149c88deae9261c58c6fc82"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_parallel.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h",
+      "sha256": "058ace37ec17b0fc1142430801efbf77e5d52a9b51355039fc2afcd696e20ce7"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "sha256": "a5a584cf63a59e745312ed1e4f07b3b0ba8ed4b344b5f38b775d267573542c90"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_dense_cube_corr.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_cube_corr.h",
+      "sha256": "dc5632d55521d315a891fb7ab3e106a417ca408cdb1ee5ab7d4451a4f30f3c55"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_dynamic.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dynamic.h",
+      "sha256": "29839b5e2aaa55e90f07e8aa264e82051b57741b23235b02294c3edf2abb7f62"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_pair.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_pair.h",
+      "sha256": "05660de7d13fd20b9cb59acfeba032662b7c0bed07acaefe07887b44884e2d34"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_resident.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_resident.h",
+      "sha256": "c37591cdec3001c7009293e213e24623b852f135301b01e41cc7b1fbd95feef8"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_norm.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_norm.h",
+      "sha256": "a264318b4dab4d3292d9ecabb8e39d94521194bc0556dd2bf72f8aec7cf33b1a"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_pc.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pc.h",
+      "sha256": "dc9b529e9d8aacb703ce64f714cf75b73c4601a82e38c17621c93ac865fb66d8"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_pool.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool.h",
+      "sha256": "86a26343eb89877f9fbd66f26ade62ff8f2151e277a94bd6d24816b5ab369000"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_pool_causal_trace.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_causal_trace.h",
+      "sha256": "ca11937e0b461e7949bf3840672c374278337a5027c6f5765b7c458174f6d453"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_pool_schedule.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_schedule.h",
+      "sha256": "d45cff07d9546a9eb1227ef1df801c08649e36bf928b1aa53ae691770d6f83b1"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_pool_score_trace.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_score_trace.h",
+      "sha256": "01e0519c333651225beae26a43f7c933ba0e4dd3fdcc0e22f8decc4545c7377b"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_prepare.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_prepare.h",
+      "sha256": "06ffb9ff57a0d8f50c93cc2f5949343c4820bdf1cdf60fcab7834b4e8a63c9fc"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_projection.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_projection.h",
+      "sha256": "4cb4552a0cc9b329c62951232be494013f03f8295b2fc349ac5df1842f9a91d2"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_repair_contract.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_contract.h",
+      "sha256": "6782224a5ca40ce777b846c49080a400d2d6135770d2784b3177726a07d46b68"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_repair_prepare.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_prepare.h",
+      "sha256": "c4c6f97fdef9fa03fdfb3bd693ae24ffb58f87f93d3495653d6246a31f830eb7"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_repair_segment.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_segment.h",
+      "sha256": "5aac2cbc1f40ababf294bc711817a2868a79f0a92fd490adf253e3e1ce2e1539"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_replay_trace.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_replay_trace.h",
+      "sha256": "30bb3c89667383bea1baffe265e49e232628310ba0509165055c08240c0ff14b"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_score.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_score.h",
+      "sha256": "dadd67792bbba26198318fd4376a5903989d175e3414231201da4bf3417d6aa9"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_slots.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_slots.h",
+      "sha256": "0b5f0577828215ffa432120c287681d987eb4d2785f2933239c3c02403a108df"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_solve.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_solve.h",
+      "sha256": "e432d7b221f91bc4ea11ef010f07f85d24bb05dd43865296055124ca917b7320"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_state_map.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_state_map.h",
+      "sha256": "bbf5454d6de93611d2513fe9e83d7381ea2111601f82dcfbeddbebc685b67898"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_supply_trace.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_supply_trace.h",
+      "sha256": "8e5f2815761e4feb27c546dbba73c994b606edf46404d1a05a90f4a4a2886e5f"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_update.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_update.h",
+      "sha256": "0b6201d3f8297a41a857f7f6aef8b1923a90cd9280c8d38c52195c425aa86534"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_wu.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu.h",
+      "sha256": "bd09be5a81433ac7bfe624fcb86420ae15688175988575a8b2e49ba3e59c39ea"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_wu_pool.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu_pool.h",
+      "sha256": "f00f8a004d99ebb9f151327ea7529fe99b9e61c72517ffed2b36194ef726bf1e"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_y.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y.h",
+      "sha256": "8947a2c7570f02f0635dce907c549c32c989557f6f408d940a77dcfff5c08b5a"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_y_inputs_trace.h",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y_inputs_trace.h",
+      "sha256": "a44cbfa963605a8f181826881c58a5216b7c9503bbc35a1c25be4a16eebb3f9f"
+    },
+    {
+      "file": "native-single-free-ginput-h8-v1/frozen-source/chunk_kda_c32_native_resident.cpp",
+      "archive_path": "native-single-free-ginput-h8-v1/sources/tests/compile/chunk_kda_c32_native_resident.cpp",
+      "sha256": "cab00228524c4ca73cdf500a981f5680078a724b378537ddc54383c26c764b19"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/map-build.json",
+      "archive_path": "native-h4-b2-ginput-v1/map-build.json",
+      "sha256": "e4c2995df88312fb7e9b3c72cf3ebc5dab7731ad7cb07c787a5af5cfd1ba0d2b"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32.h",
+      "sha256": "0edfdf1cc340d2e600e51bf1bc2e00378c70c7b2d925005bcb392bed6e365b7e"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_bulk_copy.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_bulk_copy.h",
+      "sha256": "71877dc5e3a6940da5aa3f439eeb5ceae94aacb0d20cf437c5d4dd82df2c6353"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_cp_contract.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_contract.h",
+      "sha256": "ef724726277c1ccc4ac271373b4a59d6edbb7bd697ef01cbea11a5a0bdec1e35"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_cp_merge.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_merge.h",
+      "sha256": "4bd3bfae67d3fd407f929b09400d7fa39e301c71e64c05a237b8c6824a117fba"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_cp_segment.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_segment.h",
+      "sha256": "213e977b93b8bdaafe7b863d3966bde16dd433d1b2ef41baacb4ec9a910bf7a7"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "sha256": "3a5d5446c7d8991516fd41105099993467b89e60108fbdd22fa9b764d9f9743c"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_cu_schedule.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h",
+      "sha256": "277251b5cfa15d366a8ae68463aaaec9a33645346ecd7b20155eb9602f1d078f"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_cu_split_schedule.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h",
+      "sha256": "9c667f9d6263c988b1ba7ad8de1615073177d2110b09e8a6ec027bdf4b94305b"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_delta.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_delta.h",
+      "sha256": "96aef20c9280a8136a506dfe96d87a6df7d1f23f54e4608058bfe2f102b314a1"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_factors.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_factors.h",
+      "sha256": "8b0f3dbb3b377c56c0079421d3dea83db0aa0c5bcb1023b5b292edcb980f5446"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_g4_trace.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g4_trace.h",
+      "sha256": "c9d0dd07e99332563630841eaeacce7437123338697ceca3f48fb9c62d7999c4"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_g5_trace.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g5_trace.h",
+      "sha256": "6bb843a5df51f15b2eb0322bb433188f909ad035b319a2258018674cb907c9be"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "f52e0aff1f4778f926b973bc9d0e62a39a1a314870ea02f85cc5665ed7fcb5fb"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_inverse.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_inverse.h",
+      "sha256": "e8e4a32da8710e977bc1dd0f3043b3b0c49af419624c4d5197cb9e0527d4f39f"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_layout.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_layout.h",
+      "sha256": "664a8ce2485c6912d97c885363a9e462568385a368db0713d5d4e22f9990f019"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_map_full.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_full.h",
+      "sha256": "e3a6a92c922912369cfe2df51289766b81485990283a25b78b9e7962fc468f7e"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_map_pool.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_pool.h",
+      "sha256": "421826812bfc9335326211bf69278b7694e9ee84d7a9c2032129da908428191a"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_map_pool_contract.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_pool_contract.h",
+      "sha256": "a673da7c3d184940a3e29f3e8cc54b714d82d06af5f05b286888c20ca8f639c2"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_map_rank.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_rank.h",
+      "sha256": "7e93c2d76107466eefb44ec6a31184457cbd71d0f0d33d857c2ba49ef1b8fead"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_ahead.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_ahead.h",
+      "sha256": "74fc59b5f8e18f1763a51c6166c115945cb9feef2ce0742342bd49a564359c22"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_early.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_early.h",
+      "sha256": "649dffc31b87db7e69078bf654e3c25f7a3c4d76453ffa901d4e4559f6e9ade1"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "sha256": "4bdf249fa1f19d9b1a59a5c6e255c68798de9990127fc621b05c481a1057118a"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_cu_cube_corr.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_cube_corr.h",
+      "sha256": "405bcdeda31baff86969bfa6edd4c65a994c7ee76a7b48683b15ec9eba1d2282"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "sha256": "b11814bd9dc7d2201698f4ff36777c1cfe588532a149c88deae9261c58c6fc82"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_cu_parallel.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h",
+      "sha256": "058ace37ec17b0fc1142430801efbf77e5d52a9b51355039fc2afcd696e20ce7"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "sha256": "a5a584cf63a59e745312ed1e4f07b3b0ba8ed4b344b5f38b775d267573542c90"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_dense_cube_corr.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_cube_corr.h",
+      "sha256": "dc5632d55521d315a891fb7ab3e106a417ca408cdb1ee5ab7d4451a4f30f3c55"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_dynamic.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dynamic.h",
+      "sha256": "29839b5e2aaa55e90f07e8aa264e82051b57741b23235b02294c3edf2abb7f62"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_pair.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_pair.h",
+      "sha256": "05660de7d13fd20b9cb59acfeba032662b7c0bed07acaefe07887b44884e2d34"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_resident.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_resident.h",
+      "sha256": "c37591cdec3001c7009293e213e24623b852f135301b01e41cc7b1fbd95feef8"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_norm.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_norm.h",
+      "sha256": "a264318b4dab4d3292d9ecabb8e39d94521194bc0556dd2bf72f8aec7cf33b1a"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_pc.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pc.h",
+      "sha256": "dc9b529e9d8aacb703ce64f714cf75b73c4601a82e38c17621c93ac865fb66d8"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_pool.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool.h",
+      "sha256": "86a26343eb89877f9fbd66f26ade62ff8f2151e277a94bd6d24816b5ab369000"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_pool_causal_trace.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_causal_trace.h",
+      "sha256": "ca11937e0b461e7949bf3840672c374278337a5027c6f5765b7c458174f6d453"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_pool_schedule.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_schedule.h",
+      "sha256": "d45cff07d9546a9eb1227ef1df801c08649e36bf928b1aa53ae691770d6f83b1"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_pool_score_trace.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_score_trace.h",
+      "sha256": "01e0519c333651225beae26a43f7c933ba0e4dd3fdcc0e22f8decc4545c7377b"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_prepare.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_prepare.h",
+      "sha256": "06ffb9ff57a0d8f50c93cc2f5949343c4820bdf1cdf60fcab7834b4e8a63c9fc"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_projection.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_projection.h",
+      "sha256": "4cb4552a0cc9b329c62951232be494013f03f8295b2fc349ac5df1842f9a91d2"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_repair_contract.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_contract.h",
+      "sha256": "6782224a5ca40ce777b846c49080a400d2d6135770d2784b3177726a07d46b68"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_repair_prepare.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_prepare.h",
+      "sha256": "c4c6f97fdef9fa03fdfb3bd693ae24ffb58f87f93d3495653d6246a31f830eb7"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_repair_segment.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_segment.h",
+      "sha256": "5aac2cbc1f40ababf294bc711817a2868a79f0a92fd490adf253e3e1ce2e1539"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_replay_trace.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_replay_trace.h",
+      "sha256": "30bb3c89667383bea1baffe265e49e232628310ba0509165055c08240c0ff14b"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_score.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_score.h",
+      "sha256": "dadd67792bbba26198318fd4376a5903989d175e3414231201da4bf3417d6aa9"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_slots.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_slots.h",
+      "sha256": "0b5f0577828215ffa432120c287681d987eb4d2785f2933239c3c02403a108df"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_solve.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_solve.h",
+      "sha256": "e432d7b221f91bc4ea11ef010f07f85d24bb05dd43865296055124ca917b7320"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_state_map.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_state_map.h",
+      "sha256": "bbf5454d6de93611d2513fe9e83d7381ea2111601f82dcfbeddbebc685b67898"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_supply_trace.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_supply_trace.h",
+      "sha256": "8e5f2815761e4feb27c546dbba73c994b606edf46404d1a05a90f4a4a2886e5f"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_update.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_update.h",
+      "sha256": "0b6201d3f8297a41a857f7f6aef8b1923a90cd9280c8d38c52195c425aa86534"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_wu.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu.h",
+      "sha256": "bd09be5a81433ac7bfe624fcb86420ae15688175988575a8b2e49ba3e59c39ea"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_wu_pool.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu_pool.h",
+      "sha256": "f00f8a004d99ebb9f151327ea7529fe99b9e61c72517ffed2b36194ef726bf1e"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_y.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y.h",
+      "sha256": "8947a2c7570f02f0635dce907c549c32c989557f6f408d940a77dcfff5c08b5a"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_fwd_32_y_inputs_trace.h",
+      "archive_path": "native-h4-b2-ginput-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y_inputs_trace.h",
+      "sha256": "a44cbfa963605a8f181826881c58a5216b7c9503bbc35a1c25be4a16eebb3f9f"
+    },
+    {
+      "file": "native-h4-b2-ginput-v1/frozen-source/chunk_kda_c32_native_resident.cpp",
+      "archive_path": "native-h4-b2-ginput-v1/sources/tests/compile/chunk_kda_c32_native_resident.cpp",
+      "sha256": "cab00228524c4ca73cdf500a981f5680078a724b378537ddc54383c26c764b19"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/map-build.json",
+      "archive_path": "native-h4-b2-batch-control-v1/map-build.json",
+      "sha256": "9e4860678dd116a30f7b16909011839d6f783cceacb446d713c2401c7bfbf688"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32.h",
+      "sha256": "0edfdf1cc340d2e600e51bf1bc2e00378c70c7b2d925005bcb392bed6e365b7e"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_bulk_copy.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_bulk_copy.h",
+      "sha256": "71877dc5e3a6940da5aa3f439eeb5ceae94aacb0d20cf437c5d4dd82df2c6353"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_cp_contract.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_contract.h",
+      "sha256": "ef724726277c1ccc4ac271373b4a59d6edbb7bd697ef01cbea11a5a0bdec1e35"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_cp_merge.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_merge.h",
+      "sha256": "4bd3bfae67d3fd407f929b09400d7fa39e301c71e64c05a237b8c6824a117fba"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_cp_segment.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_segment.h",
+      "sha256": "213e977b93b8bdaafe7b863d3966bde16dd433d1b2ef41baacb4ec9a910bf7a7"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "sha256": "3a5d5446c7d8991516fd41105099993467b89e60108fbdd22fa9b764d9f9743c"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_cu_schedule.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h",
+      "sha256": "277251b5cfa15d366a8ae68463aaaec9a33645346ecd7b20155eb9602f1d078f"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_cu_split_schedule.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h",
+      "sha256": "9c667f9d6263c988b1ba7ad8de1615073177d2110b09e8a6ec027bdf4b94305b"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_delta.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_delta.h",
+      "sha256": "96aef20c9280a8136a506dfe96d87a6df7d1f23f54e4608058bfe2f102b314a1"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_factors.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_factors.h",
+      "sha256": "8b0f3dbb3b377c56c0079421d3dea83db0aa0c5bcb1023b5b292edcb980f5446"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_g4_trace.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g4_trace.h",
+      "sha256": "c9d0dd07e99332563630841eaeacce7437123338697ceca3f48fb9c62d7999c4"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_g5_trace.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g5_trace.h",
+      "sha256": "6bb843a5df51f15b2eb0322bb433188f909ad035b319a2258018674cb907c9be"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "f52e0aff1f4778f926b973bc9d0e62a39a1a314870ea02f85cc5665ed7fcb5fb"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_inverse.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_inverse.h",
+      "sha256": "e8e4a32da8710e977bc1dd0f3043b3b0c49af419624c4d5197cb9e0527d4f39f"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_layout.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_layout.h",
+      "sha256": "664a8ce2485c6912d97c885363a9e462568385a368db0713d5d4e22f9990f019"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_map_full.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_full.h",
+      "sha256": "e3a6a92c922912369cfe2df51289766b81485990283a25b78b9e7962fc468f7e"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_map_pool.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_pool.h",
+      "sha256": "421826812bfc9335326211bf69278b7694e9ee84d7a9c2032129da908428191a"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_map_pool_contract.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_pool_contract.h",
+      "sha256": "a673da7c3d184940a3e29f3e8cc54b714d82d06af5f05b286888c20ca8f639c2"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_map_rank.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_rank.h",
+      "sha256": "7e93c2d76107466eefb44ec6a31184457cbd71d0f0d33d857c2ba49ef1b8fead"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_ahead.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_ahead.h",
+      "sha256": "74fc59b5f8e18f1763a51c6166c115945cb9feef2ce0742342bd49a564359c22"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_early.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_early.h",
+      "sha256": "649dffc31b87db7e69078bf654e3c25f7a3c4d76453ffa901d4e4559f6e9ade1"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "sha256": "4bdf249fa1f19d9b1a59a5c6e255c68798de9990127fc621b05c481a1057118a"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_cube_corr.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_cube_corr.h",
+      "sha256": "405bcdeda31baff86969bfa6edd4c65a994c7ee76a7b48683b15ec9eba1d2282"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "sha256": "b11814bd9dc7d2201698f4ff36777c1cfe588532a149c88deae9261c58c6fc82"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_parallel.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h",
+      "sha256": "058ace37ec17b0fc1142430801efbf77e5d52a9b51355039fc2afcd696e20ce7"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "sha256": "a5a584cf63a59e745312ed1e4f07b3b0ba8ed4b344b5f38b775d267573542c90"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_dense_cube_corr.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_cube_corr.h",
+      "sha256": "dc5632d55521d315a891fb7ab3e106a417ca408cdb1ee5ab7d4451a4f30f3c55"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_dynamic.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dynamic.h",
+      "sha256": "29839b5e2aaa55e90f07e8aa264e82051b57741b23235b02294c3edf2abb7f62"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_pair.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_pair.h",
+      "sha256": "05660de7d13fd20b9cb59acfeba032662b7c0bed07acaefe07887b44884e2d34"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_resident.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_resident.h",
+      "sha256": "c37591cdec3001c7009293e213e24623b852f135301b01e41cc7b1fbd95feef8"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_norm.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_norm.h",
+      "sha256": "a264318b4dab4d3292d9ecabb8e39d94521194bc0556dd2bf72f8aec7cf33b1a"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_pc.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pc.h",
+      "sha256": "dc9b529e9d8aacb703ce64f714cf75b73c4601a82e38c17621c93ac865fb66d8"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_pool.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool.h",
+      "sha256": "86a26343eb89877f9fbd66f26ade62ff8f2151e277a94bd6d24816b5ab369000"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_pool_causal_trace.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_causal_trace.h",
+      "sha256": "ca11937e0b461e7949bf3840672c374278337a5027c6f5765b7c458174f6d453"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_pool_schedule.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_schedule.h",
+      "sha256": "d45cff07d9546a9eb1227ef1df801c08649e36bf928b1aa53ae691770d6f83b1"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_pool_score_trace.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pool_score_trace.h",
+      "sha256": "01e0519c333651225beae26a43f7c933ba0e4dd3fdcc0e22f8decc4545c7377b"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_prepare.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_prepare.h",
+      "sha256": "06ffb9ff57a0d8f50c93cc2f5949343c4820bdf1cdf60fcab7834b4e8a63c9fc"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_projection.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_projection.h",
+      "sha256": "4cb4552a0cc9b329c62951232be494013f03f8295b2fc349ac5df1842f9a91d2"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_repair_contract.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_contract.h",
+      "sha256": "6782224a5ca40ce777b846c49080a400d2d6135770d2784b3177726a07d46b68"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_repair_prepare.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_prepare.h",
+      "sha256": "c4c6f97fdef9fa03fdfb3bd693ae24ffb58f87f93d3495653d6246a31f830eb7"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_repair_segment.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_segment.h",
+      "sha256": "5aac2cbc1f40ababf294bc711817a2868a79f0a92fd490adf253e3e1ce2e1539"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_replay_trace.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_replay_trace.h",
+      "sha256": "30bb3c89667383bea1baffe265e49e232628310ba0509165055c08240c0ff14b"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_score.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_score.h",
+      "sha256": "dadd67792bbba26198318fd4376a5903989d175e3414231201da4bf3417d6aa9"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_slots.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_slots.h",
+      "sha256": "0b5f0577828215ffa432120c287681d987eb4d2785f2933239c3c02403a108df"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_solve.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_solve.h",
+      "sha256": "e432d7b221f91bc4ea11ef010f07f85d24bb05dd43865296055124ca917b7320"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_state_map.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_state_map.h",
+      "sha256": "bbf5454d6de93611d2513fe9e83d7381ea2111601f82dcfbeddbebc685b67898"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_supply_trace.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_supply_trace.h",
+      "sha256": "8e5f2815761e4feb27c546dbba73c994b606edf46404d1a05a90f4a4a2886e5f"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_update.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_update.h",
+      "sha256": "0b6201d3f8297a41a857f7f6aef8b1923a90cd9280c8d38c52195c425aa86534"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_wu.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu.h",
+      "sha256": "bd09be5a81433ac7bfe624fcb86420ae15688175988575a8b2e49ba3e59c39ea"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_wu_pool.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu_pool.h",
+      "sha256": "f00f8a004d99ebb9f151327ea7529fe99b9e61c72517ffed2b36194ef726bf1e"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_y.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y.h",
+      "sha256": "8947a2c7570f02f0635dce907c549c32c989557f6f408d940a77dcfff5c08b5a"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_fwd_32_y_inputs_trace.h",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y_inputs_trace.h",
+      "sha256": "a44cbfa963605a8f181826881c58a5216b7c9503bbc35a1c25be4a16eebb3f9f"
+    },
+    {
+      "file": "native-h4-b2-batch-control-v1/frozen-source/chunk_kda_c32_native_resident.cpp",
+      "archive_path": "native-h4-b2-batch-control-v1/sources/tests/compile/chunk_kda_c32_native_resident.cpp",
+      "sha256": "cab00228524c4ca73cdf500a981f5680078a724b378537ddc54383c26c764b19"
+    },
+    {
+      "file": "tools/build_native_resident.py",
+      "archive_path": "tools/build_native_resident.py",
+      "sha256": "56cc26eb707870ff0362dc1e996461fcbc3d6af4ce53da09e58153dd80da2e78"
+    },
+    {
+      "file": "tools/validate_state_map.py",
+      "archive_path": "tools/validate_state_map.py",
+      "sha256": "849cb24bb7e46d40ed776053816b9926e72fce853f10b1b3f7d696c2b9991779"
+    },
+    {
+      "file": "tools/audit_native_context.py",
+      "archive_path": "tools/audit_native_context.py",
+      "sha256": "4662e32f54bcfe774d063e645c2747f2e44cd56f9be3e3ddc1803193d941f0cd"
+    },
+    {
+      "file": "orchestration/archive_near_long_h4_and_slots8.py",
+      "archive_path": "orchestration/archive_near_long_h4_and_slots8.py",
+      "sha256": "1727a180e452fc7dc5e2cc5cf4f354e99c4aaed97edbc04e3f747ae7a0c5552f"
+    }
+  ]
+}

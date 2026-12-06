@@ -1,3 +1,30 @@
+最新：fresh直调全八原FP64/mixed、poison/finite、原G5/C64正反和±2秒PID守卫全部通过（session76116已终止，无当前NPU runner）。每项最低1.824511–2.855504×；round53/README.md有完整表，原包7ebae1836cef94585dbfc162f0cdc24a4d39b5ada6fa2acdfb5bcfe6d1499144，1779093bytes，已下载/hash/展开。仍goal active，正式ACLNN/Stable路由及ATK尚未完成。
+round51当前七对象重编全byte-equal、477个SOURCE/receipt原字节已核验。round52修正仅compact保存Kplus的local%4->local%slots，旧原始audit本来读取正确slot；短长raw及修正compact32行审计完全一致并passed，CPU-only无新NPUlaunch。原包4b375e9a9c1b7748ab67c32db53f31507e8bcb2190985685297916ffcd3e2cb3，125603057bytes已下载/hash/展开。
+R41..53新增证据与代码待本次checkpoint正常commit/push。B4硬件失败不采用、排除selector0、不reset。最后push57105b469cde9eb46fd8af6a8eb18b9335eecfe0。下一阶段正式路由设计：保持公开签名与Stable ABI，用内部独立编译配置选择已验完整kernel，exact guards失败走既有实现；然后构建私有OPP、公开路径/ATK及最终实际路由性能。
+以下均历史恢复点，仅以本段和实时进程为准。
+
+最新：八项候选均重复>=1.8，goal active，公开route未切换，正式交付未完成。见EIGHT-CANDIDATES.md和native-candidate-selection.json。
+R43..50原始包全部下载/hash/解包，R48/50提取恢复已完成；R50重复tar成员逐字节相同，只索引一次。B4首case507015/L0C冲突单列，不采用，不重置设备，后续selector0排除。
+七个final-candidates-v1配置已从当前源码重编，全部byte_equal_measured_object=true。唯一NPU runner /tmp/run_fresh_eight_v1.py，local session76116，当前fresh原CPU/mixed+G5/C64正反验收，先核实时ps/log，不重复启动。
+原始包SHA见各round/archive.json。当前WIP均本窗口，上一push57105b469cde9eb46fd8af6a8eb18b9335eecfe0；检查后正常commit/push本fork分支，不force。
+下一阶段：正式ABI/ACLNN接入和安全route/fallback设计、最小构建/安装、公开链路ATK、最后完整验收。候选8/8不能先标goal complete。
+以下均历史恢复点，仅以本段和实时进程为准。
+
+最新push57105b469cde9eb46fd8af6a8eb18b9335eecfe0已ls-remote一致，包含4个cu重复>=1.8和R32..40完整证据。
+现在第五个候选H8短dense repeat-prefix正反1.8025–1.8052，原精度/guard过，但余量很小；R42包db153ff041172f27cdf4a2ddcf444e2ccb4122c1c5dde389a69c9cb19c68c01a，42885313bytes已下载/展开。
+H8长dense /session51961 terminal0，原精度过但完整1.7975–1.7986，不算第六，原始证据待归档。
+H4 V64 ginput /session86124 terminal0，32/672/16384原FP64/mixed/strict/实际Gamma与正反guard过，完整1.6306–1.6432，相对matched batch底座约3.8–4.3%改善。
+当前唯一NPU runner /tmp/run_native_preindex_v1.py，session42032，32/672/full原精度+strict参考过，已到正反性能。先核实时ps/log，勿重复启动。
+新Preindex：原Native每AV固定head（2P%H=0）已共享header实际CPU45056job证明，128B永久UB一次beta Gather索引，跳过每块32标量索引写；默认关闭。
+已实际编译native-gate-preindex-h8-v1，关闭重编native-preindex-off-control-h8-v1逐字节等已验第五目标对象，由runner启动前断言。
+preflight CPU归档session当前另看实际工具，包含2build/CPUlog/冻结工具，勿重复创建同名包。
+下一可启动H4 single-free runner /tmp/run_native_h4_single_free_v1.py，已编译native-h4-b2-single-free-ginput-v1，尚未上NPU；须等preindex runner terminal再启动。
+R41 SingleFree/merged原始包2032b98502e5ad4c0e04c0c911653299e0aad397a21e7153d1a3c9085eefa860，85608369bytes已下载/展开。
+R41/42新README/registry已写，未提交。共享prepare/native新增preindex WIP；旧目标源码按各轮frozen snapshot认，不借新SHA冒旧证据。
+新slots8完整设计已写NATIVE-SLOTS8-DESIGN.md，尚未编码，勿宣称快/慢。优先完成当前H8/H4真实迭代，再选择此结构。
+所有public route仍G5，goal active，最终fresh八项/正式路由/ATK均未完成。
+以下均历史恢复点，仅以本段和实际ps为准。
+
 最新：4/8候选（四个cu）重复>=1.8，见round-28/37/40。公开route仍G5，最终验收未完成，goal active。
 当前唯一NPU runner /tmp/run_single_free_repeat_ginput_v1.py，local session25004，先核ps/log勿重复启动。
 Merge /session99335已terminal0，全部原精度/strict/guard过但比SingleFree慢0.2–0.9%，不采用。

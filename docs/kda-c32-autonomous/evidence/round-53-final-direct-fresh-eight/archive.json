@@ -1,0 +1,1446 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\final-direct-fresh-eight-v1-evidence.tar.gz",
+  "archive_sha256": "7ebae1836cef94585dbfc162f0cdc24a4d39b5ada6fa2acdfb5bcfe6d1499144",
+  "files": [
+    {
+      "file": "final-direct-v1-h4-t16384-dense-task/measurement-guard.json",
+      "archive_path": "final-direct-v1-h4-t16384-dense-task/measurement-guard.json",
+      "sha256": "da589f36040cb82f6f3ccac72950f006a35e9d8961a47cf0f44cd32ae4494b0c"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-dense-task/profiler_driver.py",
+      "archive_path": "final-direct-v1-h4-t16384-dense-task/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-dense-task/result.json",
+      "archive_path": "final-direct-v1-h4-t16384-dense-task/result.json",
+      "sha256": "199dfd39ab11ccc2d041623f87351f673d6b9e625ade021e0ff485f952f203b2"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-dense-task/task-summary.json",
+      "archive_path": "final-direct-v1-h4-t16384-dense-task/task-summary.json",
+      "sha256": "cbb53ab54f3dd798a03ecbedf6c8748545db191baa6dd9e4077fdfa3f18d37dd"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-dense-task/validator.py",
+      "archive_path": "final-direct-v1-h4-t16384-dense-task/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t16384-dense-task.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t16384-dense-task.log",
+      "sha256": "374e3297a191d0343fbe3e8d0555d591ca299363ecb20f81164d4f6adbe99f0b"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-dense-task-reverse/measurement-guard.json",
+      "archive_path": "final-direct-v1-h4-t16384-dense-task-reverse/measurement-guard.json",
+      "sha256": "614e7ce7bcbb010d1032df4ca68d0796ac317765f0891e4ef31351888281e06b"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-dense-task-reverse/profiler_driver.py",
+      "archive_path": "final-direct-v1-h4-t16384-dense-task-reverse/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-dense-task-reverse/result.json",
+      "archive_path": "final-direct-v1-h4-t16384-dense-task-reverse/result.json",
+      "sha256": "6cd3ee65bd30e5825f71d15b4fddaf3b058591c338a54a47b39de7636ebed194"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-dense-task-reverse/task-summary.json",
+      "archive_path": "final-direct-v1-h4-t16384-dense-task-reverse/task-summary.json",
+      "sha256": "3aa5df2eb465c92862ce561e0013b63619d3bb6eee5528c41812d6c260c74a3f"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-dense-task-reverse/validator.py",
+      "archive_path": "final-direct-v1-h4-t16384-dense-task-reverse/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t16384-dense-task-reverse.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t16384-dense-task-reverse.log",
+      "sha256": "0312a300c27f7c805de705f32e33a7e3c0b0931068eadc5a3f831df79ee57b70"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-dense-precision/result.json",
+      "archive_path": "final-direct-v1-h4-t16384-dense-precision/result.json",
+      "sha256": "6c18ed0e3ad41151a8885b785442dff25711d517650780174f0a35a5455bbb27"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-dense-precision/validator.py",
+      "archive_path": "final-direct-v1-h4-t16384-dense-precision/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t16384-dense-precision.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t16384-dense-precision.log",
+      "sha256": "6f7fdac0850e7071430cf69f0c1e768f97864c85b39fefa79e6e70ee14787ffe"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-task/measurement-guard.json",
+      "archive_path": "final-direct-v1-h4-t131072-dense-task/measurement-guard.json",
+      "sha256": "426dea5edbc02dd07a019a2fe228607355b3d628aee8e4531cd85ca4b343ce90"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-task/profiler_driver.py",
+      "archive_path": "final-direct-v1-h4-t131072-dense-task/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-task/result.json",
+      "archive_path": "final-direct-v1-h4-t131072-dense-task/result.json",
+      "sha256": "5fdaf046511a98acabfe4b7f79e0c1ca84fe3ad513adc5593371c456a9d55e07"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-task/task-summary.json",
+      "archive_path": "final-direct-v1-h4-t131072-dense-task/task-summary.json",
+      "sha256": "3e597b638fc7df968a7c71038aff7605098b300db2665b6bf3ae3059ba38a4bc"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-task/validator.py",
+      "archive_path": "final-direct-v1-h4-t131072-dense-task/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t131072-dense-task.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t131072-dense-task.log",
+      "sha256": "1a334955312002e3f48e370987db2fe3c1982bad494c83808ba83631e7b91927"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-task-reverse/measurement-guard.json",
+      "archive_path": "final-direct-v1-h4-t131072-dense-task-reverse/measurement-guard.json",
+      "sha256": "8805dd60e4438286e2d1b4d47c108ed8b3a27d1b386612766127c9b6faa086ef"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-task-reverse/profiler_driver.py",
+      "archive_path": "final-direct-v1-h4-t131072-dense-task-reverse/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-task-reverse/result.json",
+      "archive_path": "final-direct-v1-h4-t131072-dense-task-reverse/result.json",
+      "sha256": "8364477a704b94b2fdc390420cdacc544ffe2f70d250dcea4662fb9d3a8eb292"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-task-reverse/task-summary.json",
+      "archive_path": "final-direct-v1-h4-t131072-dense-task-reverse/task-summary.json",
+      "sha256": "43484f6140e65120f6d48cdb69bccbc4245d6a7d5c01d66d8e038b1ad953fab2"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-task-reverse/validator.py",
+      "archive_path": "final-direct-v1-h4-t131072-dense-task-reverse/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t131072-dense-task-reverse.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t131072-dense-task-reverse.log",
+      "sha256": "fd32d8e88e8a747523de86ab6b415e9a3b53caf9174336d1d04a2c9dd0060357"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-precision/result.json",
+      "archive_path": "final-direct-v1-h4-t131072-dense-precision/result.json",
+      "sha256": "85af7e46f943a327b1b9549333ec6acc84c67174fbf7282332ae15522954a74b"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-dense-precision/validator.py",
+      "archive_path": "final-direct-v1-h4-t131072-dense-precision/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t131072-dense-precision.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t131072-dense-precision.log",
+      "sha256": "309a6be71c556e7212cf96c8164d6e064ef56d1701627adcd68764b9344bc26c"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-task/measurement-guard.json",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-task/measurement-guard.json",
+      "sha256": "577b26d96afbf175700784088ff8d9a5664fdd9ef77b564abc8f6a5e306dc832"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-task/profiler_driver.py",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-task/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-task/result.json",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-task/result.json",
+      "sha256": "8d990818577e7eb9b3c2a2fd6aec162d44b5baff6541a712920deb6f3db8f4f9"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-task/task-summary.json",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-task/task-summary.json",
+      "sha256": "1af5a18cc73648ad4ab3e050e239c80c6a5ea0d55b133cf2f20a428113cb4875"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-task/validator.py",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-task/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t16384-varlen-task.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t16384-varlen-task.log",
+      "sha256": "96ee543e35f4b1d5a02a49adeb751a96904daa4b65cee359253aa20253399096"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-task-reverse/measurement-guard.json",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-task-reverse/measurement-guard.json",
+      "sha256": "b5b0bd15d13d8e208a0b52774bb7fcd0743a0ad09dc83defd3079fe6c1b6ceb0"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-task-reverse/profiler_driver.py",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-task-reverse/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-task-reverse/result.json",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-task-reverse/result.json",
+      "sha256": "d3c27af321b8a5bff48c48e0b3bc981728458a99a94013df71bfc376e6bdcdaa"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-task-reverse/task-summary.json",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-task-reverse/task-summary.json",
+      "sha256": "0f2cc0f6eb73c021842e3f196a7c158fe769f8ceb919629b36d6ffc8b215f1f1"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-task-reverse/validator.py",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-task-reverse/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t16384-varlen-task-reverse.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t16384-varlen-task-reverse.log",
+      "sha256": "9395c0b0e569708a2998bdf839ed1df9c89825ac885c547fa3417e18a169b172"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-precision/result.json",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-precision/result.json",
+      "sha256": "2fed9975dbcd3bd0b8ffd98d74bde40fd0b1208c4eb49932c398ce0f1198afda"
+    },
+    {
+      "file": "final-direct-v1-h4-t16384-varlen-precision/validator.py",
+      "archive_path": "final-direct-v1-h4-t16384-varlen-precision/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t16384-varlen-precision.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t16384-varlen-precision.log",
+      "sha256": "826b45ed0beeae8e16bbc7a7cb262ab81d673877fee4615e4838921c84a091e0"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-task/measurement-guard.json",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-task/measurement-guard.json",
+      "sha256": "54eaa2b05912415ea78100a53f592b59cef0542861e235322c808c21c306d610"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-task/profiler_driver.py",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-task/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-task/result.json",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-task/result.json",
+      "sha256": "35f400295ef4fbd3a1dad82110a283ccd033acd2a80c68230075ccae848ce1c9"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-task/task-summary.json",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-task/task-summary.json",
+      "sha256": "97b4634956a57e0cf39f9bcfc91423908d9fbdf0583ba3d3b1c7a0423a864fde"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-task/validator.py",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-task/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t131072-varlen-task.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t131072-varlen-task.log",
+      "sha256": "34ff8359fbb919cb657611233643e5263959eb83134be0fcf93710a24e7ee8b6"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-task-reverse/measurement-guard.json",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-task-reverse/measurement-guard.json",
+      "sha256": "f1f97825c26dafa7920f7f225cd43500b88ed77d1e8c9295b7c0b6e7c6207b69"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-task-reverse/profiler_driver.py",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-task-reverse/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-task-reverse/result.json",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-task-reverse/result.json",
+      "sha256": "a0444ee7d474b53a78d6934678c374d6aa39c006ef4fe17fbb52a2ebd454324e"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-task-reverse/task-summary.json",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-task-reverse/task-summary.json",
+      "sha256": "d8ee7b5bf918adb9cb0976354e7624e0659fd5e36a08e566155e86222bc47b04"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-task-reverse/validator.py",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-task-reverse/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t131072-varlen-task-reverse.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t131072-varlen-task-reverse.log",
+      "sha256": "8f7e402ad7a06581b531da95a6503ff0834cbfe139223495eb45511cafaac9a5"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-precision/result.json",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-precision/result.json",
+      "sha256": "51ba787782e9e5699e1dbdc2a005f3965d6f37d077d4af0044be2f642ab7ec79"
+    },
+    {
+      "file": "final-direct-v1-h4-t131072-varlen-precision/validator.py",
+      "archive_path": "final-direct-v1-h4-t131072-varlen-precision/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h4-t131072-varlen-precision.log",
+      "archive_path": "artifacts/final-direct-v1-h4-t131072-varlen-precision.log",
+      "sha256": "daa638a32e8305f7c34f699c5db0348afb3021c96b4c27bdffda91e08b7c4380"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-task/measurement-guard.json",
+      "archive_path": "final-direct-v1-h8-t16384-dense-task/measurement-guard.json",
+      "sha256": "967a4068d385878573c0947f60d0380f3a298d4e9a86ec19d39cca4836815902"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-task/profiler_driver.py",
+      "archive_path": "final-direct-v1-h8-t16384-dense-task/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-task/result.json",
+      "archive_path": "final-direct-v1-h8-t16384-dense-task/result.json",
+      "sha256": "7ef18cd68dbe5ac40f846be0e7d0b4cd732747f275625b332c8e718e273807c9"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-task/task-summary.json",
+      "archive_path": "final-direct-v1-h8-t16384-dense-task/task-summary.json",
+      "sha256": "181be2ac8133e53bdc77e6210dda30e942439925150de261ddf389e34d05cb99"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-task/validator.py",
+      "archive_path": "final-direct-v1-h8-t16384-dense-task/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t16384-dense-task.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t16384-dense-task.log",
+      "sha256": "900dc591c54de79c26481988564d2d504b480610ff27b38b93aaec320b05a3fe"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-task-reverse/measurement-guard.json",
+      "archive_path": "final-direct-v1-h8-t16384-dense-task-reverse/measurement-guard.json",
+      "sha256": "d94616b67f10e4012e387cc1190e775819d3cb68d4c38ef2c27e763424901fb5"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-task-reverse/profiler_driver.py",
+      "archive_path": "final-direct-v1-h8-t16384-dense-task-reverse/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-task-reverse/result.json",
+      "archive_path": "final-direct-v1-h8-t16384-dense-task-reverse/result.json",
+      "sha256": "18a749896b683909ffd80c5a1d192a5e8fdb752cacda03662f080fec006a60b7"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-task-reverse/task-summary.json",
+      "archive_path": "final-direct-v1-h8-t16384-dense-task-reverse/task-summary.json",
+      "sha256": "0c83150e8bec4e2758354c3d7a2fdd730c9975b98c972b62b8d9f1da35b0d1a8"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-task-reverse/validator.py",
+      "archive_path": "final-direct-v1-h8-t16384-dense-task-reverse/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t16384-dense-task-reverse.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t16384-dense-task-reverse.log",
+      "sha256": "d827709fb960f6d9a4f3c01283dd57671b8f4e7379651e47ccd1fbb872e8aa5b"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-precision/result.json",
+      "archive_path": "final-direct-v1-h8-t16384-dense-precision/result.json",
+      "sha256": "a15722971377b835754938c72273c7c9d22a209c6cec432d5bb580b8a7093410"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-dense-precision/validator.py",
+      "archive_path": "final-direct-v1-h8-t16384-dense-precision/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t16384-dense-precision.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t16384-dense-precision.log",
+      "sha256": "67ae3a4be10d2ff9ab255c81470ba8ba23bf0de73ac01ff065a82ed09d5e8cfd"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-task/measurement-guard.json",
+      "archive_path": "final-direct-v1-h8-t131072-dense-task/measurement-guard.json",
+      "sha256": "898d3d3588663db3e4fa57da4483cd2cd24099b74a22b663e7e225ca857729fc"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-task/profiler_driver.py",
+      "archive_path": "final-direct-v1-h8-t131072-dense-task/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-task/result.json",
+      "archive_path": "final-direct-v1-h8-t131072-dense-task/result.json",
+      "sha256": "7feb635e2fdd841ede156c7d9b3f4f36495efa5f00fd1bdbcd9d623ce6791861"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-task/task-summary.json",
+      "archive_path": "final-direct-v1-h8-t131072-dense-task/task-summary.json",
+      "sha256": "845b7843785223a0b030ffbb48abb870bcb183800b43c5fbebdd7e7011afbf3f"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-task/validator.py",
+      "archive_path": "final-direct-v1-h8-t131072-dense-task/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t131072-dense-task.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t131072-dense-task.log",
+      "sha256": "dbcaf748c8079306a9b16810d36599b106574b1d4dda6c4038778c321ead4bb1"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-task-reverse/measurement-guard.json",
+      "archive_path": "final-direct-v1-h8-t131072-dense-task-reverse/measurement-guard.json",
+      "sha256": "6968fa7c76fbdbb3622a05f25b0d31270f11e31fd04b1b8290e986a9961e3dc0"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-task-reverse/profiler_driver.py",
+      "archive_path": "final-direct-v1-h8-t131072-dense-task-reverse/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-task-reverse/result.json",
+      "archive_path": "final-direct-v1-h8-t131072-dense-task-reverse/result.json",
+      "sha256": "75f108f6d203da221b0b188c66e6234366b164885916366628ef352d9f14cbb9"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-task-reverse/task-summary.json",
+      "archive_path": "final-direct-v1-h8-t131072-dense-task-reverse/task-summary.json",
+      "sha256": "25332e4675fc82729ec6418e9ca6d977bffaa7468f92eaa4da491292300f6183"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-task-reverse/validator.py",
+      "archive_path": "final-direct-v1-h8-t131072-dense-task-reverse/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t131072-dense-task-reverse.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t131072-dense-task-reverse.log",
+      "sha256": "8cb42527396811161b31e639d8e9d3e0c009c7787d94ae799034d69f8d692e1b"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-precision/result.json",
+      "archive_path": "final-direct-v1-h8-t131072-dense-precision/result.json",
+      "sha256": "5877d141deded09042e43f973860f5940e72bd915091c3ffdb986ae898c63276"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-dense-precision/validator.py",
+      "archive_path": "final-direct-v1-h8-t131072-dense-precision/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t131072-dense-precision.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t131072-dense-precision.log",
+      "sha256": "2ae0a37664a59194ee9ae1439fcccba7fa57eacb3604efab4a51fb88848675cb"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-task/measurement-guard.json",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-task/measurement-guard.json",
+      "sha256": "288fc865f5e73d1f2b94415f433b2e8c9dc9a1fcda85f056c52a5a917c52fccc"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-task/profiler_driver.py",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-task/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-task/result.json",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-task/result.json",
+      "sha256": "e62a890eb5eb29946a8f67a15e37cddf90a74921ea3ca3f04365857dce9d9ab6"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-task/task-summary.json",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-task/task-summary.json",
+      "sha256": "4567c240ee841450d3816c632abe2ac04fb5d53a48b814171c9c97fc393f436a"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-task/validator.py",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-task/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t16384-varlen-task.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t16384-varlen-task.log",
+      "sha256": "127a51de34af6c192859eb44d7e37703c7f55df0b958adeacc8a9e788cba9a81"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-task-reverse/measurement-guard.json",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-task-reverse/measurement-guard.json",
+      "sha256": "18d8e54031260a9ec2c75a74573c299d9ae2d2a4fa945ed89220f16d7055edf0"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-task-reverse/profiler_driver.py",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-task-reverse/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-task-reverse/result.json",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-task-reverse/result.json",
+      "sha256": "e46e0a180afaef755bd1b4e489b36371c4172a8b60efe67cc8d69ca810f5e0a3"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-task-reverse/task-summary.json",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-task-reverse/task-summary.json",
+      "sha256": "e080f52d2b75f8399326bc0e4c27524e9d136c052a282af55449a9716cba4f0b"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-task-reverse/validator.py",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-task-reverse/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t16384-varlen-task-reverse.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t16384-varlen-task-reverse.log",
+      "sha256": "5dcc7feb773d52f1a75831dc59ed0c83f9c8e81634515f514f42d5a34fdbb7f5"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-precision/result.json",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-precision/result.json",
+      "sha256": "688d2345e5f2e37de0d07df2fa73e055d40c6384ae1f938ccefd537d527494d7"
+    },
+    {
+      "file": "final-direct-v1-h8-t16384-varlen-precision/validator.py",
+      "archive_path": "final-direct-v1-h8-t16384-varlen-precision/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t16384-varlen-precision.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t16384-varlen-precision.log",
+      "sha256": "8ea8e059f78373af03f76fdfbfd5cc053beff9448b4c459f24e426a69ad8adf8"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-task/measurement-guard.json",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-task/measurement-guard.json",
+      "sha256": "ffba3014498dbf7aba8d3a0b4f29058943493bfa2b6058159517910f54b54e9b"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-task/profiler_driver.py",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-task/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-task/result.json",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-task/result.json",
+      "sha256": "0015eb232b03c42a161961bb8282b2b8d73561712b824642432f292acc6b6cbb"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-task/task-summary.json",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-task/task-summary.json",
+      "sha256": "06ab84b7946d9bf2c5b976967eb92f481fc85037ce96f4a1a2cc637235eaab4a"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-task/validator.py",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-task/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t131072-varlen-task.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t131072-varlen-task.log",
+      "sha256": "39ab099e93a9f3289fad31b2afcf673a972f28a29937e9d3c4d7494737e448f7"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-task-reverse/measurement-guard.json",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-task-reverse/measurement-guard.json",
+      "sha256": "02c625c1aedfb307f425094f72af3229d0b0190cddbe6423989cf36a1a2cbdb2"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-task-reverse/profiler_driver.py",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-task-reverse/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-task-reverse/result.json",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-task-reverse/result.json",
+      "sha256": "e6547b9a38fc599addeec2b23166debbd424d85db0bfe4f2e969bd517551fba0"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-task-reverse/task-summary.json",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-task-reverse/task-summary.json",
+      "sha256": "96b77730e0760699a02c1e1307c0134689ca0510d89c80ba4f09328ac91fbb6f"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-task-reverse/validator.py",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-task-reverse/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t131072-varlen-task-reverse.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t131072-varlen-task-reverse.log",
+      "sha256": "2822d5da140e2f8ba521b6c30b481772627b5f8375929286e33386bfb151ad2e"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-precision/result.json",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-precision/result.json",
+      "sha256": "2ad36a5f7635e75d1db4257f6b5755418f8393606dc48afd3c60835798485eaa"
+    },
+    {
+      "file": "final-direct-v1-h8-t131072-varlen-precision/validator.py",
+      "archive_path": "final-direct-v1-h8-t131072-varlen-precision/validator.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "artifacts/final-direct-v1-h8-t131072-varlen-precision.log",
+      "archive_path": "artifacts/final-direct-v1-h8-t131072-varlen-precision.log",
+      "sha256": "79273a2e9757942a57c4d81a6ed8b79f2db3cf3b9a69af0a35c593960a60cd6f"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task/all-cases/PROF_000001_20261206103816754_00977393KFJEAPIQ/device_2/sample.json",
+      "sha256": "e10c626d020da3e20500e0cd37634dd5d57ab409d5a60d0780a386a473ddc394"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task/host-info.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task/all-cases/PROF_000001_20261206103816754_00977393KFJEAPIQ/host/info.json",
+      "sha256": "80e9617b34b4257bf83f29e669de4100b8d0103d92967a7e195c807a96b3f77c"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task/all-cases/PROF_000001_20261206103816754_00977393KFJEAPIQ/host/sample.json",
+      "sha256": "685bd448c06e37a99e0901fedb298ecaa32263400fe3095ef1693563cc63c41f"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task/api_statistic_20261206103823.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task/all-cases/PROF_000001_20261206103816754_00977393KFJEAPIQ/mindstudio_profiler_output/api_statistic_20261206103823.csv",
+      "sha256": "61adea3759851420c02ba21e064fb0a733df6283aa9ba52bc362fd663fd3c1ef"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task/msprof_20261206103822.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task/all-cases/PROF_000001_20261206103816754_00977393KFJEAPIQ/mindstudio_profiler_output/msprof_20261206103822.json",
+      "sha256": "c62474ed732d7941702c34ec086f5f47b9382c5988c73cbd386c41859c8c616d"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task/op_summary_20261206103823.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task/all-cases/PROF_000001_20261206103816754_00977393KFJEAPIQ/mindstudio_profiler_output/op_summary_20261206103823.csv",
+      "sha256": "2eafce750f0901c79466608b7fdb0b8d4b2ab2d47560e7691dfec6bb9562f7b0"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task/task_time_20261206103823.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task/all-cases/PROF_000001_20261206103816754_00977393KFJEAPIQ/mindstudio_profiler_output/task_time_20261206103823.csv",
+      "sha256": "a6d97355b6b66774cec88f64f992db249d3d59af7137b53c6b7247bc29f69792"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task/collection-config.json",
+      "sha256": "cd2727516983dcc93cfb95aea78da8c658c2b85a70a80d2ab31414355f0268c2"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task/guard.py",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task/processes.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task/processes.json",
+      "sha256": "a81f85d41b6c2b3f0cfe78391eb8948144a4f354606d563fe1ea7fea8cd006fd"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task-reverse/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task-reverse/all-cases/PROF_000001_20261206103836959_00978622NAKJPCGQ/device_2/sample.json",
+      "sha256": "88e9b7f9379a848ad0606290211b48e2fcf84d3224752e70f4210bc3b9d4e078"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task-reverse/host-info.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task-reverse/all-cases/PROF_000001_20261206103836959_00978622NAKJPCGQ/host/info.json",
+      "sha256": "bacb7d87677e1876bb87c2655bc69aa1736f29ce4089955d4e02c7ffffe18e8b"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task-reverse/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task-reverse/all-cases/PROF_000001_20261206103836959_00978622NAKJPCGQ/host/sample.json",
+      "sha256": "1c8446de470907274677f3d9fe0a52436efeab50c5de2bb975f4cdbae9d51f7c"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task-reverse/api_statistic_20261206103843.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task-reverse/all-cases/PROF_000001_20261206103836959_00978622NAKJPCGQ/mindstudio_profiler_output/api_statistic_20261206103843.csv",
+      "sha256": "7119eacd52c2d07784ccf636c5c26af1c337869c6eb09acfe54014cec78f836d"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task-reverse/msprof_20261206103842.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task-reverse/all-cases/PROF_000001_20261206103836959_00978622NAKJPCGQ/mindstudio_profiler_output/msprof_20261206103842.json",
+      "sha256": "1b034ff87ad60b74648be74ad4776709ed09a24e033e84938a090cb75e87b7d8"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task-reverse/op_summary_20261206103843.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task-reverse/all-cases/PROF_000001_20261206103836959_00978622NAKJPCGQ/mindstudio_profiler_output/op_summary_20261206103843.csv",
+      "sha256": "030110e5338ae4515f274ad80335039c64ff4070ad576e0ccfcb84fa25f84221"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task-reverse/task_time_20261206103843.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task-reverse/all-cases/PROF_000001_20261206103836959_00978622NAKJPCGQ/mindstudio_profiler_output/task_time_20261206103843.csv",
+      "sha256": "5f1607731f8f47120a2ab7e7a35ee7de4ed0eb85e4eb9e696ff36a5ff5d7213a"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task-reverse/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task-reverse/collection-config.json",
+      "sha256": "cdccb1c8926585a3c850ccabeef217679b3c9d0a83dd6440cf4c1cc8f0769606"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task-reverse/guard.py",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task-reverse/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-dense-task-reverse/processes.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-dense-task-reverse/processes.json",
+      "sha256": "b4e59f28a179c0a93748aee5eda34c96f8e3dd6a47b25066b4b4f0b840826f74"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task/all-cases/PROF_000001_20261206103926850_00980643HGQCERDH/device_2/sample.json",
+      "sha256": "363c47e55ec78afd287702d6b87ed3136cb6e68518be88017a5ae81191869cf6"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task/host-info.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task/all-cases/PROF_000001_20261206103926850_00980643HGQCERDH/host/info.json",
+      "sha256": "a59b699b9ea12ed6ba7b627b51302167b4fea07257e8a3004e6f9d3265174cd8"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task/all-cases/PROF_000001_20261206103926850_00980643HGQCERDH/host/sample.json",
+      "sha256": "0980fce6426fc0842ce6de07e6929a060e957aeea372e0e4145b0b51aeb080cb"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task/api_statistic_20261206103937.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task/all-cases/PROF_000001_20261206103926850_00980643HGQCERDH/mindstudio_profiler_output/api_statistic_20261206103937.csv",
+      "sha256": "8fa666c9c6da264fb5085a88c3100899bfec350e79769025c867880474084891"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task/msprof_20261206023936.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task/all-cases/PROF_000001_20261206103926850_00980643HGQCERDH/mindstudio_profiler_output/msprof_20261206023936.json",
+      "sha256": "ac0a68ff1c0ef641b069b5e738a45629ad48e1cc89a1671b08f360e60bf81328"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task/op_summary_20261206103937.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task/all-cases/PROF_000001_20261206103926850_00980643HGQCERDH/mindstudio_profiler_output/op_summary_20261206103937.csv",
+      "sha256": "ad9a6ed7d87a697091c79a2492ca05581d8ca6790be0f35b21c3eb0f43332fc1"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task/task_time_20261206103937.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task/all-cases/PROF_000001_20261206103926850_00980643HGQCERDH/mindstudio_profiler_output/task_time_20261206103937.csv",
+      "sha256": "01f4745a94a89d68dda194decd2a51626bab8a677dd9fbdd71f0c5c3c11ab88e"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task/collection-config.json",
+      "sha256": "5e73a42182d01c22737117f915ec32c7b75c1a76453a20fa1052da8c77c73b48"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task/guard.py",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task/processes.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task/processes.json",
+      "sha256": "baac6cc3362836b3442f2e3696f7839ffd686c0691232d8504df3f813cdb55da"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task-reverse/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task-reverse/all-cases/PROF_000001_20261206103952110_00981928RPJGJKJK/device_2/sample.json",
+      "sha256": "b665826f1e5f5b695ff383604f57ee74942db24da2c25d4bc5162427acdaae63"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task-reverse/host-info.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task-reverse/all-cases/PROF_000001_20261206103952110_00981928RPJGJKJK/host/info.json",
+      "sha256": "43fe9a3de082fdfae3210cfe4a004eb587f49553df5dbe13648252fcbdd3830c"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task-reverse/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task-reverse/all-cases/PROF_000001_20261206103952110_00981928RPJGJKJK/host/sample.json",
+      "sha256": "041e66355e189102e4c35b4dcca139de4b1544c6c6c92156d481d789fd68459f"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task-reverse/api_statistic_20261206104001.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task-reverse/all-cases/PROF_000001_20261206103952110_00981928RPJGJKJK/mindstudio_profiler_output/api_statistic_20261206104001.csv",
+      "sha256": "ef863472f7472241ce6a116fe566189aef505f96a9e90df1d0b8fdc2cb1789e1"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task-reverse/msprof_20261206104000.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task-reverse/all-cases/PROF_000001_20261206103952110_00981928RPJGJKJK/mindstudio_profiler_output/msprof_20261206104000.json",
+      "sha256": "58840b60200260b7f20ac23c2287bc18c690fdfe0d52fcf347ca4e13db5e0cda"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task-reverse/op_summary_20261206104001.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task-reverse/all-cases/PROF_000001_20261206103952110_00981928RPJGJKJK/mindstudio_profiler_output/op_summary_20261206104001.csv",
+      "sha256": "ddd353b191fdedfaace333a84b776a88477a6680b551a3d010473ec538e944dd"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task-reverse/task_time_20261206104001.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task-reverse/all-cases/PROF_000001_20261206103952110_00981928RPJGJKJK/mindstudio_profiler_output/task_time_20261206104001.csv",
+      "sha256": "da8f0e0231daa0157737df717313db2878389e1e0e603498712423809c11be6c"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task-reverse/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task-reverse/collection-config.json",
+      "sha256": "2e683695fadecd9add7fd65daae4068959f65f279d20dc481415ad7b74c820eb"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task-reverse/guard.py",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task-reverse/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-dense-task-reverse/processes.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-dense-task-reverse/processes.json",
+      "sha256": "8bf22b130c880fd67c531c1ecca503a590c627e76f5935f18c25909285dc0d6f"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task/all-cases/PROF_000001_20261206104027735_00983760EOQINCJF/device_2/sample.json",
+      "sha256": "99d88ab939029ef4da8e2356315dbae04d566e6603bb50b4d361b8381e9d8c2e"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task/host-info.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task/all-cases/PROF_000001_20261206104027735_00983760EOQINCJF/host/info.json",
+      "sha256": "0775ecdc4be2a8e937dc71a0c7db2459c7ed00fdd1b36aa967c91939790fd52f"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task/all-cases/PROF_000001_20261206104027735_00983760EOQINCJF/host/sample.json",
+      "sha256": "a3d24046c0ee1a33eac092220747c22cafd8b3f0653922adacbd781e9b75a586"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task/api_statistic_20261206104033.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task/all-cases/PROF_000001_20261206104027735_00983760EOQINCJF/mindstudio_profiler_output/api_statistic_20261206104033.csv",
+      "sha256": "df8582664d2f70f6ee9dbc4e161307856146b87876cdf24326c47418850980cf"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task/msprof_20261206104032.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task/all-cases/PROF_000001_20261206104027735_00983760EOQINCJF/mindstudio_profiler_output/msprof_20261206104032.json",
+      "sha256": "11fe1c6ad5e10ab2ccd7413474ab3d30be3561cfa869a4538bd9a6c6483dfb9a"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task/op_summary_20261206104033.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task/all-cases/PROF_000001_20261206104027735_00983760EOQINCJF/mindstudio_profiler_output/op_summary_20261206104033.csv",
+      "sha256": "72a0b2188be8873857b63830d3e1c35ca670749d8465d9e5814070b02459ce7d"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task/task_time_20261206104033.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task/all-cases/PROF_000001_20261206104027735_00983760EOQINCJF/mindstudio_profiler_output/task_time_20261206104033.csv",
+      "sha256": "4acc71190c81e9043d8d515640bae6ad0a2911e9a8dcaef8ae13807632a797d5"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task/collection-config.json",
+      "sha256": "83e5976dc066309fcbb8d19fbb0a27e29069fbc9edf5fe68be176da07c40489a"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task/guard.py",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task/processes.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task/processes.json",
+      "sha256": "2e78cb285739b508103bb05ca96524eb7f00deeb954d7af6fcbc810e5bfa2079"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104054249_00985055GBECDEEQ/device_2/sample.json",
+      "sha256": "51f303cded9ca89dd3b7e2a98e8084d62020930236d99b76ec4c9ee04ea9f0a4"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/host-info.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104054249_00985055GBECDEEQ/host/info.json",
+      "sha256": "b621cafb126f9a6d17ce414a6479327eea9678e16b741fc8bdb84a7d2f10804b"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104054249_00985055GBECDEEQ/host/sample.json",
+      "sha256": "e1ad72d6fd236c9c79ae3dbed5c7936df38660d126d498f48092996f11b3ff97"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/api_statistic_20261206104100.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104054249_00985055GBECDEEQ/mindstudio_profiler_output/api_statistic_20261206104100.csv",
+      "sha256": "3ab8f9fd09a21d0c4a04a2738281d6dbab44b7d166be188a83ac18ac46023b03"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/msprof_20261206104059.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104054249_00985055GBECDEEQ/mindstudio_profiler_output/msprof_20261206104059.json",
+      "sha256": "94cfab39b093870bea468953fb16f270891cc651917227a4a6d282e4225968c1"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/op_summary_20261206104100.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104054249_00985055GBECDEEQ/mindstudio_profiler_output/op_summary_20261206104100.csv",
+      "sha256": "d31ea4c63624c1eb22ff131ad23d6cf2bfd0a10aa22b5ca1e01b2135c89b9125"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/task_time_20261206104100.csv",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104054249_00985055GBECDEEQ/mindstudio_profiler_output/task_time_20261206104100.csv",
+      "sha256": "a9036a1a8622c34ce5471724d8a08493f67ca20f10be881610ba272e645b0c3c"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/collection-config.json",
+      "sha256": "801cdef85e6551814de4134ce40baa3382fe0ae6674a968d655e3c786f8031bb"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/guard.py",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/processes.json",
+      "archive_path": "profile-final-direct-v1-h4-t16384-varlen-task-reverse/processes.json",
+      "sha256": "ea12eecd184eb63c0facd7d976764f754c02e7941678f377ba1ec6b6f7531bbe"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task/all-cases/PROF_000001_20261206104145277_00987214RORHHLEO/device_2/sample.json",
+      "sha256": "22c20cd996c82967a7b5ece415909cd032204f863ef93d26f65a3244c4cb8b6e"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task/host-info.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task/all-cases/PROF_000001_20261206104145277_00987214RORHHLEO/host/info.json",
+      "sha256": "9f1dc0cc63080a58ecab0e409dccdf913eab5c2700f871b59f0a4b4e77aab2a5"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task/all-cases/PROF_000001_20261206104145277_00987214RORHHLEO/host/sample.json",
+      "sha256": "e75d8b157607225a1c4cb2f4b6ec44086dd4217fe58ec2a7b0d67e7e78121142"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task/api_statistic_20261206104155.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task/all-cases/PROF_000001_20261206104145277_00987214RORHHLEO/mindstudio_profiler_output/api_statistic_20261206104155.csv",
+      "sha256": "4dd3d6871cf3c3ba10f1dcbbe2f08bbef7f13413210db5a27ec283e3e65964e1"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task/msprof_20261206104154.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task/all-cases/PROF_000001_20261206104145277_00987214RORHHLEO/mindstudio_profiler_output/msprof_20261206104154.json",
+      "sha256": "b2e65fb9023feea96a3dfc56fc50594abb457867e242ca4e93b48d666afa8c29"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task/op_summary_20261206104155.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task/all-cases/PROF_000001_20261206104145277_00987214RORHHLEO/mindstudio_profiler_output/op_summary_20261206104155.csv",
+      "sha256": "944fd6daf4a58c2d8d99ddfd123a0f37a23c2380f1ba2427f1ee046b2ce6d67c"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task/task_time_20261206104155.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task/all-cases/PROF_000001_20261206104145277_00987214RORHHLEO/mindstudio_profiler_output/task_time_20261206104155.csv",
+      "sha256": "d9aced64c582c83600056f17216ad09a7383b3d869eca739753655129d5ae557"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task/collection-config.json",
+      "sha256": "5529e5bf3be38deb11260dfce1f511491a153b1e057b1a2b8a9cfeb400129cec"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task/guard.py",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task/processes.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task/processes.json",
+      "sha256": "3cc0e70e095c4678c80ac039dfd14ad8b8f478b6c2892bbbb5c1c78c404a6859"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104210473_00988492IHLOAGLB/device_2/sample.json",
+      "sha256": "5f4503334d5d227650d235caba5a27136597d161bd9d29d4334b81aa11157bef"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/host-info.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104210473_00988492IHLOAGLB/host/info.json",
+      "sha256": "8a1b8f0cdd55f0e0d55e4ed620ff960ba7ee6aed8c785d0b822c62fc1f6a7afb"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104210473_00988492IHLOAGLB/host/sample.json",
+      "sha256": "cb7c7f56418ef613172c5221a2207d8c3c5eabc3bc7b5b3953398f38a43f228a"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/api_statistic_20261206104221.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104210473_00988492IHLOAGLB/mindstudio_profiler_output/api_statistic_20261206104221.csv",
+      "sha256": "ea73c3b2b8fd556302e71b0e52f9c9347d635033fccf3b70bb5e78da37277a8d"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/msprof_20261206024220.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104210473_00988492IHLOAGLB/mindstudio_profiler_output/msprof_20261206024220.json",
+      "sha256": "d0e10fab973738b8c79715ea00a9875f5d1b9237367872000969e094eebb7654"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/op_summary_20261206104221.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104210473_00988492IHLOAGLB/mindstudio_profiler_output/op_summary_20261206104221.csv",
+      "sha256": "76b2cee6b77d02fd14c6dc28f517ae14efc7c9078b91f4a82c827ae561901a2b"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/task_time_20261206104221.csv",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104210473_00988492IHLOAGLB/mindstudio_profiler_output/task_time_20261206104221.csv",
+      "sha256": "becda5f9426b7ebd9fcdb46daa541e02c21bd6adb472c419181054c63f8ac21e"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/collection-config.json",
+      "sha256": "3755a67e4475a2a5d1daeae08c81bfabaad7edf44470b925c97022b8132e62ca"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/guard.py",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/processes.json",
+      "archive_path": "profile-final-direct-v1-h4-t131072-varlen-task-reverse/processes.json",
+      "sha256": "46895aecbbac9a44955ffe6ab43030d42294163138d2ddef5f80a80403106dd0"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task/all-cases/PROF_000001_20261206104250814_00990484LIRIGDII/device_2/sample.json",
+      "sha256": "3daf30eb305e5a0cb6b24ad123a5aef6a2969e969f98a3f8482525d3478394f8"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task/host-info.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task/all-cases/PROF_000001_20261206104250814_00990484LIRIGDII/host/info.json",
+      "sha256": "e0efd1f7a9d0541f921fc1239311ae6d6d794fb28b942553468a5cc92b350d96"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task/all-cases/PROF_000001_20261206104250814_00990484LIRIGDII/host/sample.json",
+      "sha256": "0dc2a8af029168e290bccbeb2741b58b57b4e5236118e562c233b999b3f10121"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task/api_statistic_20261206104257.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task/all-cases/PROF_000001_20261206104250814_00990484LIRIGDII/mindstudio_profiler_output/api_statistic_20261206104257.csv",
+      "sha256": "138eecf79b9200cef065c4758b81f94575ffa60c3f3bc844ff116efd308f9227"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task/msprof_20261206104256.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task/all-cases/PROF_000001_20261206104250814_00990484LIRIGDII/mindstudio_profiler_output/msprof_20261206104256.json",
+      "sha256": "c0e1653673323f366473972db511db34cb4a62d64751249b83439a40a3d82487"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task/op_summary_20261206104257.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task/all-cases/PROF_000001_20261206104250814_00990484LIRIGDII/mindstudio_profiler_output/op_summary_20261206104257.csv",
+      "sha256": "dcabef7afbb0a364a6973b576144911b7515986e6417710929340f2b39783684"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task/task_time_20261206104257.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task/all-cases/PROF_000001_20261206104250814_00990484LIRIGDII/mindstudio_profiler_output/task_time_20261206104257.csv",
+      "sha256": "5591820eb0734acbc8dfc587728a134aa21ceab858306b168d8dcb70dd0fa950"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task/collection-config.json",
+      "sha256": "e77eaf1291037c8c3ff0aa6471a65622475f045f1bf1804c7808961f4baa2546"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task/guard.py",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task/processes.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task/processes.json",
+      "sha256": "e9727f15bf80bf233fab80906f3c9d0f765f31b4855e03146b47e72bc967c72f"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task-reverse/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task-reverse/all-cases/PROF_000001_20261206104310969_00991577DOKRLGOB/device_2/sample.json",
+      "sha256": "5827879db639928adc50a6cd9879579bde3aa28c6416d4c415b00a42e44d983d"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task-reverse/host-info.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task-reverse/all-cases/PROF_000001_20261206104310969_00991577DOKRLGOB/host/info.json",
+      "sha256": "f65abc1966bb0d5d1b27e56e73b9300775f6fcd0de5afae2434277e7d049d695"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task-reverse/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task-reverse/all-cases/PROF_000001_20261206104310969_00991577DOKRLGOB/host/sample.json",
+      "sha256": "c7bea6717fe959e1949f1006c919fdd220d48bc7a8720d5db2b77fd68fb3c1d3"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task-reverse/api_statistic_20261206104318.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task-reverse/all-cases/PROF_000001_20261206104310969_00991577DOKRLGOB/mindstudio_profiler_output/api_statistic_20261206104318.csv",
+      "sha256": "f9ee0dfd50f2722b5da66e63dfb0b6a42da2519af2ec4984e4594f2cd7e91a20"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task-reverse/msprof_20261206104317.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task-reverse/all-cases/PROF_000001_20261206104310969_00991577DOKRLGOB/mindstudio_profiler_output/msprof_20261206104317.json",
+      "sha256": "87d84677b6213fd5b9c87fc1fccbec7401f7cfe5bcdf04e229120575005c6866"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task-reverse/op_summary_20261206104318.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task-reverse/all-cases/PROF_000001_20261206104310969_00991577DOKRLGOB/mindstudio_profiler_output/op_summary_20261206104318.csv",
+      "sha256": "ef25c509bec8061662b0fba19f619c862b5f17e7c79b65d6cff07704a864d80e"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task-reverse/task_time_20261206104318.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task-reverse/all-cases/PROF_000001_20261206104310969_00991577DOKRLGOB/mindstudio_profiler_output/task_time_20261206104318.csv",
+      "sha256": "1ace3f42c665aa384926709e8f0df608c13b0e614839e38e30356ed8764a703d"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task-reverse/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task-reverse/collection-config.json",
+      "sha256": "39113b741de021d349f053c597c50340614c687719dcd4ab2e919d81abc8624c"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task-reverse/guard.py",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task-reverse/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-dense-task-reverse/processes.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-dense-task-reverse/processes.json",
+      "sha256": "ab9692163ed355cddf93b9ea30619bdd299e28fa99f1de274ab6577947867bc9"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task/all-cases/PROF_000001_20261206104418370_00994606GONFIREK/device_2/sample.json",
+      "sha256": "923e5c6d1c33ef692b85fe57a6370fa7f8d8be239c709a216dbda8bb41845a6e"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task/host-info.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task/all-cases/PROF_000001_20261206104418370_00994606GONFIREK/host/info.json",
+      "sha256": "f15a3deb0b1f379f3005ea3c704c3bb00a7d85da57fdb4e115b56f62e2a82679"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task/all-cases/PROF_000001_20261206104418370_00994606GONFIREK/host/sample.json",
+      "sha256": "8bfe9adbf7c3d627ef2206d0ca788ed27f825de076287b944a5519eb9789ae83"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task/api_statistic_20261206104433.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task/all-cases/PROF_000001_20261206104418370_00994606GONFIREK/mindstudio_profiler_output/api_statistic_20261206104433.csv",
+      "sha256": "da9742d97eaa91cb75bb060a79c91bf2902035bee42513f7d1d49f683fa0488b"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task/msprof_20261206104432.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task/all-cases/PROF_000001_20261206104418370_00994606GONFIREK/mindstudio_profiler_output/msprof_20261206104432.json",
+      "sha256": "3980b88538c1d377a9b45791a8b1167c19e8dfe0098587744e53cc917d13385d"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task/op_summary_20261206104433.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task/all-cases/PROF_000001_20261206104418370_00994606GONFIREK/mindstudio_profiler_output/op_summary_20261206104433.csv",
+      "sha256": "c8ff8b5c6946c4978d945dfa0056c6da1adb57d696895d841e30a654b448b049"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task/task_time_20261206104433.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task/all-cases/PROF_000001_20261206104418370_00994606GONFIREK/mindstudio_profiler_output/task_time_20261206104433.csv",
+      "sha256": "dc59290bf49784b7b08079ce6ef6291dec06075e80c0cad003899134fa66b8b7"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task/collection-config.json",
+      "sha256": "a2675412aa50f3d7d3a0a079815b6eb2a0e638260746ff85c538fe5b3f27c8e3"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task/guard.py",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task/processes.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task/processes.json",
+      "sha256": "f5c974c2007063eb27595513decb61dc8a25b93adbac8b9b127bc6256199096b"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task-reverse/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task-reverse/all-cases/PROF_000001_20261206104446300_00995937EQMDCMLG/device_2/sample.json",
+      "sha256": "9ff40ea04a58f55e89ecc17df969fced2f06c6bef332c3595152b9530ba420ba"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task-reverse/host-info.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task-reverse/all-cases/PROF_000001_20261206104446300_00995937EQMDCMLG/host/info.json",
+      "sha256": "4f95290d3ce78e43816966835c4b963d693f3ea1ee34b18ca93d536781c26f66"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task-reverse/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task-reverse/all-cases/PROF_000001_20261206104446300_00995937EQMDCMLG/host/sample.json",
+      "sha256": "cef9b80c681c6ade61a1a1371b01d8deec54631331faaad536a416a52d6b38d2"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task-reverse/api_statistic_20261206104500.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task-reverse/all-cases/PROF_000001_20261206104446300_00995937EQMDCMLG/mindstudio_profiler_output/api_statistic_20261206104500.csv",
+      "sha256": "510b6c590f265900d6505a18cb81e2c7bcfd8370d74cb33b5451fc82ee29f54e"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task-reverse/msprof_20261206104459.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task-reverse/all-cases/PROF_000001_20261206104446300_00995937EQMDCMLG/mindstudio_profiler_output/msprof_20261206104459.json",
+      "sha256": "98e7769ac6aa76257b241cda66ebb15bfe21cfbf40f4a772bf937d249278fcf9"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task-reverse/op_summary_20261206104500.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task-reverse/all-cases/PROF_000001_20261206104446300_00995937EQMDCMLG/mindstudio_profiler_output/op_summary_20261206104500.csv",
+      "sha256": "adec3386bdca9fe98df2dfed61c403734f6d95ff1ed8effc28e4fa4528ae703f"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task-reverse/task_time_20261206104500.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task-reverse/all-cases/PROF_000001_20261206104446300_00995937EQMDCMLG/mindstudio_profiler_output/task_time_20261206104500.csv",
+      "sha256": "9935968dd8480e866c49bee2518d2cdfcdca059a71b1df3dce54024c8426d0b8"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task-reverse/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task-reverse/collection-config.json",
+      "sha256": "3334123ace5b29b4d7afbfacaeee9c8e71997536e2337fa87d0e140faa3134d6"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task-reverse/guard.py",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task-reverse/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-dense-task-reverse/processes.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-dense-task-reverse/processes.json",
+      "sha256": "f86fd55d10b0766714aec9a06639d52292689d9dba536de08a475fa651f0f3da"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task/all-cases/PROF_000001_20261206104528832_00998135QHHDGIJO/device_2/sample.json",
+      "sha256": "709d50663397cc7957f33817112478be87ffb299fdb73d7a79db4a0ee0bb3c33"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task/host-info.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task/all-cases/PROF_000001_20261206104528832_00998135QHHDGIJO/host/info.json",
+      "sha256": "61ae83f777e2c64de33e6ecf08cbfdde89671628b182b84918da2ffef2f938e2"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task/all-cases/PROF_000001_20261206104528832_00998135QHHDGIJO/host/sample.json",
+      "sha256": "ce54ee50cc1fa1cab1d6d75a119ed05a77332e1d41f0d6ce328d6e83d767bc7f"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task/api_statistic_20261206104535.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task/all-cases/PROF_000001_20261206104528832_00998135QHHDGIJO/mindstudio_profiler_output/api_statistic_20261206104535.csv",
+      "sha256": "3d5808ca0b047e529dfab24e786482fe33219594d61313a58fd362d0ab6581fd"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task/msprof_20261206104534.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task/all-cases/PROF_000001_20261206104528832_00998135QHHDGIJO/mindstudio_profiler_output/msprof_20261206104534.json",
+      "sha256": "26ef6538b0603653d810e1def2c5166413124ae91623203fd01b588e3a291372"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task/op_summary_20261206104535.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task/all-cases/PROF_000001_20261206104528832_00998135QHHDGIJO/mindstudio_profiler_output/op_summary_20261206104535.csv",
+      "sha256": "a650c8b58495da8a57daaf6201d0743f03c44c0102792f7ca3d2f7ffd3cba25b"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task/task_time_20261206104535.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task/all-cases/PROF_000001_20261206104528832_00998135QHHDGIJO/mindstudio_profiler_output/task_time_20261206104535.csv",
+      "sha256": "51732a74f78b395ca039485d37854f53ba970c60bd54c38c1cde6fbc08fb2f2a"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task/collection-config.json",
+      "sha256": "1ebf15eaef68ff4082651a87c1005904b97bc8c4989b6c11646388dd3f3cd93d"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task/guard.py",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task/processes.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task/processes.json",
+      "sha256": "fabf0d8f67777e8e125d8bda28207346cb3ad1d4a3a47e410c23f061c61ca9c2"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104549110_00999341AHIQPIFN/device_2/sample.json",
+      "sha256": "a0b1710563ad473e02be267dc7c3071fcce346909e18701c151202fe023d93ce"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/host-info.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104549110_00999341AHIQPIFN/host/info.json",
+      "sha256": "1c6b487f93772a70efebe27fc5fa24209dd031e8adc832649c589c4f6deb92d8"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104549110_00999341AHIQPIFN/host/sample.json",
+      "sha256": "70971ea4c9b53ff12d881b1c93bd0e72ff256c97a61172bd99aac82db677b600"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/api_statistic_20261206104556.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104549110_00999341AHIQPIFN/mindstudio_profiler_output/api_statistic_20261206104556.csv",
+      "sha256": "6c5eb897016462e70d8d7626e694e46b428b7afc22caa66c7f1cb2683ed95742"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/msprof_20261206104555.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104549110_00999341AHIQPIFN/mindstudio_profiler_output/msprof_20261206104555.json",
+      "sha256": "b3a1502c839199ab05ad7a023e31c85fed7ba75083c7e27de2945d384d44bd64"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/op_summary_20261206104556.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104549110_00999341AHIQPIFN/mindstudio_profiler_output/op_summary_20261206104556.csv",
+      "sha256": "6573e8b7ef28c9d2625e3cc565cb5e0fc00c36334526384f59e33ceea511d3f7"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/task_time_20261206104556.csv",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/all-cases/PROF_000001_20261206104549110_00999341AHIQPIFN/mindstudio_profiler_output/task_time_20261206104556.csv",
+      "sha256": "a4d96a101d16aadf427c53b5a52423eb731f945178863ca9ee7c29d8ee70a54e"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/collection-config.json",
+      "sha256": "a11b4a00abca54b5e307e8ab492fe4de922a01d2fbb8f5dd2f24ab869ef4eebe"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/guard.py",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/processes.json",
+      "archive_path": "profile-final-direct-v1-h8-t16384-varlen-task-reverse/processes.json",
+      "sha256": "781bfac31f159d4dee553a106d8bfec13a26b73e2c759a6863beedcb619dc33e"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task/all-cases/PROF_000001_20261206104658490_01001769FLMKDLBC/device_2/sample.json",
+      "sha256": "7a5be9c9feb648548ea4faf70e6a967a5c4296e3744c4e988632aadb9cc25d3a"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task/host-info.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task/all-cases/PROF_000001_20261206104658490_01001769FLMKDLBC/host/info.json",
+      "sha256": "16489404ac6b1fe2da17921f300e45f618159dc2b42000a9a83bbd49d803cd15"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task/all-cases/PROF_000001_20261206104658490_01001769FLMKDLBC/host/sample.json",
+      "sha256": "ed55c2a40181c4c47e98f2b45123e36f31eb25ab5807a682ae9ef79ad9786600"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task/api_statistic_20261206104713.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task/all-cases/PROF_000001_20261206104658490_01001769FLMKDLBC/mindstudio_profiler_output/api_statistic_20261206104713.csv",
+      "sha256": "248339ea2abffde620a5d690a882c16328d945d8703ce945359918e9ae90054c"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task/msprof_20261206104712.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task/all-cases/PROF_000001_20261206104658490_01001769FLMKDLBC/mindstudio_profiler_output/msprof_20261206104712.json",
+      "sha256": "3dbf2570a58d087ce3adbab427c0e6c8cd8098ca66be7357812aaef111483d9a"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task/op_summary_20261206104713.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task/all-cases/PROF_000001_20261206104658490_01001769FLMKDLBC/mindstudio_profiler_output/op_summary_20261206104713.csv",
+      "sha256": "75d18f2bbcfccd79880b031ab8556497b273a062a25cc7930f813d315c029fc7"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task/task_time_20261206104713.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task/all-cases/PROF_000001_20261206104658490_01001769FLMKDLBC/mindstudio_profiler_output/task_time_20261206104713.csv",
+      "sha256": "f3d4b5bc64e30c3fb2d8f4778c8a5b58901c9bdc9804f28a954c224baebf8f94"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task/collection-config.json",
+      "sha256": "e16349026128baea971b7b760adf95d3b1e9bedc5a848842b4ef9bc471909aa3"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task/guard.py",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task/processes.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task/processes.json",
+      "sha256": "1d3cdd5325d95df732cb1f14dfba30ad3e439f42d24991eefd2b8a2f1ba48d99"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/device_2-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104725178_01003350DGQJFJNB/device_2/sample.json",
+      "sha256": "10757006908ebb6f04323d47d0962bc2628461aa504460e6ee26326e1253d5fc"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/host-info.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104725178_01003350DGQJFJNB/host/info.json",
+      "sha256": "346b0cffdb9885aaf1ca0445c568b8b0c39c4d69734475920ece0d685044d840"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/host-sample.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104725178_01003350DGQJFJNB/host/sample.json",
+      "sha256": "d3d177f618dcc6d3c436e6bb370618d46ab4fa953b00b449e6bd9bb966dc8d7e"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/api_statistic_20261206104738.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104725178_01003350DGQJFJNB/mindstudio_profiler_output/api_statistic_20261206104738.csv",
+      "sha256": "d580f69eb52331c8de638e68510262645a3e546d52d5ac9a6f39f39c5e0a38d3"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/msprof_20261206024737.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104725178_01003350DGQJFJNB/mindstudio_profiler_output/msprof_20261206024737.json",
+      "sha256": "398dd9e6fe7cd2aa5dbb6177258b5b6fa69d0ad67c55c76b0cb3f299149555d8"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/op_summary_20261206104738.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104725178_01003350DGQJFJNB/mindstudio_profiler_output/op_summary_20261206104738.csv",
+      "sha256": "1ebd4f9a0c669c20a21cfa457c82fa2b91f555a9c4f1f9c33f20e927eb13dcc2"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/task_time_20261206104738.csv",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/all-cases/PROF_000001_20261206104725178_01003350DGQJFJNB/mindstudio_profiler_output/task_time_20261206104738.csv",
+      "sha256": "af9ce1b74a0728c15517f87e2fad47ae28e59369003e87f45b4506dff7c43b4e"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/collection-config.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/collection-config.json",
+      "sha256": "366dcf6fa7185142b896a7c7cdc2b05055f0342c5af79ce8eab72b8267ada1ff"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/guard.py",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/processes.json",
+      "archive_path": "profile-final-direct-v1-h8-t131072-varlen-task-reverse/processes.json",
+      "sha256": "27be2cec9b9f607be5b3d5255a83e5d52986c9a56392eb2a3f48c824ff4b9f8d"
+    },
+    {
+      "file": "artifacts/final-direct-eight-acceptance-v1.json",
+      "archive_path": "artifacts/final-direct-eight-acceptance-v1.json",
+      "sha256": "2800ff6e5599d4f8e3525c01e662f97a804c959b01eedda614993202b69604c0"
+    },
+    {
+      "file": "artifacts/final-direct-eight-progress-v1.json",
+      "archive_path": "artifacts/final-direct-eight-progress-v1.json",
+      "sha256": "f97fb44c6244a318b00f94f513549055a04bc0e27721677a1b42ca05c3b5c7ad"
+    },
+    {
+      "file": "artifacts/final-direct-eight-any-idle-v1.json",
+      "archive_path": "artifacts/final-direct-eight-any-idle-v1.json",
+      "sha256": "2aff79ee59d25284c2813015acdb777861f392508227745e7ffb637f82d0463d"
+    },
+    {
+      "file": "orchestration/run_fresh_eight_v1.py",
+      "archive_path": "orchestration/run_fresh_eight_v1.py",
+      "sha256": "e80f685adbfbc5b0a180e8ddee6f4802d285f7fa9a77850c42f2f5364cb85e21"
+    },
+    {
+      "file": "tools/validate_state_map.py",
+      "archive_path": "tools/validate_state_map.py",
+      "sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+    },
+    {
+      "file": "tools/profile_state_map.py",
+      "archive_path": "tools/profile_state_map.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "tools/summarize_msprof.py",
+      "archive_path": "tools/summarize_msprof.py",
+      "sha256": "89f73a58030c4d3e9b52f6beb9d5c73e3da1b0bc448be28c4a1a611aad24640d"
+    },
+    {
+      "file": "tools/selected_contract.py",
+      "archive_path": "tools/selected_contract.py",
+      "sha256": "0272282c84494af61a1b72eb9e22022981d7f215a92fdbeea8ec668afa1fa926"
+    }
+  ]
+}

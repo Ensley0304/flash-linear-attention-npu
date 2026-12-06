@@ -1,0 +1,33 @@
+{
+  "scope": "runtime/setup failure; no accepted precision or timing",
+  "pid": 898643,
+  "error": "RuntimeError('npuSynchronizeDevice:../torch_npu/csrc/core/npu/NPUStream.cpp:576 NPU function error: AclrtSynchronizeDeviceWithTimeout, error code is 507015\\n[ERROR] 2026-12-06-09:54:32 (PID:898643, Device:0, RankID:-1) ERR00100 PTA call acl api failed\\n[Error]: The aicore execution is abnormal. \\n        Rectify the fault based on the error information in the ascend log.\\nEZ9999: Internal error!\\nEZ9999[PID: 898643] 2026-12-06-09:54:32.629.146 (EZ9999):  An error occurs on the device(chipId:0, dieId:0), the serial number is 4, the error is fftsplus aicore error, core id is 21, error code = 0x40000, dump info: pc start: 0x12c082800000, current: 0x12c082800e38, vec error info: 0, mte error info: 0x464884a224, ifu error info: 0x2ffff88c31400, ccu error info: 0xa009575200000000, cube error info: 0x303e03c, biu error info: 0, aic error mask: 0x6500020bd00028c, para base: 0x12c100000080, aic cond: 0.\\nThe extend info: errcode:(0x40000, 0, 0) errorStr: The address for VEC to read L0C conflicts with that for CUBE to write L0C. fixp_error0 info: 0x884a224, fixp_error1 info: 0x46, fsmId:0, tslot:1, thread:0, ctxid:0, blk:16, sublk:0, subErrType:4.\\nFor details, see the troubleshooting document on the Ascend official website. Search for the keyword \"AI Core Error\".[FUNC:PrintCoreInfo][FILE:device_error_core_proc.cc][LINE:1245]\\nTraceBack (most recent call last):\\n       An error occurred in the kernel task, retCode=0x26, [aicore exception].[FUNC:PreCheckTaskErr][FILE:davinci_kernel_task.cc][LINE:1044]\\n       rtDeviceSynchronizeWithTimeout execution failed, reason=aicore exception[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:76]\\n')",
+  "traceback": "Traceback (most recent call last):\n  File \"/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py\", line 375, in <module>\n    try:main()\n        ^^^^^^\n  File \"/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py\", line 197, in main\n    launch(candidate,args,GROUPS)\n  File \"/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py\", line 185, in launch\n    torch.npu.synchronize()\n  File \"/root/a3_fla/lib/python3.12/site-packages/torch_npu/npu/utils.py\", line 72, in synchronize\n    return torch_npu._C._npu_synchronize()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: npuSynchronizeDevice:../torch_npu/csrc/core/npu/NPUStream.cpp:576 NPU function error: AclrtSynchronizeDeviceWithTimeout, error code is 507015\n[ERROR] 2026-12-06-09:54:32 (PID:898643, Device:0, RankID:-1) ERR00100 PTA call acl api failed\n[Error]: The aicore execution is abnormal. \n        Rectify the fault based on the error information in the ascend log.\nEZ9999: Internal error!\nEZ9999[PID: 898643] 2026-12-06-09:54:32.629.146 (EZ9999):  An error occurs on the device(chipId:0, dieId:0), the serial number is 4, the error is fftsplus aicore error, core id is 21, error code = 0x40000, dump info: pc start: 0x12c082800000, current: 0x12c082800e38, vec error info: 0, mte error info: 0x464884a224, ifu error info: 0x2ffff88c31400, ccu error info: 0xa009575200000000, cube error info: 0x303e03c, biu error info: 0, aic error mask: 0x6500020bd00028c, para base: 0x12c100000080, aic cond: 0.\nThe extend info: errcode:(0x40000, 0, 0) errorStr: The address for VEC to read L0C conflicts with that for CUBE to write L0C. fixp_error0 info: 0x884a224, fixp_error1 info: 0x46, fsmId:0, tslot:1, thread:0, ctxid:0, blk:16, sublk:0, subErrType:4.\nFor details, see the troubleshooting document on the Ascend official website. Search for the keyword \"AI Core Error\".[FUNC:PrintCoreInfo][FILE:device_error_core_proc.cc][LINE:1245]\nTraceBack (most recent call last):\n       An error occurred in the kernel task, retCode=0x26, [aicore exception].[FUNC:PreCheckTaskErr][FILE:davinci_kernel_task.cc][LINE:1044]\n       rtDeviceSynchronizeWithTimeout execution failed, reason=aicore exception[FUNC:FuncErrorReason][FILE:error_message_manage.cc][LINE:76]\n\n",
+  "argv": [
+    "/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py",
+    "--build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b4-v1",
+    "--baseline-build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build",
+    "--reference-map-build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b2-v1",
+    "--case",
+    "h4-t16384-dense",
+    "--card",
+    "0",
+    "--chip",
+    "0",
+    "--host-poison",
+    "--output",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b4-chunk1-v1",
+    "--wait-idle-seconds",
+    "600",
+    "--dump-context",
+    "/tmp/codex-kda-c32-autonomous-a3-20261205/native-h4-cube-corr-b4-chunk1-v1.pt",
+    "--diagnostic-tokens",
+    "32",
+    "--repeat",
+    "1"
+  ],
+  "validator_sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476"
+}
