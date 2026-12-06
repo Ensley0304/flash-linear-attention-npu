@@ -26,6 +26,7 @@ docs/kda-c32-autonomous/evidence/**/frozen-source/** -whitespace
 docs/kda-c32-autonomous/evidence/round-51-final-candidate-current-source/**/src/** -whitespace
 docs/kda-c32-autonomous/evidence/round-54-native-opp-preflight/src/** -whitespace
 docs/kda-c32-autonomous/evidence/round-55-native-public-build/src/** -whitespace
+docs/kda-c32-autonomous/evidence/round-55-native-public-build/build-config/CMakeCache.txt -whitespace
 # Raw msprof help/README text retains the installed tool's whitespace.
 docs/kda-c32-autonomous/evidence/**/profile-*/README.txt -whitespace
 docs/kda-c32-autonomous/evidence/round-11-cu-taskonly/orchestration/msprof-help-task-only.txt -whitespace
