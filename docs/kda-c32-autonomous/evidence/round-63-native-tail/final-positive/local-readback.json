@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "2de81d22e8a48065025a72861212bb0e84c8967f85e90c2ac8f78f3ba9a3a2cf",
+  "members": 1954,
+  "all_member_bytes_and_SHA_read_back": true,
+  "gzip_EOF_CRC_verified": true,
+  "raw_csv_files": 17,
+  "whole_cases": 100,
+  "head_passes": 600,
+  "windows": 11040,
+  "measured_cases": 56,
+  "measured_sample_calls": 1680,
+  "all_main_raw_tasks": 5974,
+  "independent1680sample_expansions_equal_by_case_group_sample": true
+}

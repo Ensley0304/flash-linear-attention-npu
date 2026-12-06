@@ -1,0 +1,7 @@
+{
+  "unix_ns": 1796559377878967490,
+  "observed_npu_pids": [],
+  "own_v7g_npu_pids": [],
+  "no_owned_NPU_job_alive": true,
+  "others_not_touched": true
+}

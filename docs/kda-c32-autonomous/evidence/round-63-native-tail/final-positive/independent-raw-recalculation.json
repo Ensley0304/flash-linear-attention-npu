@@ -1,0 +1,9 @@
+{
+  "all_main_raw_tasks_independently_read": 5974,
+  "public_calls": 2820,
+  "C64_complete_ordered_triples": 1276,
+  "measured_calls": 1680,
+  "measured_case_medians_and_all_five_ratios_equal": true,
+  "no_raw_row_omitted_or_duplicated": true,
+  "not_a_fresh_NPU_run": true
+}

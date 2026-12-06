@@ -1,0 +1,14 @@
+Device_id,Model ID,Task ID,Stream ID,Op Name,OP Type,OP State,Task Type,Task Start Time(us),Task Duration(us),Task Wait Time(us),Block Num,Mix Block Num,HF32 Eligible,Input Shapes,Input Data Types,Input Formats,Output Shapes,Output Data Types,Output Formats,Context ID
+2,4294967295,0,47,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShortTail,N/A,N/A,N/A,1796559025184572.504	,37.936,0,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,1,47,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShortTail,N/A,N/A,N/A,1796559025185558.805	,27.477,948.314000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,2,47,aclnnChunkKdaFwdV2_ChunkKdaFwdPrepare_ChunkKdaFwdPrepare,N/A,N/A,N/A,1796559025190707.850	,25.538,5121.523000,2,4,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,3,47,aclnnChunkKdaFwdV2_ChunkFwdH_ChunkFwdH,N/A,N/A,N/A,1796559025196733.787	,6.000,6000.462000,4,8,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,4,47,aclnnChunkKdaFwdV2_ChunkKdaFwdFinalize_ChunkKdaFwdFinalize,N/A,N/A,N/A,1796559025197308.310	,5.059,568.500000,4,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+2,4294967295,5,47,aclnnChunkKdaFwdV2_ChunkKdaFwdPrepare_ChunkKdaFwdPrepare,N/A,N/A,N/A,1796559025208344.306	,24.518,11030.941000,2,4,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,6,47,aclnnChunkKdaFwdV2_ChunkFwdH_ChunkFwdH,N/A,N/A,N/A,1796559025208394.341	,5.180,25.482000,4,8,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,7,47,aclnnChunkKdaFwdV2_ChunkKdaFwdFinalize_ChunkKdaFwdFinalize,N/A,N/A,N/A,1796559025208540.966	,3.740,141.570000,4,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+2,4294967295,8,47,aclnnChunkKdaFwdV2_ViewCopyAiCore_ViewCopy,N/A,N/A,N/A,1796559025208771.403	,19.498,226.760000,40,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+2,4294967295,9,47,aclnnChunkKdaFwdV2_ChunkKdaFwdPrepare_ChunkKdaFwdPrepare,N/A,N/A,N/A,1796559025217585.502	,23.837,8794.502000,2,4,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,10,47,aclnnChunkKdaFwdV2_ChunkFwdH_ChunkFwdH,N/A,N/A,N/A,1796559025217612.339	,5.420,2.913000,4,8,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,11,47,aclnnChunkKdaFwdV2_ChunkKdaFwdFinalize_ChunkKdaFwdFinalize,N/A,N/A,N/A,1796559025217619.018	,2.740,1.330000,4,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+2,4294967295,12,47,aclnnChunkKdaFwdV2_ViewCopyAiCore_ViewCopy,N/A,N/A,N/A,1796559025217621.778	,15.079,0.010000,40,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A

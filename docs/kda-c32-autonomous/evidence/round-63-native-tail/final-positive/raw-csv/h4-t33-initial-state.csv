@@ -1,0 +1,16 @@
+Device_id,Model ID,Task ID,Stream ID,Op Name,OP Type,OP State,Task Type,Task Start Time(us),Task Duration(us),Task Wait Time(us),Block Num,Mix Block Num,HF32 Eligible,Input Shapes,Input Data Types,Input Formats,Output Shapes,Output Data Types,Output Formats,Context ID
+2,4294967295,0,47,aclnnChunkKdaFwdV2_ChunkKdaFwdPrepare_ChunkKdaFwdPrepare,N/A,N/A,N/A,1796558994955479.769	,28.857,0,2,4,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,1,47,aclnnChunkKdaFwdV2_ChunkFwdH_ChunkFwdH,N/A,N/A,N/A,1796558994961232.094	,12.899,5723.393000,4,8,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,2,47,aclnnChunkKdaFwdV2_ChunkKdaFwdFinalize_ChunkKdaFwdFinalize,N/A,N/A,N/A,1796558994961889.968	,7.100,645.101000,4,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+2,4294967295,3,47,aclnnChunkKdaFwdV2_ChunkKdaFwdPrepare_ChunkKdaFwdPrepare,N/A,N/A,N/A,1796558994962919.465	,24.938,1022.400000,2,4,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,4,47,aclnnChunkKdaFwdV2_ChunkFwdH_ChunkFwdH,N/A,N/A,N/A,1796558994962947.542	,10.739,3.062000,4,8,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,5,47,aclnnChunkKdaFwdV2_ChunkKdaFwdFinalize_ChunkKdaFwdFinalize,N/A,N/A,N/A,1796558994962959.101	,5.160,0.761000,4,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+2,4294967295,6,47,aclnnChunkKdaFwdV2_ChunkKdaFwdPrepare_ChunkKdaFwdPrepare,N/A,N/A,N/A,1796558994964123.445	,24.037,1159.340000,2,4,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,7,47,aclnnChunkKdaFwdV2_ChunkFwdH_ChunkFwdH,N/A,N/A,N/A,1796558994964189.478	,10.279,41.963000,4,8,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,8,47,aclnnChunkKdaFwdV2_ChunkKdaFwdFinalize_ChunkKdaFwdFinalize,N/A,N/A,N/A,1796558994964301.567	,2.460,101.721000,4,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+2,4294967295,9,47,aclnnChunkKdaFwdV2_ChunkKdaFwdPrepare_ChunkKdaFwdPrepare,N/A,N/A,N/A,1796558994972507.406	,24.358,8203.540000,2,4,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,10,47,aclnnChunkKdaFwdV2_ChunkFwdH_ChunkFwdH,N/A,N/A,N/A,1796558994972581.239	,9.039,49.392000,4,8,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,11,47,aclnnChunkKdaFwdV2_ChunkKdaFwdFinalize_ChunkKdaFwdFinalize,N/A,N/A,N/A,1796558994972755.641	,2.460,165.461000,4,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+2,4294967295,12,47,aclnnChunkKdaFwdV2_ChunkKdaFwdPrepare_ChunkKdaFwdPrepare,N/A,N/A,N/A,1796558994981327.064	,24.758,8568.790000,2,4,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,13,47,aclnnChunkKdaFwdV2_ChunkFwdH_ChunkFwdH,N/A,N/A,N/A,1796558994981354.541	,9.539,2.742000,4,8,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,14,47,aclnnChunkKdaFwdV2_ChunkKdaFwdFinalize_ChunkKdaFwdFinalize,N/A,N/A,N/A,1796558994981364.860	,3.100,0.711000,4,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A

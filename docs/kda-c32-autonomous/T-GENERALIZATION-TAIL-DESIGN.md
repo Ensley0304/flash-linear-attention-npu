@@ -1,8 +1,8 @@
-# 用户纠正后的C32原生尾块设计（已实施，完整阶段验收进行中）
+# 用户纠正后的C32原生尾块设计（已实施，开发者阶段验收完成）
 
 > 用户最新收敛：本阶段验收范围为1<=T<=131072，T=0无需支持要求或继续投入。已有空输入实现及测量留作兼容/历史记录，不作为正长度尾块完成条件。cu中的空序列与总T=0分开处理，正T的合法空span后备仍验收。
 
-用户2026-12-06在本窗口明确：第一步覆盖0<=T<=131072；最后不足32个token应当作为C32尾块处理，不能因T非32倍而整条切C64。该指令覆盖此前task-and-acceptance.md中允许按非对齐T整条C64回退的临时策略。v6d对齐泛化和完整回退证据已冻结；它不满足最新原生尾块路由要求。v7e新增七个Tail内核已实际通过同一进程17个动态请求的原FP64/mixed、poison和canary，包含七种Tail family。完整新长度/原八项性能与T=0仍在验收中。
+用户2026-12-06在本窗口明确：第一步覆盖0<=T<=131072；最后不足32个token应当作为C32尾块处理，不能因T非32倍而整条切C64。该指令覆盖此前task-and-acceptance.md中允许按非对齐T整条C64回退的临时策略。v6d对齐泛化和完整回退证据已冻结；它不满足最新原生尾块路由要求。v7e新增七个Tail内核已实际通过同一进程17个动态请求的原FP64/mixed、poison和canary，包含七种Tail family。正长度100项阶段验收完成，精度/路由及56项完整性能见[T-GENERALIZATION-DELIVERY.md](T-GENERALIZATION-DELIVERY.md)；等待独立复核。
 
 ## 一次完整C32调用与基线隔离
 
@@ -18,7 +18,7 @@ Dense使用ceil(T/32)，真实T保留在80byte tiling的cu=[0,T]。cu三段分�
 
 ## Workspace与生命周期
 
-保持80byte Config的六uint64+四int64布局；Tail Config.chunks=sum ceil(span/32)，cu四边界为实际值。旧workspace之后向512B对齐，再留1KiB保留区（v7e起不存放可变控制元数据，虚拟边界从只读tiling推导）及每seq固定尾块区：q/k/v各8192*H bytes，g16384*H，beta128*H，output8192*H，总49280*H bytes/seq。最多3seq，H8增量约1.18MiB，分区边界逐项CPU检查，SDK系统prefix仍GetUserWorkspace。
+保持80byte Config的六uint64+四int64布局；Tail Config.chunks=sum ceil(span/32)，cu四边界为实际值。旧workspace之后向512B对齐，再留1KiB保留区（v7e起不存放可变控制元数据，虚拟边界从只读tiling推导）及每seq固定尾块区：q/k/v各8192*H bytes，g16384*H，beta128*H，output8192*H，总49280*H bytes/seq。最多3seq，H8三段增量1,183,744bytes（约1.129MiB），分区边界逐项CPU检查，SDK系统prefix仍GetUserWorkspace。
 
 起始TailPack的所有MTE3必须在原SyncAll前退休；每seq/head只有一个AIV写者。原消费完成后新增全核drain，所有AIC FIX全部退休，然后AIV copy有效行。TailCopy最终MTE3在返回前退休。每次调用重新初始化，poison/canary覆盖输出前后、stride holes和workspace前后，不能借上次调用残值。
 

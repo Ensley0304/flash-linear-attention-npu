@@ -1,0 +1,101 @@
+case,heads,tokens,cu,physical_chip,actual_native,actual_family,complete_DUT_tasks,C32_us,C64_complete_us,min_adjacent_ratio,C32_first_group_wall_us,C64_first_group_wall_us,public_workspace_bytes,original_eight_uint8_control,head_passes,window_passes,raw_tasks
+h4-t8192-dense,4,8192,,4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShort,1,422.992,1195.356,2.8242560970130373,541.6,1332.13,24280064,,4,40,91
+h4-t8192-varlen,4,8192,"[0, 1024, 3072, 8192]",4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuShort,1,551.609,1003.4590000000001,1.7857621234120755,693.43,1148.55,27231232,,4,120,91
+h4-t12288-dense,4,12288,,4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShort,1,598.848,1810.724,2.989824911116731,722.06,1937.28,,,4,40,89
+h4-t12288-varlen,4,12288,"[0, 1536, 4608, 12288]",4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuShort,1,814.884,1510.3100000000002,1.8471357059321496,973.94,1672.44,,,4,120,89
+h4-t24576-dense,4,24576,,4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseLong,1,1277.094,3744.4649999999997,2.9260751910729943,1407.38,3860.09,,,4,40,89
+h4-t24576-varlen,4,24576,"[0, 3072, 9216, 24576]",4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuLong,1,1671.427,3145.537,1.8774568523283357,1945.74,3381.98,,,4,120,89
+h4-t32768-dense,4,32768,,4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseLong,1,1702.486,5006.98,2.9315542515819066,1860.27,5162.73,,,4,40,89
+h4-t32768-varlen,4,32768,"[0, 4096, 12288, 32768]",4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuLong,1,2228.316,4230.595,1.898561514614624,2621.99,4721.24,,,4,120,89
+h4-t65536-dense,4,65536,,4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseLong,1,3417.972,10047.219,2.938497369985072,3542.72,10173.51,,,4,40,89
+h4-t65536-varlen,4,65536,"[0, 8192, 24576, 65536]",4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuLong,1,4434.152,8507.029999999999,1.910577648314517,4826.7,8868.8,,,4,120,89
+h4-t16384-dense,4,16384,,4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShort,1,823.744,2452.011,2.915956657371927,936.72,2564.75,24280064,True,4,40,91
+h4-t16384-varlen,4,16384,"[0, 2048, 6144, 16384]",4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuShort,1,1095.738,2069.918,1.8721815737039178,1337.27,2258.08,27231232,True,4,120,91
+h4-t131072-dense,4,131072,,4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseLong,1,6815.903,20033.54,2.9377297081339946,6992.76,20285.8,24280064,True,4,40,91
+h4-t131072-varlen,4,131072,"[0, 16384, 49152, 131072]",4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuLong,1,8916.822,16919.402,1.8972120336146665,9694.96,17646.75,27231232,True,4,120,91
+h8-t8192-dense,8,8192,,4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,704.966,1517.0910000000001,2.1520059123418718,820.29,1644.4,31747584,,8,80,91
+h8-t8192-varlen,8,8192,"[0, 1024, 3072, 8192]",4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuShort,1,747.685,1393.952,1.858851200956779,939.36,1583.74,37658624,,8,240,91
+h8-t12288-dense,8,12288,,4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,1024.52,2312.675,2.256017452075118,1197.97,2479.88,,,8,80,89
+h8-t12288-varlen,8,12288,"[0, 1536, 4608, 12288]",4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuShort,1,1129.578,2169.296,1.918732482396081,1315.65,2366.84,,,8,240,89
+h8-t24576-dense,8,24576,,4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,2086.658,4660.527,2.232472690781144,2205.9,4794.03,,,8,80,89
+h8-t24576-varlen,8,24576,"[0, 3072, 9216, 24576]",4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuLong,1,2268.075,4313.6539999999995,1.901900951247203,2623.76,4562.48,,,8,240,89
+h8-t32768-dense,8,32768,,4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,2785.245,6180.197,2.209366923124234,2948.91,6329.75,,,8,80,89
+h8-t32768-varlen,8,32768,"[0, 4096, 12288, 32768]",4,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuLong,1,3022.519,5767.344,1.9030098734143799,3327.34,6115.45,,,8,240,89
+h8-t65536-dense,8,65536,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,5321.853,12427.892,2.2711599597138576,5476.44,12777.52,,,8,80,89
+h8-t65536-varlen,8,65536,"[0, 8192, 24576, 65536]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuLong,1,6026.579,11736.706,1.9447896819653723,6537.57,12268.27,,,8,240,89
+h8-t16384-dense,8,16384,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,1386.672,3135.877,2.258816071861262,1535.55,3289.08,31747584,True,8,80,91
+h8-t16384-varlen,8,16384,"[0, 2048, 6144, 16384]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuShort,1,1517.29,2951.601,1.9453110479868714,1773.73,3163.31,37658624,True,8,240,91
+h8-t131072-dense,8,131072,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,10593.048,24773.025,2.2977744637288517,10770.64,24964.63,31747584,True,8,80,91
+h8-t131072-varlen,8,131072,"[0, 16384, 49152, 131072]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuLong,1,12041.679,22971.921,1.9073337696512256,12754.04,23527.57,37658624,True,8,240,91
+h4-t15-short-tail,4,15,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShortTail,1,,,,,,24478208,,4,40,7
+h4-t16-short-tail,4,16,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShortTail,1,,,,,,24478208,,4,40,7
+h4-t17-short-tail,4,17,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShortTail,1,,,,,,24478208,,4,40,7
+h4-t31-short-tail,4,31,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShortTail,1,,,,,,24478208,,4,40,7
+h4-t8191-tail-dense,4,8191,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShortTail,1,420.671,1186.356,2.8001195015079956,543.89,1325.44,24478208,,4,40,91
+h4-t8191-tail-varlen,4,8191,"[0, 1023, 3071, 8191]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuShortTail,1,557.109,1009.1600000000001,1.811422899289008,749.98,1200.7,27824128,,4,120,91
+h4-t8193-tail-dense,4,8193,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShortTail,1,411.352,1198.2359999999999,2.896098718372586,540.57,1322.6,24478208,,4,40,91
+h4-t8193-tail-varlen,4,8193,"[0, 1024, 3072, 8193]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuShortTail,1,561.968,1015.48,1.8051917546906586,727.8,1179.81,27824128,,4,120,91
+h4-t16383-tail-dense,4,16383,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShortTail,1,848.143,2407.031,2.832221247017106,978.93,2554.72,24478208,,4,40,91
+h4-t16383-tail-varlen,4,16383,"[0, 2047, 6143, 16383]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuShortTail,1,1118.497,2062.199,1.840664749212559,1447.55,2316.31,27824128,,4,120,91
+h4-t16385-tail-dense,4,16385,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseLongTail,1,848.943,2425.112,2.8537634762532282,969.05,2557.89,24478208,,4,40,91
+h4-t16385-tail-varlen,4,16385,"[0, 2048, 6144, 16385]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuLongTail,1,1086.059,2054.899,1.8504236152384947,1340.39,2224.65,27824128,,4,120,91
+h4-t131071-tail-dense,4,131071,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseLongTail,1,6857.803,19987.581000000002,2.914195843770957,6991.55,20127.28,24478208,,4,40,91
+h4-t131071-tail-varlen,4,131071,"[0, 16383, 49151, 131071]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuLongTail,1,8901.182,17118.057999999997,1.9231218954965752,9532.83,17668.64,27824128,,4,120,91
+h4-t16416-boundary-dense,4,16416,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseLong,1,,,,,,24280064,,4,40,7
+h4-t16416-boundary-varlen,4,16416,"[0, 2052, 6156, 16416]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuLongTail,1,,,,,,27824128,,4,120,7
+h4-t131040-boundary-dense,4,131040,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseLong,1,,,,,,24280064,,4,40,7
+h4-t131040-boundary-varlen,4,131040,"[0, 16380, 49140, 131040]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuLongTail,1,,,,,,27824128,,4,120,7
+h4-t8192-ragged-spans,4,8192,"[0, 1025, 3073, 8192]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuShortTail,1,563.169,1013.8399999999999,1.8002411354318153,790.58,1255.77,27824128,,4,120,91
+h8-t15-short-tail,8,15,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8DenseTail,1,,,,,,32142848,,8,80,7
+h8-t16-short-tail,8,16,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8DenseTail,1,,,,,,32142848,,8,80,7
+h8-t17-short-tail,8,17,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8DenseTail,1,,,,,,32142848,,8,80,7
+h8-t31-short-tail,8,31,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8DenseTail,1,,,,,,32142848,,8,80,7
+h8-t8191-tail-dense,8,8191,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8DenseTail,1,699.826,1511.27,2.1594939313486496,839.36,1649.93,32142848,,8,80,91
+h8-t8191-tail-varlen,8,8191,"[0, 1023, 3071, 8191]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuShortTail,1,758.265,1418.2910000000002,1.8688875261287283,947.86,1613.48,38842368,,8,240,91
+h8-t8193-tail-dense,8,8193,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8DenseTail,1,701.026,1520.309,2.157023891520197,881.24,1692.52,32142848,,8,80,91
+h8-t8193-tail-varlen,8,8193,"[0, 1024, 3072, 8193]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuShortTail,1,755.785,1430.031,1.8848833450966682,966.83,1641.99,38842368,,8,240,91
+h8-t16383-tail-dense,8,16383,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8DenseTail,1,1373.293,3109.4179999999997,2.247649441760477,1501.04,3282.65,32142848,,8,80,91
+h8-t16383-tail-varlen,8,16383,"[0, 2047, 6143, 16383]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuShortTail,1,1523.729,2930.342,1.9190955663861358,1836.89,3166.09,38842368,,8,240,91
+h8-t16385-tail-dense,8,16385,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8DenseTail,1,1365.193,3119.178,2.268756371938202,1524.18,3275.23,32142848,,8,80,91
+h8-t16385-tail-varlen,8,16385,"[0, 2048, 6144, 16385]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuLongTail,1,1528.349,2903.082,1.896261041580978,1776.98,3127.82,38842368,,8,240,91
+h8-t131071-tail-dense,8,131071,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8DenseTail,1,10610.428,24680.607,2.3250945202210502,10807.48,24825.3,32142848,,8,80,91
+h8-t131071-tail-varlen,8,131071,"[0, 16383, 49151, 131071]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuLongTail,1,12106.279,23045.44,1.903404073442035,12723.87,23534.33,38842368,,8,240,91
+h8-t16416-boundary-dense,8,16416,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,,,,,,31747584,,8,80,7
+h8-t16416-boundary-varlen,8,16416,"[0, 2052, 6156, 16416]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuLongTail,1,,,,,,38842368,,8,240,7
+h8-t131040-boundary-dense,8,131040,,8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,,,,,,31747584,,8,80,7
+h8-t131040-boundary-varlen,8,131040,"[0, 16380, 49140, 131040]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuLongTail,1,,,,,,38842368,,8,240,7
+h8-t8192-ragged-spans,8,8192,"[0, 1025, 3073, 8192]",8,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuShortTail,1,757.984,1419.492,1.8624949880699633,909.75,1567.13,38842368,,8,240,91
+h4-t64-aligned-short,4,64,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShort,1,,,,,,24280064,,4,40,7
+h4-t96-aligned-short,4,96,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShort,1,,,,,,24280064,,4,40,7
+h4-t224-aligned-short,4,224,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShort,1,,,,,,24280064,,4,40,7
+h4-t256-aligned-short,4,256,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShort,1,,,,,,24280064,,4,40,7
+h4-t288-aligned-short,4,288,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShort,1,,,,,,24280064,,4,40,7
+h4-t672-aligned-short,4,672,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShort,1,,,,,,24280064,,4,40,7
+h4-t224-cu-aligned-short,4,224,"[0, 32, 64, 224]",2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuShort,1,,,,,,27231232,,4,120,7
+h4-t256-cu-aligned-short,4,256,"[0, 32, 64, 256]",2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuShort,1,,,,,,27231232,,4,120,7
+h4-t672-cu-aligned-short,4,672,"[0, 32, 64, 672]",2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuShort,1,,,,,,27231232,,4,120,7
+h4-t131072-max-ceil-cu-tail,4,131072,"[0, 1, 2, 131072]",2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuLongTail,1,,,,,,27824128,,4,120,7
+h8-t64-aligned-short,8,64,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,,,,,,31747584,,8,80,7
+h8-t96-aligned-short,8,96,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,,,,,,31747584,,8,80,7
+h8-t224-aligned-short,8,224,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,,,,,,31747584,,8,80,7
+h8-t256-aligned-short,8,256,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,,,,,,31747584,,8,80,7
+h8-t288-aligned-short,8,288,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,,,,,,31747584,,8,80,7
+h8-t672-aligned-short,8,672,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense,1,,,,,,31747584,,8,80,7
+h8-t224-cu-aligned-short,8,224,"[0, 32, 64, 224]",2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuShort,1,,,,,,37658624,,8,240,7
+h8-t256-cu-aligned-short,8,256,"[0, 32, 64, 256]",2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuShort,1,,,,,,37658624,,8,240,7
+h8-t672-cu-aligned-short,8,672,"[0, 32, 64, 672]",2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuShort,1,,,,,,37658624,,8,240,7
+h8-t131072-max-ceil-cu-tail,8,131072,"[0, 1, 2, 131072]",2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8CuLongTail,1,,,,,,38842368,,8,240,7
+h4-t8193-single-seq-cu-tail,4,8193,"[0, 8193]",2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShortTail,1,,,,,,24478208,,4,40,7
+h8-t8193-single-seq-cu-tail,8,8193,"[0, 8193]",2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8DenseTail,1,,,,,,32142848,,8,80,7
+h4-t33-empty-state,4,33,"[0, 0, 1, 33]",2,False,complete C64 fallback,8,77.992,44.616,0.569372967713854,247.02,201.75,110230528,,4,80,270
+h4-t8192-cu-schedule-fallback,4,8192,"[0, 1, 4097, 8192]",2,False,complete C64 fallback,3,873.3929999999999,874.432,0.9993359232327258,1057.74,1060.13,168041472,,4,120,141
+h4-t33-two-seq,4,33,"[0, 1, 33]",2,False,complete C64 fallback,3,,,,,,75889152,,4,80,15
+h4-t8193-explicit-env-fallback,4,8193,,2,False,complete C64 fallback,3,1192.681,1198.5,1.0029100971425706,1337.6,1348.19,162281984,,4,40,141
+h4-t33-initial-state,4,33,,2,False,complete C64 fallback,3,,,,,,71629312,,4,40,15
+h4-t33-strided-output-guard,4,33,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShortTail,1,,,,,,71663104,,4,40,13
+h8-t33-empty-state,8,33,"[0, 0, 1, 33]",2,False,complete C64 fallback,8,95.311,52.635,0.540226921093347,239.4,188.53,119790080,,8,160,270
+h8-t8192-cu-schedule-fallback,8,8192,"[0, 1, 4097, 8192]",2,False,complete C64 fallback,3,1229.937,1236.837,1.0046498316580443,1383.88,1384.61,253631488,,8,240,141
+h8-t33-two-seq,8,33,"[0, 1, 33]",2,False,complete C64 fallback,3,,,,,,84662272,,8,160,15
+h8-t8193-explicit-env-fallback,8,8193,,2,False,complete C64 fallback,3,1514.668,1513.6309999999999,0.9983494732839145,1676.14,1657.52,244996096,,8,80,141
+h8-t33-initial-state,8,33,,2,False,complete C64 fallback,3,,,,,,76142592,,8,80,15
+h8-t33-strided-output-guard,8,33,,2,True,aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8DenseTail,1,,,,,,76210176,,8,80,13

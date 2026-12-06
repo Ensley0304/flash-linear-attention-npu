@@ -1,0 +1,87 @@
+[
+  {
+    "archive_member": "aligned-regression-public-v7g/profile/all-cases/PROF_000001_20261206193858240_01770508ABGDKHAO/mindstudio_profiler_output/op_summary_20261206194514.csv",
+    "local": "final-positive\\raw-csv\\aligned-regression-public-v7g.csv",
+    "sha256": "0623d303a01556e2df529ee618428da507afeeaa9fe2c0b15cd18a150aaa7584"
+  },
+  {
+    "archive_member": "aligned-remaining-public-v7g/profile/all-cases/PROF_000001_20261206194922242_01919896QHCOPOIF/mindstudio_profiler_output/op_summary_20261206195239.csv",
+    "local": "final-positive\\raw-csv\\aligned-remaining-public-v7g.csv",
+    "sha256": "9cfd7193f4d134823884071ab5cdeb9a1d02914ac81f587c13045c101e3ca8a8"
+  },
+  {
+    "archive_member": "dynamic-tail-smoke-public-v7e/profile/all-cases/PROF_000001_20261206192249837_01660554QMHIBFPC/mindstudio_profiler_output/op_summary_20261206192517.csv",
+    "local": "final-positive\\raw-csv\\dynamic-tail-smoke-public-v7e.csv",
+    "sha256": "ea557db26802f2ba17f97f714bb5bb87e8954a052755e2cef7f684539f989ded"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h4-t33-empty-state/profile/all-cases/PROF_000001_20261206200754156_02104746BPNNOBQB/mindstudio_profiler_output/op_summary_20261206200803.csv",
+    "local": "final-positive\\raw-csv\\h4-t33-empty-state.csv",
+    "sha256": "6605b194a37b86ce753027e1025e858317e0b8c2395fb5508f909138d5264fef"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h4-t33-initial-state/profile/all-cases/PROF_000001_20261206200954312_02111616CAFDBBGC/mindstudio_profiler_output/op_summary_20261206201003.csv",
+    "local": "final-positive\\raw-csv\\h4-t33-initial-state.csv",
+    "sha256": "290b59915b0ec0a75c057f15ba44f6650d0e2c3f9cc5dcee11ff8cc8e7c4ad74"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h4-t33-strided-output-guard/profile/all-cases/PROF_000001_20261206201024585_02113934HPAOMAGI/mindstudio_profiler_output/op_summary_20261206201033.csv",
+    "local": "final-positive\\raw-csv\\h4-t33-strided-output-guard.csv",
+    "sha256": "243004e1debb02374ec8f7e18ed6ee96c4b14eed6e15a6528eddecc0fbc30f0e"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h4-t33-two-seq/profile/all-cases/PROF_000001_20261206200854824_02108098JAQBOFJJ/mindstudio_profiler_output/op_summary_20261206120902.csv",
+    "local": "final-positive\\raw-csv\\h4-t33-two-seq.csv",
+    "sha256": "6da44f54fc8fae6541c2552c574f250e4b1fce33160e278e523ccc2fa9066b9b"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h4-t8192-cu-schedule-fallback/profile/all-cases/PROF_000001_20261206200825547_02106486DMLNAMOM/mindstudio_profiler_output/op_summary_20261206200833.csv",
+    "local": "final-positive\\raw-csv\\h4-t8192-cu-schedule-fallback.csv",
+    "sha256": "5d53e1fb60b0dffef000a631d441190a33a3f29387fd973681b09f1ae41f9f2e"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h4-t8193-explicit-env-fallback/profile/all-cases/PROF_000001_20261206200923207_02109468GOELLHIP/mindstudio_profiler_output/op_summary_20261206200932.csv",
+    "local": "final-positive\\raw-csv\\h4-t8193-explicit-env-fallback.csv",
+    "sha256": "55ab33bf456456ae49a1edef8d729f216fe32b59a0d9cf7b90155f9f475b9b84"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h8-t33-empty-state/profile/all-cases/PROF_000001_20261206201054965_02115974DABLNDFP/mindstudio_profiler_output/op_summary_20261206201103.csv",
+    "local": "final-positive\\raw-csv\\h8-t33-empty-state.csv",
+    "sha256": "589e1120904cbf4efc28b5d3fdda933521d3760b32c22f18187f2f11d5561f90"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h8-t33-initial-state/profile/all-cases/PROF_000001_20261206201301065_02122798LCMEMNLI/mindstudio_profiler_output/op_summary_20261206201310.csv",
+    "local": "final-positive\\raw-csv\\h8-t33-initial-state.csv",
+    "sha256": "f3ae8e5282efc7802b57b556b000bc874917faeb03f4bb66a8016573d11427d5"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h8-t33-strided-output-guard/profile/all-cases/PROF_000001_20261206201331422_02124280IQIKOLEJ/mindstudio_profiler_output/op_summary_20261206201340.csv",
+    "local": "final-positive\\raw-csv\\h8-t33-strided-output-guard.csv",
+    "sha256": "763fc3e5b1afeebfa6695c9d033e9a16c04eb50d52acac970a24e1d602ff5010"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h8-t33-two-seq/profile/all-cases/PROF_000001_20261206201158060_02119357KANJQMIQ/mindstudio_profiler_output/op_summary_20261206201207.csv",
+    "local": "final-positive\\raw-csv\\h8-t33-two-seq.csv",
+    "sha256": "d758c71495d83759eda95fa1a7931a31a38407afe52875c547a0bf0a5e54ea6b"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h8-t8192-cu-schedule-fallback/profile/all-cases/PROF_000001_20261206201126836_02117858QENFDGIH/mindstudio_profiler_output/op_summary_20261206201136.csv",
+    "local": "final-positive\\raw-csv\\h8-t8192-cu-schedule-fallback.csv",
+    "sha256": "494d070c4f571b2d66be7fc3ce4d456beb64231a4fbfdf4547b0287ab58d7e0e"
+  },
+  {
+    "archive_member": "fallback-guards-public-v7g/h8-t8193-explicit-env-fallback/profile/all-cases/PROF_000001_20261206201229999_02121173DEFQADQL/mindstudio_profiler_output/op_summary_20261206201239.csv",
+    "local": "final-positive\\raw-csv\\h8-t8193-explicit-env-fallback.csv",
+    "sha256": "05af18aa655407c9ccaa43ee36e53494b9449ac53d1f402bfcb2918ff03ad5f4"
+  },
+  {
+    "archive_member": "short-and-max-ceil-public-v7g/profile/all-cases/PROF_000001_20261206200337211_02090636NFCBHDPM/mindstudio_profiler_output/op_summary_20261206200732.csv",
+    "local": "final-positive\\raw-csv\\short-and-max-ceil-public-v7g.csv",
+    "sha256": "e4ac160f73c80fe7f1ba47330c32ae7671524c7f9c44fd1357f322a99c854298"
+  },
+  {
+    "archive_member": "tail-boundaries-public-v7g/profile/all-cases/PROF_000001_20261206195300328_01971823IILRICIR/mindstudio_profiler_output/op_summary_20261206200315.csv",
+    "local": "final-positive\\raw-csv\\tail-boundaries-public-v7g.csv",
+    "sha256": "af890af7f7115347d0e43479cc77cbc970b80e82af938db3b42d1ae238ac8f1a"
+  }
+]
