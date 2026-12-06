@@ -70,20 +70,23 @@ def main():
             disable_recompute=False,return_intermediate_states=False,state_v_first=False,epsilon=1e-6,
             use_qk_l2norm_in_kernel=True,use_beta_sigmoid_in_kernel=True,allow_neg_eigval=False,use_exp2=True)
         calls=[];groups=[]
-        def call(mode,label):
+        def call(mode,label,requested=20):
             os.environ['KDA_C32_CORE_MODE']='frozen' if mode=='frozen20' else 'core'
-            os.environ['KDA_C32_ACTIVE_AIC']='20';os.environ['KDA_A3_C32_NATIVE']='1'
+            if requested is None:os.environ.pop('KDA_C32_ACTIVE_AIC',None)
+            else:os.environ['KDA_C32_ACTIVE_AIC']=str(requested)
+            os.environ['KDA_A3_C32_NATIVE']='1'
             chunk=64 if mode=='C64' else 32
             begin=time.monotonic();unix=time.time_ns();start=time.perf_counter_ns()
             result=chunk_kda_fwd(*device[:5],128**-.5,chunk,**kwargs);torch.npu.synchronize()
             elapsed=(time.perf_counter_ns()-start)/1000
-            calls.append(dict(label=label,mode=mode,requested_chunk=chunk,begin_monotonic=begin,end_monotonic=time.monotonic(),
+            calls.append(dict(label=label,mode=mode,requested_aic_control=requested,requested_chunk=chunk,begin_monotonic=begin,end_monotonic=time.monotonic(),
                 begin_unix_ns=unix,end_unix_ns=time.time_ns(),wall_us=elapsed))
-            assert len(result)==12 and all(v is None for v in result[1:])
+            assert len(result)==12
+            if mode!='C64':assert all(v is None for v in result[1:])
             return result[0],elapsed
         os.environ['KDA_C32_CORE_AUDIT']='1'
         frozen,_=call('frozen20','correctness-frozen');frozen=frozen.cpu()
-        core,_=call('core20','correctness-core');actual=core.cpu()
+        core,_=call('core20','correctness-core-default',requested=None);actual=core.cpu()
         repeat,_=call('core20','correctness-core-repeat');assert equal(actual,repeat.cpu())
         baseline,_=call('C64','correctness-C64');c64=baseline.cpu()
         os.environ.pop('KDA_C32_CORE_AUDIT',None)

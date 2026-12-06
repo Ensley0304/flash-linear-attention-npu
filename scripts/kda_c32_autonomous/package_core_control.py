@@ -5,10 +5,15 @@ from pathlib import Path
 from selected_contract import ROOT
 
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def installed_name(name):
+    # Wheel .data/purelib is relocated by pip; its distribution/version prefix
+    # is not part of the installed payload identity.
+    return name.split('.data/purelib/',1)[1] if '.data/purelib/' in name else name
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('output','run','prior-wheel','builder-python','dependency-python','shared-proof'):
         p.add_argument('--'+n,type=Path,required=True)
+    p.add_argument('--existing-wheel',type=Path)
     a=p.parse_args();assert not a.output.exists();a.output.mkdir(parents=True)
     shared=json.loads(a.shared_proof.read_text())['shared_critical_sha256']
     assert all(sha(k)==v for k,v in shared.items())
@@ -19,9 +24,13 @@ def main():
         'build_py','--opp-run',str(wrapper),'bdist_wheel','--dist-dir',str(dist)]
     env=dict(os.environ,FLA_NPU_SOC='ascend910_93',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1')
     (a.output/'command.json').write_text(json.dumps(dict(command=command,run_sha256=sha(a.run)),indent=2)+'\n')
-    with (a.output/'package.log').open('w') as f:
-        subprocess.run(command,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT,check=True,timeout=1200)
-    wheels=list(dist.glob('*.whl'));assert len(wheels)==1;wheel=wheels[0]
+    if a.existing_wheel is None:
+        with (a.output/'package.log').open('w') as f:
+            subprocess.run(command,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT,check=True,timeout=1200)
+        wheels=list(dist.glob('*.whl'));assert len(wheels)==1;wheel=wheels[0]
+    else:
+        wheel=a.existing_wheel.resolve();assert wheel.is_file()
+        (a.output/'reused-wheel.json').write_text(json.dumps(dict(path=str(wheel),sha256=sha(wheel)),indent=2)+'\n')
     with zipfile.ZipFile(wheel) as z,zipfile.ZipFile(a.prior_wheel) as old:
         record=next(n for n in z.namelist() if n.endswith('.dist-info/RECORD'))
         records=list(csv.reader(io.StringIO(z.read(record).decode())))
@@ -31,8 +40,10 @@ def main():
                 data=z.read(name);alg,digest=hashed.split('=',1)
                 assert alg=='sha256' and len(data)==int(size)
                 assert base64.urlsafe_b64encode(hashlib.sha256(data).digest()).decode().rstrip('=')==digest
-        oldobjects={n:hashlib.sha256(old.read(n)).hexdigest() for n in old.namelist() if n.endswith('.o')}
-        objects={n:hashlib.sha256(z.read(n)).hexdigest() for n in z.namelist() if n.endswith('.o')}
+        old_members=[n for n in old.namelist() if n.endswith('.o')];new_members=[n for n in z.namelist() if n.endswith('.o')]
+        oldobjects={installed_name(n):hashlib.sha256(old.read(n)).hexdigest() for n in old_members}
+        objects={installed_name(n):hashlib.sha256(z.read(n)).hexdigest() for n in new_members}
+        assert len(old_members)==len(oldobjects) and len(new_members)==len(objects)
         assert len(oldobjects)==35 and len(objects)==49
         assert all(objects.get(n)==v for n,v in oldobjects.items()),'frozen35 device objects changed'
         info_name=next(n for n in z.namelist() if n.endswith('aic-ascend910_93-ops-info.json'))
@@ -46,12 +57,12 @@ def main():
         for row in specs:
             directory=row['directory'].replace('kda_c32_','kda_c32_core_',1)
             paths=[n for n in z.namelist() if '/'+directory+'/' in n and n.endswith('.json')]
-            records=[]
+            metadata_records=[]
             for name in paths:
                 value=json.loads(z.read(name))
-                if 'kernelList' in value:records.append((name,value))
-            assert len(records)==1,(directory,paths)
-            name,value=records[0]
+                if 'kernelList' in value:metadata_records.append((name,value))
+            assert len(metadata_records)==1,(directory,paths)
+            name,value=metadata_records[0]
             assert value['coreType']=='MIX' and {v['tilingKey'] for v in value['kernelList']}=={0,256}
             assert all(v['taskRation']=='1:2' and v['crossCoreSync']==1 for v in value['kernelList'])
             kernel_records.append(dict(metadata=name,metadata_sha256=hashlib.sha256(z.read(name)).hexdigest(),

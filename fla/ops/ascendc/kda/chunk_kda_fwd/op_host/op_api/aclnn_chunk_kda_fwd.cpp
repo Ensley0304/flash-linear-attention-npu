@@ -11,6 +11,7 @@
 #include "chunk_kda_fwd_v2.h"
 #include "../../../chunk_kda_fwd_fused/op_host/op_api/chunk_kda_fwd_fused.h"
 #include "../../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_plan.h"
+#include "../../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_control.h"
 
 #include <algorithm>
 #include <cstring>
@@ -951,11 +952,12 @@ aclnnStatus aclnnChunkKdaFwdGetWorkspaceSize(
         cuSeqlensOptional, chunkIndicesOptional, layout, scale, chunkSize,
         safeGate, lowerBound, useGateInKernel, stateVFirst, 1.0e-6, false, false, false, true,
         attnOut, finalStateOut, gkOut, aqkOut, akkOut, wOut, uOut, qgOut, kgOut, vNewOut, hOut};
+    const uint64_t nativeControlCacheKey=chunkSize==32 ? KdaC32Core::ReadControl().CacheIdentity():0;
     L2_DFX_PHASE_1(
         aclnnChunkKdaFwd,
         DFX_IN(q, k, v, g, beta, aLogOptional, dtBiasOptional, initialStateOptional,
                cuSeqlensOptional, chunkIndicesOptional, layout, scale, chunkSize,
-               safeGate, lowerBound, useGateInKernel, stateVFirst),
+               safeGate, lowerBound, useGateInKernel, stateVFirst,nativeControlCacheKey),
         DFX_OUT(attnOut, finalStateOut, gkOut, aqkOut, akkOut, wOut, uOut,
                 qgOut, kgOut, vNewOut, hOut));
 
@@ -1296,12 +1298,13 @@ aclnnStatus aclnnChunkKdaFwdV2GetWorkspaceSize(
         useBetaSigmoidInKernel, allowNegEigval, useExp2, attnOut, finalStateOut, gkOut,
         aqkOut, akkOut, wOut, uOut, qgOut, kgOut, vNewOut, hOut,
         qHatOut, kHatOut, qRstdOut, kRstdOut, betaEffOut};
+    const uint64_t nativeControlCacheKey=chunkSize==32 ? KdaC32Core::ReadControl().CacheIdentity():0;
     L2_DFX_PHASE_1(
         aclnnChunkKdaFwdV2,
         DFX_IN(q, k, v, g, beta, aLogOptional, dtBiasOptional, initialStateOptional,
                cuSeqlensOptional, chunkIndicesOptional, layout, scale, chunkSize,
                safeGate, lowerBound, useGateInKernel, stateVFirst, epsilon,
-               useQkL2normInKernel, useBetaSigmoidInKernel, allowNegEigval, useExp2),
+               useQkL2normInKernel, useBetaSigmoidInKernel, allowNegEigval, useExp2,nativeControlCacheKey),
         DFX_OUT(attnOut, finalStateOut, gkOut, aqkOut, akkOut, wOut, uOut,
                 qgOut, kgOut, vNewOut, hOut, qHatOut, kHatOut, qRstdOut,
                 kRstdOut, betaEffOut));

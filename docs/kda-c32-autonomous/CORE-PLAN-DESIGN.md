@@ -25,7 +25,7 @@ H/T/whole-tail family选择沿用S1能力选择及16K分界，不加入新形状
 
 保留原14个内部OpType及全部原数学头，另生成14个唯一 `KdaC32Core*` OpType。每个Core OpType的单一数学实现以 `ACTIVE_AIC` 模板参数编译20/24两个实例，数学/dtype/槽数不变；不是维护两份20/24数学代码。新生成器的`--check`核对全部生成源码。
 
-内部`requested_aic`属性默认0，显式20/24开发控制进入SDK tiling缓存身份。Host验证实际能力后用SDK `GET_TPL_TILING_KEY(variant,active)`计算key；不能把20/24整数当成SDK key。模板声明是MIX_AIC_1_2，SetBlockDim取同一计划N。公开Python/ACLNN参数未新增。开发环境`KDA_C32_CORE_MODE=frozen`选择原OpType，默认Core；`KDA_C32_ACTIVE_AIC`仅接受0/20/24。`KDA_C32_CORE_AUDIT=1`用于单独正确性调用记录实际资源，正式计时关闭。
+内部`requested_aic`属性默认0，显式20/24开发控制进入SDK tiling缓存身份。原CANN `L2_DFX_PHASE_1`会在进入L0前直接返回已缓存executor，因此仅增加内部属性还不够：共享Control同时把native开关、frozen/Core及requested身份加入公开L2的私有缓存键，不改变公开C ABI；chunk64固定该键为0。首轮采集确实捕获了切换后仍为旧OpType的六task批次，完整保留且未作为新Core成绩。Host验证实际能力后用SDK `GET_TPL_TILING_KEY(variant,active)`计算key；不能把20/24整数或外层私有cache identity当成SDK key。模板声明是MIX_AIC_1_2，SetBlockDim取同一计划N。开发环境`KDA_C32_CORE_MODE=frozen`选择原OpType，默认Core；`KDA_C32_ACTIVE_AIC`仅接受0/20/24。`KDA_C32_CORE_AUDIT=1`用于单独正确性调用记录实际资源，正式计时关闭。
 
 版本化Packet共168B：首80B精确保留S1的六uint64及四int64（cu偏移48B）；追加11个uint64计划字段，包含version/family/N/P/C/Vp/Vc/bands/slots/tasks/layoutId。不挪用原sequences，不改变真实cu或tail地址语义。共享旧validator先完成原shape/dtype/cu/workspace核验，再追加同一CorePlan并设置SDK key。
 

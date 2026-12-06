@@ -2,6 +2,7 @@
 #include "log/log.h"
 #include "chunk_kda_c32_native.h"
 #include "../native/chunk_kda_c32_plan.h"
+#include "../native/chunk_kda_c32_control.h"
 #include "opdev/make_op_executor.h"
 #include "opdev/op_dfx.h"
 #include "opdev/op_log.h"
@@ -50,8 +51,8 @@ const aclTensor* TryKdaChunkForwardNative(
     const char* layout,bool& selected)
 {
     selected=false;
-    const char* enabled=std::getenv("KDA_A3_C32_NATIVE");
-    if(enabled!=nullptr && std::strcmp(enabled,"0")==0) return nullptr;
+    const auto control=KdaC32Core::ReadControl();
+    if(!control.enabled)return nullptr;
     if(op::GetCurrentPlatformInfo().GetCurNpuArch()!=NpuArch::DAV_2201 ||
        layout==nullptr || std::strcmp(layout,"TND")!=0 || initialState!=nullptr ||
        static_cast<float>(scale)!=0.08838834764831845F || static_cast<float>(lowerBound)!=-5.0F ||
@@ -81,20 +82,13 @@ const aclTensor* TryKdaChunkForwardNative(
         tensor->SetStorageFormat(op::Format::FORMAT_ND);tensor->SetViewFormat(op::Format::FORMAT_ND);tensor->SetOriginalFormat(op::Format::FORMAT_ND);
     }
     aclnnStatus status=ACLNN_ERR_INNER;
-    const char* mode=std::getenv("KDA_C32_CORE_MODE");
-    const bool frozen=mode!=nullptr && std::strcmp(mode,"frozen")==0;
-    if(!frozen) {
+    if(!control.frozen) {
         // An explicit attribute keeps the developer control in the SDK cache
         // identity. Host checks it against actual resources and capacities.
-        int64_t requested=0;
-        const char* hint=std::getenv("KDA_C32_ACTIVE_AIC");
-        if(hint!=nullptr) {
-            if(std::strcmp(hint,"20")==0)requested=20;
-            else if(std::strcmp(hint,"24")==0)requested=24;
-            else if(std::strcmp(hint,"0")!=0) {
-                OP_LOGE_FOR_INVALID_ARGUMENT_WITH_REASON("KdaChunkForwardFused","KDA_C32_ACTIVE_AIC",
-                    "expected0,20,24; invalid developer plan control");return nullptr;
-            }
+        const int64_t requested=control.requested;
+        if(!control.valid) {
+            OP_LOGE_FOR_INVALID_ARGUMENT_WITH_REASON("KdaChunkForwardFused","KDA_C32_ACTIVE_AIC",
+                "expected0,20,24; invalid developer plan control");return nullptr;
         }
 #define KDA_CORE_LAUNCH(TYPE) do { \
     status=ADD_TO_LAUNCHER_LIST_AICORE(TYPE,OP_INPUT(q,k,v,g,beta,aLog,dtBias,cuTensor),OP_OUTPUT(output),OP_ATTR(requested)); \

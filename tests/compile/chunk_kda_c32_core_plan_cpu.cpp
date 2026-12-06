@@ -6,6 +6,7 @@
 #include <vector>
 #define __aicore__
 #include "../../fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_core_plan.h"
+#include "../../fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_control.h"
 #include "../../fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h"
 #include "../../fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h"
 using namespace KdaC32Core;
@@ -66,6 +67,16 @@ void coverage(Family family,uint32_t active,uint32_t n,uint32_t a=0,uint32_t b=0
     ++cases;
 }
 int main() {
+    unsetenv("KDA_A3_C32_NATIVE");unsetenv("KDA_C32_CORE_MODE");unsetenv("KDA_C32_ACTIVE_AIC");
+    const auto automatic=ReadControl();assert(automatic.enabled && !automatic.frozen && automatic.valid && automatic.requested==0);
+    setenv("KDA_C32_CORE_MODE","frozen",1);const auto frozen=ReadControl();assert(frozen.frozen);
+    assert(frozen.CacheIdentity()!=automatic.CacheIdentity());
+    setenv("KDA_C32_CORE_MODE","core",1);setenv("KDA_C32_ACTIVE_AIC","20",1);
+    const auto twenty=ReadControl();assert(twenty.requested==20 && twenty.CacheIdentity()!=automatic.CacheIdentity());
+    setenv("KDA_C32_ACTIVE_AIC","24",1);assert(ReadControl().CacheIdentity()!=twenty.CacheIdentity());
+    setenv("KDA_C32_ACTIVE_AIC","21",1);assert(!ReadControl().valid);
+    setenv("KDA_A3_C32_NATIVE","0",1);assert(!ReadControl().enabled);
+    unsetenv("KDA_A3_C32_NATIVE");unsetenv("KDA_C32_CORE_MODE");unsetenv("KDA_C32_ACTIVE_AIC");
     Capabilities actual{2201,20,40,192*1024,512*1024,64*1024,64*1024,128*1024};
     Plan result{};
     for(uint32_t family=1;family<=4;++family) {
