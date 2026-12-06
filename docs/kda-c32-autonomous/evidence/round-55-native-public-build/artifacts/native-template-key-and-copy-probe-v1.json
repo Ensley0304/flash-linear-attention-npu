@@ -1,0 +1,121 @@
+[
+  {
+    "operator": "KdaC32H4DenseShort",
+    "variant": 1,
+    "host_get_tpl_key": 0,
+    "files": [
+      {
+        "file": "kda_c32_h4_dense_short.cpp",
+        "source_sha256": "01ce3c706a0fe082a51899a0ac93208169412e463dd0bfe8cb3ff873e36e272c",
+        "copy_sha256": "01ce3c706a0fe082a51899a0ac93208169412e463dd0bfe8cb3ff873e36e272c"
+      },
+      {
+        "file": "kda_c32_h4_dense_short_tiling_key.h",
+        "source_sha256": "47b84458f8c2dab167ee51be8f9d92aa0d7f572a07abc78e023012a6fe101c9e",
+        "copy_sha256": "47b84458f8c2dab167ee51be8f9d92aa0d7f572a07abc78e023012a6fe101c9e"
+      }
+    ]
+  },
+  {
+    "operator": "KdaC32H4DenseLong",
+    "variant": 2,
+    "host_get_tpl_key": 0,
+    "files": [
+      {
+        "file": "kda_c32_h4_dense_long.cpp",
+        "source_sha256": "ab1e1a6c5974410c72f9255e938e7ff329b24a73b63f8c3ff7c41d2b21f67a5c",
+        "copy_sha256": "ab1e1a6c5974410c72f9255e938e7ff329b24a73b63f8c3ff7c41d2b21f67a5c"
+      },
+      {
+        "file": "kda_c32_h4_dense_long_tiling_key.h",
+        "source_sha256": "226f0acb1e8fefc594dc444e7803d95ecd05b837e2b8d79c217a6f218075c675",
+        "copy_sha256": "226f0acb1e8fefc594dc444e7803d95ecd05b837e2b8d79c217a6f218075c675"
+      }
+    ]
+  },
+  {
+    "operator": "KdaC32H4CuShort",
+    "variant": 3,
+    "host_get_tpl_key": 0,
+    "files": [
+      {
+        "file": "kda_c32_h4_cu_short.cpp",
+        "source_sha256": "968c53f72b367ddd26457aa8ac82a2b63445940fd34b115c4e82cf5f909722a2",
+        "copy_sha256": "968c53f72b367ddd26457aa8ac82a2b63445940fd34b115c4e82cf5f909722a2"
+      },
+      {
+        "file": "kda_c32_h4_cu_short_tiling_key.h",
+        "source_sha256": "faab3ca858cd315d83271567fe6b3a06fdb9d4a4c83b1afe4f9df0eb0e249d08",
+        "copy_sha256": "faab3ca858cd315d83271567fe6b3a06fdb9d4a4c83b1afe4f9df0eb0e249d08"
+      }
+    ]
+  },
+  {
+    "operator": "KdaC32H4CuLong",
+    "variant": 4,
+    "host_get_tpl_key": 0,
+    "files": [
+      {
+        "file": "kda_c32_h4_cu_long.cpp",
+        "source_sha256": "f87a16a0598a5a2857cdf04171e132e03c719828e8c8369513f5d7c151cb27b4",
+        "copy_sha256": "f87a16a0598a5a2857cdf04171e132e03c719828e8c8369513f5d7c151cb27b4"
+      },
+      {
+        "file": "kda_c32_h4_cu_long_tiling_key.h",
+        "source_sha256": "8e0e83b0d4cad852258b97268473961d2e4fc6ba149bfa8b8ab5946332424053",
+        "copy_sha256": "8e0e83b0d4cad852258b97268473961d2e4fc6ba149bfa8b8ab5946332424053"
+      }
+    ]
+  },
+  {
+    "operator": "KdaC32H8Dense",
+    "variant": 5,
+    "host_get_tpl_key": 0,
+    "files": [
+      {
+        "file": "kda_c32_h8_dense.cpp",
+        "source_sha256": "b917c42558d079a45134b853be30fb847bee660bd8b94c6e07328600d8968fde",
+        "copy_sha256": "b917c42558d079a45134b853be30fb847bee660bd8b94c6e07328600d8968fde"
+      },
+      {
+        "file": "kda_c32_h8_dense_tiling_key.h",
+        "source_sha256": "3779f095bdfc65cb26d98be087631fc8771aaebbdb77ec4b457e954d6ad70654",
+        "copy_sha256": "3779f095bdfc65cb26d98be087631fc8771aaebbdb77ec4b457e954d6ad70654"
+      }
+    ]
+  },
+  {
+    "operator": "KdaC32H8CuShort",
+    "variant": 6,
+    "host_get_tpl_key": 0,
+    "files": [
+      {
+        "file": "kda_c32_h8_cu_short.cpp",
+        "source_sha256": "d941c29c4e319f8fd0bccc6a0168722fa922a6d40a12db75a9aacc99cecf7e92",
+        "copy_sha256": "d941c29c4e319f8fd0bccc6a0168722fa922a6d40a12db75a9aacc99cecf7e92"
+      },
+      {
+        "file": "kda_c32_h8_cu_short_tiling_key.h",
+        "source_sha256": "cef8e14ab1d2bf7335ebba58f7f85a62912d9666cb27d5b15f1894b46db6c27e",
+        "copy_sha256": "cef8e14ab1d2bf7335ebba58f7f85a62912d9666cb27d5b15f1894b46db6c27e"
+      }
+    ]
+  },
+  {
+    "operator": "KdaC32H8CuLong",
+    "variant": 7,
+    "host_get_tpl_key": 0,
+    "files": [
+      {
+        "file": "kda_c32_h8_cu_long.cpp",
+        "source_sha256": "4036cedd303a16138da1600a2ffe99198abd782cb9af532df8b8616b94f4beaf",
+        "copy_sha256": "4036cedd303a16138da1600a2ffe99198abd782cb9af532df8b8616b94f4beaf"
+      },
+      {
+        "file": "kda_c32_h8_cu_long_tiling_key.h",
+        "source_sha256": "5f62e3a46f248023643f85f4d243b48c69f1487255b2cbd66e19de58bd922fa7",
+        "copy_sha256": "5f62e3a46f248023643f85f4d243b48c69f1487255b2cbd66e19de58bd922fa7"
+      }
+    ]
+  }
+]

@@ -1,0 +1,224 @@
+Consolidate compiler generated dependencies of target op_host_aclnn
+Consolidate compiler generated dependencies of target op_host_aclnnInner
+Consolidate compiler generated dependencies of target ophost_transformer_infer_obj
+Consolidate compiler generated dependencies of target opapi_math
+Consolidate compiler generated dependencies of target op_host_aclnnExc
+Consolidate compiler generated dependencies of target ophost_transformer_tiling_obj
+[  1%] Built target version_ops-transformer_info
+[  3%] Built target ophost_transformer_infer_obj
+[  3%] Built target update_proto_target
+[  5%] Built target opapi_math
+[ 11%] Built target op_host_aclnn
+[ 11%] Built target op_host_aclnnInner
+[ 12%] Building CXX object fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/CMakeFiles/ophost_transformer_tiling_obj.dir/kda_c32_h4_dense_short_tiling.cpp.o
+[ 12%] Building CXX object CMakeFiles/op_host_aclnnExc.dir/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp.o
+Consolidate compiler generated dependencies of target common_transformer_obj
+Consolidate compiler generated dependencies of target optiling
+Consolidate compiler generated dependencies of target opbase_util_objs
+Consolidate compiler generated dependencies of target opbase_tiling_objs
+[ 15%] Built target optiling
+[ 17%] Built target kda_c32_h4_dense_short_ascend910_93_mkdir
+[ 17%] Built target ops_utils_inc_kernel_ascend910_93
+[ 20%] Built target common_transformer_obj
+[ 24%] Built target opbase_util_objs
+[ 29%] Built target opbase_tiling_objs
+Consolidate compiler generated dependencies of target opbase_infer_objs
+[ 30%] Built target kda_c32_h4_dense_short_ascend910_93_py_copy
+[ 31%] Built target opbuild_gen_inner
+[ 37%] Built target abseil_build_transformer
+[ 39%] Built target modify_vendor
+[ 39%] Built target gen_version_info
+[ 42%] Built target opbase_infer_objs
+[ 42%] Built target opbuild_gen_default
+[ 45%] Built target chunk_kda_fwd_fused_ascend910_93_src_copy
+[ 51%] Built target ascend_protobuf_build_transformer
+Consolidate compiler generated dependencies of target ops_aclnn
+[ 52%] Running C++ protocol buffer compiler on /usr/local/Ascend/cann-9.3.0.P009/include/proto/ge_onnx.proto
+[ 55%] Built target ops_aclnn
+[ 56%] Built target kda_c32_h4_dense_short_ascend910_93_src_copy
+Consolidate compiler generated dependencies of target ophost_transformer_opapi_obj
+generate proto cpp_out onnx by /usr/local/Ascend/cann-9.3.0.P009/include/proto/ge_onnx.proto
+[ 59%] Built target ophost_transformer_opapi_obj
+Consolidate compiler generated dependencies of target cust_opapi
+[ 63%] Built target cust_opapi
+[ 65%] Building CXX object common/src/framework/CMakeFiles/op_transformer_onnx_plugin_obj.dir/embedding_bag_onnx_plugin.cpp.o
+[ 65%] Building CXX object common/src/framework/CMakeFiles/op_transformer_onnx_plugin_obj.dir/fillwindowcache_onnx_plugin.cpp.o
+[ 67%] Building CXX object common/src/framework/CMakeFiles/op_transformer_onnx_plugin_obj.dir/multi_head_attention_onnx_plugin.cpp.o
+[ 67%] Building CXX object common/src/framework/CMakeFiles/op_transformer_onnx_plugin_obj.dir/npu_fused_attention_score_fwd_onnx_plugin.cpp.o
+[ 68%] Building CXX object common/src/framework/CMakeFiles/op_transformer_onnx_plugin_obj.dir/npu_fused_attention_score_onnx_plugin.cpp.o
+[ 69%] Building CXX object common/src/framework/CMakeFiles/op_transformer_onnx_plugin_obj.dir/npu_masked_softmax_with_relposbias_onnx_plugin.cpp.o
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def.h:19,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def_registry.h:14,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:3,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def.h:19,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def_registry.h:14,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:3,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_tiling.cpp:3:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_tiling.cpp:3:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:6,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_tiling.cpp:3:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/framework/onnx_common.h:29,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/src/framework/npu_fused_attention_score_fwd_onnx_plugin.cpp:12:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/framework/onnx_common.h:29,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/src/framework/multi_head_attention_onnx_plugin.cpp:17:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/framework/onnx_common.h:29,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/src/framework/npu_fused_attention_score_onnx_plugin.cpp:12:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/framework/onnx_common.h:29,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/src/framework/embedding_bag_onnx_plugin.cpp:17:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/framework/onnx_common.h:29,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/src/framework/fillwindowcache_onnx_plugin.cpp:17:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/framework/onnx_common.h:29,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/src/framework/npu_masked_softmax_with_relposbias_onnx_plugin.cpp:17:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+[ 70%] Linking CXX shared library libop_host_aclnnExc.so
+[ 71%] Built target op_host_aclnnExc
+[ 72%] Building CXX object common/src/framework/CMakeFiles/op_transformer_onnx_plugin_obj.dir/npu_scaled_masked_softmax_onnx_plugin.cpp.o
+[ 73%] Built target ophost_transformer_tiling_obj
+[ 74%] Built target opbuild_gen_exc
+[ 75%] Linking CXX shared library libcust_opmaster_rt2.0.so
+[ 75%] Built target cust_opmaster
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/framework/onnx_common.h:29,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/src/framework/npu_scaled_masked_softmax_onnx_plugin.cpp:17:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+INFO: /data/codex-kda-c32-autonomous-a3-20261205/source/build/autogen/aic-ascend910_93-ops-info.ini does not exists in this project, skip generating compile commands.
+INFO: /data/codex-kda-c32-autonomous-a3-20261205/source/build/autogen/inner/aic-ascend910_93-ops-info.ini does not exists in this project, skip generating compile commands.
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+[ 75%] Built target generate_compile_cmd_ascend910_93
+[ 75%] Built target generate_transformer_adapt_py
+[ 76%] Built target generate_ops_info_ascend910_93
+[ 77%] Building CXX object common/src/framework/CMakeFiles/op_transformer_onnx_plugin_obj.dir/tfidf_vectorizer_onnx_plugin.cpp.o
+[ 78%] Filtering proto srcs from update files
+[ 79%] Built target generate_proto_filtered_target
+Consolidate compiler generated dependencies of target proto_transformer_cust
+[ 83%] Built target proto_transformer_cust
+[ 84%] Generating compat/liboptiling.so
+[ 84%] Built target generate_compile_cmd
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/framework/onnx_common.h:29,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/src/framework/tfidf_vectorizer_onnx_plugin.cpp:12:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+[ 84%] Built target optiling_compat
+[ 84%] Built target generate_ops_info
+[ 86%] Built target generate_es_transformer_cust_code
+Consolidate compiler generated dependencies of target es_transformer_cust_obj
+[ 86%] Built target prepare_build
+[ 87%] Generating binary/ascend910_93/gen/kda_c32_h4_dense_short_ascend910_93_0.done
+[ascend910_93] Generating KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89 ...
+[ 88%] Built target es_transformer_cust_obj
+[ 89%] Built target generate_es_transformer_cust_whl
+[ 90%] Built target es_transformer_cust_so
+[ 91%] Built target es_transformer_cust_a
+[ 92%] Built target install_es_transformer_cust
+[ 93%] ES package 'es_transformer_cust' build completed (single-file mode)
+[ 93%] Built target build_es_transformer_cust
+Consolidate compiler generated dependencies of target cust_proto
+[ 99%] Built target cust_proto
+[ 99%] Built target op_transformer_onnx_plugin_obj
+[INFO] RUNTIME(1075989,python3):2026-12-06-11:12:38.950.862 [task_fail_callback_data_manager.cc:92] 1075989 TaskFailCallBackManager: Constructor.
+[INFO] RUNTIME(1075989,python3):2026-12-06-11:12:38.950.906 [xpu_task_fail_callback_data_manager.cc:59] 1075989 XpuTaskFailCallBackManager: XpuTaskFailCallBackManager Constructor.
+Opc tool start working now, please wait for a moment.
+[INFO] RUNTIME(1075989,python3):2026-12-06-11:12:44.178.688 [xpu_task_fail_callback_data_manager.cc:64] 1075989 ~XpuTaskFailCallBackManager: XpuTaskFailCallBackManager Destructor.
+[INFO] RUNTIME(1075989,python3):2026-12-06-11:12:44.178.703 [task_fail_callback_data_manager.cc:94] 1075989 ~TaskFailCallBackManager: Destructor.
+[INFO] ATRACE(1075989,python3):2026-12-06-11:12:44.282.430 [stacktrace_signal.c:229](tid:1075989) unregister all signal handlers, can not capture signal.
+[ascend910_93] Generating KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89 Done
+/usr/bin/gmake
+[ 99%] Built target kda_c32_h4_dense_short_ascend910_93_0
+[ 99%] Built target kda_c32_h4_dense_short_ascend910_93
+[100%] Built target kda_c32_h4_dense_short
+[100%] Generating binary/ascend910_93/bin/binary_info_config.json
+[100%] Built target ops_config_ascend910_93
+[100%] Built target ops_transformer_config
+[100%] Built target ops_transformer_kernel
+Run CPack packaging tool...
+CPack: Create package using External
+CPack: Install projects
+CPack: - Run preinstall target for: cann_ops-transformer
+CPack: - Install project: cann_ops-transformer []
+CPack: Executing pre-build script: /data/codex-kda-c32-autonomous-a3-20261205/source/cmake/write_opp_abi_manifest.cmake
+Traceback (most recent call last):
+  File "/data/codex-kda-c32-autonomous-a3-20261205/source/torch_custom/fla_npu/fla_npu/_op_abi.py", line 388, in <module>
+    print(write_manifest(parser.parse_args().write_manifest))
+  File "/data/codex-kda-c32-autonomous-a3-20261205/source/torch_custom/fla_npu/fla_npu/_op_abi.py", line 300, in write_manifest
+    _validate_exports(exports, contracts)
+  File "/data/codex-kda-c32-autonomous-a3-20261205/source/torch_custom/fla_npu/fla_npu/_op_abi.py", line 274, in _validate_exports
+    raise RuntimeError("No public aclnn exports to validate")
+RuntimeError: No public aclnn exports to validate
+CMake Error at /data/codex-kda-c32-autonomous-a3-20261205/source/cmake/write_opp_abi_manifest.cmake:13 (message):
+  ABI manifest generation failed for
+  /data/codex-kda-c32-autonomous-a3-20261205/source/build/_CPack_Packages/Linux/External/fla_npu_linux-aarch64.run/packages/vendors/fla_npu_transformer
+
+
+CPack: Create package
+CPack Error: Problem compressing the directory
+CPack Error: Error when generating package: cann_ops-transformer
+gmake: *** [Makefile:71: package] Error 1

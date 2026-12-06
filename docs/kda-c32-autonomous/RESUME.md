@@ -1,3 +1,16 @@
+最新用户授权：cd71a56c作为独立验收基线，继续优化探索性能上限，无额外倍率目标，其他7窗口暂停。正式适配与kernel研究分开；不reset/clean/stash丢WIP。
+正式适配CPU阶段完成：native-public-parent-build-v2（session5752已terminal0），无活跃本方NPU任务。完整父包14871222bytes，文件SHA1596c5241a150d79ef08be13fcdad50fbb4a9cfea457c8c64b4a0cbd168bbdb6；A3 /data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v2/。尚未安装/公开NPU/ATK/perf，勿标通过。原ABI及额外Stable2call0mismatch过。R54/55原包已下载hash解包，静态review父+7内部0errors0warnings，planCPU131pass。
+实际模板key均0（SDK单选压缩），不是编译标识1..7；已7个host getter实算=metadata，14个cpp/key头copy SHA=canonical。源码/对象身份不能按key合并。
+下一步将当前正式适配源码和构建记录提交到独立codex/kda-c32-aclnn-a3分支，保留原codex/kda-c32-autonomous-a3=cd71不动；建立codex/kda-c32-peak-a3独立worktree从cd71开始。先H8 dense现有Native B2/P4C16合法FULL控制+trace测4-score服务能力，再完整40S0/B2 CubeCorr设计实现；也研究H4短var余量。不得把控制或旧GlobalWU/B4负结果当未完成新结构结论。新候选晋升前仍需8项原mixed/NF0+完整正反/C64对照。
+协调端独立报告已收口：flan/outputs/chunk-kda-c32-design/autonomous-coordinator-check-20261206/independent-review-20261206.md；8whole/48head/384首窗过、64输入storageSHA历史一致、7重编byteeq、负控制失败，原FP32辅助态strict仍8失败，物理13已释放。本方继续优先避开0/13。
+以下为历史恢复点，先核实际branch/worktree/进程。
+
+最新：cd71a56c69763b5a7d1179a50de0a6a16a34fbe4已commit/push并ls-remote一致，含fresh直调全八>=1.8、R41..53、PERFORMANCE-DATA.md/CSV/JSON。用户已获八项表。协调端独立审查cd71并自行在物理13采新actual，不改其冻结对象；我方不代跑、不改baseline/输入/标杆/比较器/原CSV，不开新数学/段表试验，未来所有NPU任务排除0和13。round53未dump张量/CPUgolden如实说明于INDEPENDENT-REVIEW-CHECKPOINT.md。
+正式接入WIP：共享NativePlan纯CPU131 checks通过；7个内部L0薄adapter由generate_native_adapters.py+native_adapter_specs.json生成，复用canonical数学。新增host/native共4header，原fused L0加TryKdaChunkForwardNative按exact属性选择，未更改公开ABI/Stable。全量新文件未提交/未部署。
+当前仅CPU build_first_native_opp_v3.py/session26645，PID1059550 starttick6529406，构建kda_c32_h4_dense_short标准OPP；未占NPU。v1失败ops::REQUIRED命名空间已修；v2缺canonical跨目录头，已在生成native CMake加单向native_depends=fused源码依赖。v3首个op使用remote原fused CMake/原op_api，当前本地新的fused runtime7注册/L0尚未上传，先核v3结果。目标是先源码/包装编译再接正式L0和7ops/公开路径/ATK。
+避免CMake源复制环：fused只用普通_kda_native_variants列表explicit add_subdirectory七op，不把它们放fused_depends；各native_depends=fused用于canonical头复制/打包。COMPILED_OPS/OP_DIRS在custom_build327合入，因此正式filtered chunk_kda_fwd会包含7 OpDefs/binaries。
+仍goal active，正式OPP/ACLNN/ATK未验收，无新数学结果。以下历史仅恢复点，先核实时进程。
+
 最新：fresh直调全八原FP64/mixed、poison/finite、原G5/C64正反和±2秒PID守卫全部通过（session76116已终止，无当前NPU runner）。每项最低1.824511–2.855504×；round53/README.md有完整表，原包7ebae1836cef94585dbfc162f0cdc24a4d39b5ada6fa2acdfb5bcfe6d1499144，1779093bytes，已下载/hash/展开。仍goal active，正式ACLNN/Stable路由及ATK尚未完成。
 round51当前七对象重编全byte-equal、477个SOURCE/receipt原字节已核验。round52修正仅compact保存Kplus的local%4->local%slots，旧原始audit本来读取正确slot；短长raw及修正compact32行审计完全一致并passed，CPU-only无新NPUlaunch。原包4b375e9a9c1b7748ab67c32db53f31507e8bcb2190985685297916ffcd3e2cb3，125603057bytes已下载/hash/展开。
 R41..53新增证据与代码待本次checkpoint正常commit/push。B4硬件失败不采用、排除selector0、不reset。最后push57105b469cde9eb46fd8af6a8eb18b9335eecfe0。下一阶段正式路由设计：保持公开签名与Stable ABI，用内部独立编译配置选择已验完整kernel，exact guards失败走既有实现；然后构建私有OPP、公开路径/ATK及最终实际路由性能。

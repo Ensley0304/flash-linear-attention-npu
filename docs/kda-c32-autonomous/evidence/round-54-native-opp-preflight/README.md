@@ -1,0 +1,7 @@
+# 标准CANN包装编译预检
+
+新内部H4短dense默认key配置的host和真实20MIX编译通过，标准生成包装需要matmul_intf声明clearWorkspace，实际AIC/AIV均有计算，未以纯Cube冒充MIX。原v1命名空间错误、v2依赖头缺失、v3包装首错及v4成功构建目标日志均保留；对象/metadata在原包。
+
+单独内部包没有公开aclnn导出，被原ABI门禁拒绝，未绕过门禁。该包未安装、未上NPU，不代表公开接口或精度通过；随后转为构建公开父入口。raw源码快照对应修正后的v4状态，不能冒称每个早期失败的源码快照。
+
+原始包SHA256：`41c258c89efcd11cd70fb32877462a3b2a97f40c651f540c1e64cedd9e18aec6`。

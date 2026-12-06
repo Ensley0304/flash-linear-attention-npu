@@ -1,0 +1,12 @@
+{
+  "command": [
+    "bash",
+    "build.sh",
+    "--pkg",
+    "--soc=ascend910_93",
+    "--vendor_name=fla_npu",
+    "--ops=chunk_kda_fwd",
+    "-j8"
+  ],
+  "scope": "CPU-only normal public parent build; ABI gate preserved; no installation/NPU experiment; frozen final-candidates-v1 untouched"
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/source/build",
+    "--target",
+    "package",
+    "-j8"
+  ],
+  "scope": "incremental host-only structured-error reporting update; kernel math and seven explicit keys unchanged; CPU-only, no installation",
+  "sources": {
+    "chunk_kda_fwd_fused.cpp": "b063d207c68be69b5031cc40019d7dc14b5dfc666167a3d67ffa8b41822a506c",
+    "chunk_kda_c32_native.cpp": "84566f3da069de9e4eba7021405a2372fa1218f9885177de8ceaa1910fa34b56"
+  }
+}

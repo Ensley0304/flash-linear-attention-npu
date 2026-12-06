@@ -1,0 +1,416 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-public-parent-build-v2-evidence.tar.gz",
+  "archive_sha256": "c93998f54aa8365783220106c9f4ba1b14f9751bd96fa1e65712f2f36ce3063c",
+  "files": [
+    {
+      "file": "native-public-parent-build-v2/build-proof.json",
+      "archive_path": "native-public-parent-build-v2/build-proof.json",
+      "sha256": "214316c263884faa22b6590f996ffb63989834d81eac436ec7ae098522ecdca1"
+    },
+    {
+      "file": "native-public-parent-build-v2/stable-abi-proof.json",
+      "archive_path": "native-public-parent-build-v2/stable-abi-proof.json",
+      "sha256": "3dd5aca5ebc08f7f37b199f1e48627ba21ead7bf21dae08b282264b27a53053c"
+    },
+    {
+      "file": "native-public-parent-build-v2/stable-abi-proof.log",
+      "archive_path": "native-public-parent-build-v2/stable-abi-proof.log",
+      "sha256": "24d68473873d41c8a735bb6d181558d08e8933adb06cab0e3fafd325e5129ae7"
+    },
+    {
+      "file": "binary/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.json",
+      "archive_path": "binary/kda_c32_h4_dense_short/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.json",
+      "sha256": "b2f0cf8c39b658629ed52644c1c160a57d330dd548a5747e3139407c18d9f15c"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/CMakeLists.txt",
+      "archive_path": "source/kda_c32_h4_dense_short/CMakeLists.txt",
+      "sha256": "7ff377dda5ddf84606ce63470cbf7d7383c36371f10be2db41e3f9e91c0c8f74"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/op_host-CMakeLists.txt",
+      "archive_path": "source/kda_c32_h4_dense_short/op_host/CMakeLists.txt",
+      "sha256": "afa30d07c8a7c6a6fe689d8f59b2e0343fca52ddc2365cbad4353c8892129553"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/kda_c32_h4_dense_short_def.cpp",
+      "archive_path": "source/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp",
+      "sha256": "902dd1e2786872df036ed18a6c027630548612c80a0512c2d46f73899bea4270"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/kda_c32_h4_dense_short_tiling.cpp",
+      "archive_path": "source/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_tiling.cpp",
+      "sha256": "e10661aa780f05f2e4258de92934695f4c636cf856f55f806580d1dc9d7027ee"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/kda_c32_h4_dense_short_tiling.h",
+      "archive_path": "source/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_tiling.h",
+      "sha256": "6db568d1ac195659dd920a6dcbc59a7bbc15149fabd6a92467323453959e90e4"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/kda_c32_h4_dense_short.cpp",
+      "archive_path": "source/kda_c32_h4_dense_short/op_kernel/kda_c32_h4_dense_short.cpp",
+      "sha256": "01ce3c706a0fe082a51899a0ac93208169412e463dd0bfe8cb3ff873e36e272c"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/kda_c32_h4_dense_short_tiling_key.h",
+      "archive_path": "source/kda_c32_h4_dense_short/op_kernel/kda_c32_h4_dense_short_tiling_key.h",
+      "sha256": "47b84458f8c2dab167ee51be8f9d92aa0d7f572a07abc78e023012a6fe101c9e"
+    },
+    {
+      "file": "binary/KdaC32H4DenseLong_8c165b23f70233488ef1c1539d9887f1.json",
+      "archive_path": "binary/kda_c32_h4_dense_long/KdaC32H4DenseLong_8c165b23f70233488ef1c1539d9887f1.json",
+      "sha256": "11a0789988df7869be40c50963a4a5affbd0d2d96fb04ed182533e526435d275"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_long/CMakeLists.txt",
+      "archive_path": "source/kda_c32_h4_dense_long/CMakeLists.txt",
+      "sha256": "7ff377dda5ddf84606ce63470cbf7d7383c36371f10be2db41e3f9e91c0c8f74"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_long/op_host-CMakeLists.txt",
+      "archive_path": "source/kda_c32_h4_dense_long/op_host/CMakeLists.txt",
+      "sha256": "588a77f03fa9568bb098b2b87e086f2d581a6fcd0febc8a202c99fbafeee2722"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_long/kda_c32_h4_dense_long_def.cpp",
+      "archive_path": "source/kda_c32_h4_dense_long/op_host/kda_c32_h4_dense_long_def.cpp",
+      "sha256": "d12a6a1fdea063b52f041492a0bc4e1748b287eb73cd375114b6ece27e13300f"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_long/kda_c32_h4_dense_long_tiling.cpp",
+      "archive_path": "source/kda_c32_h4_dense_long/op_host/kda_c32_h4_dense_long_tiling.cpp",
+      "sha256": "0b20c4c69815ed2aa23c3a0088d1dfa183eb67c0369eaa9233a199ff03f97598"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_long/kda_c32_h4_dense_long_tiling.h",
+      "archive_path": "source/kda_c32_h4_dense_long/op_host/kda_c32_h4_dense_long_tiling.h",
+      "sha256": "b17e5b97ec96a33330fcb1cca996ee0d2cde113db73c330213fddbbfc0167c8f"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_long/kda_c32_h4_dense_long.cpp",
+      "archive_path": "source/kda_c32_h4_dense_long/op_kernel/kda_c32_h4_dense_long.cpp",
+      "sha256": "ab1e1a6c5974410c72f9255e938e7ff329b24a73b63f8c3ff7c41d2b21f67a5c"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_long/kda_c32_h4_dense_long_tiling_key.h",
+      "archive_path": "source/kda_c32_h4_dense_long/op_kernel/kda_c32_h4_dense_long_tiling_key.h",
+      "sha256": "226f0acb1e8fefc594dc444e7803d95ecd05b837e2b8d79c217a6f218075c675"
+    },
+    {
+      "file": "binary/KdaC32H4CuShort_bc3a73c7ee1e51692471f4441c1d58d8.json",
+      "archive_path": "binary/kda_c32_h4_cu_short/KdaC32H4CuShort_bc3a73c7ee1e51692471f4441c1d58d8.json",
+      "sha256": "17574b153ebf4cbd40038de77b09c8b84463d689c22a0b995f4dfceba3c8f37a"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_short/CMakeLists.txt",
+      "archive_path": "source/kda_c32_h4_cu_short/CMakeLists.txt",
+      "sha256": "7ff377dda5ddf84606ce63470cbf7d7383c36371f10be2db41e3f9e91c0c8f74"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_short/op_host-CMakeLists.txt",
+      "archive_path": "source/kda_c32_h4_cu_short/op_host/CMakeLists.txt",
+      "sha256": "b11e609f0996a5ff79c593d57bfb5ecf1e6d43b5b3b1d4ac297b550c0045c1f6"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_short/kda_c32_h4_cu_short_def.cpp",
+      "archive_path": "source/kda_c32_h4_cu_short/op_host/kda_c32_h4_cu_short_def.cpp",
+      "sha256": "7379c78c6f7ad908efb01e251b975e750beffa44d1a89f67aea5e7d0e570ceba"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_short/kda_c32_h4_cu_short_tiling.cpp",
+      "archive_path": "source/kda_c32_h4_cu_short/op_host/kda_c32_h4_cu_short_tiling.cpp",
+      "sha256": "85ef1478593371c9cf71dcedf71cc76bf6d7a7be591c5d4ae69f8ba2a8332bfc"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_short/kda_c32_h4_cu_short_tiling.h",
+      "archive_path": "source/kda_c32_h4_cu_short/op_host/kda_c32_h4_cu_short_tiling.h",
+      "sha256": "8725f104d7122d5fcb89f47aa78c5214e90bfeefdc4b7704f8453cfbb69aa558"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_short/kda_c32_h4_cu_short.cpp",
+      "archive_path": "source/kda_c32_h4_cu_short/op_kernel/kda_c32_h4_cu_short.cpp",
+      "sha256": "968c53f72b367ddd26457aa8ac82a2b63445940fd34b115c4e82cf5f909722a2"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_short/kda_c32_h4_cu_short_tiling_key.h",
+      "archive_path": "source/kda_c32_h4_cu_short/op_kernel/kda_c32_h4_cu_short_tiling_key.h",
+      "sha256": "faab3ca858cd315d83271567fe6b3a06fdb9d4a4c83b1afe4f9df0eb0e249d08"
+    },
+    {
+      "file": "binary/KdaC32H4CuLong_140dcd883cf738620eb0d8f7300592bc.json",
+      "archive_path": "binary/kda_c32_h4_cu_long/KdaC32H4CuLong_140dcd883cf738620eb0d8f7300592bc.json",
+      "sha256": "8b0d95057893375ed259f34a0c778cb69816d8db320b840089729b614dbd3396"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_long/CMakeLists.txt",
+      "archive_path": "source/kda_c32_h4_cu_long/CMakeLists.txt",
+      "sha256": "7ff377dda5ddf84606ce63470cbf7d7383c36371f10be2db41e3f9e91c0c8f74"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_long/op_host-CMakeLists.txt",
+      "archive_path": "source/kda_c32_h4_cu_long/op_host/CMakeLists.txt",
+      "sha256": "5e831683d2c48f173a1613ed5ddcd6045dac7c8c7453d20b3b122f24a2b03d15"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_long/kda_c32_h4_cu_long_def.cpp",
+      "archive_path": "source/kda_c32_h4_cu_long/op_host/kda_c32_h4_cu_long_def.cpp",
+      "sha256": "c4d9e8bb50dd3d212d170801821d9657ab31bf333ee1e9a748745c97abab6927"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_long/kda_c32_h4_cu_long_tiling.cpp",
+      "archive_path": "source/kda_c32_h4_cu_long/op_host/kda_c32_h4_cu_long_tiling.cpp",
+      "sha256": "1fb965a8f41421c04dd141e5529b53852f205951dfb445f2da8431d8677f9b59"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_long/kda_c32_h4_cu_long_tiling.h",
+      "archive_path": "source/kda_c32_h4_cu_long/op_host/kda_c32_h4_cu_long_tiling.h",
+      "sha256": "e63a786e17fefd2bb727094b60d44a0e3d465d630386d4452896a24ba130ad5e"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_long/kda_c32_h4_cu_long.cpp",
+      "archive_path": "source/kda_c32_h4_cu_long/op_kernel/kda_c32_h4_cu_long.cpp",
+      "sha256": "f87a16a0598a5a2857cdf04171e132e03c719828e8c8369513f5d7c151cb27b4"
+    },
+    {
+      "file": "src/kda_c32_h4_cu_long/kda_c32_h4_cu_long_tiling_key.h",
+      "archive_path": "source/kda_c32_h4_cu_long/op_kernel/kda_c32_h4_cu_long_tiling_key.h",
+      "sha256": "8e0e83b0d4cad852258b97268473961d2e4fc6ba149bfa8b8ab5946332424053"
+    },
+    {
+      "file": "binary/KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25.json",
+      "archive_path": "binary/kda_c32_h8_dense/KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25.json",
+      "sha256": "2526fc8d87c69dc2f178e6f719aa2183c954bd9bef2ebce633139e41b2e45d91"
+    },
+    {
+      "file": "src/kda_c32_h8_dense/CMakeLists.txt",
+      "archive_path": "source/kda_c32_h8_dense/CMakeLists.txt",
+      "sha256": "7ff377dda5ddf84606ce63470cbf7d7383c36371f10be2db41e3f9e91c0c8f74"
+    },
+    {
+      "file": "src/kda_c32_h8_dense/op_host-CMakeLists.txt",
+      "archive_path": "source/kda_c32_h8_dense/op_host/CMakeLists.txt",
+      "sha256": "b2bd5d3acec763cb7e364b7b280e380a4ee266968ad6822156b45679eba98bba"
+    },
+    {
+      "file": "src/kda_c32_h8_dense/kda_c32_h8_dense_def.cpp",
+      "archive_path": "source/kda_c32_h8_dense/op_host/kda_c32_h8_dense_def.cpp",
+      "sha256": "f8a0e9a54692378130441fd22f1c0aece32a0fb569b4372ca7b19ee4267cc901"
+    },
+    {
+      "file": "src/kda_c32_h8_dense/kda_c32_h8_dense_tiling.cpp",
+      "archive_path": "source/kda_c32_h8_dense/op_host/kda_c32_h8_dense_tiling.cpp",
+      "sha256": "936bea69e552085ce25c538e10ff8ed9bfc73f447b74405d0a8c13c70ffda832"
+    },
+    {
+      "file": "src/kda_c32_h8_dense/kda_c32_h8_dense_tiling.h",
+      "archive_path": "source/kda_c32_h8_dense/op_host/kda_c32_h8_dense_tiling.h",
+      "sha256": "5a3cecf048eeaf2b4db1432628520fa292d5eaad3cb7d4e2eb719557f4fe193f"
+    },
+    {
+      "file": "src/kda_c32_h8_dense/kda_c32_h8_dense.cpp",
+      "archive_path": "source/kda_c32_h8_dense/op_kernel/kda_c32_h8_dense.cpp",
+      "sha256": "b917c42558d079a45134b853be30fb847bee660bd8b94c6e07328600d8968fde"
+    },
+    {
+      "file": "src/kda_c32_h8_dense/kda_c32_h8_dense_tiling_key.h",
+      "archive_path": "source/kda_c32_h8_dense/op_kernel/kda_c32_h8_dense_tiling_key.h",
+      "sha256": "3779f095bdfc65cb26d98be087631fc8771aaebbdb77ec4b457e954d6ad70654"
+    },
+    {
+      "file": "binary/KdaC32H8CuShort_b8eae1e13b7a888ec80e8d270facc8a4.json",
+      "archive_path": "binary/kda_c32_h8_cu_short/KdaC32H8CuShort_b8eae1e13b7a888ec80e8d270facc8a4.json",
+      "sha256": "3f97add0808bcf51276de013e989fd265476dc197d32b6be48826a481bf5df6b"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_short/CMakeLists.txt",
+      "archive_path": "source/kda_c32_h8_cu_short/CMakeLists.txt",
+      "sha256": "7ff377dda5ddf84606ce63470cbf7d7383c36371f10be2db41e3f9e91c0c8f74"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_short/op_host-CMakeLists.txt",
+      "archive_path": "source/kda_c32_h8_cu_short/op_host/CMakeLists.txt",
+      "sha256": "9caac2cebde7376c9f11b56b7aef11a6594538501c27c7df7f3ad6b8227b47b5"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_short/kda_c32_h8_cu_short_def.cpp",
+      "archive_path": "source/kda_c32_h8_cu_short/op_host/kda_c32_h8_cu_short_def.cpp",
+      "sha256": "a440bfd8e68755ac943820cca5eea3fa789a107c71cf1ca43714a454047ef8ae"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_short/kda_c32_h8_cu_short_tiling.cpp",
+      "archive_path": "source/kda_c32_h8_cu_short/op_host/kda_c32_h8_cu_short_tiling.cpp",
+      "sha256": "e2ce302a79f33ab7444ba835437e82a38e3dd86767d791100d67c6b7f2e3077a"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_short/kda_c32_h8_cu_short_tiling.h",
+      "archive_path": "source/kda_c32_h8_cu_short/op_host/kda_c32_h8_cu_short_tiling.h",
+      "sha256": "61d6966209b0620341a59e3f7a5c3a2cb0be58fca47d3028d923e9844a94156d"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_short/kda_c32_h8_cu_short.cpp",
+      "archive_path": "source/kda_c32_h8_cu_short/op_kernel/kda_c32_h8_cu_short.cpp",
+      "sha256": "d941c29c4e319f8fd0bccc6a0168722fa922a6d40a12db75a9aacc99cecf7e92"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_short/kda_c32_h8_cu_short_tiling_key.h",
+      "archive_path": "source/kda_c32_h8_cu_short/op_kernel/kda_c32_h8_cu_short_tiling_key.h",
+      "sha256": "cef8e14ab1d2bf7335ebba58f7f85a62912d9666cb27d5b15f1894b46db6c27e"
+    },
+    {
+      "file": "binary/KdaC32H8CuLong_346fff70ba77ba2cf24e38ffc1d81b69.json",
+      "archive_path": "binary/kda_c32_h8_cu_long/KdaC32H8CuLong_346fff70ba77ba2cf24e38ffc1d81b69.json",
+      "sha256": "aa2c3a629ef6433894245ad4468b93a54a781b1bab07fc57cbd17d182a05edce"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_long/CMakeLists.txt",
+      "archive_path": "source/kda_c32_h8_cu_long/CMakeLists.txt",
+      "sha256": "7ff377dda5ddf84606ce63470cbf7d7383c36371f10be2db41e3f9e91c0c8f74"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_long/op_host-CMakeLists.txt",
+      "archive_path": "source/kda_c32_h8_cu_long/op_host/CMakeLists.txt",
+      "sha256": "d20eefcec7415d0353602c71b6ece3b5f9a091ffc2f35eaa5d360fb2be69da38"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_long/kda_c32_h8_cu_long_def.cpp",
+      "archive_path": "source/kda_c32_h8_cu_long/op_host/kda_c32_h8_cu_long_def.cpp",
+      "sha256": "2a488242b89d02bd98fc6dec407d0d0151863389d10b7151ddc33b2add379dde"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_long/kda_c32_h8_cu_long_tiling.cpp",
+      "archive_path": "source/kda_c32_h8_cu_long/op_host/kda_c32_h8_cu_long_tiling.cpp",
+      "sha256": "b3026e5a7ebf7911b4a340618564156a9c433d2631d30cb952267dff84d36ca2"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_long/kda_c32_h8_cu_long_tiling.h",
+      "archive_path": "source/kda_c32_h8_cu_long/op_host/kda_c32_h8_cu_long_tiling.h",
+      "sha256": "db4cd788f64a60258ea8e66b28f0b6baa6d96467db6b5d697b0dafa82025a652"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_long/kda_c32_h8_cu_long.cpp",
+      "archive_path": "source/kda_c32_h8_cu_long/op_kernel/kda_c32_h8_cu_long.cpp",
+      "sha256": "4036cedd303a16138da1600a2ffe99198abd782cb9af532df8b8616b94f4beaf"
+    },
+    {
+      "file": "src/kda_c32_h8_cu_long/kda_c32_h8_cu_long_tiling_key.h",
+      "archive_path": "source/kda_c32_h8_cu_long/op_kernel/kda_c32_h8_cu_long_tiling_key.h",
+      "sha256": "5f62e3a46f248023643f85f4d243b48c69f1487255b2cbd66e19de58bd922fa7"
+    },
+    {
+      "file": "src/fused-op-host/CMakeLists.txt",
+      "archive_path": "source/fused-op-host/CMakeLists.txt",
+      "sha256": "e792976b231fd1a81361bd8c4895447e7bbded75b9ccda6f18a31df638c586ee"
+    },
+    {
+      "file": "src/fused-op-host/chunk_kda_fwd_fused_def.cpp",
+      "archive_path": "source/fused-op-host/chunk_kda_fwd_fused_def.cpp",
+      "sha256": "ea4f44938df7f955040285c1d3e3f85231ef090ae593d9c7ef8b65ab34889702"
+    },
+    {
+      "file": "src/fused-op-host/chunk_kda_fwd_fused_tiling.cpp",
+      "archive_path": "source/fused-op-host/chunk_kda_fwd_fused_tiling.cpp",
+      "sha256": "0956f2a20cbf3666b79145d243050ae72140d04067f7115b4caaa79e376583aa"
+    },
+    {
+      "file": "src/fused-op-host/chunk_kda_fwd_fused_tiling.h",
+      "archive_path": "source/fused-op-host/chunk_kda_fwd_fused_tiling.h",
+      "sha256": "380d3e0cb09dbb009ad1ed9c69dbdd9c3922da142a68152c8166e5c032a9a484"
+    },
+    {
+      "file": "src/fused-op-host/chunk_kda_c32_definition.h",
+      "archive_path": "source/fused-op-host/native/chunk_kda_c32_definition.h",
+      "sha256": "a6f9b81ce525c9ffd5a5dc496370803a5018cc975a03d5f63792fcfc3d438cd2"
+    },
+    {
+      "file": "src/fused-op-host/chunk_kda_c32_plan.h",
+      "archive_path": "source/fused-op-host/native/chunk_kda_c32_plan.h",
+      "sha256": "29bc9ceef57df342b75b9f404842b49d6afe3049ff1c6a99f85ac6e9511bba45"
+    },
+    {
+      "file": "src/fused-op-host/chunk_kda_c32_tiling_data.h",
+      "archive_path": "source/fused-op-host/native/chunk_kda_c32_tiling_data.h",
+      "sha256": "f7578fa93794cc227ee69c926597690f95cf6634ce36b6c0573f0a5cf573f1e4"
+    },
+    {
+      "file": "src/fused-op-host/chunk_kda_c32_tiling_processor.h",
+      "archive_path": "source/fused-op-host/native/chunk_kda_c32_tiling_processor.h",
+      "sha256": "cd07ee57f71ce86821306790420a94b86d63aa3176c0dcf4af812854ef8dee62"
+    },
+    {
+      "file": "src/fused-op-host/chunk_kda_c32_native.cpp",
+      "archive_path": "source/fused-op-host/op_api/chunk_kda_c32_native.cpp",
+      "sha256": "84566f3da069de9e4eba7021405a2372fa1218f9885177de8ceaa1910fa34b56"
+    },
+    {
+      "file": "src/fused-op-host/chunk_kda_c32_native.h",
+      "archive_path": "source/fused-op-host/op_api/chunk_kda_c32_native.h",
+      "sha256": "b6f87483967d3d86fedfe1a22758e3f5430e8e307315e936d69f583fa888e932"
+    },
+    {
+      "file": "src/fused-op-host/chunk_kda_fwd_fused.cpp",
+      "archive_path": "source/fused-op-host/op_api/chunk_kda_fwd_fused.cpp",
+      "sha256": "b063d207c68be69b5031cc40019d7dc14b5dfc666167a3d67ffa8b41822a506c"
+    },
+    {
+      "file": "src/fused-op-host/chunk_kda_fwd_fused.h",
+      "archive_path": "source/fused-op-host/op_api/chunk_kda_fwd_fused.h",
+      "sha256": "bb3ea822e6660166808972ecfc2c76dffb27e626bfc088630a2b744990cb3a8b"
+    },
+    {
+      "file": "src/generate_native_adapters.py",
+      "archive_path": "source/generate_native_adapters.py",
+      "sha256": "31847a4d148b422ffd57078c5e0bde91e260065dc845a3984f0229980647d918"
+    },
+    {
+      "file": "src/native_adapter_specs.json",
+      "archive_path": "source/native_adapter_specs.json",
+      "sha256": "0f43e158b60d32d46c0577dcb39bb1f983124aa441bce8a64e89ef2c396a8562"
+    },
+    {
+      "file": "artifacts/native-public-parent-build-v1-command.json",
+      "archive_path": "artifacts/native-public-parent-build-v1-command.json",
+      "sha256": "b8d9abf97ac9c3f2180adca7fad922890e7db13c2abebffea5a25f4d4a7b678a"
+    },
+    {
+      "file": "artifacts/native-public-parent-build-v1.log",
+      "archive_path": "artifacts/native-public-parent-build-v1.log",
+      "sha256": "fe14c6f34c4b9495d8d0ad4ff31d6b3eea00017a67da4965af0ba84b0582f445"
+    },
+    {
+      "file": "artifacts/native-public-parent-build-v2-command.json",
+      "archive_path": "artifacts/native-public-parent-build-v2-command.json",
+      "sha256": "4af824c2b0b36ec6ab9ceffb51da2148cc06abf83b4f674bb5c3e6d77ee9bc72"
+    },
+    {
+      "file": "artifacts/native-public-parent-build-v2.log",
+      "archive_path": "artifacts/native-public-parent-build-v2.log",
+      "sha256": "8ba1ebc7b2e56207d2ba2268d24312429a8d0486a3e9a0d2d2652cfd19fb5598"
+    },
+    {
+      "file": "artifacts/native-template-key-and-copy-probe-v1.json",
+      "archive_path": "artifacts/native-template-key-and-copy-probe-v1.json",
+      "sha256": "2d5b08df52c4e003d2dd2a27394bd67bdcb3eeba39f1b2fdcfc1e9b625b53e27"
+    },
+    {
+      "file": "orchestration/probe_native_template_keys.py",
+      "archive_path": "orchestration/probe_native_template_keys.py",
+      "sha256": "0fd2fba0408658073ca9098339d159a9ff1dc5a844fa07c7e3b4cef6a0c93915"
+    },
+    {
+      "file": "orchestration/build_native_public_parent_v1.py",
+      "archive_path": "orchestration/build_native_public_parent_v1.py",
+      "sha256": "be13211bfa454e5f631e85135de2566b07dcd005db9f015e9585618d2aee564c"
+    },
+    {
+      "file": "orchestration/build_native_public_parent_v2.py",
+      "archive_path": "orchestration/build_native_public_parent_v2.py",
+      "sha256": "0cba8dbbe36c9bf9c0daee5b203af99c554d17fbb5f40a66dcbf9126d3730489"
+    },
+    {
+      "file": "build-config/CMakeCache.txt",
+      "archive_path": "build-config/CMakeCache.txt",
+      "sha256": "8e8c2d21e3288b4335559685a0be3722024fcc7bd0c345dfbf9bcf967ca50730"
+    }
+  ]
+}

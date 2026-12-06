@@ -1,0 +1,118 @@
+which: no ccache in (/usr/local/Ascend/cann-9.3.0.P009/bin:/usr/local/Ascend/cann-9.3.0.P009/tools/ccec_compiler/bin:/usr/local/Ascend/cann-9.3.0.P009/tools/profiler/bin:/usr/local/Ascend/cann-9.3.0.P009/tools/ascend_system_advisor/asys:/usr/local/Ascend/cann-9.3.0.P009/tools/show_kernel_debug_data:/usr/local/Ascend/cann-9.3.0.P009/tools/msobjdump:/home/s00870334/anaconda3/condabin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/usr/local/Ascend/toolbox/latest/Ascend-DMI/bin)
+HEAD is now at c8cfc45 feat: support deb/rpm package publishing
+The eigen package needs to be downloaded.
+HEAD is now at c8cfc45 feat: support deb/rpm package publishing
+The eigen package needs to be downloaded.
+HEAD is now at c8cfc45 feat: support deb/rpm package publishing
+The eigen package needs to be downloaded.
+make[3]: Warning: File '../../fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp' has modification time 755 s in the future
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def.h:19,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def_registry.h:14,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:3,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def.h:19,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def_registry.h:14,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:3,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h: In function ‘void KdaC32Native::Define(ops::OpDef&)’:
+/data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:13:42: error: ‘REQUIRED’ was not declared in this scope; did you mean ‘ops::REQUIRED’?
+   13 |         definition.Input(name).ParamType(REQUIRED).DataType(bf16).Format(nd).UnknownShapeFormat(nd);
+      |                                          ^~~~~~~~
+      |                                          ops::REQUIRED
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def_registry.h:14,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:3,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/usr/local/Ascend/cann-9.3.0.P009/include/register/op_def.h:59:41: note: ‘ops::REQUIRED’ declared here
+   59 | enum Option { IGNORE = 0, OPTIONAL = 1, REQUIRED = 2, DYNAMIC = 3, VIRTUAL = 4 };
+      |                                         ^~~~~~~~
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:15:42: error: ‘REQUIRED’ was not declared in this scope; did you mean ‘ops::REQUIRED’?
+   15 |         definition.Input(name).ParamType(REQUIRED).DataType(fp32).Format(nd).UnknownShapeFormat(nd);
+      |                                          ^~~~~~~~
+      |                                          ops::REQUIRED
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def_registry.h:14,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:3,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/usr/local/Ascend/cann-9.3.0.P009/include/register/op_def.h:59:41: note: ‘ops::REQUIRED’ declared here
+   59 | enum Option { IGNORE = 0, OPTIONAL = 1, REQUIRED = 2, DYNAMIC = 3, VIRTUAL = 4 };
+      |                                         ^~~~~~~~
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:16:46: error: ‘OPTIONAL’ was not declared in this scope; did you mean ‘ops::OPTIONAL’?
+   16 |     definition.Input("cu_seqlens").ParamType(OPTIONAL).ValueDepend(OPTIONAL)
+      |                                              ^~~~~~~~
+      |                                              ops::OPTIONAL
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def_registry.h:14,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:3,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/usr/local/Ascend/cann-9.3.0.P009/include/register/op_def.h:59:27: note: ‘ops::OPTIONAL’ declared here
+   59 | enum Option { IGNORE = 0, OPTIONAL = 1, REQUIRED = 2, DYNAMIC = 3, VIRTUAL = 4 };
+      |                           ^~~~~~~~
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:18:45: error: ‘REQUIRED’ was not declared in this scope; did you mean ‘ops::REQUIRED’?
+   18 |     definition.Output("attn_out").ParamType(REQUIRED).DataType(bf16).Format(nd).UnknownShapeFormat(nd);
+      |                                             ^~~~~~~~
+      |                                             ops::REQUIRED
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_def_registry.h:14,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_definition.h:3,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp:2:
+/usr/local/Ascend/cann-9.3.0.P009/include/register/op_def.h:59:41: note: ‘ops::REQUIRED’ declared here
+   59 | enum Option { IGNORE = 0, OPTIONAL = 1, REQUIRED = 2, DYNAMIC = 3, VIRTUAL = 4 };
+      |                                         ^~~~~~~~
+make[3]: *** [CMakeFiles/op_host_aclnnExc.dir/build.make:76: CMakeFiles/op_host_aclnnExc.dir/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp.o] Error 1
+make[2]: *** [CMakeFiles/Makefile2:435: CMakeFiles/op_host_aclnnExc.dir/all] Error 2
+make[1]: *** [CMakeFiles/Makefile2:988: CMakeFiles/prepare_build.dir/rule] Error 2
+make: *** [Makefile:540: prepare_build] Error 2
+CMake Error at cmake/config.cmake:280 (message):
+  Error: ops prepare build failed.
+Call Stack (most recent call first):
+  CMakeLists.txt:132 (include)
+
+
+[2026-12-06 10:59:24] Warning: The current environment is configured for ascend910_93, Please use Atlas A3 series hardware for optimal performance.
+[2026-12-06 10:59:24] [2026-12-06 10:59:24] Info: cmake config -DBUILD_OPEN_PROJECT=ON -DVENDOR_NAME=fla_npu -DASCEND_OP_NAME=kda_c32_h4_dense_short -DENABLE_TILING_SINK=OFF -DUT_INFERSHAPE_FLAG=TRUE -DENABLE_UT_EXEC=TRUE -DCANN_3RD_LIB_PATH=/data/codex-kda-c32-autonomous-a3-20261205/source/third_party -DCUSTOM_ASCEND_CANN_PACKAGE_PATH=/usr/local/Ascend/cann-9.3.0.P009 -DCHECK_COMPATIBLE=true -DASCEND_COMPUTE_UNIT=ascend910_93 -DENABLE_BUILT_IN=OFF -DENABLE_OPS_HOST=ON -DENABLE_OPS_KERNEL=ON -DENABLE_BUILD_PKG=ON .
+[2026-12-06 10:59:24] -- The C compiler identification is GNU 10.3.1
+[2026-12-06 10:59:24] -- The CXX compiler identification is GNU 10.3.1
+[2026-12-06 10:59:24] -- Detecting C compiler ABI info
+[2026-12-06 10:59:24] -- Detecting C compiler ABI info - done
+[2026-12-06 10:59:24] -- Check for working C compiler: /usr/bin/cc - skipped
+[2026-12-06 10:59:24] -- Detecting C compile features
+[2026-12-06 10:59:24] -- Detecting C compile features - done
+[2026-12-06 10:59:24] -- Detecting CXX compiler ABI info
+[2026-12-06 10:59:24] -- Detecting CXX compiler ABI info - done
+[2026-12-06 10:59:24] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[2026-12-06 10:59:24] -- Detecting CXX compile features
+[2026-12-06 10:59:24] -- Detecting CXX compile features - done
+[2026-12-06 10:59:24] -- ASCEND_CANN_PACKAGE_PATH=/usr/local/Ascend/cann-9.3.0.P009
+[2026-12-06 10:59:24] -- compile project with library
+[2026-12-06 10:59:24] -- Select opbase revision: c8cfc45e350d4e07cd8cab8448d3b40f9727ea4c
+[2026-12-06 10:59:27] -- [ThirdPartyLib][catlass] Missing /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/catlass/include/catlass/catlass.hpp, fetching via FetchContent (GIT_REPOSITORY https://gitcode.com/cann/catlass.git, GIT_TAG 3a6b66970ea1469fb566eb5f50afa9a469606e92) …
+[2026-12-06 10:59:31] -- [ThirdPartyLib][catlass] Populated at /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/catlass/include
+[2026-12-06 10:59:31] -- Found Python3: /usr/bin/python3.9 (found version "3.9.9") found components: Interpreter 
+[2026-12-06 10:59:31] -- ENABLE_CCACHE=ON, CUSTOM_CCACHE=
+[2026-12-06 10:59:31] -- CCACHE_PROGRAM=CCACHE_PROGRAM-NOTFOUND
+[2026-12-06 10:59:31] -- ASCEND_COMPUTE_UNIT=ascend910_93
+[2026-12-06 10:59:31] -- ASCEND_OP_NAME=kda_c32_h4_dense_short
+[2026-12-06 10:59:31] -- TILING_KEY=
+[2026-12-06 10:59:31] -- TESTS_UT_OPS_TEST=
+[2026-12-06 10:59:31] -- TESTS_EXAMPLE_OPS_TEST=
+[2026-12-06 10:59:31] -- CMAKE_BUILD_TYPE=Release
+[2026-12-06 10:59:31] -- VERSION=
+[2026-12-06 10:59:34] -- Configuring incomplete, errors occurred!
+[2026-12-06 10:59:34] See also "/data/codex-kda-c32-autonomous-a3-20261205/source/build/CMakeFiles/CMakeOutput.log".

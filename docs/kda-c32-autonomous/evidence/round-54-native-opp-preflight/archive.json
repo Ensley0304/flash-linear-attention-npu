@@ -1,0 +1,121 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-opp-first-compile-and-rejected-package-v1-evidence.tar.gz",
+  "archive_sha256": "41c258c89efcd11cd70fb32877462a3b2a97f40c651f540c1e64cedd9e18aec6",
+  "files": [
+    {
+      "file": "binary/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.json",
+      "archive_path": "binary/kda_c32_h4_dense_short/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.json",
+      "sha256": "b2f0cf8c39b658629ed52644c1c160a57d330dd548a5747e3139407c18d9f15c"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/CMakeLists.txt",
+      "archive_path": "source/kda_c32_h4_dense_short/CMakeLists.txt",
+      "sha256": "7ff377dda5ddf84606ce63470cbf7d7383c36371f10be2db41e3f9e91c0c8f74"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/op_host-CMakeLists.txt",
+      "archive_path": "source/kda_c32_h4_dense_short/op_host/CMakeLists.txt",
+      "sha256": "afa30d07c8a7c6a6fe689d8f59b2e0343fca52ddc2365cbad4353c8892129553"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/kda_c32_h4_dense_short_def.cpp",
+      "archive_path": "source/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_def.cpp",
+      "sha256": "902dd1e2786872df036ed18a6c027630548612c80a0512c2d46f73899bea4270"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/kda_c32_h4_dense_short_tiling.cpp",
+      "archive_path": "source/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_tiling.cpp",
+      "sha256": "d62c29e1898758cfcbf2a2d5d4d8ecd6758424b3182672a5537bf144abb9f3fa"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/kda_c32_h4_dense_short_tiling.h",
+      "archive_path": "source/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_tiling.h",
+      "sha256": "6db568d1ac195659dd920a6dcbc59a7bbc15149fabd6a92467323453959e90e4"
+    },
+    {
+      "file": "src/kda_c32_h4_dense_short/kda_c32_h4_dense_short.cpp",
+      "archive_path": "source/kda_c32_h4_dense_short/op_kernel/kda_c32_h4_dense_short.cpp",
+      "sha256": "a22d3740ca25f9ad5253b023fd592dba232bf322a8822df0001edfcf21543a59"
+    },
+    {
+      "file": "src/shared-host/chunk_kda_c32_definition.h",
+      "archive_path": "source/shared-host/chunk_kda_c32_definition.h",
+      "sha256": "a6f9b81ce525c9ffd5a5dc496370803a5018cc975a03d5f63792fcfc3d438cd2"
+    },
+    {
+      "file": "src/shared-host/chunk_kda_c32_plan.h",
+      "archive_path": "source/shared-host/chunk_kda_c32_plan.h",
+      "sha256": "29bc9ceef57df342b75b9f404842b49d6afe3049ff1c6a99f85ac6e9511bba45"
+    },
+    {
+      "file": "src/shared-host/chunk_kda_c32_tiling_data.h",
+      "archive_path": "source/shared-host/chunk_kda_c32_tiling_data.h",
+      "sha256": "f7578fa93794cc227ee69c926597690f95cf6634ce36b6c0573f0a5cf573f1e4"
+    },
+    {
+      "file": "src/shared-host/chunk_kda_c32_tiling_processor.h",
+      "archive_path": "source/shared-host/chunk_kda_c32_tiling_processor.h",
+      "sha256": "026b002b2c8f2247dd1952fe0296facbf5b6d713f7acd875adb63525c582b4d5"
+    },
+    {
+      "file": "src/chunk_kda_c32_native_plan_cpu.cpp",
+      "archive_path": "source/chunk_kda_c32_native_plan_cpu.cpp",
+      "sha256": "3c35c937eaa4e91503d03089d39ba28e880d7cada262c42dc23c7639c32222a0"
+    },
+    {
+      "file": "artifacts/native-plan-cpu-131-v1.log",
+      "archive_path": "artifacts/native-plan-cpu-131-v1.log",
+      "sha256": "5bae620c76aee709c971c7ca233786b02a69a8a4e38231a2494c43b1be196fc4"
+    },
+    {
+      "file": "artifacts/native-opp-first-compile-v4.json",
+      "archive_path": "artifacts/native-opp-first-compile-v4.json",
+      "sha256": "f8f6246d5cddc184342410eb0ff358b43cccf1caef9cf55d924c81953f1f6dfc"
+    },
+    {
+      "file": "artifacts/native-opp-h4-short-build-v1.log",
+      "archive_path": "artifacts/native-opp-h4-short-build-v1.log",
+      "sha256": "a051d9d45e609b5a016a9a3b5f099c71126b84c85a024e252885ec7fb67d68eb"
+    },
+    {
+      "file": "artifacts/native-opp-h4-short-build-v2.log",
+      "archive_path": "artifacts/native-opp-h4-short-build-v2.log",
+      "sha256": "351a323b5e65ebedd1cb7aba4ea260b30d1127118da12e5f8f51602d7f702b95"
+    },
+    {
+      "file": "artifacts/native-opp-h4-short-build-v3.log",
+      "archive_path": "artifacts/native-opp-h4-short-build-v3.log",
+      "sha256": "cabd8855b92054ea5f9e763a192c5ca6c4c56ec4d23ee630e13a57b1520bb8b6"
+    },
+    {
+      "file": "artifacts/native-opp-h4-short-build-v4-command.json",
+      "archive_path": "artifacts/native-opp-h4-short-build-v4-command.json",
+      "sha256": "5a8521755ebb9e204946d7219fc356bcc723fcaa1deb7f64547fac6c93fde471"
+    },
+    {
+      "file": "artifacts/native-opp-h4-short-build-v4.log",
+      "archive_path": "artifacts/native-opp-h4-short-build-v4.log",
+      "sha256": "a2ecf72689025d1fdae8391a46d4d211fd23e9fa0ed7689d9f4e8bdfbfcfdb12"
+    },
+    {
+      "file": "orchestration/build_first_native_opp.py",
+      "archive_path": "orchestration/build_first_native_opp.py",
+      "sha256": "3574a0eef421229a957be86bb859cc0119a18bc7e59a8ab9e7223e317ebc9424"
+    },
+    {
+      "file": "orchestration/build_first_native_opp_v2.py",
+      "archive_path": "orchestration/build_first_native_opp_v2.py",
+      "sha256": "9751142abc59b8aeac39fa3e7158bb8d0b52385827003cff11fada84c9f57a25"
+    },
+    {
+      "file": "orchestration/build_first_native_opp_v3.py",
+      "archive_path": "orchestration/build_first_native_opp_v3.py",
+      "sha256": "fb7f0a7c8926dd0b1fc8d5727dcf6057f63e4d33d915e98c677e53c7e0fe282a"
+    },
+    {
+      "file": "orchestration/build_first_native_opp_v4.py",
+      "archive_path": "orchestration/build_first_native_opp_v4.py",
+      "sha256": "edf51f7ca1bcf1f821005f4d4592efab55e07a65a0cf3d1d3e79c987796dbfff"
+    }
+  ]
+}

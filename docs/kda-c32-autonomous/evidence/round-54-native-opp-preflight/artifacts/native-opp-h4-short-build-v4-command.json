@@ -1,0 +1,16 @@
+{
+  "command": [
+    "cmake",
+    "--build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/source/build",
+    "--target",
+    "package",
+    "-j8"
+  ],
+  "scope": "incremental CANN build; canonical thin entry recopied after standard source-copy .done; no math/source/baseline object change",
+  "source_sha256": "a22d3740ca25f9ad5253b023fd592dba232bf322a8822df0001edfcf21543a59",
+  "copied_sha256": "a22d3740ca25f9ad5253b023fd592dba232bf322a8822df0001edfcf21543a59",
+  "moved_stop_flags": [
+    "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/gen/compile_stop.flag"
+  ]
+}

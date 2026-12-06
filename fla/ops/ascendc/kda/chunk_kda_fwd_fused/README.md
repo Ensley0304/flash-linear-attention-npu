@@ -1,14 +1,36 @@
 # chunk_kda_fwd_fused
 
-Ascend950 专用的 KDA 前向 chunk32 单 kernel 大融合算子（L0）。由
+KDA 前向 chunk32 单 kernel 融合L0，包含既有Ascend950路径和A3固定模型路径。由
 `aclnnChunkKdaFwdV2` 在 `chunk_size=32` 场景下路由调用（`l0op::KdaChunkForwardFused`），
 不对最终用户直接暴露 aclnn 入口。
 
-A3 C32 V2 候选设计与开发进度见 [docs/a3_c32_v2/implementation-status.md](docs/a3_c32_v2/implementation-status.md)。该候选尚未接入 kernel 或路由；下述能力契约仍仅适用于现有 Ascend950 实现。
+## 功能
+
+在一次kernel内完成核内q/k norm、gate/beta、Prepare、H递推和attention输出。原A5实现保持；A3新增七个独立编译的内部原生配置，由本L0按严格条件选择。公开Python、Stable和ACLNN签名及返回槽位不变。
+
+## 输入
+
+q/k/v为BF16；g/beta在A3目标为FP32，A5沿用原FP32/BF16能力。a_log、dt_bias及可选状态为FP32。cu为host ValueDepend INT64元数据。完整参数见[API](docs/api.md)。
+
+## 支持范围
+
+- A5为DAV_3510，下节保留其既有能力。
+- A3为DAV_2201固定模型：B1 BSND，H=HV=4或8，K=V128，T=16384或131072，cu缺省或[0,T/8,3T/8,T]，FP32 g/beta。父L2继续校验全部原chunk32约束。
+- 新原生配置进一步要求零初态、不导出末态、原scale=1/sqrt128和lower_bound=-5，以及内部TND连续原始输入。条件不满足时沿既有Fused路径处理；设置KDA_A3_C32_NATIVE=0可关闭新选择。
+
+## 属性
+
+chunk_size32、q/k L2 norm、beta sigmoid、safe gate及exp2 gate。epsilon固定1e-6；其它约束和旧路径行为保持，原生内部配置没有新增用户属性。
+
+## 已知限制
+
+直调八模型已通过原CPU FP64/mixed及完整性能验收；新的标准OPP/公开路由仍在设备验收，不能用直调对象SHA冒称新包装已通过。FP32辅助末态原strict失败单列，新原生路径不承接非零初态、末态或中间量导出。B4失败配置没有路由。
+
+## A5既有能力契约
 
 ## 能力契约
 
-- 平台：仅 Ascend950（DAV_3510）；其它 SoC 无实现，路由侧显式拒绝。
+- 平台：本节描述Ascend950（DAV_3510）的既有实现。
 - dtype：q/k/v、attn_out 为 BF16；g/beta 为 FP32 或 BF16（两者同型，由路由侧统一）；
   a_log/dt_bias/initial_state/final_state 为 FP32。
 - 形状：q/k 头连续 [H,T,K]，v [HV,T,V]，g [HV,T,K]，beta [HV,T]；K=V=128；
@@ -43,3 +65,5 @@ A3 C32 V2 候选设计与开发进度见 [docs/a3_c32_v2/implementation-status.m
 调用链：`aclnnChunkKdaFwdV2`（chunk_size=32 分支，见
 `fla/ops/ascendc/kda/chunk_kda_fwd/op_host/op_api/aclnn_chunk_kda_fwd.cpp`）
 → `l0op::KdaChunkForwardFused` → `ChunkKdaFwdFused`。
+
+A3原生选择为同一公开链路→TryKdaChunkForwardNative→七个内部KdaC32配置之一。共享plan/host处理器在op_host/native，数学继续复用op_kernel/arch22下已验源码；详见[设计](docs/design.md)。

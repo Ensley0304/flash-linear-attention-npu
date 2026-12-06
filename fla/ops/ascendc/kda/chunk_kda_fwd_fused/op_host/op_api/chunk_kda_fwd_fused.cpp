@@ -7,12 +7,15 @@
  * INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE.
  */
 
+#include "log/log.h"
 #include "chunk_kda_fwd_fused.h"
+#include "chunk_kda_c32_native.h"
 
 #include "opdev/make_op_executor.h"
 #include "opdev/op_dfx.h"
 #include "opdev/op_log.h"
 #include "opdev/platform.h"
+#include <string>
 
 // l0op::Exp 在 CANN libopapi.so 有导出符号，仓库 vendor 头未含 exp.h。
 namespace l0op {
@@ -34,20 +37,27 @@ const aclTensor *KdaChunkForwardFused(
     L0_DFX(KdaChunkForwardFused, q, k, v, g, beta, aLog, dtBias, initialState,
            scale, lowerBound, o, finalState);
 
+    bool nativeSelected=false;
+    const auto* native=TryKdaChunkForwardNative(q,k,v,g,beta,aLog,dtBias,initialState,
+        scale,lowerBound,o,finalState,cuSeqlens,executor,layout,nativeSelected);
+    if(nativeSelected) return native;
+
     // Arch22 activates a_log inside S0; an L0 Exp would be a second launch
     // and would double exponentiate the gate factor. Preserve Arch35's
     // existing pre-exp input contract.
     const bool arch22 = op::GetCurrentPlatformInfo().GetCurNpuArch() == NpuArch::DAV_2201;
     const aclTensor *aLogInput = arch22 ? aLog : l0op::Exp(aLog, executor);
     if (aLogInput == nullptr) {
-        OP_LOGE_WITHOUT_REPORT(ACLNN_ERR_INNER_NULLPTR, "l0op::Exp on aLog failed.");
+        OP_LOGE_FOR_INVALID_ARGUMENT_WITH_REASON("KdaChunkForwardFused","a_log",
+            "l0op::Exp returned nullptr; expected a valid pre-exp tensor for the existing A5 path");
         return nullptr;
     }
     const aclTensor *actualCuSeqlens = nullptr;
     if (cuSeqlens != nullptr) {
         actualCuSeqlens = executor->ConvertToTensor(cuSeqlens, DataType::DT_INT64);
         if (actualCuSeqlens == nullptr) {
-            OP_LOGE_WITHOUT_REPORT(ACLNN_ERR_INNER_NULLPTR, "failed to convert cu_seqlens to tensor.");
+            OP_LOGE_FOR_INVALID_ARGUMENT_WITH_REASON("KdaChunkForwardFused","cu_seqlens",
+                "ConvertToTensor returned nullptr; expected valid INT64 metadata");
             return nullptr;
         }
         const_cast<aclTensor *>(actualCuSeqlens)->SetStorageFormat(Format::FORMAT_ND);
@@ -61,7 +71,9 @@ const aclTensor *KdaChunkForwardFused(
         OP_OUTPUT(o, finalState),
         OP_ATTR(layout, scale, static_cast<float>(lowerBound)));
     if (ret != ACLNN_SUCCESS) {
-        OP_LOGE_WITHOUT_REPORT(ACLNN_ERR_INNER_NULLPTR, "ADD_TO_LAUNCHER_LIST_AICORE ChunkKdaFwdFused failed.");
+        OP_LOGE_FOR_INVALID_ARGUMENT_WITH_REASON("KdaChunkForwardFused","ChunkKdaFwdFused",
+            std::string("ADD_TO_LAUNCHER_LIST_AICORE status=")+std::to_string(ret)+
+            "; expected ACLNN_SUCCESS=0; existing fused launch-list construction failed");
         return nullptr;
     }
     return o;

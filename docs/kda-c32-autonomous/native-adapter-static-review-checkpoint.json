@@ -1,0 +1,31 @@
+{
+  "scope": "static review only; device/ATK/public timing pending",
+  "reports": [
+    {
+      "source": "native-adapter-static-review-v3.json",
+      "selected_operators": [
+        "fla/ops/ascendc/kda/chunk_kda_fwd_fused"
+      ],
+      "summary": {
+        "errors": 0,
+        "warnings": 0
+      }
+    },
+    {
+      "source": "native-internal-seven-static-review-v1.json",
+      "selected_operators": [
+        "fla/ops/ascendc/kda/kda_c32_h4_cu_long",
+        "fla/ops/ascendc/kda/kda_c32_h4_cu_short",
+        "fla/ops/ascendc/kda/kda_c32_h4_dense_long",
+        "fla/ops/ascendc/kda/kda_c32_h4_dense_short",
+        "fla/ops/ascendc/kda/kda_c32_h8_cu_long",
+        "fla/ops/ascendc/kda/kda_c32_h8_cu_short",
+        "fla/ops/ascendc/kda/kda_c32_h8_dense"
+      ],
+      "summary": {
+        "errors": 0,
+        "warnings": 0
+      }
+    }
+  ]
+}

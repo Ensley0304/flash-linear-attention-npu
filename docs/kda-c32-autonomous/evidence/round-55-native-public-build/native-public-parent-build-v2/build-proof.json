@@ -1,0 +1,64 @@
+{
+  "scope": "normal public parent CANN build and original ABI gate passed; no installation/NPU/ATK/public performance accepted yet",
+  "goal_complete": false,
+  "run_sha256": "1596c5241a150d79ef08be13fcdad50fbb4a9cfea457c8c64b4a0cbd168bbdb6",
+  "run_bytes": 14871222,
+  "configs": [
+    {
+      "config": "h4-dense-short",
+      "operator": "KdaC32H4DenseShort",
+      "compile_variant": 1,
+      "tiling_key": 0,
+      "object_sha256": "f3520eaf920a8eecb9bab60616933eb98238cf7ca712cb2f8d0e93dba5a8b4a2",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h4_dense_short/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.o"
+    },
+    {
+      "config": "h4-dense-long",
+      "operator": "KdaC32H4DenseLong",
+      "compile_variant": 2,
+      "tiling_key": 0,
+      "object_sha256": "24635f539ef302559f021201e7ba852bc56e5dcde19fcfcb5b0113779c7df2be",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h4_dense_long/KdaC32H4DenseLong_8c165b23f70233488ef1c1539d9887f1.o"
+    },
+    {
+      "config": "h4-cu-short",
+      "operator": "KdaC32H4CuShort",
+      "compile_variant": 3,
+      "tiling_key": 0,
+      "object_sha256": "f14c339df2ecbc721a557ac58d672acf9a86670e93f07cca4c7bf6fbc26e78f9",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h4_cu_short/KdaC32H4CuShort_bc3a73c7ee1e51692471f4441c1d58d8.o"
+    },
+    {
+      "config": "h4-cu-long",
+      "operator": "KdaC32H4CuLong",
+      "compile_variant": 4,
+      "tiling_key": 0,
+      "object_sha256": "82d0e8a8447a89b45182ad56ea3035a24b25bffef1c577ab391808e7623cf706",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h4_cu_long/KdaC32H4CuLong_140dcd883cf738620eb0d8f7300592bc.o"
+    },
+    {
+      "config": "h8-dense",
+      "operator": "KdaC32H8Dense",
+      "compile_variant": 5,
+      "tiling_key": 0,
+      "object_sha256": "933ddf49e621ec02b8e11a2c360ab2bfc5e6ca277e960378f360aff7523d344d",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h8_dense/KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25.o"
+    },
+    {
+      "config": "h8-cu-short",
+      "operator": "KdaC32H8CuShort",
+      "compile_variant": 6,
+      "tiling_key": 0,
+      "object_sha256": "36d0827dc1180b3b5bd73e180986f7d1ab6ac52c44fcc4884e59025a1d271489",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h8_cu_short/KdaC32H8CuShort_b8eae1e13b7a888ec80e8d270facc8a4.o"
+    },
+    {
+      "config": "h8-cu-long",
+      "operator": "KdaC32H8CuLong",
+      "compile_variant": 7,
+      "tiling_key": 0,
+      "object_sha256": "c830d1dab49154e4da095e720d617bda33546e577bdd3c1f1bf191c74bfe40df",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h8_cu_long/KdaC32H8CuLong_346fff70ba77ba2cf24e38ffc1d81b69.o"
+    }
+  ]
+}

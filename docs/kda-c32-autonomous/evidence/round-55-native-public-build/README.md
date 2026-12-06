@@ -1,0 +1,9 @@
+# 正式父入口构建检查点，未部署
+
+现有chunk_kda_fwd公开父入口、七个内部OpDef/host/MIX、原C64依赖完成标准CANN构建和打包；原公开ABI门禁通过，另行重跑Stable两处调用签名检查，无不匹配。没有修改公开Python/Stable/ACLNN签名，也没有安装共享环境。
+
+模板编译标识1..7通过单选列表由SDK压缩为实际key0；七个CPU GET_TPL_TILING_KEY实算与metadata逐项相等，14个薄入口/模板头复制hash等canonical。必须以OpType+key共同识别，不能按key合并七对象。原始对象和完整run包留在原包/A3私有目录，构建源码、命令、metadata及各SHA见manifest和build-proof。
+
+完整run包SHA256：`1596c5241a150d79ef08be13fcdad50fbb4a9cfea457c8c64b4a0cbd168bbdb6`，14871222bytes；保存于A3任务`native-public-parent-build-v2/`。此处没有公开设备精度、实际路由、ATK、workspace/wall或新性能通过结论，goal active。与已独立验收的cd71a56c直调基线分开，不能借原对象SHA给此新包装背书。
+
+原始包SHA256：`c93998f54aa8365783220106c9f4ba1b14f9751bd96fa1e65712f2f36ce3063c`，14981579bytes。
