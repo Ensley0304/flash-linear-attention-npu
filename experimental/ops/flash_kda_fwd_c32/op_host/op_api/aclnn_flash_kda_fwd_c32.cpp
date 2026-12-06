@@ -26,10 +26,20 @@ aclnnStatus Invalid(const char* name,const char* actual,const char* expected) {
 }
 struct Range { uintptr_t begin,end; };
 bool TensorRange(const aclTensor* t,Range& r) {
-    if(t==nullptr || t->GetData()==nullptr || t->Numel()<=0)return false;
+    if(t==nullptr || t->GetStorageAddr()==nullptr || t->Numel()<=0)return false;
     const uint64_t count=t->Numel(),width=op::TypeSize(t->GetDataType());
     if(width==0 || count>std::numeric_limits<uint64_t>::max()/width)return false;
-    const uintptr_t start=reinterpret_cast<uintptr_t>(t->GetData());
+    const auto& shape=t->GetStorageShape();uint64_t storage=1;
+    for(size_t i=0;i<shape.GetDimNum();++i) {
+        const int64_t n=shape.GetDim(i);
+        if(n<=0 || uint64_t(n)>std::numeric_limits<uint64_t>::max()/storage)return false;
+        storage*=uint64_t(n);
+    }
+    const int64_t offset=t->GetViewOffset();
+    if(offset<0 || uint64_t(offset)>storage || count>storage-uint64_t(offset))return false;
+    const uintptr_t base=reinterpret_cast<uintptr_t>(t->GetStorageAddr());
+    if(uint64_t(offset)>(std::numeric_limits<uintptr_t>::max()-base)/width)return false;
+    const uintptr_t start=base+uint64_t(offset)*width;
     const uint64_t bytes=count*width;
     if(bytes>std::numeric_limits<uintptr_t>::max()-start)return false;
     r={start,start+bytes};return true;
