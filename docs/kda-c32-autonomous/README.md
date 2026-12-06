@@ -1,5 +1,16 @@
 # A3 KDA C32 自主优化起点
 
+最新：四个cu候选全部正反重复完整>=1.8，H4短1.841–1.844、长1.891–1.902（round-28），
+H8短1.831–1.835（round-37）、长1.8198–1.8219（round-40）。原FP64/mixed、poison/finite、
+实际产物/原PID守卫均通过；辅助末态旧strict单列。当前源码三个重编对象逐字节等已测对象（round-39）。
+现在4/8，四个dense尚未达标；真实goal继续active，最终fresh八项/路由/正式ATK未完成。
+
+最新：候选层3/8重复达到完整1.8。H4 cu短1.841–1.844、长1.891–1.902（round-28）；
+H8 cu短CubeCorr1.831–1.835（round-37），原FP64/mixed/poison/finite、实际beta操作数和原PID守卫均过。
+H8 cu前看/提前score/输入batch分别1.61–1.62、1.66–1.67、1.70–1.72，见round-32/33/35；
+repeat scan仅0.3–0.7%净益，见round-36。32S0/8Corr dense完整正确但慢，见round-34。
+全目标仍active，最终fresh八项/实际路由/正式ATK尚未完成；公开route仍G5，旧最优与回退保留。
+
 最新候选里程碑：H4三段cu短/长两个case在完整单MIX原精度和原PID守卫下，
 正反重复分别1.841–1.844×及1.891–1.902×，2/8达到候选层1.8；见
 [round-28](evidence/round-28-native-cu-h4-two-targets/README.md)。

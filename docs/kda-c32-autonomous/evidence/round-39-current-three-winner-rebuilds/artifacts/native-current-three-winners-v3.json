@@ -1,0 +1,24 @@
+{
+  "scope": "all three repeated-target current rebuilds; unchanged measured binaries after default-off repeat-scan addition",
+  "goal_complete": false,
+  "objects": [
+    {
+      "original": "native-cu-parallel-h4-batch-v1",
+      "current": "native-cu-parallel-h4-current-index-v3",
+      "sha256": "aeffc7c756ca7026328a684442c0e52859dc8c8b8999bee96a023965e8ba950a",
+      "byte_equal": true
+    },
+    {
+      "original": "native-cu-parallel-h4-long-batch-v1",
+      "current": "native-cu-parallel-h4-long-current-index-v3",
+      "sha256": "00350ef727b75d10f5f831a8c878620f5054508ec55d75fa6b02b8f4805a67f3",
+      "byte_equal": true
+    },
+    {
+      "original": "native-cu-cube-corr-h8-v1",
+      "current": "native-cu-cube-corr-h8-current-index-v2",
+      "sha256": "8f4ad12b7d50cf73e54e6ea9c9034cc6db6243e3e12451079d5c39dee1bd9455",
+      "byte_equal": true
+    }
+  ]
+}

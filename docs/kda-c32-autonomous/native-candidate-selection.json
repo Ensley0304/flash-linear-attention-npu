@@ -408,6 +408,26 @@
         "adopted": false,
         "evidence": "evidence/round-30-native-cu-h8-av-roles-actual",
         "final_eight_acceptance": false
+      },
+      "cube_corr_candidate": {
+        "family": "native_cu_cube_corr",
+        "entry": "chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_gp_cucc1_pb_on_cuav32_ahead_early_cube_corr",
+        "object_sha256": "8f4ad12b7d50cf73e54e6ea9c9034cc6db6243e3e12451079d5c39dee1bd9455",
+        "workspace_bytes": 20880896,
+        "original_attention_precision_pass": true,
+        "actual_beta_operands_audit": true,
+        "original_padded_pid_guard_pass": true,
+        "c32_task_us": 1521.38,
+        "c64_complete_task_us": 2785.04,
+        "task_ratio": 1.8306011647320195,
+        "reverse_task_ratios": [
+          1.8348473096793698,
+          1.8317409905771804
+        ],
+        "repeated_candidate_target": true,
+        "adopted": false,
+        "evidence": "evidence/round-37-native-cu-h8-third-target",
+        "final_eight_acceptance": false
       }
     },
     {
@@ -475,7 +495,27 @@
         "precision_result": "native-unified-h8-t131072-varlen-v10",
         "performance_result": "native-unified-taskonly-h8-t131072-varlen-v10"
       },
-      "final_eight_acceptance": false
+      "final_eight_acceptance": false,
+      "cube_corr_candidate": {
+        "family": "native_cu_cube_corr",
+        "entry": "chunk_kda_c32_native_resident_old_base_off_o0_s1_p2_yfull_gp_cuccl1_pb_on_cuav32_ahead_early_cube_corr",
+        "object_sha256": "7032097d73448fbdbadb9575affd7d6af5ed97f3fcfba949fdd8115e9d367db7",
+        "workspace_bytes": 20880896,
+        "original_attention_precision_pass": true,
+        "actual_beta_operands_audit": true,
+        "original_padded_pid_guard_pass": true,
+        "c32_task_us": 12162.5,
+        "c64_complete_task_us": 22158.64,
+        "task_ratio": 1.821882014388489,
+        "reverse_task_ratios": [
+          1.8198149487246909,
+          1.8199734725776466
+        ],
+        "repeated_candidate_target": true,
+        "adopted": false,
+        "evidence": "evidence/round-40-native-cu-h8-fourth-target",
+        "final_eight_acceptance": false
+      }
     }
   ]
 }

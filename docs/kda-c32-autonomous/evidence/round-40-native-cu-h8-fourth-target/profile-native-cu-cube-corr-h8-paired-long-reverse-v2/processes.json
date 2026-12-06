@@ -1,0 +1,32 @@
+[
+  {
+    "pid": 760665,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-long-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-paired-long-reverse-v2 --case h8-t131072-varlen --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-long-control-cu-v2 --reverse-bracket --host-poison ",
+    "observed_monotonic": 57307.93433239
+  },
+  {
+    "pid": 760665,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-long-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-paired-long-reverse-v2 --case h8-t131072-varlen --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-long-control-cu-v2 --reverse-bracket --host-poison ",
+    "observed_monotonic": 57310.48195296
+  },
+  {
+    "pid": 760665,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-long-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-paired-long-reverse-v2 --case h8-t131072-varlen --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-long-control-cu-v2 --reverse-bracket --host-poison ",
+    "observed_monotonic": 57313.01864387
+  },
+  {
+    "pid": 760665,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-long-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-paired-long-reverse-v2 --case h8-t131072-varlen --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-long-control-cu-v2 --reverse-bracket --host-poison ",
+    "observed_monotonic": 57315.57061148
+  },
+  {
+    "pid": 760665,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-long-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-paired-long-reverse-v2 --case h8-t131072-varlen --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-cube-corr-h8-long-control-cu-v2 --reverse-bracket --host-poison ",
+    "observed_monotonic": 57318.1004421
+  }
+]

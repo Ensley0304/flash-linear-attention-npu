@@ -7,3 +7,5 @@ V1完整32S0/8Corr已过原精度，短cu仅1.552–1.555×。V2有效退休诊�
 每job仍用原GatePrefix、Norm、Factors、score、SolveScore32、BF16 M/A及原Y/Gamma/Delta。metadata beta/gamma的两bank分别驻留，score及solve工作区可复用；Prepare下一job不得覆盖当前bank beta。最多两job没有增加slot或改变Free最后读者，沿现有真实epoch。无跨核barrier、CPU产品、提前结束或少输出。
 
 新入口只支持H8原3段、零初态、单band128，其他继续正确回退。独立header/entry保留V1最优与trace-off复现。先224/672原CPU及strictV1，再原T16384完整精度、实际末槽审计与同chip正反Task+C64；不以局部等待或半套实现判整体收益。
+
+实际完整结果已完成：224/672/16384原精度、strict前版、实际末槽审计均过，正反guard通过，完整1.613–1.625×，相对前版约4.1–4.8%净益。原始证据round-32；后续早score/ginput/CubeCorr分别独立迭代，不混入本轮归因。

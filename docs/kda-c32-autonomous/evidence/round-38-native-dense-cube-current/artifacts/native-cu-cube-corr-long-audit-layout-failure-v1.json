@@ -1,0 +1,9 @@
+{
+  "scope": "audit harness failure only, before any long-T launch",
+  "case": "h8-t131072-varlen",
+  "actual_tokens": 672,
+  "original_attention_precision_pass": true,
+  "error": "RuntimeError: shape '[32, 128]' is invalid for input of size 0",
+  "cause": "candidate3H per-sequence slots compared to old final-only Native H slots; reference is not a proof of all sequences",
+  "recovery": "preserved original outputs; fresh v2 reference uses actual3H cu AV-role slots; added explicit reference geometry assertion; thresholds/kernel unchanged"
+}

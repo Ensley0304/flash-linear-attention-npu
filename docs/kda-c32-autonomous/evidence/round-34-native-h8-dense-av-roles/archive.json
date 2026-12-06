@@ -1,0 +1,236 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-dense-av-roles-h8-actual-v1-evidence.tar.gz",
+  "archive_sha256": "fd452712a1c1e5d3e5e352758d0611718ee7a0e33d280d94fe66275320ef900b",
+  "files": [
+    {
+      "file": "native-dense-av-roles-h8-chunk1-v1/audit.json",
+      "archive_path": "native-dense-av-roles-h8-chunk1-v1/audit.json",
+      "sha256": "fe897eddb394b3df854f5eb30088dfa7514691921f3dc57ed1c258e1bffc8259"
+    },
+    {
+      "file": "native-dense-av-roles-h8-chunk1-v1/result.json",
+      "archive_path": "native-dense-av-roles-h8-chunk1-v1/result.json",
+      "sha256": "511d138ff3751c012b690e4d3e0fd2e81b8365f4022322719878844c57036c8b"
+    },
+    {
+      "file": "native-dense-av-roles-h8-chunk1-v1/validator.py",
+      "archive_path": "native-dense-av-roles-h8-chunk1-v1/validator.py",
+      "sha256": "2c4fd2e62f7676ca3ed2a78dead5c3313dea1462fd0f04528a9aaea7aa4e57b3"
+    },
+    {
+      "file": "artifacts/native-dense-av-roles-h8-chunk1-v1.log",
+      "archive_path": "artifacts/native-dense-av-roles-h8-chunk1-v1.log",
+      "sha256": "62779d12565b289513c14d892ef2b9d888171a98489edcd4f31ae494bd8b9ff3"
+    },
+    {
+      "file": "native-dense-av-roles-h8-wrap-v1/audit.json",
+      "archive_path": "native-dense-av-roles-h8-wrap-v1/audit.json",
+      "sha256": "90ab22bc5d4b399ec5ff05b716d2ee7cca380caa9cb51ee0922a17fc7eb3ef75"
+    },
+    {
+      "file": "native-dense-av-roles-h8-wrap-v1/result.json",
+      "archive_path": "native-dense-av-roles-h8-wrap-v1/result.json",
+      "sha256": "21cc56ad12d6590ab8d2f2e17a29db644a293393a85f97c84f81110b2adff2ee"
+    },
+    {
+      "file": "native-dense-av-roles-h8-wrap-v1/validator.py",
+      "archive_path": "native-dense-av-roles-h8-wrap-v1/validator.py",
+      "sha256": "2c4fd2e62f7676ca3ed2a78dead5c3313dea1462fd0f04528a9aaea7aa4e57b3"
+    },
+    {
+      "file": "artifacts/native-dense-av-roles-h8-wrap-v1.log",
+      "archive_path": "artifacts/native-dense-av-roles-h8-wrap-v1.log",
+      "sha256": "d7d89507ea081207422fd1126a25718d15a7915d56f2ca90a5657498d32d26f6"
+    },
+    {
+      "file": "native-dense-av-roles-h8-short-v1/audit.json",
+      "archive_path": "native-dense-av-roles-h8-short-v1/audit.json",
+      "sha256": "60277f4d8218755345cc3f95b63623418185aa6315b2b6519cdaa8b804d508cb"
+    },
+    {
+      "file": "native-dense-av-roles-h8-short-v1/result.json",
+      "archive_path": "native-dense-av-roles-h8-short-v1/result.json",
+      "sha256": "b5920f73f9f3b7ec5f85770295e761090406fa34a1d1fefce464223ec1717e27"
+    },
+    {
+      "file": "native-dense-av-roles-h8-short-v1/validator.py",
+      "archive_path": "native-dense-av-roles-h8-short-v1/validator.py",
+      "sha256": "2c4fd2e62f7676ca3ed2a78dead5c3313dea1462fd0f04528a9aaea7aa4e57b3"
+    },
+    {
+      "file": "artifacts/native-dense-av-roles-h8-short-v1.log",
+      "archive_path": "artifacts/native-dense-av-roles-h8-short-v1.log",
+      "sha256": "81b54470d0ba4bf616359ac2a6fe1cbf94adc3a877128d915cfffafda7cc5b72"
+    },
+    {
+      "file": "native-dense-av-roles-h8-paired-short-v1/measurement-guard.json",
+      "archive_path": "native-dense-av-roles-h8-paired-short-v1/measurement-guard.json",
+      "sha256": "6856ac86a26d9e719be269389278c8732bd5eea82a331a15766bbe38eb77af27"
+    },
+    {
+      "file": "native-dense-av-roles-h8-paired-short-v1/profiler_driver.py",
+      "archive_path": "native-dense-av-roles-h8-paired-short-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-dense-av-roles-h8-paired-short-v1/result.json",
+      "archive_path": "native-dense-av-roles-h8-paired-short-v1/result.json",
+      "sha256": "d58ed87bcf5bd6711b640acab3bbd684bb66b7efa7aeaab64b81538437702f8e"
+    },
+    {
+      "file": "native-dense-av-roles-h8-paired-short-v1/task-summary.json",
+      "archive_path": "native-dense-av-roles-h8-paired-short-v1/task-summary.json",
+      "sha256": "ba2c9404cd08ade662f5a69bb56a4fe603d984ea75b1fe33bc32a45d1bc04e09"
+    },
+    {
+      "file": "native-dense-av-roles-h8-paired-short-v1/validator.py",
+      "archive_path": "native-dense-av-roles-h8-paired-short-v1/validator.py",
+      "sha256": "2c4fd2e62f7676ca3ed2a78dead5c3313dea1462fd0f04528a9aaea7aa4e57b3"
+    },
+    {
+      "file": "profile-native-dense-av-roles-h8-paired-short-v1/device_0-sample.json",
+      "archive_path": "profile-native-dense-av-roles-h8-paired-short-v1/all-cases/PROF_000001_20261206082709192_00699162CBLAQDIA/device_0/sample.json",
+      "sha256": "9ef887f66cbdf98dfe6cce208f53cde7bb7d2c5247bf5c2ed9927ceffc7d083b"
+    },
+    {
+      "file": "profile-native-dense-av-roles-h8-paired-short-v1/host-info.json",
+      "archive_path": "profile-native-dense-av-roles-h8-paired-short-v1/all-cases/PROF_000001_20261206082709192_00699162CBLAQDIA/host/info.json",
+      "sha256": "9f3e178de5f2081a3f539cc2ff7d2adf234e9711158f92e7373609ffd1c3a44c"
+    },
+    {
+      "file": "profile-native-dense-av-roles-h8-paired-short-v1/host-sample.json",
+      "archive_path": "profile-native-dense-av-roles-h8-paired-short-v1/all-cases/PROF_000001_20261206082709192_00699162CBLAQDIA/host/sample.json",
+      "sha256": "0b8d4f82e97b0b709548ab8b974e516cb503dd9d030998eaf9b0545eeed83d31"
+    },
+    {
+      "file": "profile-native-dense-av-roles-h8-paired-short-v1/api_statistic_20261206082715.csv",
+      "archive_path": "profile-native-dense-av-roles-h8-paired-short-v1/all-cases/PROF_000001_20261206082709192_00699162CBLAQDIA/mindstudio_profiler_output/api_statistic_20261206082715.csv",
+      "sha256": "4dda47effdedada55a19b1db71440c7c45c4e03d10286dcc6e5d761deaf21e59"
+    },
+    {
+      "file": "profile-native-dense-av-roles-h8-paired-short-v1/msprof_20261206082714.json",
+      "archive_path": "profile-native-dense-av-roles-h8-paired-short-v1/all-cases/PROF_000001_20261206082709192_00699162CBLAQDIA/mindstudio_profiler_output/msprof_20261206082714.json",
+      "sha256": "a58fecab2ea7733a5ba86b807e8d93bc1304efbfc8a15351492ce68c590d601c"
+    },
+    {
+      "file": "profile-native-dense-av-roles-h8-paired-short-v1/op_summary_20261206082715.csv",
+      "archive_path": "profile-native-dense-av-roles-h8-paired-short-v1/all-cases/PROF_000001_20261206082709192_00699162CBLAQDIA/mindstudio_profiler_output/op_summary_20261206082715.csv",
+      "sha256": "a3ae0dd58b9c914c5fa7d1ffbd04ccd1781c4f74cd84d2a84daf2d07f46cdaae"
+    },
+    {
+      "file": "profile-native-dense-av-roles-h8-paired-short-v1/task_time_20261206082715.csv",
+      "archive_path": "profile-native-dense-av-roles-h8-paired-short-v1/all-cases/PROF_000001_20261206082709192_00699162CBLAQDIA/mindstudio_profiler_output/task_time_20261206082715.csv",
+      "sha256": "806fc20714a6e9a21e9685333e7f43e75d791ddb86063ad477d63df08c1764d4"
+    },
+    {
+      "file": "profile-native-dense-av-roles-h8-paired-short-v1/collection-config.json",
+      "archive_path": "profile-native-dense-av-roles-h8-paired-short-v1/collection-config.json",
+      "sha256": "84dee88d571f19ca692923faba663701ef2cc505f6d69f6780ddc1636d5f5233"
+    },
+    {
+      "file": "profile-native-dense-av-roles-h8-paired-short-v1/guard.py",
+      "archive_path": "profile-native-dense-av-roles-h8-paired-short-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-dense-av-roles-h8-paired-short-v1/processes.json",
+      "archive_path": "profile-native-dense-av-roles-h8-paired-short-v1/processes.json",
+      "sha256": "3d887f75c6a8303bc06148e3a63e40d5a7e811c4a1ae4d87b69092cc53924320"
+    },
+    {
+      "file": "artifacts/native-dense-av-roles-h8-paired-short-v1.log",
+      "archive_path": "artifacts/native-dense-av-roles-h8-paired-short-v1.log",
+      "sha256": "2d720d404593899f2c85c50c6bd22dc54488dc16fb422057feccb04908bd6942"
+    },
+    {
+      "file": "native-dense-av-roles-h8-v1/map-build.json",
+      "archive_path": "native-dense-av-roles-h8-v1/map-build.json",
+      "sha256": "2efaf544eb16674439531f810ce190e97ff31ac690af38c38775c42111d70afd"
+    },
+    {
+      "file": "native-dense-av-roles-h8-v1/frozen-source/chunk_kda_fwd_32_cu_split_schedule.h",
+      "archive_path": "native-dense-av-roles-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h",
+      "sha256": "9c667f9d6263c988b1ba7ad8de1615073177d2110b09e8a6ec027bdf4b94305b"
+    },
+    {
+      "file": "native-dense-av-roles-h8-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-dense-av-roles-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "90f162c028af29ffb4d6fa4bd6e0fd43bf44f8256f29f9fb5ff6399f954814cd"
+    },
+    {
+      "file": "native-dense-av-roles-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_early.h",
+      "archive_path": "native-dense-av-roles-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_early.h",
+      "sha256": "649dffc31b87db7e69078bf654e3c25f7a3c4d76453ffa901d4e4559f6e9ade1"
+    },
+    {
+      "file": "native-dense-av-roles-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "archive_path": "native-dense-av-roles-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "sha256": "4bdf249fa1f19d9b1a59a5c6e255c68798de9990127fc621b05c481a1057118a"
+    },
+    {
+      "file": "native-dense-av-roles-h8-v1/frozen-source/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "archive_path": "native-dense-av-roles-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "sha256": "a5a584cf63a59e745312ed1e4f07b3b0ba8ed4b344b5f38b775d267573542c90"
+    },
+    {
+      "file": "native-dense-av-roles-h8-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-dense-av-roles-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-dense-av-roles-h8-v1/frozen-source/chunk_kda_c32_native_dense_av_roles.cpp",
+      "archive_path": "native-dense-av-roles-h8-v1/sources/tests/compile/chunk_kda_c32_native_dense_av_roles.cpp",
+      "sha256": "f90e793c113cc5bdbaf6ab88e8e444f58e9240c183bfacb95228f01fe5873f15"
+    },
+    {
+      "file": "native-dense-av-h8-batch-control-v1/map-build.json",
+      "archive_path": "native-dense-av-h8-batch-control-v1/map-build.json",
+      "sha256": "1d442b79d834dd869e1785292c65184b18e577a570d75d58993f85b81a82ef6e"
+    },
+    {
+      "file": "native-dense-av-h8-batch-control-v1/frozen-source/chunk_kda_fwd_32_cu_split_schedule.h",
+      "archive_path": "native-dense-av-h8-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h",
+      "sha256": "9c667f9d6263c988b1ba7ad8de1615073177d2110b09e8a6ec027bdf4b94305b"
+    },
+    {
+      "file": "native-dense-av-h8-batch-control-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-dense-av-h8-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "90f162c028af29ffb4d6fa4bd6e0fd43bf44f8256f29f9fb5ff6399f954814cd"
+    },
+    {
+      "file": "native-dense-av-h8-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_early.h",
+      "archive_path": "native-dense-av-h8-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_early.h",
+      "sha256": "649dffc31b87db7e69078bf654e3c25f7a3c4d76453ffa901d4e4559f6e9ade1"
+    },
+    {
+      "file": "native-dense-av-h8-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "archive_path": "native-dense-av-h8-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "sha256": "4bdf249fa1f19d9b1a59a5c6e255c68798de9990127fc621b05c481a1057118a"
+    },
+    {
+      "file": "native-dense-av-h8-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "archive_path": "native-dense-av-h8-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_av_roles.h",
+      "sha256": "a5a584cf63a59e745312ed1e4f07b3b0ba8ed4b344b5f38b775d267573542c90"
+    },
+    {
+      "file": "native-dense-av-h8-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-dense-av-h8-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "artifacts/native-dense-av-roles-any-idle-v1.json",
+      "archive_path": "artifacts/native-dense-av-roles-any-idle-v1.json",
+      "sha256": "46bea9415c4a6152bd45cd5b0eaf3ec0274a1ef300031fc87ff8ea75a5275c34"
+    },
+    {
+      "file": "orchestration/run_dense_av_roles_v1.py",
+      "archive_path": "orchestration/run_dense_av_roles_v1.py",
+      "sha256": "b732d5b88a8f3e3d8eaf2d35367500efdbc24a657ef8bfb2f3dddc5d585f9509"
+    },
+    {
+      "file": "orchestration/archive_dense_and_ginput.py",
+      "archive_path": "orchestration/archive_dense_and_ginput.py",
+      "sha256": "f4341171f37a49cb61bd011723d4f65338175e44563b3d2583ea534cc642e7db"
+    }
+  ]
+}

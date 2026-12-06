@@ -6,6 +6,9 @@
 #ifndef KDA_C32_GATE_INPUT_BATCH
 #define KDA_C32_GATE_INPUT_BATCH false
 #endif
+#ifndef KDA_C32_GATE_PREFIX_REPEAT_SCAN
+#define KDA_C32_GATE_PREFIX_REPEAT_SCAN false
+#endif
 
 namespace KdaForward::Arch22::Chunk32 {
 // S0 safe-gate activation and one complete 32-row prefix for one value head.
@@ -50,7 +53,20 @@ __aicore__ inline void ActivateSafeGatePrefix32(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Div(gate, gate, scratch, count);
     AscendC::PipeBarrier<PIPE_V>();
-    for (uint32_t row = 1; row < Chunk; ++row) {
+    if constexpr(KDA_C32_GATE_PREFIX_REPEAT_SCAN) {
+        // Separate complete source/destination buffers at every level.
+        // Each repeat covers 64 contiguous FP32 values (one half row).
+        for(uint32_t level=0;level<5;++level) {
+            const uint32_t step=1U<<level;
+            auto src=(level&1U)?scratch:gate;
+            auto dst=(level&1U)?gate:scratch;
+            AscendC::Copy(dst.ReinterpretCast<uint32_t>(),src.ReinterpretCast<uint32_t>(),uint64_t(64),uint8_t(2*step),{1,1,8,8});
+            AscendC::Add(dst[step*KeyDim],src[step*KeyDim],src,uint64_t(64),uint8_t(2*(Chunk-step)),{1,1,1,8,8,8});
+            AscendC::PipeBarrier<PIPE_V>();
+        }
+        AscendC::Copy(gate.ReinterpretCast<uint32_t>(),scratch.ReinterpretCast<uint32_t>(),uint64_t(64),uint8_t(64),{1,1,8,8});
+        AscendC::PipeBarrier<PIPE_V>();
+    } else for (uint32_t row = 1; row < Chunk; ++row) {
         AscendC::Add(gate[row * KeyDim], gate[row * KeyDim],
                      gate[(row - 1) * KeyDim], KeyDim);
         AscendC::PipeBarrier<PIPE_V>();

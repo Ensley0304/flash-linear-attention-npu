@@ -1,0 +1,14 @@
+[
+  {
+    "pid": 699162,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-dense-av-roles-h8-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/native-dense-av-roles-h8-paired-short-v1 --case h8-t16384-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-dense-av-h8-batch-control-v1 --host-poison ",
+    "observed_monotonic": 55650.70144561
+  },
+  {
+    "pid": 699162,
+    "own": true,
+    "command": "",
+    "observed_monotonic": 55653.24637978
+  }
+]

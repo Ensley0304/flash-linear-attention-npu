@@ -1,0 +1,346 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-cu-av-repeat-h8-actual-v1-evidence.tar.gz",
+  "archive_sha256": "bed9f695130f1efc5417290498218f6a90f788627ed3423cb2908c43063eb5c0",
+  "files": [
+    {
+      "file": "native-cu-av-repeat-h8-odd-cu-v1/audit.json",
+      "archive_path": "native-cu-av-repeat-h8-odd-cu-v1/audit.json",
+      "sha256": "29f01d83a1e7aca4f9b50d45a2cf06d741619da126472d15ca62fe2a9493555f"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-odd-cu-v1/result.json",
+      "archive_path": "native-cu-av-repeat-h8-odd-cu-v1/result.json",
+      "sha256": "58f07ac0f159be3f6301b8dea2df75818e95dc1c8cdf7b5b595d47e0c89f0eea"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-odd-cu-v1/validator.py",
+      "archive_path": "native-cu-av-repeat-h8-odd-cu-v1/validator.py",
+      "sha256": "2c4fd2e62f7676ca3ed2a78dead5c3313dea1462fd0f04528a9aaea7aa4e57b3"
+    },
+    {
+      "file": "artifacts/native-cu-av-repeat-h8-odd-cu-v1.log",
+      "archive_path": "artifacts/native-cu-av-repeat-h8-odd-cu-v1.log",
+      "sha256": "1bfea92b311a4622020d236872c1fa8581b60cf4c70a148443a893318d1de4df"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-wrap-cu-v1/audit.json",
+      "archive_path": "native-cu-av-repeat-h8-wrap-cu-v1/audit.json",
+      "sha256": "e27e46e729b9fb27a81cc26f0b0572f436c73f2c2481f2e70a9b55b007e120f1"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-wrap-cu-v1/result.json",
+      "archive_path": "native-cu-av-repeat-h8-wrap-cu-v1/result.json",
+      "sha256": "284a9c6b95c197a2bed772a6dc47c2989a561d19dff771dfa12c1ba0c2651c2c"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-wrap-cu-v1/validator.py",
+      "archive_path": "native-cu-av-repeat-h8-wrap-cu-v1/validator.py",
+      "sha256": "2c4fd2e62f7676ca3ed2a78dead5c3313dea1462fd0f04528a9aaea7aa4e57b3"
+    },
+    {
+      "file": "artifacts/native-cu-av-repeat-h8-wrap-cu-v1.log",
+      "archive_path": "artifacts/native-cu-av-repeat-h8-wrap-cu-v1.log",
+      "sha256": "cb11aca7c6b95e4f4ed293836b2eb0d29eda9c58997d74faa22a84f3d977f882"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-short-v1/audit.json",
+      "archive_path": "native-cu-av-repeat-h8-short-v1/audit.json",
+      "sha256": "ce75b90b42a0f994102af1e2ae155f8eb1ded5b9ecf09c26a6ca95b93125a903"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-short-v1/result.json",
+      "archive_path": "native-cu-av-repeat-h8-short-v1/result.json",
+      "sha256": "5e39a5381f74642c2fb261d56b4688a681f98e52e6bb95ce39e2e81765710170"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-short-v1/validator.py",
+      "archive_path": "native-cu-av-repeat-h8-short-v1/validator.py",
+      "sha256": "2c4fd2e62f7676ca3ed2a78dead5c3313dea1462fd0f04528a9aaea7aa4e57b3"
+    },
+    {
+      "file": "artifacts/native-cu-av-repeat-h8-short-v1.log",
+      "archive_path": "artifacts/native-cu-av-repeat-h8-short-v1.log",
+      "sha256": "d6ba1b75485bb49a8178796f83b376e8662c3c23796d2d8e3502051796688447"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-paired-short-v1/measurement-guard.json",
+      "archive_path": "native-cu-av-repeat-h8-paired-short-v1/measurement-guard.json",
+      "sha256": "0c5c2c24662aef7dca2a716d3c7b2ae1fcbb230c1fce72165d36eae9016c2e25"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-paired-short-v1/profiler_driver.py",
+      "archive_path": "native-cu-av-repeat-h8-paired-short-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-paired-short-v1/result.json",
+      "archive_path": "native-cu-av-repeat-h8-paired-short-v1/result.json",
+      "sha256": "9b708234beedd5186eedecc9afb3396bab24a10a7117fc419098d58bea5c92bc"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-paired-short-v1/task-summary.json",
+      "archive_path": "native-cu-av-repeat-h8-paired-short-v1/task-summary.json",
+      "sha256": "e4480cc7546287f398c46cd58ef039fcf3bfd3a5db5e47fb16162e62e063ce57"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-paired-short-v1/validator.py",
+      "archive_path": "native-cu-av-repeat-h8-paired-short-v1/validator.py",
+      "sha256": "2c4fd2e62f7676ca3ed2a78dead5c3313dea1462fd0f04528a9aaea7aa4e57b3"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-v1/device_0-sample.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-v1/all-cases/PROF_000001_20261206083159266_00711688AOJPRNNC/device_0/sample.json",
+      "sha256": "e0698190c4d82de4028725da5f948a5a9fa36b31605383c3da9533c31ee95b8d"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-v1/host-info.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-v1/all-cases/PROF_000001_20261206083159266_00711688AOJPRNNC/host/info.json",
+      "sha256": "76c106349a7dacfb38b5a382fefbb6cc18a7866896224f649ee5d36931a5484f"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-v1/host-sample.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-v1/all-cases/PROF_000001_20261206083159266_00711688AOJPRNNC/host/sample.json",
+      "sha256": "346cab150795efe2464957bb87fcd42bc4d91186b5b636eef794d1bd35752bde"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-v1/api_statistic_20261206083205.csv",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-v1/all-cases/PROF_000001_20261206083159266_00711688AOJPRNNC/mindstudio_profiler_output/api_statistic_20261206083205.csv",
+      "sha256": "7e0f1f00f12820d6800c27b20c4ab0a7d1eced1343b1e081c94889e21688e1e7"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-v1/msprof_20261206083204.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-v1/all-cases/PROF_000001_20261206083159266_00711688AOJPRNNC/mindstudio_profiler_output/msprof_20261206083204.json",
+      "sha256": "18e1b15474ca50c9a73159b82e72654516a04f6f5173a9edc9e06e45e6bb5e4f"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-v1/op_summary_20261206083205.csv",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-v1/all-cases/PROF_000001_20261206083159266_00711688AOJPRNNC/mindstudio_profiler_output/op_summary_20261206083205.csv",
+      "sha256": "ae7b16d81d02a8e9d5b6eb02d0265a80ebc0085009c021d8e9d65de9026c5bcb"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-v1/task_time_20261206083205.csv",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-v1/all-cases/PROF_000001_20261206083159266_00711688AOJPRNNC/mindstudio_profiler_output/task_time_20261206083205.csv",
+      "sha256": "1c7124dec3408355b262915fa93a859ea95a2356618083b77ec07129df1d9e1a"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-v1/collection-config.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-v1/collection-config.json",
+      "sha256": "dbbe75fac9b269805356e07d8f405cabaa5bea99b8efd37c7d4498c2bb986aad"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-v1/guard.py",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-v1/processes.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-v1/processes.json",
+      "sha256": "888fb852553e606d496ae3044c547e77beeb28355d77d13432ef625d19391f03"
+    },
+    {
+      "file": "artifacts/native-cu-av-repeat-h8-paired-short-v1.log",
+      "archive_path": "artifacts/native-cu-av-repeat-h8-paired-short-v1.log",
+      "sha256": "ec2e1152b2bc02a5a3e83b0ff00aa2cf60cd84dee60204be522d41a56c93b2d8"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-paired-short-reverse-v1/measurement-guard.json",
+      "archive_path": "native-cu-av-repeat-h8-paired-short-reverse-v1/measurement-guard.json",
+      "sha256": "6f90dd9135872495d256fd25b814f3e3c6b0863a834ef30d21ebde0154a55450"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-paired-short-reverse-v1/profiler_driver.py",
+      "archive_path": "native-cu-av-repeat-h8-paired-short-reverse-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-paired-short-reverse-v1/result.json",
+      "archive_path": "native-cu-av-repeat-h8-paired-short-reverse-v1/result.json",
+      "sha256": "9432daf8a0c97bec39fd30a88127fa4a22bea9788e5858166ad2f7bf2ed8ebb7"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-paired-short-reverse-v1/task-summary.json",
+      "archive_path": "native-cu-av-repeat-h8-paired-short-reverse-v1/task-summary.json",
+      "sha256": "946b92ab17b28d5f14d0422e582755d906e65f5846761662ab7e46dbcce37805"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-paired-short-reverse-v1/validator.py",
+      "archive_path": "native-cu-av-repeat-h8-paired-short-reverse-v1/validator.py",
+      "sha256": "2c4fd2e62f7676ca3ed2a78dead5c3313dea1462fd0f04528a9aaea7aa4e57b3"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/device_0-sample.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206083219558_00712695QHBCINQA/device_0/sample.json",
+      "sha256": "502cb2844c6c6bd26b97be91bb19876b7d7b7e53f6d496eb9476f28fd7111757"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/host-info.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206083219558_00712695QHBCINQA/host/info.json",
+      "sha256": "5ab578e6baa2a54fb4dd314a762271a6df9b5fa742ef23a3c464d48a47bf3686"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/host-sample.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206083219558_00712695QHBCINQA/host/sample.json",
+      "sha256": "8f4f193e11ca658cabd7f5d5f0d0d8963273a9d1b817ce38445c02a8caea972e"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/api_statistic_20261206083227.csv",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206083219558_00712695QHBCINQA/mindstudio_profiler_output/api_statistic_20261206083227.csv",
+      "sha256": "5ab80d7e32390099c8fc4823fb6d044b585fb97183377da9d0016d329d889860"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/msprof_20261206083226.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206083219558_00712695QHBCINQA/mindstudio_profiler_output/msprof_20261206083226.json",
+      "sha256": "35af128ffba5170b8bc842627892c03c06a8493dc748b1875be0312f79d92c09"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/op_summary_20261206083227.csv",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206083219558_00712695QHBCINQA/mindstudio_profiler_output/op_summary_20261206083227.csv",
+      "sha256": "4d5ccfd507d8cb27d4bd7f1fc0192363696075b3ece2f3153aff7c7df2796b5f"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/task_time_20261206083227.csv",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/all-cases/PROF_000001_20261206083219558_00712695QHBCINQA/mindstudio_profiler_output/task_time_20261206083227.csv",
+      "sha256": "54f2ed23456e9b876203d43c5ed871e2e4cac765e25414958bbf24fd08d42f63"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/collection-config.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/collection-config.json",
+      "sha256": "20543ffeab2b862afe71279119ee161d4026c5cc8f50cc847d400df04b673f46"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/guard.py",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/processes.json",
+      "archive_path": "profile-native-cu-av-repeat-h8-paired-short-reverse-v1/processes.json",
+      "sha256": "459afd70f9648a9aa5582007fb96445edd2e2833dd5c04bef32140703658a47b"
+    },
+    {
+      "file": "artifacts/native-cu-av-repeat-h8-paired-short-reverse-v1.log",
+      "archive_path": "artifacts/native-cu-av-repeat-h8-paired-short-reverse-v1.log",
+      "sha256": "6e55f2c4eda4985a965163e38bc32b371ef6044d85077cb2038d4a21df9f0540"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-v1/map-build.json",
+      "archive_path": "native-cu-av-repeat-h8-v1/map-build.json",
+      "sha256": "0d35e7f01e4155a39d07215cd84cdb2d57446fe1dd22de198d14844511ef6160"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-v1/frozen-source/chunk_kda_fwd_32_cu_split_schedule.h",
+      "archive_path": "native-cu-av-repeat-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h",
+      "sha256": "9c667f9d6263c988b1ba7ad8de1615073177d2110b09e8a6ec027bdf4b94305b"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-cu-av-repeat-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "f52e0aff1f4778f926b973bc9d0e62a39a1a314870ea02f85cc5665ed7fcb5fb"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_early.h",
+      "archive_path": "native-cu-av-repeat-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_early.h",
+      "sha256": "649dffc31b87db7e69078bf654e3c25f7a3c4d76453ffa901d4e4559f6e9ade1"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "archive_path": "native-cu-av-repeat-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "sha256": "4bdf249fa1f19d9b1a59a5c6e255c68798de9990127fc621b05c481a1057118a"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-av-repeat-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-av-repeat-h8-v1/frozen-source/chunk_kda_c32_native_cu_av_early.cpp",
+      "archive_path": "native-cu-av-repeat-h8-v1/sources/tests/compile/chunk_kda_c32_native_cu_av_early.cpp",
+      "sha256": "f63a9c469c2d7224638f97a3f7691b115fb5ab9662b6824832fc3cfa03ca4ebc"
+    },
+    {
+      "file": "native-cu-av-repeat-off-control-v1/map-build.json",
+      "archive_path": "native-cu-av-repeat-off-control-v1/map-build.json",
+      "sha256": "09f2ea473d3c5f5e4991d4ed257cc076a1f83f5938281701e75b1397378c29d9"
+    },
+    {
+      "file": "native-cu-av-repeat-off-control-v1/frozen-source/chunk_kda_fwd_32_cu_split_schedule.h",
+      "archive_path": "native-cu-av-repeat-off-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h",
+      "sha256": "9c667f9d6263c988b1ba7ad8de1615073177d2110b09e8a6ec027bdf4b94305b"
+    },
+    {
+      "file": "native-cu-av-repeat-off-control-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-cu-av-repeat-off-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "f52e0aff1f4778f926b973bc9d0e62a39a1a314870ea02f85cc5665ed7fcb5fb"
+    },
+    {
+      "file": "native-cu-av-repeat-off-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_early.h",
+      "archive_path": "native-cu-av-repeat-off-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_early.h",
+      "sha256": "649dffc31b87db7e69078bf654e3c25f7a3c4d76453ffa901d4e4559f6e9ade1"
+    },
+    {
+      "file": "native-cu-av-repeat-off-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "archive_path": "native-cu-av-repeat-off-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "sha256": "4bdf249fa1f19d9b1a59a5c6e255c68798de9990127fc621b05c481a1057118a"
+    },
+    {
+      "file": "native-cu-av-repeat-off-control-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-av-repeat-off-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-av-repeat-off-control-v1/frozen-source/chunk_kda_c32_native_cu_av_early.cpp",
+      "archive_path": "native-cu-av-repeat-off-control-v1/sources/tests/compile/chunk_kda_c32_native_cu_av_early.cpp",
+      "sha256": "f63a9c469c2d7224638f97a3f7691b115fb5ab9662b6824832fc3cfa03ca4ebc"
+    },
+    {
+      "file": "native-cu-av-ginput-h8-v1/map-build.json",
+      "archive_path": "native-cu-av-ginput-h8-v1/map-build.json",
+      "sha256": "259fb45611ecca110872e44645b99193cf537030c3447aeeff127a63344455fb"
+    },
+    {
+      "file": "native-cu-av-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_cu_split_schedule.h",
+      "archive_path": "native-cu-av-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h",
+      "sha256": "9c667f9d6263c988b1ba7ad8de1615073177d2110b09e8a6ec027bdf4b94305b"
+    },
+    {
+      "file": "native-cu-av-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_gate.h",
+      "archive_path": "native-cu-av-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h",
+      "sha256": "90f162c028af29ffb4d6fa4bd6e0fd43bf44f8256f29f9fb5ff6399f954814cd"
+    },
+    {
+      "file": "native-cu-av-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_early.h",
+      "archive_path": "native-cu-av-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_early.h",
+      "sha256": "649dffc31b87db7e69078bf654e3c25f7a3c4d76453ffa901d4e4559f6e9ade1"
+    },
+    {
+      "file": "native-cu-av-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "archive_path": "native-cu-av-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "sha256": "4bdf249fa1f19d9b1a59a5c6e255c68798de9990127fc621b05c481a1057118a"
+    },
+    {
+      "file": "native-cu-av-ginput-h8-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-av-ginput-h8-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-av-ginput-h8-v1/frozen-source/chunk_kda_c32_native_cu_av_early.cpp",
+      "archive_path": "native-cu-av-ginput-h8-v1/sources/tests/compile/chunk_kda_c32_native_cu_av_early.cpp",
+      "sha256": "f63a9c469c2d7224638f97a3f7691b115fb5ab9662b6824832fc3cfa03ca4ebc"
+    },
+    {
+      "file": "artifacts/native-cu-av-repeat-any-idle-v1.json",
+      "archive_path": "artifacts/native-cu-av-repeat-any-idle-v1.json",
+      "sha256": "0561dbb8d06ca9b566d090be6bbc26d01a2b4b849940b14e6c2d9d063c1873a1"
+    },
+    {
+      "file": "orchestration/run_cu_av_repeat_v1.py",
+      "archive_path": "orchestration/run_cu_av_repeat_v1.py",
+      "sha256": "94dbe7abcc0f657bc7cb1ec37628d0903d076968f7bca613a18ffeb2068322b3"
+    },
+    {
+      "file": "orchestration/archive_cu_repeat_actual.py",
+      "archive_path": "orchestration/archive_cu_repeat_actual.py",
+      "sha256": "5d8a401161d3cc81943c70d7edc7d29bf8a148c44a54f59bdf3de973bab7ae33"
+    }
+  ]
+}

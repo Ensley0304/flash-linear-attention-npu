@@ -1,3 +1,34 @@
+最新：4/8候选（四个cu）重复>=1.8，见round-28/37/40。公开route仍G5，最终验收未完成，goal active。
+当前唯一NPU runner /tmp/run_single_free_repeat_ginput_v1.py，local session25004，先核ps/log勿重复启动。
+Merge /session99335已terminal0，全部原精度/strict/guard过但比SingleFree慢0.2–0.9%，不采用。
+当前仅在SingleFree+ginput最好底座单独开repeat prefix，新舍入需原FP64，不要求strict前版。
+CuCubeCorr长 /session36395已terminal0，672及131072原FP64、实际beta-K/V/Gamma审计和正反guard全过，
+完整1.819815–1.821882，原始包fb6b6feaf5b4ecb4ee4c05aa06c71cc54f7c738fb5cb1ab44bb730ce73db218e，476863643bytes，已下载/解包round-40。
+早先v1/session47762审计布局越界已保留round-38，v2换实际3H槽对照并加布局断言，没改kernel/CPU门槛。
+H8dense SingleFree+ginput /session78237 terminal0，32/672/16384原精度+strict matched Native过，
+原guard正反过1.773–1.777，1700–1707us，比Nativeginput1733–1737快1.8–2%，尚未1.8。
+SingleFree/Merge实际证据正打包，CPU archive session96298，勿重复写同名包；完成后下载归档round-41。
+H8dense CubeCorr完整正确但1748us稍慢于Nativeginput，不采用。后续完整V64/C16+40S0方案尚未实现。
+R32..40全部已下载/hash/解包；R38包括Dense实际与long初审失败，R39当前3目标对象byteequal（2H4+H8短），
+4个目标源码需运行audit_cube_checkpoint_index.py核staged，当前工具与R39冻结工具一致。
+上一push388cf8097；其后WIP均本窗口，待此次source/evidence索引审计后commit正常push。
+以下旧恢复点仅历史，以本段和实时ps为准。
+
+最新：3/8候选重复达1.8，H4cu两项round-28、H8cu短CubeCorr round-37。源码生产route仍G5。
+当前唯一NPU runner /tmp/run_cu_cube_corr_long_v1.py，local session47762。先核ps/log，勿重复启动。
+先长配置672和原131072的matched Native ginput控制完整FP64/capture，再CubeCorr同case原FP64和实际beta-K/V审计，后完整Task正反。
+H8 dense CubeCorr /session21006已terminal0，原32/672/16384精度和实际产物审计全过，但正反1748–1751us，完整1.726–1.728，
+matched Native ginput控制1735–1738us更快，不采用DenseCubeCorr。该Native ginput约1.74，仍差约3.3%下降。
+新single-free+ginput H8dense已编译，native-single-free-ginput-h8-v1；此前V11只有foreign拒绝、无有效速度，
+所以这是首次同最新ginput底座有效测量的准备，尚未启动NPU。可等long runner终止后32/672/full原FP64+strict matched control后Task正反。
+R32..37全部包已下载/hash校验/展开；R34/35两份，R36prefix小益，R37三目标证据；所有新README已写。
+上一push388cf8097。其后WIP均本窗口，未再次提交；应做当前源码/工具/原始字节index审计并commit正常push。
+CubeCorr完整实现已无Dready/CorrReady等待，40AV全部在线S0；原型exportfalse无尾barrier，原fp32辅助末态strict旧失败分列。
+DenseCubeCorr完整正确但略慢，不以组件成功作整体收益；需要改善可测Native路径或完整V64多state方案。
+下一可设计：H8dense CubeCorr value64/C16+P4、40S0，保留全部八head双value链，
+需要真实Free覆盖两band及独立flags索引，不能只把旧Bands改2后沿Tasks8地址。尚未实现，勿宣称慢/快。
+目标active、未最终验收八项/路由/ATK。以下均旧记录，以本段与实际ps为准。
+
 最新状态：H4三段cu短/长已重复候选达标1.841–1.844及1.891–1.902，2/8，见round-28。
 H8 CuPair完整正确但慢2892us；新CuAVRoles完整原精度+strictNative过，正反1.552–1.555，见round-29/30。
 最新诊断 /tmp/run_cu_av_trace_v2.py，session91406已经terminal0，原精度/strict和诊断窗口guard通过。

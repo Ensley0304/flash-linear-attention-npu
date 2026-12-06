@@ -5,11 +5,21 @@ from pathlib import Path
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--context',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--compact-output',type=Path,help='save actual NPU outputs/workspace and input hashes, no regenerated FULL values')
+    p.add_argument('--reference-context',type=Path,help='actual matched-input old factor slots for CubeCorr beta-K audit')
     a=p.parse_args()
     import torch
     torch.set_num_threads(1);ctx=torch.load(a.context,map_location='cpu',weights_only=False)
     assert ctx['native_resident'] and ctx['capture_scope'].startswith('actual final resident slots')
     h=ctx['case']['heads'];n=ctx['case']['tokens']//32;raw=ctx['pool_workspace'];rows=[]
+    reference=torch.load(a.reference_context,map_location='cpu',weights_only=False) if a.reference_context else None
+    cube_corr=ctx.get('cube_corr',ctx.get('cu_cube_corr',False))
+    if cube_corr:
+        assert reference is not None or 'resident_kplus' in ctx
+        if reference is not None:
+            assert reference['case']==ctx['case'] and reference['cu_seqlens']==ctx['cu_seqlens']
+            assert reference['pool_layout']['head_bytes']==ctx['pool_layout']['head_bytes'] and reference['pool_layout']['slot_bytes']==ctx['pool_layout']['slot_bytes']
+            if ctx.get('cu_parallel'):
+                assert reference.get('cu_parallel') and reference['pool_layout']['tasks']==ctx['pool_layout']['tasks'],'per-sequence CubeCorr audit requires actual per-sequence reference slots; final-only Native slots cannot prove all sequences'
     jobs=[(c,c,0) for c in range(max(0,n-4),n)]
     if ctx.get('cu_parallel',False):
         assert h in (4,8) and ctx['pool_layout']['tasks']==3*h and ctx['pool_layout']['consumers']==(16 if ctx.get('cu_av_roles') else 8 if h==4 else 12)
@@ -36,6 +46,14 @@ def main():
                 packed=raw[base+52*1024:base+60*1024].view(torch.bfloat16).reshape(32,128)
                 original=ctx['inputs'][2][0,chunk*32:(chunk+1)*32,head,:].contiguous() if 'inputs' in ctx else ctx['resident_input_v'][len(rows)]
                 row['raw_v_uint8_equal']=torch.equal(packed.view(torch.uint8),original.view(torch.uint8))
+            if cube_corr:
+                beta=raw[meta:meta+128].view(torch.float32)
+                old_k=reference['pool_workspace'][base+32*1024:base+40*1024].view(torch.bfloat16).reshape(32,128) if reference is not None else ctx['resident_kplus'][len(rows)]
+                original=ctx['inputs'][2][0,chunk*32:(chunk+1)*32,head,:].contiguous() if 'inputs' in ctx else ctx['resident_input_v'][len(rows)]
+                kn=raw[base+32*1024:base+40*1024].view(torch.bfloat16).reshape(32,128)
+                bv=raw[base+52*1024:base+60*1024].view(torch.bfloat16).reshape(32,128)
+                row['negative_beta_k_uint8_equal']=torch.equal(kn.view(torch.uint8),(-(old_k.float()*beta[:,None])).bfloat16().view(torch.uint8))
+                row['beta_v_uint8_equal']=torch.equal(bv.view(torch.uint8),(original.float()*beta[:,None]).bfloat16().view(torch.uint8))
             if ctx.get('wu_gamma',False):
                 assert slot_bytes==204*1024
                 def bf(at,r,c):return raw[base+at:base+at+r*c*2].view(torch.bfloat16).reshape(r,c)
@@ -71,6 +89,12 @@ def main():
         context_sha256=hashlib.sha256(a.context.read_bytes()).hexdigest(),auditor_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         loaded_case=ctx['case'],rows=rows,passed=all(r['gamma_diagonal_uint8_equal'] and r['finite'] and r.get('raw_v_uint8_equal',True) for r in rows))
     report['gamma_storage']='eight packed NZ diagonal fractals only' if ctx.get('packed_gamma',False) else 'dense ND diagonal'
+    if cube_corr:
+        eye=raw[-2048:].view(torch.bfloat16).reshape(32,32)
+        report['cube_corr_identity_uint8_equal']=torch.equal(eye.view(torch.uint8),torch.eye(32).bfloat16().view(torch.uint8))
+        report['scope']='actual final per-sequence slots: Gamma, negative beta-K against matched actual old K factors, beta-V and Cube identity; not every chunk or a speed result'
+        report['passed'] &= report['cube_corr_identity_uint8_equal'] and all(r['negative_beta_k_uint8_equal'] and r['beta_v_uint8_equal'] for r in rows)
+        if reference is not None:report['reference_context_sha256']=hashlib.sha256(a.reference_context.read_bytes()).hexdigest()
     if ctx.get('wu_gamma',False):
         report['scope']='actual final resident Gamma, online beta operands and W/U dot bounds; not every chunk or a speed result'
         u_key='U_bf16' if ctx.get('wu_cube_y',False) else 'U_fp32'
@@ -93,9 +117,14 @@ def main():
         item['wu_cube_y']=ctx.get('wu_cube_y',False)
         item['cu_parallel']=ctx.get('cu_parallel',False)
         item['cu_av_roles']=ctx.get('cu_av_roles',False)
+        item['cu_cube_corr']=ctx.get('cu_cube_corr',False)
+        item['cube_corr']=cube_corr
         item['cu_seqlens']=ctx.get('cu_seqlens')
         if ctx.get('pack_v',False) or ctx.get('wu_gamma',False):
             item['resident_input_v']=torch.stack([ctx['inputs'][2][0,c*32:(c+1)*32,head,:].contiguous() for c in range(max(0,n-4),n) for head in range(h)])
+        if cube_corr:
+            item['resident_input_v']=torch.stack([ctx['inputs'][2][0,c*32:(c+1)*32,head,:].contiguous() for c,local,seq in jobs for head in range(h)])
+            item['resident_kplus']=torch.stack([reference['pool_workspace'][((seq*h+head)*ctx['pool_layout']['head_bytes']+(local%4)*ctx['pool_layout']['slot_bytes'])+32*1024:((seq*h+head)*ctx['pool_layout']['head_bytes']+(local%4)*ctx['pool_layout']['slot_bytes'])+40*1024].view(torch.bfloat16).reshape(32,128) for c,local,seq in jobs for head in range(h)])
         item['input_identity']=[dict(shape=list(z.shape),dtype=str(z.dtype),sha256=hashlib.sha256(z.contiguous().view(torch.uint8).numpy().tobytes()).hexdigest()) for z in ctx['inputs']]
         item['original_context_sha256']=report['context_sha256']
         torch.save(item,a.compact_output)

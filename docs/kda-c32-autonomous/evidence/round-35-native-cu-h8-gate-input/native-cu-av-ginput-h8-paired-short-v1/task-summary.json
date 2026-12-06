@@ -1,0 +1,63 @@
+{
+  "case": "h8-t16384-varlen",
+  "C32": {
+    "samples_us": [
+      1628.68,
+      1622.96,
+      1619.32,
+      1626.84,
+      1632.54
+    ],
+    "median_us": 1626.84,
+    "min_us": 1619.32,
+    "max_us": 1632.54
+  },
+  "C64_complete": {
+    "samples_us": [
+      2790.0,
+      2798.4,
+      2795.62,
+      2790.78,
+      2791.94
+    ],
+    "median_us": 2791.94,
+    "min_us": 2790.0,
+    "max_us": 2798.4
+  },
+  "C64_over_C32": 1.7161736864104646,
+  "mapping": [
+    "0",
+    "20",
+    "40"
+  ],
+  "occupancy_verified": false,
+  "original_precision_verified": false,
+  "target_accepted": false,
+  "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+  "baseline_before": {
+    "samples_us": [
+      1684.3,
+      1679.64,
+      1682.18,
+      1690.94,
+      1670.1
+    ],
+    "median_us": 1682.18,
+    "min_us": 1670.1,
+    "max_us": 1690.94
+  },
+  "baseline_after": {
+    "samples_us": [
+      1679.84,
+      1684.96,
+      1684.1,
+      1676.16,
+      1683.84
+    ],
+    "median_us": 1683.84,
+    "min_us": 1676.16,
+    "max_us": 1684.96
+  },
+  "before_over_candidate": 1.03401686705515,
+  "after_over_candidate": 1.0350372501290845
+}

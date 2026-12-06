@@ -1,0 +1,12 @@
+{
+  "windows": [
+    {
+      "begin_monotonic": 57314.63388227,
+      "end_monotonic": 57315.53286818,
+      "scope": "baseline brackets, candidate, warmups and C64"
+    }
+  ],
+  "policy": "existing guard; two-second padding",
+  "foreign_in_padded_windows": [],
+  "no_foreign_observed_in_padded_windows": true
+}

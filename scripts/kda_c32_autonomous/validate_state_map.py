@@ -101,16 +101,25 @@ def main():
                 assert h in (4,8) and case['varlen'] and value_bands==1 and not wu_gamma
                 expected_layout.update(tasks=3*h,consumers=16 if receipt.get('cu_av_roles') else 8 if h==4 else 12)
                 if receipt.get('cu_av_roles'):
-                    assert h==8 and receipt['roles']==dict(score_aic=4,state_aic=16,s0_aiv=32,corr_aiv=8)
+                    assert h==8 and receipt['roles']==dict(score_aic=4,state_aic=16,s0_aiv=40 if receipt.get('cu_cube_corr') else 32,corr_aiv=0 if receipt.get('cu_cube_corr') else 8)
                     expected_layout['ready_epoch_bytes']=4096
+                    if receipt.get('cu_cube_corr'):expected_layout['cube_corr_identity_bytes']=2048
+            if receipt.get('dense_av_roles'):
+                assert h==8 and not case['varlen'] and value_bands==1 and not wu_gamma and not receipt.get('trace_enabled')
+                assert receipt['roles']==dict(score_aic=12,state_aic=8,s0_aiv=40 if receipt.get('dense_cube_corr') else 32,corr_aiv=0 if receipt.get('dense_cube_corr') else 8)
+                expected_layout['ready_epoch_bytes']=2048
+                if receipt.get('dense_cube_corr'):expected_layout['cube_corr_identity_bytes']=2048
             assert receipt['pool_layout']==expected_layout
             WORKSPACE=h*(4*(205 if wu_gamma else 181)*1024+(180*1024+3648)*value_bands+512)+(34 if wu_cube_y else 32)*1024
             if receipt.get('cu_parallel'):
-                WORKSPACE=3*h*4*181*1024+expected_layout['consumers']*180*1024+3*h*(3648+512)+32*1024+expected_layout.get('ready_epoch_bytes',0)
+                WORKSPACE=3*h*4*181*1024+expected_layout['consumers']*180*1024+3*h*(3648+512)+32*1024+expected_layout.get('ready_epoch_bytes',0)+expected_layout.get('cube_corr_identity_bytes',0)
                 assert receipt['workspace_bytes']==WORKSPACE
             if receipt.get('dynamic_consumers'):
                 assert receipt['state_transfer_epoch_bytes_per_logical_head']==128
                 WORKSPACE+=h*value_bands*128
+            if receipt.get('dense_av_roles'):
+                WORKSPACE+=2048+expected_layout.get('cube_corr_identity_bytes',0)
+                assert receipt['workspace_bytes']==WORKSPACE
             if receipt.get('trace_enabled'):WORKSPACE+=(60 if receipt.get('cu_av_roles') else 20)*1024
         else:
             assert receipt['pool_layout']==dict(slot_bytes=276*1024,head_bytes=4*277*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*value_bands,identity_bytes=32*1024)
@@ -180,7 +189,7 @@ def main():
         snapshots.append((out.cpu().clone(),snapshot()))
     correctness_end=time.monotonic()
     def capture_products():
-        if native:return dict(native_resident=True,cu_parallel=receipt.get('cu_parallel',False),cu_av_roles=receipt.get('cu_av_roles',False),wu_gamma=receipt.get('wu_gamma',False),wu_m_beta=receipt.get('wu_m_beta',False),wu_cube_y=receipt.get('wu_cube_y',False),packed_gamma=receipt.get('packed_gamma',False),pack_v=receipt.get('pack_v',False),cu_seqlens=cu if case['varlen'] else None,pool_workspace=workspace.cpu(),pool_layout=receipt['pool_layout'],capture_scope='actual final resident slots; native Gamma/M/A, no rank products')
+        if native:return dict(native_resident=True,cu_parallel=receipt.get('cu_parallel',False),cu_av_roles=receipt.get('cu_av_roles',False),cu_cube_corr=receipt.get('cu_cube_corr',False),cube_corr=receipt.get('cu_cube_corr',False) or receipt.get('dense_cube_corr',False),wu_gamma=receipt.get('wu_gamma',False),wu_m_beta=receipt.get('wu_m_beta',False),wu_cube_y=receipt.get('wu_cube_y',False),packed_gamma=receipt.get('packed_gamma',False),pack_v=receipt.get('pack_v',False),cu_seqlens=cu if case['varlen'] else None,pool_workspace=workspace.cpu(),pool_layout=receipt['pool_layout'],capture_scope='actual final resident slots; native Gamma/M/A, no rank products')
         if not pool:return dict(factors=factors.cpu(),products=workspace[PRODUCTS_OFFSET:products_end].cpu())
         # CPU layout normalization of final resident NPU slots, after FULL.
         raw=workspace.cpu();jobs=list(range(max(0,n-4)*h,n*h));ff=[];pp=[]
@@ -261,8 +270,9 @@ def main():
         ref_bytes=h*(4*277*1024+(180*1024+3648)*rr.get('value_bands',1))+32*1024 if rr.get('pool') else rr['products_offset']+n*h*rr['product_bytes']['dual' if a.dual else 'bf16']+GROUPS*128
         if rr.get('native_resident'):ref_bytes=h*(4*(205 if rr.get('wu_gamma') else 181)*1024+(180*1024+3648)*rr.get('value_bands',1)+512)+(34 if rr.get('wu_cube_y') else 32)*1024
         if rr.get('cu_parallel'):
-            ref_bytes=3*h*4*181*1024+rr['pool_layout']['consumers']*180*1024+3*h*(3648+512)+32*1024+rr['pool_layout'].get('ready_epoch_bytes',0)
+            ref_bytes=3*h*4*181*1024+rr['pool_layout']['consumers']*180*1024+3*h*(3648+512)+32*1024+rr['pool_layout'].get('ready_epoch_bytes',0)+rr['pool_layout'].get('cube_corr_identity_bytes',0)
             assert rr['workspace_bytes']==ref_bytes
+        if rr.get('dense_av_roles'):ref_bytes+=rr['pool_layout']['ready_epoch_bytes']+rr['pool_layout'].get('cube_corr_identity_bytes',0)
         if rr.get('dynamic_consumers'):ref_bytes+=h*rr.get('value_bands',1)*128
         reference_ws=torch.empty(ref_bytes,dtype=torch.uint8,device='npu');reference_out=torch.empty_like(out);reference_final=torch.empty_like(final)
         reference_factors=torch.empty(128 if rr.get('pool') else n*h*FACTOR_BYTES,dtype=torch.uint8,device='npu')
