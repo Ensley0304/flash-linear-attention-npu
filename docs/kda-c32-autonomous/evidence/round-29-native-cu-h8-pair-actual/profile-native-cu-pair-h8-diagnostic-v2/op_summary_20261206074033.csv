@@ -1,0 +1,16 @@
+Device_id,Model ID,Task ID,Stream ID,Op Name,OP Type,OP State,Task Type,Task Start Time(us),Task Duration(us),Task Wait Time(us),Block Num,Mix Block Num,HF32 Eligible,Input Shapes,Input Data Types,Input Formats,Output Shapes,Output Data Types,Output Formats,Context ID
+0,4294967295,0,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_trace_gp_cup2_pb_on_cu12,N/A,N/A,N/A,1796514021379042.645	,2923.660,0,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,1,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_trace_gp_cup2_pb_on_cu12,N/A,N/A,N/A,1796514021388703.905	,2882.600,6737.590000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,2,47,chunk_kda_c32_g5_l_ab_on_o0_s1_p0_full,N/A,N/A,N/A,1796514021486679.145	,2306.680,95092.650000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,3,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_gp_cup1_pb_on_cu12,N/A,N/A,N/A,1796514021494708.985	,2907.500,5723.070000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,4,47,aclnnIsFinite_IsFiniteAiCore_IsFinite,N/A,N/A,N/A,1796514021780255.005	,10.500,282638.500000,40,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,N/A
+0,4294967295,5,47,aclnnAll_ReduceAll_ReduceAll,N/A,N/A,N/A,1796514021791972.965	,11.780,11707.500000,40,0,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,6,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_gp_cup1_pb_on_cu12,N/A,N/A,N/A,1796514021818439.625	,2901.200,26454.720000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,7,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_gp_cup1_pb_on_cu12,N/A,N/A,N/A,1796514021821425.985	,2895.240,85.300000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,8,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_gp_cup1_pb_on_cu12,N/A,N/A,N/A,1796514021824394.345	,2894.700,73.010000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,9,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_trace_gp_cup2_pb_on_cu12,N/A,N/A,N/A,1796514021827368.825	,2900.920,79.800000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,10,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_trace_gp_cup2_pb_on_cu12,N/A,N/A,N/A,1796514021830345.805	,2894.680,76.080000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,11,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_trace_gp_cup2_pb_on_cu12,N/A,N/A,N/A,1796514021833318.225	,2894.120,77.820000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,12,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_gp_cup1_pb_on_cu12,N/A,N/A,N/A,1796514021836282.385	,2904.520,70.130000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,13,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_gp_cup1_pb_on_cu12,N/A,N/A,N/A,1796514021839265.345	,2899.120,78.230000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+0,4294967295,14,47,chunk_kda_c32_native_resident_l_ab_on_o0_s1_p0_yfull_gp_cup1_pb_on_cu12,N/A,N/A,N/A,1796514021842238.325	,2896.540,73.880000,20,40,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0

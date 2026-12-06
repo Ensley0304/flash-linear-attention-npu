@@ -1,0 +1,45 @@
+{
+  "scope": "instrumented local elapsed only, no speed or cross-core clock differences",
+  "accepted_diagnostic": true,
+  "summary": {
+    "score": {
+      "median_total": 87803.5,
+      "min_total": 87748,
+      "max_total": 87843,
+      "local_fraction": {
+        "factor_wait": 0.32643022971880564
+      }
+    },
+    "state": {
+      "median_total": 73266.0,
+      "min_total": 58155,
+      "max_total": 88368,
+      "local_fraction": {
+        "factor_wait": 0.07984806622046647,
+        "gamma_wait": 0.034643368460528394,
+        "solve_wait": 0.4580055754418736,
+        "corr_wait": 0.07420492225235993
+      }
+    },
+    "s0": {
+      "median_total": 87494.0,
+      "min_total": 86998,
+      "max_total": 87956,
+      "local_fraction": {
+        "free_wait": 0.14809767222062978,
+        "score_wait": 0.12835483322788166,
+        "prepare_elapsed": 0.5195276644008244,
+        "solve_elapsed": 0.19980239746490938
+      }
+    },
+    "corr": {
+      "median_total": 88202.0,
+      "min_total": 87976,
+      "max_total": 88278,
+      "local_fraction": {
+        "busy": 0.37847667752419956
+      }
+    },
+    "inference_scope": "All sixty roles are local elapsed only; preparation/solve intervals include their actual retired DMA; do not sum waits into hard bounds or subtract cross-core clocks"
+  }
+}

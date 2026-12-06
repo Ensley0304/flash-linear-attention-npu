@@ -1,0 +1,26 @@
+[
+  {
+    "pid": 590026,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-trace-v2 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-batch-v1 --expect-reference-uint8 --case h8-t16384-varlen --card 0 --chip 0 --host-poison --wait-idle-seconds 600 --clean-idle-seconds 15 --repeat 1 --output /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-diagnostic-v2 ",
+    "observed_monotonic": 52841.87735279
+  },
+  {
+    "pid": 590026,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-trace-v2 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-batch-v1 --expect-reference-uint8 --case h8-t16384-varlen --card 0 --chip 0 --host-poison --wait-idle-seconds 600 --clean-idle-seconds 15 --repeat 1 --output /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-diagnostic-v2 ",
+    "observed_monotonic": 52844.41210291
+  },
+  {
+    "pid": 590026,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-trace-v2 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-batch-v1 --expect-reference-uint8 --case h8-t16384-varlen --card 0 --chip 0 --host-poison --wait-idle-seconds 600 --clean-idle-seconds 15 --repeat 1 --output /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-diagnostic-v2 ",
+    "observed_monotonic": 52846.95703424
+  },
+  {
+    "pid": 590026,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-trace-v2 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-batch-v1 --expect-reference-uint8 --case h8-t16384-varlen --card 0 --chip 0 --host-poison --wait-idle-seconds 600 --clean-idle-seconds 15 --repeat 1 --output /data/codex-kda-c32-autonomous-a3-20261205/native-cu-pair-h8-diagnostic-v2 ",
+    "observed_monotonic": 52849.49947921
+  }
+]

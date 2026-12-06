@@ -1,0 +1,5 @@
+{
+  "scope": "CPU-only audit of shared actual kernel index/role header; no NPU speed or precision claim",
+  "source_sha256": "82548922c6cd8f2e908dfdfe69e0f48e3ada15f07ba936c707897f34eabd056d",
+  "stdout": "{\"cases\":6,\"unique_jobs\":37200,\"coverage_pass\":true,\"scope\":\"CPU indexing only; no NPU precision/performance\"}\n"
+}

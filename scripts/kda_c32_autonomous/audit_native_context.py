@@ -10,11 +10,17 @@ def main():
     torch.set_num_threads(1);ctx=torch.load(a.context,map_location='cpu',weights_only=False)
     assert ctx['native_resident'] and ctx['capture_scope'].startswith('actual final resident slots')
     h=ctx['case']['heads'];n=ctx['case']['tokens']//32;raw=ctx['pool_workspace'];rows=[]
-    for chunk in range(max(0,n-4),n):
+    jobs=[(c,c,0) for c in range(max(0,n-4),n)]
+    if ctx.get('cu_parallel',False):
+        assert h in (4,8) and ctx['pool_layout']['tasks']==3*h and ctx['pool_layout']['consumers']==(16 if ctx.get('cu_av_roles') else 8 if h==4 else 12)
+        cuts=[int(x)//32 for x in ctx['cu_seqlens']];assert len(cuts)==4 and cuts[0]==0 and cuts[-1]==n
+        jobs=[(cuts[seq]+local,local,seq) for seq in range(3) for local in range(max(0,cuts[seq+1]-cuts[seq]-4),cuts[seq+1]-cuts[seq])]
+    for chunk,local,sequence in jobs:
         for head in range(h):
             layout=ctx['pool_layout'];slot_bytes=layout['slot_bytes'];head_bytes=layout['head_bytes']
             assert slot_bytes in (180*1024,204*1024) and head_bytes==4*(slot_bytes+1024)
-            slot=chunk%4;base=head*head_bytes+slot*slot_bytes;meta=head*head_bytes+4*slot_bytes+slot*1024
+            logical=sequence*h+head if ctx.get('cu_parallel',False) else head
+            slot=local%4;base=logical*head_bytes+slot*slot_bytes;meta=logical*head_bytes+4*slot_bytes+slot*1024
             g=raw[meta+128:meta+640].view(torch.float32).to(torch.bfloat16)
             if ctx.get('packed_gamma',False):
                 actual=raw[base+148*1024:base+152*1024].view(torch.bfloat16).reshape(8,16,16)
@@ -25,6 +31,7 @@ def main():
             # Off-diagonal sign zeros from gamma*+0 must also agree.
             equal=torch.equal(actual.view(torch.uint8),expected.view(torch.uint8))
             row=dict(chunk=chunk,head=head,gamma_diagonal_uint8_equal=equal,finite=bool(torch.isfinite(actual).all()))
+            if ctx.get('cu_parallel',False):row.update(sequence=sequence,local_chunk=local,logical_task=logical)
             if ctx.get('pack_v',False):
                 packed=raw[base+52*1024:base+60*1024].view(torch.bfloat16).reshape(32,128)
                 original=ctx['inputs'][2][0,chunk*32:(chunk+1)*32,head,:].contiguous() if 'inputs' in ctx else ctx['resident_input_v'][len(rows)]
@@ -84,6 +91,8 @@ def main():
         item['wu_gamma']=ctx.get('wu_gamma',False)
         item['wu_m_beta']=ctx.get('wu_m_beta',False)
         item['wu_cube_y']=ctx.get('wu_cube_y',False)
+        item['cu_parallel']=ctx.get('cu_parallel',False)
+        item['cu_av_roles']=ctx.get('cu_av_roles',False)
         item['cu_seqlens']=ctx.get('cu_seqlens')
         if ctx.get('pack_v',False) or ctx.get('wu_gamma',False):
             item['resident_input_v']=torch.stack([ctx['inputs'][2][0,c*32:(c+1)*32,head,:].contiguous() for c in range(max(0,n-4),n) for head in range(h)])

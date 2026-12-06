@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/profile_state_map.py", line 64, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/profile_state_map.py", line 49, in main
+    if strangers:raise RuntimeError('foreign PID inside measurement window; do not accept timing')
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: foreign PID inside measurement window; do not accept timing

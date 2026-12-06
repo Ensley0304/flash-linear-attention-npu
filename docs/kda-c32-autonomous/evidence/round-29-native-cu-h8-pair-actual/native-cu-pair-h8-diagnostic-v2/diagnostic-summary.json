@@ -1,0 +1,23 @@
+{
+  "scope": "instrumented local elapsed only, no speed or cross-core clock differences",
+  "accepted_diagnostic": true,
+  "summary": {
+    "producer": {
+      "median_cube_total": 143101.0,
+      "median_vector_total": 143168.0,
+      "local_fraction": {},
+      "median_vector_free_fraction": 0.07008763823305729
+    },
+    "consumer": {
+      "median_cube_total": 133127.0,
+      "median_vector_total": 133104.5,
+      "local_fraction": {
+        "cube_factor_wait": 0.5727224642027999,
+        "cube_gamma_wait": 0.0358333296330227,
+        "cube_solve_wait": 0.18598374667791912,
+        "cube_corr_retirement_wait": 0.11307530735846412
+      }
+    },
+    "inference_scope": "AV busy remainder includes preparation, solve and score wait, not a pure compute measure; local elapsed only"
+  }
+}

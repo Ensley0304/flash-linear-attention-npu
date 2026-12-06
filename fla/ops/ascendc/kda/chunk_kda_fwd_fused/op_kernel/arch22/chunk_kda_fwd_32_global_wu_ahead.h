@@ -4,6 +4,9 @@
 #ifndef KDA_GLOBAL_WU_SCORE_DISTANCE
 #define KDA_GLOBAL_WU_SCORE_DISTANCE 1
 #endif
+#ifndef KDA_GLOBAL_WU_SCORE_OPPORTUNISTIC
+#define KDA_GLOBAL_WU_SCORE_OPPORTUNISTIC false
+#endif
 static_assert(KDA_GLOBAL_WU_SCORE_DISTANCE>=1 && KDA_GLOBAL_WU_SCORE_DISTANCE<=6);
 namespace KdaForward::Arch22::Chunk32::GlobalWuAhead {
 using namespace GlobalWu;
@@ -34,7 +37,8 @@ __aicore__ inline void ProduceCubeAhead(GM_ADDR workspace,uint32_t chunks){
     AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
     constexpr uint32_t limit=(PcSlots-1)*Heads/Producers;
     constexpr uint32_t distance=KDA_GLOBAL_WU_SCORE_DISTANCE<limit?KDA_GLOBAL_WU_SCORE_DISTANCE:limit;
-    if constexpr(distance>1){
+    uint32_t nextScore=0;
+    if constexpr(distance>1 && !KDA_GLOBAL_WU_SCORE_OPPORTUNISTIC){
         for(uint32_t i=0;i<distance && group+Producers*i<Heads*chunks;++i)
             ScoreJob<Heads>(workspace,flags,group+Producers*i,i,nz,aa,bb,cc,publish);
     }
@@ -43,7 +47,16 @@ __aicore__ inline void ProduceCubeAhead(GM_ADDR workspace,uint32_t chunks){
         GM_ADDR rec=workspace+uint64_t(head)*HeadBytes+slot*WuRecordBytes;
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
         const uint32_t pb=bank*PFieldBytes/2;
-        if constexpr(distance==1){
+        if constexpr(distance>0 && KDA_GLOBAL_WU_SCORE_OPPORTUNISTIC){
+            // Current work can block only on its own factors. A speculative
+            // future credit must never postpone an already-ready current W/U.
+            if(nextScore==n){ScoreJob<Heads>(workspace,flags,job,n,nz,aa,bb,cc,publish);++nextScore;}
+            while(nextScore<=n+distance && group+Producers*nextScore<Heads*chunks){
+                const uint32_t future=group+Producers*nextScore,fh=future%Heads,fc=future/Heads;
+                if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*Heads*Bands,fc%4,2*fh*Bands))<int32_t(fc/4+1))break;
+                ScoreJob<Heads>(workspace,flags,future,nextScore,nz,aa,bb,cc,publish);++nextScore;
+            }
+        }else if constexpr(distance==1){
             if(n==0)ScoreJob<Heads>(workspace,flags,job,n,nz,aa,bb,cc,publish);
             // The next lease can depend only on a chunk strictly before this
             // current chunk. P>=4H uses the safe serial fallback instead.

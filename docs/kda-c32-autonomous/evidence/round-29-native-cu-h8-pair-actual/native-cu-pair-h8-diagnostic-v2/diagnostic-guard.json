@@ -1,0 +1,12 @@
+{
+  "scope": "both actual poison/diagnostic launches, original two-second padded guard; no performance acceptance",
+  "windows": [
+    {
+      "begin_monotonic": 52840.9949516,
+      "end_monotonic": 52841.01484453,
+      "scope": "both candidate poison launches and their captured diagnostic state"
+    }
+  ],
+  "foreign_in_padded_windows": [],
+  "no_foreign_observed_in_padded_windows": true
+}

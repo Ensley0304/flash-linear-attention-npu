@@ -1,0 +1,176 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-cu-av-roles-diagnostic-v2-evidence.tar.gz",
+  "archive_sha256": "e9427b8fb9a279c2569148fe5bb8c4598dd5d6796499b518c00d24c5ce811997",
+  "files": [
+    {
+      "file": "native-cu-av-roles-h8-diagnostic-v2/availability.json",
+      "archive_path": "native-cu-av-roles-h8-diagnostic-v2/availability.json",
+      "sha256": "8b92233e274268b54db7d206fcbf9215f3427ec6e5bf3ddefa001031c6628753"
+    },
+    {
+      "file": "native-cu-av-roles-h8-diagnostic-v2/diagnostic-guard.json",
+      "archive_path": "native-cu-av-roles-h8-diagnostic-v2/diagnostic-guard.json",
+      "sha256": "a6e4bbd7208f662d9c6c9b118ee8c2cbf689e1252cd1a113a37e7791da60b7a2"
+    },
+    {
+      "file": "native-cu-av-roles-h8-diagnostic-v2/diagnostic-summary.json",
+      "archive_path": "native-cu-av-roles-h8-diagnostic-v2/diagnostic-summary.json",
+      "sha256": "735127897f235aa3fe2821952510fa09b6e4b824577a34562b68402adc6c4350"
+    },
+    {
+      "file": "native-cu-av-roles-h8-diagnostic-v2/result.json",
+      "archive_path": "native-cu-av-roles-h8-diagnostic-v2/result.json",
+      "sha256": "53f5756c1a15f3ef574177dd7581c0340f56907333152a8fabaef11654854be0"
+    },
+    {
+      "file": "native-cu-av-roles-h8-diagnostic-v2/validator.py",
+      "archive_path": "native-cu-av-roles-h8-diagnostic-v2/validator.py",
+      "sha256": "823dd891529c0a53ca5d279ffae82d93687566d31d892471ea1781d33fdd94af"
+    },
+    {
+      "file": "native-cu-av-roles-h8-trace-v2/map-build.json",
+      "archive_path": "native-cu-av-roles-h8-trace-v2/map-build.json",
+      "sha256": "ee14362653cb267311c98bfc7d745a55e19bea51792ffb2c72a4c9c4ed038a29"
+    },
+    {
+      "file": "native-cu-av-roles-h8-trace-v2/frozen-source/chunk_kda_fwd_32_cu_split_schedule.h",
+      "archive_path": "native-cu-av-roles-h8-trace-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h",
+      "sha256": "9c667f9d6263c988b1ba7ad8de1615073177d2110b09e8a6ec027bdf4b94305b"
+    },
+    {
+      "file": "native-cu-av-roles-h8-trace-v2/frozen-source/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "archive_path": "native-cu-av-roles-h8-trace-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "sha256": "4bdf249fa1f19d9b1a59a5c6e255c68798de9990127fc621b05c481a1057118a"
+    },
+    {
+      "file": "native-cu-av-roles-h8-trace-v2/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-av-roles-h8-trace-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-av-roles-h8-trace-v2/frozen-source/chunk_kda_c32_native_cu_av_roles.cpp",
+      "archive_path": "native-cu-av-roles-h8-trace-v2/sources/tests/compile/chunk_kda_c32_native_cu_av_roles.cpp",
+      "sha256": "91742166a0e2af08d0018dae3113953db238bd5feb939dee8796eb246eec3fa4"
+    },
+    {
+      "file": "native-cu-av-roles-h8-trace-off-control-v2/map-build.json",
+      "archive_path": "native-cu-av-roles-h8-trace-off-control-v2/map-build.json",
+      "sha256": "316a9ada56b6f8541ffa60b0cc657acbd335d6cd2fde4f42cbcc59a5f875f2e3"
+    },
+    {
+      "file": "native-cu-av-roles-h8-trace-off-control-v2/frozen-source/chunk_kda_fwd_32_cu_split_schedule.h",
+      "archive_path": "native-cu-av-roles-h8-trace-off-control-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h",
+      "sha256": "9c667f9d6263c988b1ba7ad8de1615073177d2110b09e8a6ec027bdf4b94305b"
+    },
+    {
+      "file": "native-cu-av-roles-h8-trace-off-control-v2/frozen-source/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "archive_path": "native-cu-av-roles-h8-trace-off-control-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h",
+      "sha256": "4bdf249fa1f19d9b1a59a5c6e255c68798de9990127fc621b05c481a1057118a"
+    },
+    {
+      "file": "native-cu-av-roles-h8-trace-off-control-v2/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-av-roles-h8-trace-off-control-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-av-roles-h8-trace-off-control-v2/frozen-source/chunk_kda_c32_native_cu_av_roles.cpp",
+      "archive_path": "native-cu-av-roles-h8-trace-off-control-v2/sources/tests/compile/chunk_kda_c32_native_cu_av_roles.cpp",
+      "sha256": "91742166a0e2af08d0018dae3113953db238bd5feb939dee8796eb246eec3fa4"
+    },
+    {
+      "file": "profile-native-cu-av-roles-h8-diagnostic-v2/device_0-sample.json",
+      "archive_path": "profile-native-cu-av-roles-h8-diagnostic-v2/all-cases/PROF_000001_20261206080947124_00660548ANGRJCGG/device_0/sample.json",
+      "sha256": "ebe41e3dc0ead730dc78c9b042b369cca2be73b85658160cca5c6aaa1b06dcc1"
+    },
+    {
+      "file": "profile-native-cu-av-roles-h8-diagnostic-v2/host-info.json",
+      "archive_path": "profile-native-cu-av-roles-h8-diagnostic-v2/all-cases/PROF_000001_20261206080947124_00660548ANGRJCGG/host/info.json",
+      "sha256": "4194cf3d9e15fe93cd51a88435bfbca45aaa759b6f590964ed4fab3d9ecba0c1"
+    },
+    {
+      "file": "profile-native-cu-av-roles-h8-diagnostic-v2/host-sample.json",
+      "archive_path": "profile-native-cu-av-roles-h8-diagnostic-v2/all-cases/PROF_000001_20261206080947124_00660548ANGRJCGG/host/sample.json",
+      "sha256": "60d33a5f00a75846c41204e2f7684e1fa09eed3e76b8fb84d4b5a84c6beb03f2"
+    },
+    {
+      "file": "profile-native-cu-av-roles-h8-diagnostic-v2/api_statistic_20261206080959.csv",
+      "archive_path": "profile-native-cu-av-roles-h8-diagnostic-v2/all-cases/PROF_000001_20261206080947124_00660548ANGRJCGG/mindstudio_profiler_output/api_statistic_20261206080959.csv",
+      "sha256": "def0c46140ef7dd81f99a0350a2c8ed8a7ffbe0f76c40be9c18ab7aaaeb27451"
+    },
+    {
+      "file": "profile-native-cu-av-roles-h8-diagnostic-v2/msprof_20261206080958.json",
+      "archive_path": "profile-native-cu-av-roles-h8-diagnostic-v2/all-cases/PROF_000001_20261206080947124_00660548ANGRJCGG/mindstudio_profiler_output/msprof_20261206080958.json",
+      "sha256": "e0c24ce25ce2646582c39b13397eb044eb7d4dd9f55d174509376d337fb76d41"
+    },
+    {
+      "file": "profile-native-cu-av-roles-h8-diagnostic-v2/op_summary_20261206080959.csv",
+      "archive_path": "profile-native-cu-av-roles-h8-diagnostic-v2/all-cases/PROF_000001_20261206080947124_00660548ANGRJCGG/mindstudio_profiler_output/op_summary_20261206080959.csv",
+      "sha256": "a967330fdca93fdac3ab0c7fb2b35f32bae7181ed5157185ec921d64555c18c5"
+    },
+    {
+      "file": "profile-native-cu-av-roles-h8-diagnostic-v2/task_time_20261206080959.csv",
+      "archive_path": "profile-native-cu-av-roles-h8-diagnostic-v2/all-cases/PROF_000001_20261206080947124_00660548ANGRJCGG/mindstudio_profiler_output/task_time_20261206080959.csv",
+      "sha256": "20e829ee9fd2a6b1be5160167d23f36f5d99deec7e984fffdeb09246b3eee003"
+    },
+    {
+      "file": "profile-native-cu-av-roles-h8-diagnostic-v2/collection-config.json",
+      "archive_path": "profile-native-cu-av-roles-h8-diagnostic-v2/collection-config.json",
+      "sha256": "84a6af14c32308708bc6d37c57dfbf6c473f9d816401ffde86a65cf7f0287dd6"
+    },
+    {
+      "file": "profile-native-cu-av-roles-h8-diagnostic-v2/guard.py",
+      "archive_path": "profile-native-cu-av-roles-h8-diagnostic-v2/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-cu-av-roles-h8-diagnostic-v2/processes.json",
+      "archive_path": "profile-native-cu-av-roles-h8-diagnostic-v2/processes.json",
+      "sha256": "8d6aba1ac0f398b94730400ec7bda5125b371c616b1ebb8076764569d4469b77"
+    },
+    {
+      "file": "artifacts/native-cu_pair-cpu-v2.json",
+      "archive_path": "artifacts/native-cu_pair-cpu-v2.json",
+      "sha256": "b25354de811c6da164804d040f6574eb0ab71b8cf56a5c51009a7a7d10e38019"
+    },
+    {
+      "file": "artifacts/native-cu_split-cpu-v2.json",
+      "archive_path": "artifacts/native-cu_split-cpu-v2.json",
+      "sha256": "e1304dfbf01f4014d93b60177b697ddaf39f8567251a3f6b04f4e451fe3a8b8a"
+    },
+    {
+      "file": "artifacts/build-cu-av-trace-v2.log",
+      "archive_path": "artifacts/build-cu-av-trace-v2.log",
+      "sha256": "340a9df29cf2e1eec38ccd52bdd289ec857597652447a6cfdee3954671e9a568"
+    },
+    {
+      "file": "artifacts/build-cu-av-trace-off-v2.log",
+      "archive_path": "artifacts/build-cu-av-trace-off-v2.log",
+      "sha256": "61bebbad8688866a7cdeea24e149fd36a9bcd48c7c4275f11d0e599791723b96"
+    },
+    {
+      "file": "orchestration/run_cu_av_trace_v2.py",
+      "archive_path": "orchestration/run_cu_av_trace_v2.py",
+      "sha256": "373c964da6c2a1e88f1fcdeca3c9e497cb8cccd796d65762f2e0c33a0facd57d"
+    },
+    {
+      "file": "orchestration/archive_cu_av_trace_v2.py",
+      "archive_path": "orchestration/archive_cu_av_trace_v2.py",
+      "sha256": "95e5dac675989dd0c82d5c6420bd11af520e32f03929561e44d5abf5b2b01c6a"
+    },
+    {
+      "file": "tools/build_native_resident.py",
+      "archive_path": "tools/build_native_resident.py",
+      "sha256": "dce001751b0df2a605b8093a7376a1a7a320cb39b88208487bc2439544b3e536"
+    },
+    {
+      "file": "tools/validate_state_map.py",
+      "archive_path": "tools/validate_state_map.py",
+      "sha256": "823dd891529c0a53ca5d279ffae82d93687566d31d892471ea1781d33fdd94af"
+    },
+    {
+      "file": "tools/audit_native_context.py",
+      "archive_path": "tools/audit_native_context.py",
+      "sha256": "0c40bdb40b8e922296578ae14614d9e6132aad355883040fe81b1aa3c9e0a689"
+    }
+  ]
+}

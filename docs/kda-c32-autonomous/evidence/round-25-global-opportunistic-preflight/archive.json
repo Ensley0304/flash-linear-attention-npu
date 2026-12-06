@@ -1,0 +1,166 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\global-wu-opportunistic-preflight-v6.tar.gz",
+  "archive_sha256": "0cd46a57b7613ae822ff6a98bbb9660e96f46ee23afaa1ec0896bda5b6acf5c3",
+  "files": [
+    {
+      "file": "global-wu-h8-b2-opportunistic-v6/map-build.json",
+      "archive_path": "global-wu-h8-b2-opportunistic-v6/map-build.json",
+      "sha256": "a667b4e327365cfd2c92a12a19230768dba025ea2dcebc1fca702c69fd360c13"
+    },
+    {
+      "file": "global-wu-h8-b2-opportunistic-v6/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "global-wu-h8-b2-opportunistic-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "global-wu-h8-b2-opportunistic-v6/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "global-wu-h8-b2-opportunistic-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "global-wu-h8-b2-opportunistic-v6/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "global-wu-h8-b2-opportunistic-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "global-wu-h8-b2-opportunistic-v6/frozen-source/chunk_kda_c32_global_wu_ahead.cpp",
+      "archive_path": "global-wu-h8-b2-opportunistic-v6/sources/tests/compile/chunk_kda_c32_global_wu_ahead.cpp",
+      "sha256": "17a9247e0a693e56911f60c0b0a21ae6ecab804ad5e50664d747251400eaaea7"
+    },
+    {
+      "file": "global-wu-h8-b1-opportunistic-v6/map-build.json",
+      "archive_path": "global-wu-h8-b1-opportunistic-v6/map-build.json",
+      "sha256": "57d83396d7105cc8d223d65e1ee4f6549069f1f16e67e8ece57d9209b4bde11b"
+    },
+    {
+      "file": "global-wu-h8-b1-opportunistic-v6/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "global-wu-h8-b1-opportunistic-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "global-wu-h8-b1-opportunistic-v6/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "global-wu-h8-b1-opportunistic-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "global-wu-h8-b1-opportunistic-v6/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "global-wu-h8-b1-opportunistic-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "global-wu-h8-b1-opportunistic-v6/frozen-source/chunk_kda_c32_global_wu_ahead.cpp",
+      "archive_path": "global-wu-h8-b1-opportunistic-v6/sources/tests/compile/chunk_kda_c32_global_wu_ahead.cpp",
+      "sha256": "17a9247e0a693e56911f60c0b0a21ae6ecab804ad5e50664d747251400eaaea7"
+    },
+    {
+      "file": "global-wu-h4-b2-opportunistic-v6/map-build.json",
+      "archive_path": "global-wu-h4-b2-opportunistic-v6/map-build.json",
+      "sha256": "072b4cec705d2aed73d0544191a401742e6250a2661266ae151243341e1ad91f"
+    },
+    {
+      "file": "global-wu-h4-b2-opportunistic-v6/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "global-wu-h4-b2-opportunistic-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "global-wu-h4-b2-opportunistic-v6/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "global-wu-h4-b2-opportunistic-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "global-wu-h4-b2-opportunistic-v6/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "global-wu-h4-b2-opportunistic-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "global-wu-h4-b2-opportunistic-v6/frozen-source/chunk_kda_c32_global_wu_ahead.cpp",
+      "archive_path": "global-wu-h4-b2-opportunistic-v6/sources/tests/compile/chunk_kda_c32_global_wu_ahead.cpp",
+      "sha256": "17a9247e0a693e56911f60c0b0a21ae6ecab804ad5e50664d747251400eaaea7"
+    },
+    {
+      "file": "global-wu-h8-b2-opportunistic-off-control-v6/map-build.json",
+      "archive_path": "global-wu-h8-b2-opportunistic-off-control-v6/map-build.json",
+      "sha256": "5cc10fdcb0f9a33bf5a9dd0c13dc1acfc4ced5736b781e03d6823e8fd109459b"
+    },
+    {
+      "file": "global-wu-h8-b2-opportunistic-off-control-v6/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "global-wu-h8-b2-opportunistic-off-control-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "global-wu-h8-b2-opportunistic-off-control-v6/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "global-wu-h8-b2-opportunistic-off-control-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "global-wu-h8-b2-opportunistic-off-control-v6/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "global-wu-h8-b2-opportunistic-off-control-v6/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "global-wu-h8-b2-opportunistic-off-control-v6/frozen-source/chunk_kda_c32_global_wu_ahead.cpp",
+      "archive_path": "global-wu-h8-b2-opportunistic-off-control-v6/sources/tests/compile/chunk_kda_c32_global_wu_ahead.cpp",
+      "sha256": "17a9247e0a693e56911f60c0b0a21ae6ecab804ad5e50664d747251400eaaea7"
+    },
+    {
+      "file": "global-wu-h8-b1-distance2-v5/map-build.json",
+      "archive_path": "global-wu-h8-b1-distance2-v5/map-build.json",
+      "sha256": "81e17df27892a0cdff7235762f52fb94752b73c17c93cf81536301be2cb10f2e"
+    },
+    {
+      "file": "global-wu-h8-b1-distance2-v5/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "global-wu-h8-b1-distance2-v5/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "global-wu-h8-b1-distance2-v5/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "global-wu-h8-b1-distance2-v5/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "ca1d9b68ead33faede5a069285dc52a7667c075b99eca2dd7edaacd94fb1039e"
+    },
+    {
+      "file": "global-wu-h8-b1-distance2-v5/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "global-wu-h8-b1-distance2-v5/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "global-wu-h8-b1-distance2-v5/frozen-source/chunk_kda_c32_global_wu_ahead.cpp",
+      "archive_path": "global-wu-h8-b1-distance2-v5/sources/tests/compile/chunk_kda_c32_global_wu_ahead.cpp",
+      "sha256": "17a9247e0a693e56911f60c0b0a21ae6ecab804ad5e50664d747251400eaaea7"
+    },
+    {
+      "file": "global-wu-h4-b2-distance1-v5/map-build.json",
+      "archive_path": "global-wu-h4-b2-distance1-v5/map-build.json",
+      "sha256": "3a98feff5b59e09e095ff1248b52ee71bec9994d291350ae25c551e83a9dc4c9"
+    },
+    {
+      "file": "global-wu-h4-b2-distance1-v5/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "global-wu-h4-b2-distance1-v5/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "global-wu-h4-b2-distance1-v5/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "global-wu-h4-b2-distance1-v5/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "ca1d9b68ead33faede5a069285dc52a7667c075b99eca2dd7edaacd94fb1039e"
+    },
+    {
+      "file": "global-wu-h4-b2-distance1-v5/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "global-wu-h4-b2-distance1-v5/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "global-wu-h4-b2-distance1-v5/frozen-source/chunk_kda_c32_global_wu_ahead.cpp",
+      "archive_path": "global-wu-h4-b2-distance1-v5/sources/tests/compile/chunk_kda_c32_global_wu_ahead.cpp",
+      "sha256": "17a9247e0a693e56911f60c0b0a21ae6ecab804ad5e50664d747251400eaaea7"
+    },
+    {
+      "file": "global-wu-opportunistic-preflight-v6.json",
+      "archive_path": "global-wu-opportunistic-preflight-v6.json",
+      "sha256": "ad5d2b3d5d5e7ba24042a892dd741b797b8460575327d3d97e42cd8a97eb49ea"
+    },
+    {
+      "file": "orchestration/archive_global_opportunistic_preflight.py",
+      "archive_path": "orchestration/archive_global_opportunistic_preflight.py",
+      "sha256": "002842221c2f481c368120588b66bd30861fd0a6e16fcca933f8b4a22dbdb95a"
+    }
+  ]
+}

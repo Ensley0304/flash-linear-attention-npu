@@ -1,0 +1,279 @@
+{
+  "scope": "actual final resident Gamma only; not every chunk and not a speed result",
+  "context_sha256": "279db870753a331da94f4da909ae5ba9e512962bd06679241e6f8830595e7ee9",
+  "auditor_sha256": "fc761395242fbc489771d2c0cc6fb143fe04466057fe1e1a5abab255d9fe8f29",
+  "loaded_case": {
+    "id": "h4-t16384-varlen",
+    "heads": 4,
+    "tokens": 224,
+    "varlen": true,
+    "quartet": false,
+    "config": "g_ab_on",
+    "g4_order": 1,
+    "slots": true,
+    "policy": 1,
+    "key": "g_ab_on_o1_s1_p1",
+    "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full",
+    "historical_object": {
+      "path": "p1-v1/g_ab_on_o1_s1_p1/full.o",
+      "sha256": "9f54d212a56c2cd6a9eb5a4fa929852ab988a942dd507db6bc8eccfb5c7c531c",
+      "entry": "chunk_kda_c32_g5_g_ab_on_o1_s1_p1_full"
+    }
+  },
+  "rows": [
+    {
+      "chunk": 0,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 0,
+      "local_chunk": 0,
+      "logical_task": 0
+    },
+    {
+      "chunk": 0,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 0,
+      "local_chunk": 0,
+      "logical_task": 1
+    },
+    {
+      "chunk": 0,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 0,
+      "local_chunk": 0,
+      "logical_task": 2
+    },
+    {
+      "chunk": 0,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 0,
+      "local_chunk": 0,
+      "logical_task": 3
+    },
+    {
+      "chunk": 1,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 1,
+      "local_chunk": 0,
+      "logical_task": 4
+    },
+    {
+      "chunk": 1,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 1,
+      "local_chunk": 0,
+      "logical_task": 5
+    },
+    {
+      "chunk": 1,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 1,
+      "local_chunk": 0,
+      "logical_task": 6
+    },
+    {
+      "chunk": 1,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 1,
+      "local_chunk": 0,
+      "logical_task": 7
+    },
+    {
+      "chunk": 2,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 1,
+      "local_chunk": 1,
+      "logical_task": 4
+    },
+    {
+      "chunk": 2,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 1,
+      "local_chunk": 1,
+      "logical_task": 5
+    },
+    {
+      "chunk": 2,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 1,
+      "local_chunk": 1,
+      "logical_task": 6
+    },
+    {
+      "chunk": 2,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 1,
+      "local_chunk": 1,
+      "logical_task": 7
+    },
+    {
+      "chunk": 3,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 0,
+      "logical_task": 8
+    },
+    {
+      "chunk": 3,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 0,
+      "logical_task": 9
+    },
+    {
+      "chunk": 3,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 0,
+      "logical_task": 10
+    },
+    {
+      "chunk": 3,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 0,
+      "logical_task": 11
+    },
+    {
+      "chunk": 4,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 1,
+      "logical_task": 8
+    },
+    {
+      "chunk": 4,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 1,
+      "logical_task": 9
+    },
+    {
+      "chunk": 4,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 1,
+      "logical_task": 10
+    },
+    {
+      "chunk": 4,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 1,
+      "logical_task": 11
+    },
+    {
+      "chunk": 5,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 2,
+      "logical_task": 8
+    },
+    {
+      "chunk": 5,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 2,
+      "logical_task": 9
+    },
+    {
+      "chunk": 5,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 2,
+      "logical_task": 10
+    },
+    {
+      "chunk": 5,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 2,
+      "logical_task": 11
+    },
+    {
+      "chunk": 6,
+      "head": 0,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 3,
+      "logical_task": 8
+    },
+    {
+      "chunk": 6,
+      "head": 1,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 3,
+      "logical_task": 9
+    },
+    {
+      "chunk": 6,
+      "head": 2,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 3,
+      "logical_task": 10
+    },
+    {
+      "chunk": 6,
+      "head": 3,
+      "gamma_diagonal_uint8_equal": true,
+      "finite": true,
+      "sequence": 2,
+      "local_chunk": 3,
+      "logical_task": 11
+    }
+  ],
+  "passed": true,
+  "gamma_storage": "eight packed NZ diagonal fractals only"
+}

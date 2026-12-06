@@ -1,0 +1,101 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-cu-parallel-preflight-v1.tar.gz",
+  "archive_sha256": "1ae57bf76bdfcf42903c4bef2a7b9f2ff9d0440b600a1f4fbb780049319cf746",
+  "files": [
+    {
+      "file": "native-cu-parallel-h4-batch-v1/map-build.json",
+      "archive_path": "native-cu-parallel-h4-batch-v1/map-build.json",
+      "sha256": "79b8701611505da062d42fa4b6f2149d17a526f614e2fc09b73e72f222964a44"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_fwd_32_cu_schedule.h",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h",
+      "sha256": "277251b5cfa15d366a8ae68463aaaec9a33645346ecd7b20155eb9602f1d078f"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_fwd_32_native_cu_parallel.h",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h",
+      "sha256": "058ace37ec17b0fc1142430801efbf77e5d52a9b51355039fc2afcd696e20ce7"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_c32_native_cu_parallel.cpp",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/tests/compile/chunk_kda_c32_native_cu_parallel.cpp",
+      "sha256": "ed841c72f878a17660d714a209937146b210c71511ca4be8abf6218d04bae558"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/map-build.json",
+      "archive_path": "native-cu-h4-batch-control-v1/map-build.json",
+      "sha256": "34fec9f6a2dedae5b2cd9b0061958bcdf9f4c4162b08fa929006d6987784bae2"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/frozen-source/chunk_kda_fwd_32_cu_schedule.h",
+      "archive_path": "native-cu-h4-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h",
+      "sha256": "277251b5cfa15d366a8ae68463aaaec9a33645346ecd7b20155eb9602f1d078f"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "native-cu-h4-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "native-cu-h4-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_parallel.h",
+      "archive_path": "native-cu-h4-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h",
+      "sha256": "058ace37ec17b0fc1142430801efbf77e5d52a9b51355039fc2afcd696e20ce7"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-h4-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "tools/build_native_resident.py",
+      "archive_path": "tools/build_native_resident.py",
+      "sha256": "b70f8c3d2846faabe6926c25fc5580a9309e9bbc664865cea6205996797a9eb5"
+    },
+    {
+      "file": "tools/validate_state_map.py",
+      "archive_path": "tools/validate_state_map.py",
+      "sha256": "61161ad6878a977c39e7357d355d6e2b6bce4c22ec062fb0d567b8187109d5e2"
+    },
+    {
+      "file": "tools/audit_native_context.py",
+      "archive_path": "tools/audit_native_context.py",
+      "sha256": "fc761395242fbc489771d2c0cc6fb143fe04466057fe1e1a5abab255d9fe8f29"
+    },
+    {
+      "file": "orchestration/run_native_cu_parallel_v1.py",
+      "archive_path": "orchestration/run_native_cu_parallel_v1.py",
+      "sha256": "348efeebdd372a0080e3a7b651aac43aa30640da3b6c587a88e34336b9824494"
+    },
+    {
+      "file": "orchestration/archive_native_cu_preflight.py",
+      "archive_path": "orchestration/archive_native_cu_preflight.py",
+      "sha256": "7b9033cb2b73b472c635c551abc63df002e6cc9879e320a826815e98dbf10ab8"
+    },
+    {
+      "file": "cpu/cu-schedule-cpu-current-v1.json",
+      "archive_path": "cpu/cu-schedule-cpu-current-v1.json",
+      "sha256": "d16bc676eb3dd7e7c1451d53ba078ba70548361f0c296e58c688cd4384fe128a"
+    }
+  ]
+}

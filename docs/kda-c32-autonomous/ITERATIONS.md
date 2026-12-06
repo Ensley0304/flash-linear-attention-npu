@@ -399,3 +399,15 @@ H8 bands2允许D6，bands1允许D2，H4 bands2允许D1；Score已FIX_S退休才�
 V4全部原精度/strict V3/产品审计已过；首次Task真实foreign拒绝，保留原目录，不报该速度。
 当前run_global_wu_v5.py先在新目录重测V4 Task，再H8 bands1/D2、H4 bands2/D1原精度和Task。
 所有实现完整真实FULL，默认G5与正确回退不变，八项1.8目标仍active。
+
+
+## H4 cu两项重复1.8及H8独立AV完整实测
+
+最新候选里程碑：H4三段cu短/长两个case在完整单MIX原精度和原PID守卫下，
+正反重复分别1.841–1.844×及1.891–1.902×，2/8达到候选层1.8；见
+[round-28](evidence/round-28-native-cu-h4-two-targets/README.md)。
+H8加权双head短流完整正确但回退；32S0/8Corr新完整流水原精度通过，
+短cu正反1.552–1.555×，仅约2.3%净益，见[round-29](evidence/round-29-native-cu-h8-pair-actual/README.md)、
+[round-30](evidence/round-30-native-cu-h8-av-roles-actual/README.md)。
+公开实际路由仍历史G5；最终fresh八项、正式集成/ATK尚未完成，真实goal继续active。
+Global WU distance/opportunistic完整负结果见round-23至26，保留最快实现，不采用更慢路径。

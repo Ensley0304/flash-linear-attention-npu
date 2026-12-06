@@ -1,0 +1,26 @@
+[
+  {
+    "pid": 408304,
+    "own": false,
+    "command": "/home/l00797864/miniconda3/envs/optest_lhw/bin/python /home/l00797864/aclnn-autotest-rq2/skills/aclnn-autotest/upstream/work-toolkit/skills/ascend-op-valid-fuzz/scripts/run_valid_fuzz.py --doc /home/l00797864/autotest-work/repos/ops-nn/activation/log_sigmoid/docs/aclnnBinaryCrossEntropyWithLogitsTargetBackward.md --op aclnn:BinaryCrossEntropyWithLogitsTargetBackward --out-dir /home/l00797864/autotest-work/work/aclnnBinaryCrossEntropyWithLogitsTargetBackward/out/valid-fuzz --backend npu --device npu:0 --seed 20261019 --dim-size 0 --single-round Z3JhZE91dHB1dD1mcDMyWzFdfHNlbGY9ZnAzMlsxXXx0YXJnZXQ9ZnAzMlsxXXxncmFkVGFyZ2V0PWZwMzJbMV18cmVkdWN0aW9uPTB8Ym91bmRhcnk9MXxkdHlwZT1mcDMyfHNoYXBlX2NsYXNzPTFk --round-no 30 --round-file /home/l00797864/autotest-work/work/aclnnBinaryCrossEntropyWithLogitsTargetBackward/out/valid-fuzz/.round.json --det acl ",
+    "observed_monotonic": 49141.27898879
+  },
+  {
+    "pid": 408811,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/global-wu-h8-b1-opportunistic-v6 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/global-wu-h8-b1-opportunistic-paired-short-v6 --case h8-t16384-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/global-wu-h8-b1-distance2-v5 --host-poison ",
+    "observed_monotonic": 49148.90758567
+  },
+  {
+    "pid": 408811,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_state_map.py --build /data/codex-kda-c32-autonomous-a3-20261205/global-wu-h8-b1-opportunistic-v6 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-autonomous-a3-20261205/global-wu-h8-b1-opportunistic-paired-short-v6 --case h8-t16384-dense --card 0 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-autonomous-a3-20261205/global-wu-h8-b1-distance2-v5 --host-poison ",
+    "observed_monotonic": 49151.44471907
+  },
+  {
+    "pid": 409318,
+    "own": false,
+    "command": "unknown post-run process",
+    "observed_monotonic": 49159.0693942
+  }
+]

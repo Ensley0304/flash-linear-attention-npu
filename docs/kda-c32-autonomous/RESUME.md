@@ -1,3 +1,15 @@
+最新状态：H4三段cu短/长已重复候选达标1.841–1.844及1.891–1.902，2/8，见round-28。
+H8 CuPair完整正确但慢2892us；新CuAVRoles完整原精度+strictNative过，正反1.552–1.555，见round-29/30。
+最新诊断 /tmp/run_cu_av_trace_v2.py，session91406已经terminal0，原精度/strict和诊断窗口guard通过。
+当前没有own NPU runner。V1/session79638、CuPair/session64659、CuPairtrace/session57246均terminal0。
+新诊断已编译全部60角色，trace-off-control-v2对象等V1由runner启动前断言。
+原双秒guard、clean-idle15s，不能以trace速度作为倍率；不得跨核时钟相减。
+两个新H8原始包已下载、hash校验、展开round-29/30；H4round-28亦已下载校验。
+CPUrole37200/索引37328已正式冻结，traceV2已归档round-31；当前29个reachable源index核对通过。
+下一完整方案S0机会前看设计在NATIVE-CU-AV-AHEAD-DESIGN.md，尚未编码/测量，不宣称收益。
+所有public route仍G5；目标active，无最终fresh八项/ATK/路由交付，不能标complete。
+目前WIP均本窗口本轮新增，勿reset。下段为历史记录，仅以本段与实际ps为准。
+
 当前唯一NPU runner /tmp/run_global_wu_v5.py，PID314253，local session45642。
 先重测V4 Task新目录global-wu-h8-b2-distance6-paired-short-v4-r2（首次真实foreign拒绝），
 再H8 bands1/D2与H4 bands2/D1：global-wu-h8-b1-distance2-v5、global-wu-h4-b2-distance1-v5，

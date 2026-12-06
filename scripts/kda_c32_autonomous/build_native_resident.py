@@ -30,6 +30,10 @@ def main():
     p.add_argument('--wu-global-vectors',action='store_true',help='all forty independent AIV workers feed the complete Cube-Y pipeline')
     p.add_argument('--wu-score-ahead',action='store_true',help='compute next producer score before current W/U operand wait; safe serial fallback if P>=4H')
     p.add_argument('--wu-score-distance',type=int,choices=range(1,7),default=1,help='score lookahead queue, capped by the actual four-slot free dependency')
+    p.add_argument('--wu-score-opportunistic',action='store_true',help='future score only when its real factor epoch is ready; do not block current W/U on a future lease')
+    p.add_argument('--cu-parallel',action='store_true',help='complete H4 three-sequence long/short two-stream recurrence; original Native math')
+    p.add_argument('--cu-pair-parallel',action='store_true',help='complete H8 three-sequence eight long and four paired-head short streams')
+    p.add_argument('--cu-av-roles',action='store_true',help='complete H8 cu sixteen state streams with32 independent S0 AV and8 Corr AV')
     a=p.parse_args();home=Path(os.environ['ASCEND_HOME_PATH']);a.output.mkdir(parents=True,exist_ok=True)
     if a.head_group==2 and (a.trace or a.v_batch or a.merged_ready or a.pack_v or a.single_free or not a.y_full_fix or not a.packed_gamma):
         p.error('head-group2 requires packed-gamma and y-full-fix; trace/v-batch/merged-ready are separate unsupported controls')
@@ -43,6 +47,10 @@ def main():
     if a.wu_global_vectors and not a.wu_cube_y:p.error('wu-global-vectors requires the complete wu-cube-y path')
     if a.wu_score_ahead and not a.wu_global_vectors:p.error('wu-score-ahead requires wu-global-vectors')
     if a.wu_score_distance!=1 and not a.wu_score_ahead:p.error('nondefault wu-score-distance requires wu-score-ahead')
+    if a.wu_score_opportunistic and not a.wu_score_ahead:p.error('wu-score-opportunistic requires wu-score-ahead')
+    if sum((a.cu_parallel,a.cu_pair_parallel,a.cu_av_roles))>1:p.error('select only one cu parallel family')
+    if (a.cu_parallel or a.cu_pair_parallel or a.cu_av_roles) and (a.wu_gamma or a.head_group!=1 or a.value_bands!=1 or (a.trace and not (a.cu_pair_parallel or a.cu_av_roles)) or a.dynamic_consumers or a.v_batch or a.merged_ready or a.pack_v or a.single_free or not a.y_full_fix or not a.packed_gamma):
+        p.error('cu-parallel requires original single-band Native, packed-gamma/y-full-fix and unmodified scheduling controls')
     if a.wu_gamma and (a.head_group!=1 or a.value_bands!=1 and not a.wu_cube_y or a.dynamic_consumers or a.v_batch or a.merged_ready or a.pack_v or a.single_free or not a.y_full_fix or not a.packed_gamma):
         p.error('W/U+Gamma requires packed-gamma/y-full-fix, single head/band and unmodified scheduling controls')
     if a.dynamic_consumers and (a.head_group!=1 or a.trace or a.v_batch or a.merged_ready or a.pack_v or a.single_free or not a.y_full_fix or not a.packed_gamma):
@@ -53,8 +61,14 @@ def main():
     if a.wu_gamma:source='tests/compile/chunk_kda_c32_native_wu_resident.cpp'
     if a.wu_global_vectors:source='tests/compile/chunk_kda_c32_global_wu.cpp'
     if a.wu_score_ahead:source='tests/compile/chunk_kda_c32_global_wu_ahead.cpp'
+    if a.cu_parallel:source='tests/compile/chunk_kda_c32_native_cu_parallel.cpp'
+    if a.cu_pair_parallel:source='tests/compile/chunk_kda_c32_native_cu_pair_parallel.cpp'
+    if a.cu_av_roles:source='tests/compile/chunk_kda_c32_native_cu_av_roles.cpp'
     cases={c['key']:c for c in read_cases()['cases'] if a.case in ('all',c['id'])}
     if not cases:p.error('unknown H4/H8 case')
+    if a.cu_parallel and any(c['heads']!=4 or not c['varlen'] for c in cases.values()):p.error('cu-parallel is H4 three-sequence only')
+    if a.cu_pair_parallel and any(c['heads']!=8 or not c['varlen'] for c in cases.values()):p.error('cu-pair-parallel is H8 three-sequence only')
+    if a.cu_av_roles and any(c['heads']!=8 or not c['varlen'] for c in cases.values()):p.error('cu-av-roles is H8 three-sequence only')
     if a.dynamic_consumers and any(not 0<a.dynamic_consumers<c['heads']*a.value_bands for c in cases.values()):
         p.error('dynamic consumers must be positive and strictly fewer than logical heads')
     if a.head_group==2 and any(c['varlen'] for c in cases.values()):p.error('two-head prototype is dense only; varlen is supported by head-group1')
@@ -82,6 +96,10 @@ def main():
         if a.wu_global_vectors:entry+='_av40'
         if a.wu_score_ahead:entry+='_sa'
         if a.wu_score_distance!=1:entry+=f'_sd{a.wu_score_distance}'
+        if a.wu_score_opportunistic:entry+='_sopp'
+        if a.cu_parallel:entry+='_cu8'
+        if a.cu_pair_parallel:entry+='_cu12'
+        if a.cu_av_roles:entry+='_cuav32'
         options=dict(build_options(case),NATIVE_ENTRY=entry,KDA_NATIVE_VALUE_BANDS=a.value_bands,KDA_C32_Y_FULL_FIX=a.y_full_fix,KDA_NATIVE_TRACE=a.trace)
         options['KDA_NATIVE_PACKED_GAMMA']=a.packed_gamma
         options['KDA_NATIVE_V_BATCH']=a.v_batch
@@ -105,6 +123,7 @@ def main():
             options['KDA_NATIVE_WU_PRUNE_READY']=a.wu_prune_ready
             options['KDA_NATIVE_WU_CUBE_Y']=a.wu_cube_y
         if a.wu_score_ahead:options['KDA_GLOBAL_WU_SCORE_DISTANCE']=a.wu_score_distance
+        if a.wu_score_opportunistic:options['KDA_GLOBAL_WU_SCORE_OPPORTUNISTIC']=True
         cmd=['bisheng','-xcce','-std=c++17','-O2','--cce-aicore-arch=dav-c220','--cce-aicore-only']
         cmd+=['-I'+str(home/x) for x in ('asc','asc/include','asc/include/basic_api','aarch64-linux/ascendc/include/highlevel_api')]
         cmd+=[f'-D{k}={str(v).lower() if isinstance(v,bool) else v}' for k,v in options.items()]
@@ -117,7 +136,7 @@ def main():
     paths+=[ROOT/source,Path(__file__).resolve()]
     for source in paths:
         dest=a.output/'sources'/source.relative_to(ROOT);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,dest)
-    receipt=dict(objects=rows,family='global_wu_cube_y' if a.wu_global_vectors else 'native_wu_cube_y' if a.wu_cube_y else 'native_wu_gamma' if a.wu_gamma else 'native_resident',native_resident=True,wu_gamma=a.wu_gamma,wu_early_project=a.wu_early_project,wu_m_beta=a.wu_m_beta,wu_prune_ready=a.wu_prune_ready,wu_cube_y=a.wu_cube_y,wu_global_vectors=a.wu_global_vectors,wu_score_ahead=a.wu_score_ahead,wu_score_distance=a.wu_score_distance,math_changed=True,blocks=20,
+    receipt=dict(objects=rows,family='native_cu_av_roles' if a.cu_av_roles else 'native_cu_pair_parallel' if a.cu_pair_parallel else 'native_cu_parallel' if a.cu_parallel else 'global_wu_cube_y' if a.wu_global_vectors else 'native_wu_cube_y' if a.wu_cube_y else 'native_wu_gamma' if a.wu_gamma else 'native_resident',native_resident=True,cu_parallel=a.cu_parallel or a.cu_pair_parallel or a.cu_av_roles,cu_pair_parallel=a.cu_pair_parallel,cu_av_roles=a.cu_av_roles,wu_gamma=a.wu_gamma,wu_early_project=a.wu_early_project,wu_m_beta=a.wu_m_beta,wu_prune_ready=a.wu_prune_ready,wu_cube_y=a.wu_cube_y,wu_global_vectors=a.wu_global_vectors,wu_score_ahead=a.wu_score_ahead,wu_score_distance=a.wu_score_distance,wu_score_opportunistic=a.wu_score_opportunistic,math_changed=True,blocks=20,
         trace_enabled=a.trace,matrix_add=False,rank_update=False,pool=True,value_bands=a.value_bands,y_full_fix=a.y_full_fix,packed_gamma=a.packed_gamma,v_batch=a.v_batch,merged_ready=a.merged_ready,head_group=a.head_group,pair_wavefront=a.pair_wavefront,pack_v=a.pack_v,native_varlen_supported=a.head_group==1,variant_tag=a.variant_tag,single_free=a.single_free,prepare_batch=a.prepare_batch,
         pool_layout=dict(slot_bytes=(204 if a.wu_gamma else 180)*1024,head_bytes=4*(205 if a.wu_gamma else 181)*1024,consumer_scratch_bytes=180*1024,flags_bytes_per_head=3648*a.value_bands+512,identity_bytes=(34 if a.wu_cube_y else 32)*1024),
         dynamic_consumers=a.dynamic_consumers,dynamic_opportunistic=a.dynamic_opportunistic,state_transfer_epoch_bytes_per_logical_head=128 if a.dynamic_consumers else 0,
@@ -125,6 +144,14 @@ def main():
         head=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         git_status=subprocess.check_output(['git','status','--short'],cwd=ROOT,text=True),
         sources={x.relative_to(ROOT).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in paths})
+    if a.cu_parallel or a.cu_pair_parallel or a.cu_av_roles:
+        tasks,consumers=(24,16) if a.cu_av_roles else (24,12) if a.cu_pair_parallel else (12,8)
+        receipt['pool_layout'].update(tasks=tasks,consumers=consumers)
+        receipt['workspace_bytes']=tasks*4*181*1024+consumers*180*1024+tasks*(3648+512)+32*1024
+        if a.cu_av_roles:
+            receipt['pool_layout']['ready_epoch_bytes']=2*16*128
+            receipt['workspace_bytes']+=2*16*128
+            receipt['roles']=dict(score_aic=4,state_aic=16,s0_aiv=32,corr_aiv=8)
     (a.output/'map-build.json').write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(dict(receipt=str(a.output/'map-build.json'),objects=len(rows))))
 if __name__=='__main__':main()

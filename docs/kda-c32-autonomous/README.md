@@ -1,5 +1,14 @@
 # A3 KDA C32 自主优化起点
 
+最新候选里程碑：H4三段cu短/长两个case在完整单MIX原精度和原PID守卫下，
+正反重复分别1.841–1.844×及1.891–1.902×，2/8达到候选层1.8；见
+[round-28](evidence/round-28-native-cu-h4-two-targets/README.md)。
+H8加权双head短流完整正确但回退；32S0/8Corr新完整流水原精度通过，
+短cu正反1.552–1.555×，仅约2.3%净益，见[round-29](evidence/round-29-native-cu-h8-pair-actual/README.md)、
+[round-30](evidence/round-30-native-cu-h8-av-roles-actual/README.md)。
+公开实际路由仍历史G5；最终fresh八项、正式集成/ATK尚未完成，真实goal继续active。
+Global WU distance/opportunistic完整负结果见round-23至26，保留最快实现，不采用更慢路径。
+
 最新：统一驻留 V10 的八项 fresh 原 CPU FP64/mixed attention、poison/finite 全通过，
 各项都有 task-only 正向有效采集，完整 C64/C32 为 1.119–1.663×；辅助 FP32 末态旧
 strict 单列失败。H4 短 dense 的 V13 生产批处理+V64 为 1.565×，尚未反向/八项验收。

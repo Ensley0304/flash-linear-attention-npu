@@ -1,0 +1,263 @@
+{
+  "scope": "two candidate cases, full original precision and repeated complete >=1.8; not final eight/production routing/ATK acceptance",
+  "goal_complete": false,
+  "current_h4_rebuild_uint8_equal": true,
+  "measurements": {
+    "native-cu-parallel-h4-paired-short-v1": {
+      "case": "h4-t16384-varlen",
+      "C32": {
+        "samples_us": [
+          1095.46,
+          1096.12,
+          1097.2,
+          1097.12,
+          1099.48
+        ],
+        "median_us": 1097.12,
+        "min_us": 1095.46,
+        "max_us": 1099.48
+      },
+      "C64_complete": {
+        "samples_us": [
+          2013.76,
+          2059.5,
+          2023.02,
+          2051.64,
+          2011.76
+        ],
+        "median_us": 2023.02,
+        "min_us": 2011.76,
+        "max_us": 2059.5
+      },
+      "C64_over_C32": 1.8439368528511013,
+      "mapping": [
+        "0",
+        "20",
+        "40"
+      ],
+      "occupancy_verified": false,
+      "original_precision_verified": false,
+      "target_accepted": false,
+      "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+      "baseline_before": {
+        "samples_us": [
+          1803.52,
+          1790.4,
+          1787.28,
+          1783.78,
+          1816.88
+        ],
+        "median_us": 1790.4,
+        "min_us": 1783.78,
+        "max_us": 1816.88
+      },
+      "baseline_after": {
+        "samples_us": [
+          1788.88,
+          1784.4,
+          1798.64,
+          1814.84,
+          1799.88
+        ],
+        "median_us": 1798.64,
+        "min_us": 1784.4,
+        "max_us": 1814.84
+      },
+      "before_over_candidate": 1.6319089981041275,
+      "after_over_candidate": 1.6394195712410677
+    },
+    "native-cu-parallel-h4-paired-short-reverse-v1": {
+      "case": "h4-t16384-varlen",
+      "C32": {
+        "samples_us": [
+          1098.002,
+          1103.202,
+          1093.581,
+          1101.942,
+          1093.981
+        ],
+        "median_us": 1098.002,
+        "min_us": 1093.581,
+        "max_us": 1103.202
+      },
+      "C64_complete": {
+        "samples_us": [
+          2010.76,
+          2007.04,
+          2021.7,
+          2030.541,
+          2054.861
+        ],
+        "median_us": 2021.7,
+        "min_us": 2007.04,
+        "max_us": 2054.861
+      },
+      "C64_over_C32": 1.8412534767696236,
+      "mapping": [
+        "12",
+        "20",
+        "40"
+      ],
+      "occupancy_verified": false,
+      "original_precision_verified": false,
+      "target_accepted": false,
+      "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+      "timing_order": "candidate/reference/candidate",
+      "baseline_middle": {
+        "samples_us": [
+          1814.796,
+          1822.256,
+          1809.676,
+          1816.776,
+          1818.517
+        ],
+        "median_us": 1816.776,
+        "min_us": 1809.676,
+        "max_us": 1822.256
+      },
+      "C32_after": {
+        "samples_us": [
+          1096.222,
+          1102.322,
+          1098.022,
+          1104.542,
+          1094.502
+        ],
+        "median_us": 1098.022,
+        "min_us": 1094.502,
+        "max_us": 1104.542
+      },
+      "middle_over_candidate_before": 1.6546199369400056,
+      "middle_over_candidate_after": 1.654589798747202,
+      "C64_over_C32_after": 1.8412199391269028
+    },
+    "native-cu-parallel-h4-paired-long-v1": {
+      "case": "h4-t131072-varlen",
+      "C32": {
+        "samples_us": [
+          8896.38,
+          8900.92,
+          8871.32,
+          8874.78,
+          8890.84
+        ],
+        "median_us": 8890.84,
+        "min_us": 8871.32,
+        "max_us": 8900.92
+      },
+      "C64_complete": {
+        "samples_us": [
+          16815.72,
+          16783.1,
+          16668.54,
+          16929.88,
+          16873.56
+        ],
+        "median_us": 16815.72,
+        "min_us": 16668.54,
+        "max_us": 16929.88
+      },
+      "C64_over_C32": 1.8913533479401272,
+      "mapping": [
+        "0",
+        "20",
+        "40"
+      ],
+      "occupancy_verified": false,
+      "original_precision_verified": false,
+      "target_accepted": false,
+      "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+      "baseline_before": {
+        "samples_us": [
+          14247.88,
+          14243.52,
+          14247.5,
+          14239.84,
+          14260.48
+        ],
+        "median_us": 14247.5,
+        "min_us": 14239.84,
+        "max_us": 14260.48
+      },
+      "baseline_after": {
+        "samples_us": [
+          14251.08,
+          14277.06,
+          14265.18,
+          14259.72,
+          14271.06
+        ],
+        "median_us": 14265.18,
+        "min_us": 14251.08,
+        "max_us": 14277.06
+      },
+      "before_over_candidate": 1.6024920030053402,
+      "after_over_candidate": 1.6044805665156499
+    },
+    "native-cu-parallel-h4-paired-long-reverse-v1": {
+      "case": "h4-t131072-varlen",
+      "C32": {
+        "samples_us": [
+          8871.66,
+          8867.58,
+          8855.92,
+          8867.02,
+          8872.88
+        ],
+        "median_us": 8867.58,
+        "min_us": 8855.92,
+        "max_us": 8872.88
+      },
+      "C64_complete": {
+        "samples_us": [
+          16860.96,
+          16899.02,
+          16674.56,
+          16900.239999999998,
+          16840.88
+        ],
+        "median_us": 16860.96,
+        "min_us": 16674.56,
+        "max_us": 16900.239999999998
+      },
+      "C64_over_C32": 1.9014161699133247,
+      "mapping": [
+        "0",
+        "20",
+        "40"
+      ],
+      "occupancy_verified": false,
+      "original_precision_verified": false,
+      "target_accepted": false,
+      "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+      "timing_order": "candidate/reference/candidate",
+      "baseline_middle": {
+        "samples_us": [
+          14269.46,
+          14230.06,
+          14237.82,
+          14255.26,
+          14219.98
+        ],
+        "median_us": 14237.82,
+        "min_us": 14219.98,
+        "max_us": 14269.46
+      },
+      "C32_after": {
+        "samples_us": [
+          8866.04,
+          8876.66,
+          8865.58,
+          8868.52,
+          8855.3
+        ],
+        "median_us": 8866.04,
+        "min_us": 8855.3,
+        "max_us": 8876.66
+      },
+      "middle_over_candidate_before": 1.6056037836704038,
+      "middle_over_candidate_after": 1.605882671406851,
+      "C64_over_C32_after": 1.90174643922202
+    }
+  }
+}

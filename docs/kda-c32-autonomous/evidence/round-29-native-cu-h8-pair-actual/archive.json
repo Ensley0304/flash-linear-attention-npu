@@ -1,0 +1,366 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-cu-pair-h8-actual-v1-evidence.tar.gz",
+  "archive_sha256": "0584b74f0ae30846c03c2ad15dd47f6ba10a88665d9281dcb72b8887f2f75184",
+  "files": [
+    {
+      "file": "native-cu-h8-batch-control-odd-cu-v1/audit.json",
+      "archive_path": "native-cu-h8-batch-control-odd-cu-v1/audit.json",
+      "sha256": "750c23902cd271d2b92edf9c48b477229f130131f13a790a2526aae2640d5895"
+    },
+    {
+      "file": "native-cu-h8-batch-control-odd-cu-v1/result.json",
+      "archive_path": "native-cu-h8-batch-control-odd-cu-v1/result.json",
+      "sha256": "bb6a8570bf8886e9812abb5f359da0af06cc62958d783b1ffa27a1ca0fcfc777"
+    },
+    {
+      "file": "native-cu-h8-batch-control-odd-cu-v1/validator.py",
+      "archive_path": "native-cu-h8-batch-control-odd-cu-v1/validator.py",
+      "sha256": "f890a7cfd29d395fe213496cae632213ad87176645b48d45d2cf3c8cb4672791"
+    },
+    {
+      "file": "artifacts/native-cu-h8-batch-control-odd-cu-v1.log",
+      "archive_path": "artifacts/native-cu-h8-batch-control-odd-cu-v1.log",
+      "sha256": "cad17494b351ff8699d3cbdfd2aa981cdd22af1426214fddda12e3e89aa9af6f"
+    },
+    {
+      "file": "native-cu-pair-h8-odd-cu-v1/audit.json",
+      "archive_path": "native-cu-pair-h8-odd-cu-v1/audit.json",
+      "sha256": "d0d214c84c2eb228d741de0de013cfc5b05783fc72131f6d828e1c9cbbc8340e"
+    },
+    {
+      "file": "native-cu-pair-h8-odd-cu-v1/result.json",
+      "archive_path": "native-cu-pair-h8-odd-cu-v1/result.json",
+      "sha256": "63db52f85bae560e22dd8831a22ed47042063d00ccb8ce88180a7cad270e5e2a"
+    },
+    {
+      "file": "native-cu-pair-h8-odd-cu-v1/validator.py",
+      "archive_path": "native-cu-pair-h8-odd-cu-v1/validator.py",
+      "sha256": "f890a7cfd29d395fe213496cae632213ad87176645b48d45d2cf3c8cb4672791"
+    },
+    {
+      "file": "artifacts/native-cu-pair-h8-odd-cu-v1.log",
+      "archive_path": "artifacts/native-cu-pair-h8-odd-cu-v1.log",
+      "sha256": "f1e1f548c2f00fe618b94a6c5b09ee2129732d84ab86df03a763b3e14ecd9350"
+    },
+    {
+      "file": "native-cu-pair-h8-wrap-cu-v1/audit.json",
+      "archive_path": "native-cu-pair-h8-wrap-cu-v1/audit.json",
+      "sha256": "fbdd46575c568002256c65345c62fa96f748860a62c4dd797342651c9d1e2286"
+    },
+    {
+      "file": "native-cu-pair-h8-wrap-cu-v1/result.json",
+      "archive_path": "native-cu-pair-h8-wrap-cu-v1/result.json",
+      "sha256": "c756e27d23890043a8574fa2a002b01bb6b551c802ee56e0503e2ca9b11df1a8"
+    },
+    {
+      "file": "native-cu-pair-h8-wrap-cu-v1/validator.py",
+      "archive_path": "native-cu-pair-h8-wrap-cu-v1/validator.py",
+      "sha256": "f890a7cfd29d395fe213496cae632213ad87176645b48d45d2cf3c8cb4672791"
+    },
+    {
+      "file": "artifacts/native-cu-pair-h8-wrap-cu-v1.log",
+      "archive_path": "artifacts/native-cu-pair-h8-wrap-cu-v1.log",
+      "sha256": "df85ac70b2518abd0e4215c27bc49bf9379e3c9ba78518887be6727088233cdb"
+    },
+    {
+      "file": "native-cu-pair-h8-short-v1/audit.json",
+      "archive_path": "native-cu-pair-h8-short-v1/audit.json",
+      "sha256": "0fcfe318b612604fb473021b7e9371cb8ce95cd44e6fc64de846f259ea00c9b8"
+    },
+    {
+      "file": "native-cu-pair-h8-short-v1/result.json",
+      "archive_path": "native-cu-pair-h8-short-v1/result.json",
+      "sha256": "50884d7e5016bd7d785b5faecaa5e4242b580c9e43f72f733197d87a77998831"
+    },
+    {
+      "file": "native-cu-pair-h8-short-v1/validator.py",
+      "archive_path": "native-cu-pair-h8-short-v1/validator.py",
+      "sha256": "f890a7cfd29d395fe213496cae632213ad87176645b48d45d2cf3c8cb4672791"
+    },
+    {
+      "file": "artifacts/native-cu-pair-h8-short-v1.log",
+      "archive_path": "artifacts/native-cu-pair-h8-short-v1.log",
+      "sha256": "3a350571d90a1e3bbe0d3c6276ed2167e022d52f98719bed016f932dd095a7c8"
+    },
+    {
+      "file": "native-cu-pair-h8-paired-short-v1/measurement-guard.json",
+      "archive_path": "native-cu-pair-h8-paired-short-v1/measurement-guard.json",
+      "sha256": "729bcd0f52668e709fec4c99e00b8ec31b934fed24fb0d66f3c3e4cf475f8416"
+    },
+    {
+      "file": "native-cu-pair-h8-paired-short-v1/profiler_driver.py",
+      "archive_path": "native-cu-pair-h8-paired-short-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-cu-pair-h8-paired-short-v1/result.json",
+      "archive_path": "native-cu-pair-h8-paired-short-v1/result.json",
+      "sha256": "5bebaeb27f53f31f56546f59c7dc3e37a5f448fd6d05b8dd98de86c893545e78"
+    },
+    {
+      "file": "native-cu-pair-h8-paired-short-v1/task-summary.json",
+      "archive_path": "native-cu-pair-h8-paired-short-v1/task-summary.json",
+      "sha256": "801df8229f4cc0b1093faaf33c16ad5ed75289e65c3fc1c88d09caeed226e151"
+    },
+    {
+      "file": "native-cu-pair-h8-paired-short-v1/validator.py",
+      "archive_path": "native-cu-pair-h8-paired-short-v1/validator.py",
+      "sha256": "f890a7cfd29d395fe213496cae632213ad87176645b48d45d2cf3c8cb4672791"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-paired-short-v1/device_0-sample.json",
+      "archive_path": "profile-native-cu-pair-h8-paired-short-v1/all-cases/PROF_000001_20261206071410519_00541674IPMNBIGL/device_0/sample.json",
+      "sha256": "0609bdda1db6ba19b39e776aecac3d2129d2788cb78288c1c6afe8870cd0b4cc"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-paired-short-v1/host-info.json",
+      "archive_path": "profile-native-cu-pair-h8-paired-short-v1/all-cases/PROF_000001_20261206071410519_00541674IPMNBIGL/host/info.json",
+      "sha256": "2f1bd15ee17f301f662606026e0d742e2709ce1c37efc0066acebcc0a757bf3f"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-paired-short-v1/host-sample.json",
+      "archive_path": "profile-native-cu-pair-h8-paired-short-v1/all-cases/PROF_000001_20261206071410519_00541674IPMNBIGL/host/sample.json",
+      "sha256": "b75b9abe7f11eb066dd2c7e5c159b6942a3fbcfa4ce0701e472f857ceec045be"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-paired-short-v1/api_statistic_20261206071417.csv",
+      "archive_path": "profile-native-cu-pair-h8-paired-short-v1/all-cases/PROF_000001_20261206071410519_00541674IPMNBIGL/mindstudio_profiler_output/api_statistic_20261206071417.csv",
+      "sha256": "7b7bb9bbf486422704e370f2d9a811707346f4e2920c899e1d44df4b374677be"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-paired-short-v1/msprof_20261206071416.json",
+      "archive_path": "profile-native-cu-pair-h8-paired-short-v1/all-cases/PROF_000001_20261206071410519_00541674IPMNBIGL/mindstudio_profiler_output/msprof_20261206071416.json",
+      "sha256": "59616a1e54b446fdb33eef86a678458d8d0dcb96d8ca8529f85700774d6a0127"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-paired-short-v1/op_summary_20261206071417.csv",
+      "archive_path": "profile-native-cu-pair-h8-paired-short-v1/all-cases/PROF_000001_20261206071410519_00541674IPMNBIGL/mindstudio_profiler_output/op_summary_20261206071417.csv",
+      "sha256": "67b5e13d866428d1dc28be6e9041dc927f7b11f6a160c5a1e61c43f6f6e8d86a"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-paired-short-v1/task_time_20261206071417.csv",
+      "archive_path": "profile-native-cu-pair-h8-paired-short-v1/all-cases/PROF_000001_20261206071410519_00541674IPMNBIGL/mindstudio_profiler_output/task_time_20261206071417.csv",
+      "sha256": "92ce0c05ffe396e96131d81df10a5501c7615cef4730c948421836f291dc25d0"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-paired-short-v1/collection-config.json",
+      "archive_path": "profile-native-cu-pair-h8-paired-short-v1/collection-config.json",
+      "sha256": "639012f93edc7f85580fd4c823223fde89c319af8a11d7f68122c1fdd3226a97"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-paired-short-v1/guard.py",
+      "archive_path": "profile-native-cu-pair-h8-paired-short-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-paired-short-v1/processes.json",
+      "archive_path": "profile-native-cu-pair-h8-paired-short-v1/processes.json",
+      "sha256": "39dcda280001434fbb4954bfa191f0aceb034d6ace25cc8fd915c93590698637"
+    },
+    {
+      "file": "artifacts/native-cu-pair-h8-paired-short-v1.log",
+      "archive_path": "artifacts/native-cu-pair-h8-paired-short-v1.log",
+      "sha256": "cab7e02031f12d2b3fa404b6d31645cad095b0021498fff5a01d32e5a89a6399"
+    },
+    {
+      "file": "native-cu-pair-h8-diagnostic-v2/availability.json",
+      "archive_path": "native-cu-pair-h8-diagnostic-v2/availability.json",
+      "sha256": "5589bcef12aa09baf1187f141e602f8dd773c165e317d1142d38b2c9ab8bff8e"
+    },
+    {
+      "file": "native-cu-pair-h8-diagnostic-v2/diagnostic-guard.json",
+      "archive_path": "native-cu-pair-h8-diagnostic-v2/diagnostic-guard.json",
+      "sha256": "3f3736ad602dcf2189bc923eb6a58b5c206dfc89970c2aff52e547f618d31962"
+    },
+    {
+      "file": "native-cu-pair-h8-diagnostic-v2/diagnostic-summary.json",
+      "archive_path": "native-cu-pair-h8-diagnostic-v2/diagnostic-summary.json",
+      "sha256": "8bff8299a1cbe10f63638abf919aac1385f958f6bf7f9ae026ce8c230c908a1b"
+    },
+    {
+      "file": "native-cu-pair-h8-diagnostic-v2/result.json",
+      "archive_path": "native-cu-pair-h8-diagnostic-v2/result.json",
+      "sha256": "8b4a5b12d04846e2435b2ebc9defa770927cc57cceebed62e4585792ac9ec996"
+    },
+    {
+      "file": "native-cu-pair-h8-diagnostic-v2/validator.py",
+      "archive_path": "native-cu-pair-h8-diagnostic-v2/validator.py",
+      "sha256": "8ae206dc5278b36016afa1ba3e732a9b913c0bbfb6a70d4954537f66a5d6e4ea"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-diagnostic-v2/device_0-sample.json",
+      "archive_path": "profile-native-cu-pair-h8-diagnostic-v2/all-cases/PROF_000001_20261206074020169_00590026MRQNNBBL/device_0/sample.json",
+      "sha256": "eea66805a8be775c1661d0a70a8e578d420063d7436d03cce855e7e0b2ce3e2d"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-diagnostic-v2/host-info.json",
+      "archive_path": "profile-native-cu-pair-h8-diagnostic-v2/all-cases/PROF_000001_20261206074020169_00590026MRQNNBBL/host/info.json",
+      "sha256": "4b9cb52f86d25d2e112e7fd4ae2002d3fddb38d88173f3f8e4a51e0038e5bc3c"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-diagnostic-v2/host-sample.json",
+      "archive_path": "profile-native-cu-pair-h8-diagnostic-v2/all-cases/PROF_000001_20261206074020169_00590026MRQNNBBL/host/sample.json",
+      "sha256": "cb6ce391051c3898ce7bc188afa9229607060db609cc345e8460ce4b52ae502e"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-diagnostic-v2/api_statistic_20261206074033.csv",
+      "archive_path": "profile-native-cu-pair-h8-diagnostic-v2/all-cases/PROF_000001_20261206074020169_00590026MRQNNBBL/mindstudio_profiler_output/api_statistic_20261206074033.csv",
+      "sha256": "db0fa939e77e942f2beffae0c6306d267740ddf401df0c6ff9d257ff0befa2e3"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-diagnostic-v2/msprof_20261206074032.json",
+      "archive_path": "profile-native-cu-pair-h8-diagnostic-v2/all-cases/PROF_000001_20261206074020169_00590026MRQNNBBL/mindstudio_profiler_output/msprof_20261206074032.json",
+      "sha256": "f3cb511c8a167039f936c96ad351f83fbb375fc7ffffe9335586d0bef443d1aa"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-diagnostic-v2/op_summary_20261206074033.csv",
+      "archive_path": "profile-native-cu-pair-h8-diagnostic-v2/all-cases/PROF_000001_20261206074020169_00590026MRQNNBBL/mindstudio_profiler_output/op_summary_20261206074033.csv",
+      "sha256": "6f5059873c2fa5fb9806d3f8ec47978f5e6b0128f984ada766ed9b02e74d1fd1"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-diagnostic-v2/task_time_20261206074033.csv",
+      "archive_path": "profile-native-cu-pair-h8-diagnostic-v2/all-cases/PROF_000001_20261206074020169_00590026MRQNNBBL/mindstudio_profiler_output/task_time_20261206074033.csv",
+      "sha256": "96621e91abdc54ea494ddc1fd32cae6b652eaa320c8c2ea8cd6ce5ebc1506d2a"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-diagnostic-v2/collection-config.json",
+      "archive_path": "profile-native-cu-pair-h8-diagnostic-v2/collection-config.json",
+      "sha256": "38f45f9fb4144b1bfc1177b74122859166e631cd653c0061fc9a66973c726e34"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-diagnostic-v2/guard.py",
+      "archive_path": "profile-native-cu-pair-h8-diagnostic-v2/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-cu-pair-h8-diagnostic-v2/processes.json",
+      "archive_path": "profile-native-cu-pair-h8-diagnostic-v2/processes.json",
+      "sha256": "20a32f7b3f9569b80c5d7134b0b80ac88b7a47ff1765c4d61100354ef93a8499"
+    },
+    {
+      "file": "native-cu-pair-h8-batch-v1/map-build.json",
+      "archive_path": "native-cu-pair-h8-batch-v1/map-build.json",
+      "sha256": "369597a18afa6cf55ffe3f90694b08ce5fb5d214901884babbb66e6b39cc47b7"
+    },
+    {
+      "file": "native-cu-pair-h8-batch-v1/frozen-source/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "archive_path": "native-cu-pair-h8-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "sha256": "3a5d5446c7d8991516fd41105099993467b89e60108fbdd22fa9b764d9f9743c"
+    },
+    {
+      "file": "native-cu-pair-h8-batch-v1/frozen-source/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "archive_path": "native-cu-pair-h8-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "sha256": "426f0a5519607279b6f4267dcc909f28940568ee9645451bb4a6968f039eb2b9"
+    },
+    {
+      "file": "native-cu-pair-h8-batch-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-pair-h8-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-pair-h8-batch-v1/frozen-source/chunk_kda_c32_native_cu_pair_parallel.cpp",
+      "archive_path": "native-cu-pair-h8-batch-v1/sources/tests/compile/chunk_kda_c32_native_cu_pair_parallel.cpp",
+      "sha256": "59e5c2c4fa10fb55f63d5a8b6f9a3ba4a6152a51c95c70d1feaaef8134c1adb6"
+    },
+    {
+      "file": "native-cu-h8-batch-control-v1/map-build.json",
+      "archive_path": "native-cu-h8-batch-control-v1/map-build.json",
+      "sha256": "6245feee453ff1ce8db30303db2447fdb01108275a7a9fc8cefc3b1f3d19b5da"
+    },
+    {
+      "file": "native-cu-h8-batch-control-v1/frozen-source/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "archive_path": "native-cu-h8-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "sha256": "3a5d5446c7d8991516fd41105099993467b89e60108fbdd22fa9b764d9f9743c"
+    },
+    {
+      "file": "native-cu-h8-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "archive_path": "native-cu-h8-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "sha256": "426f0a5519607279b6f4267dcc909f28940568ee9645451bb4a6968f039eb2b9"
+    },
+    {
+      "file": "native-cu-h8-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-h8-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-pair-h8-trace-v2/map-build.json",
+      "archive_path": "native-cu-pair-h8-trace-v2/map-build.json",
+      "sha256": "27ebc922978fdbb12fb3f7492b432dce593e46cedb2fb6e4381dd48b376e2763"
+    },
+    {
+      "file": "native-cu-pair-h8-trace-v2/frozen-source/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "archive_path": "native-cu-pair-h8-trace-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "sha256": "3a5d5446c7d8991516fd41105099993467b89e60108fbdd22fa9b764d9f9743c"
+    },
+    {
+      "file": "native-cu-pair-h8-trace-v2/frozen-source/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "archive_path": "native-cu-pair-h8-trace-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "sha256": "b11814bd9dc7d2201698f4ff36777c1cfe588532a149c88deae9261c58c6fc82"
+    },
+    {
+      "file": "native-cu-pair-h8-trace-v2/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-pair-h8-trace-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-pair-h8-trace-v2/frozen-source/chunk_kda_c32_native_cu_pair_parallel.cpp",
+      "archive_path": "native-cu-pair-h8-trace-v2/sources/tests/compile/chunk_kda_c32_native_cu_pair_parallel.cpp",
+      "sha256": "59e5c2c4fa10fb55f63d5a8b6f9a3ba4a6152a51c95c70d1feaaef8134c1adb6"
+    },
+    {
+      "file": "native-cu-pair-h8-trace-off-control-v2/map-build.json",
+      "archive_path": "native-cu-pair-h8-trace-off-control-v2/map-build.json",
+      "sha256": "cf4e932f36db0a1bdd4e9d1c13fd93069b3f2fffb6212e695b2334c4cca67d48"
+    },
+    {
+      "file": "native-cu-pair-h8-trace-off-control-v2/frozen-source/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "archive_path": "native-cu-pair-h8-trace-off-control-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_pair_schedule.h",
+      "sha256": "3a5d5446c7d8991516fd41105099993467b89e60108fbdd22fa9b764d9f9743c"
+    },
+    {
+      "file": "native-cu-pair-h8-trace-off-control-v2/frozen-source/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "archive_path": "native-cu-pair-h8-trace-off-control-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_pair_parallel.h",
+      "sha256": "b11814bd9dc7d2201698f4ff36777c1cfe588532a149c88deae9261c58c6fc82"
+    },
+    {
+      "file": "native-cu-pair-h8-trace-off-control-v2/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-pair-h8-trace-off-control-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-pair-h8-trace-off-control-v2/frozen-source/chunk_kda_c32_native_cu_pair_parallel.cpp",
+      "archive_path": "native-cu-pair-h8-trace-off-control-v2/sources/tests/compile/chunk_kda_c32_native_cu_pair_parallel.cpp",
+      "sha256": "59e5c2c4fa10fb55f63d5a8b6f9a3ba4a6152a51c95c70d1feaaef8134c1adb6"
+    },
+    {
+      "file": "artifacts/native-cu-pair-any-idle-v1.json",
+      "archive_path": "artifacts/native-cu-pair-any-idle-v1.json",
+      "sha256": "670e9f3008c0552322511c5d2cc2f49a5d8ca2977c476fd880cecf02d6dd05bb"
+    },
+    {
+      "file": "artifacts/native-cu-pair-h8-actual-proof-v1.json",
+      "archive_path": "artifacts/native-cu-pair-h8-actual-proof-v1.json",
+      "sha256": "283fb7d861ac2b17d7afaf2b061e48e20dcefd20119ffb06462d9e782d70a7f1"
+    },
+    {
+      "file": "orchestration/run_native_cu_pair_v1.py",
+      "archive_path": "orchestration/run_native_cu_pair_v1.py",
+      "sha256": "4686a49d8401ff93ad66acc2bb1b29c990413f3b37a1645041d8850b48990763"
+    },
+    {
+      "file": "orchestration/run_cu_pair_trace_v2.py",
+      "archive_path": "orchestration/run_cu_pair_trace_v2.py",
+      "sha256": "3c2d352d5d350b115cd56e0a1489fb7840f4b1cae7b803e9289be353dfbee03c"
+    },
+    {
+      "file": "tools/audit_native_context.py",
+      "archive_path": "tools/audit_native_context.py",
+      "sha256": "0c40bdb40b8e922296578ae14614d9e6132aad355883040fe81b1aa3c9e0a689"
+    },
+    {
+      "file": "orchestration/archive_cu_h8_actual_v1.py",
+      "archive_path": "orchestration/archive_cu_h8_actual_v1.py",
+      "sha256": "e047ef142307414dfc6a46039f6b2b7aaafdab713777c17ece96434dbe903975"
+    }
+  ]
+}

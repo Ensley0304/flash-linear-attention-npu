@@ -1,0 +1,76 @@
+{
+  "scope": "complete private H8 cu candidate only; no final eight/ATK/public adoption",
+  "goal_complete": false,
+  "precision": [
+    "native-cu-h8-batch-control-odd-cu-v1",
+    "native-cu-pair-h8-odd-cu-v1",
+    "native-cu-pair-h8-wrap-cu-v1",
+    "native-cu-pair-h8-short-v1"
+  ],
+  "measurements": {
+    "native-cu-pair-h8-paired-short-v1": {
+      "case": "h8-t16384-varlen",
+      "C32": {
+        "samples_us": [
+          2890.54,
+          2892.04,
+          2896.62,
+          2890.82,
+          2892.42
+        ],
+        "median_us": 2892.04,
+        "min_us": 2890.54,
+        "max_us": 2896.62
+      },
+      "C64_complete": {
+        "samples_us": [
+          2786.34,
+          2792.4,
+          2785.9,
+          2790.94,
+          2792.14
+        ],
+        "median_us": 2790.94,
+        "min_us": 2785.9,
+        "max_us": 2792.4
+      },
+      "C64_over_C32": 0.9650419772893875,
+      "mapping": [
+        "0",
+        "20",
+        "40"
+      ],
+      "occupancy_verified": false,
+      "original_precision_verified": false,
+      "target_accepted": false,
+      "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+      "baseline_before": {
+        "samples_us": [
+          1834.48,
+          1843.24,
+          1831.82,
+          1839.04,
+          1835.34
+        ],
+        "median_us": 1835.34,
+        "min_us": 1831.82,
+        "max_us": 1843.24
+      },
+      "baseline_after": {
+        "samples_us": [
+          1836.8,
+          1834.88,
+          1832.8,
+          1840.54,
+          1829.46
+        ],
+        "median_us": 1834.88,
+        "min_us": 1829.46,
+        "max_us": 1840.54
+      },
+      "before_over_candidate": 0.6346177784539633,
+      "after_over_candidate": 0.6344587211795135
+    }
+  },
+  "trace_off_object_byte_equal": true
+}

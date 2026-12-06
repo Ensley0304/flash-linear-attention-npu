@@ -1,0 +1,641 @@
+{
+  "archive": "outputs\\kda-c32-autonomous\\round-pair-cu\\native-cu-parallel-h4-short-long-actual-v1-evidence.tar.gz",
+  "archive_sha256": "ed5a2d17820431f9a77baa7a94e61b91258f8113c5def8473fd80de8b3dbb631",
+  "files": [
+    {
+      "file": "native-cu-h4-batch-control-odd-cu-v1/audit.json",
+      "archive_path": "native-cu-h4-batch-control-odd-cu-v1/audit.json",
+      "sha256": "ce20d9fea6b40c1568f716067d287ce0e805c02701462c3fb9ddd3b8c0624cf0"
+    },
+    {
+      "file": "native-cu-h4-batch-control-odd-cu-v1/result.json",
+      "archive_path": "native-cu-h4-batch-control-odd-cu-v1/result.json",
+      "sha256": "2bc7cb52e2336dd23f6d717c9ee19e3994091c896bcf18d3e127bc01d8cb3a5b"
+    },
+    {
+      "file": "native-cu-h4-batch-control-odd-cu-v1/validator.py",
+      "archive_path": "native-cu-h4-batch-control-odd-cu-v1/validator.py",
+      "sha256": "61161ad6878a977c39e7357d355d6e2b6bce4c22ec062fb0d567b8187109d5e2"
+    },
+    {
+      "file": "artifacts/native-cu-h4-batch-control-odd-cu-v1.log",
+      "archive_path": "artifacts/native-cu-h4-batch-control-odd-cu-v1.log",
+      "sha256": "156644f0c9bda590e4ed0fc04866d12ffbc37adc8617966f8bf5c3ba359cd033"
+    },
+    {
+      "file": "native-cu-parallel-h4-odd-cu-v1/audit.json",
+      "archive_path": "native-cu-parallel-h4-odd-cu-v1/audit.json",
+      "sha256": "f67c13abfd2731e3df0e069a905da1e45c13c91ee557c3b0a0a38566db69a6fa"
+    },
+    {
+      "file": "native-cu-parallel-h4-odd-cu-v1/result.json",
+      "archive_path": "native-cu-parallel-h4-odd-cu-v1/result.json",
+      "sha256": "01c10408376fba7551439587aa418b643a0116076eddc9bcd76006a262b9f83f"
+    },
+    {
+      "file": "native-cu-parallel-h4-odd-cu-v1/validator.py",
+      "archive_path": "native-cu-parallel-h4-odd-cu-v1/validator.py",
+      "sha256": "61161ad6878a977c39e7357d355d6e2b6bce4c22ec062fb0d567b8187109d5e2"
+    },
+    {
+      "file": "artifacts/native-cu-parallel-h4-odd-cu-v1.log",
+      "archive_path": "artifacts/native-cu-parallel-h4-odd-cu-v1.log",
+      "sha256": "d28a7d3337edb1a0d88b9b46e24de2136b80095932302efc28ad6a8b1e589a21"
+    },
+    {
+      "file": "native-cu-parallel-h4-wrap-cu-v1/audit.json",
+      "archive_path": "native-cu-parallel-h4-wrap-cu-v1/audit.json",
+      "sha256": "88339dbe3b79c59b85efdce295484036784e324e65d04ce587d74cc60656daa2"
+    },
+    {
+      "file": "native-cu-parallel-h4-wrap-cu-v1/result.json",
+      "archive_path": "native-cu-parallel-h4-wrap-cu-v1/result.json",
+      "sha256": "f89d23be5569398fb7bb1c15a272b3aceeebff9eb93b276ae7dbfe3d761ad3d5"
+    },
+    {
+      "file": "native-cu-parallel-h4-wrap-cu-v1/validator.py",
+      "archive_path": "native-cu-parallel-h4-wrap-cu-v1/validator.py",
+      "sha256": "61161ad6878a977c39e7357d355d6e2b6bce4c22ec062fb0d567b8187109d5e2"
+    },
+    {
+      "file": "artifacts/native-cu-parallel-h4-wrap-cu-v1.log",
+      "archive_path": "artifacts/native-cu-parallel-h4-wrap-cu-v1.log",
+      "sha256": "25059280a85fe94b882988d55b0a679ee902ce323d2242e5bf8296dd3f20498b"
+    },
+    {
+      "file": "native-cu-parallel-h4-short-v1/audit.json",
+      "archive_path": "native-cu-parallel-h4-short-v1/audit.json",
+      "sha256": "5e2cdc29c944acb0e08a9cf5bed1d829a715a52bed4187a24df4a75ba004908d"
+    },
+    {
+      "file": "native-cu-parallel-h4-short-v1/result.json",
+      "archive_path": "native-cu-parallel-h4-short-v1/result.json",
+      "sha256": "54dd925f96edcbd13a29a8787886b5894b87bc484bc70ec7ee21e9d66788cdfe"
+    },
+    {
+      "file": "native-cu-parallel-h4-short-v1/validator.py",
+      "archive_path": "native-cu-parallel-h4-short-v1/validator.py",
+      "sha256": "61161ad6878a977c39e7357d355d6e2b6bce4c22ec062fb0d567b8187109d5e2"
+    },
+    {
+      "file": "artifacts/native-cu-parallel-h4-short-v1.log",
+      "archive_path": "artifacts/native-cu-parallel-h4-short-v1.log",
+      "sha256": "391569be9a5c12b7a2e89f8ad1cd821d20d2aca938be918976edddb60671c9d4"
+    },
+    {
+      "file": "native-cu-parallel-h4-wrap-long-config-v1/audit.json",
+      "archive_path": "native-cu-parallel-h4-wrap-long-config-v1/audit.json",
+      "sha256": "51f91eece0bb54255eb9c69a5550f7eee4034830cba3fd1424f8d85d2dcc4a84"
+    },
+    {
+      "file": "native-cu-parallel-h4-wrap-long-config-v1/result.json",
+      "archive_path": "native-cu-parallel-h4-wrap-long-config-v1/result.json",
+      "sha256": "ae73a29bdee5385d4f2234d5f904356fac46f5cba44c814687d49e5d17d99f23"
+    },
+    {
+      "file": "native-cu-parallel-h4-wrap-long-config-v1/validator.py",
+      "archive_path": "native-cu-parallel-h4-wrap-long-config-v1/validator.py",
+      "sha256": "61161ad6878a977c39e7357d355d6e2b6bce4c22ec062fb0d567b8187109d5e2"
+    },
+    {
+      "file": "artifacts/native-cu-parallel-h4-wrap-long-config-v1.log",
+      "archive_path": "artifacts/native-cu-parallel-h4-wrap-long-config-v1.log",
+      "sha256": "f293682b67d32854bf3eb0b56b908aa239c1df7bd81367fde0586c87bd7b3c28"
+    },
+    {
+      "file": "native-cu-parallel-h4-long-v1/audit.json",
+      "archive_path": "native-cu-parallel-h4-long-v1/audit.json",
+      "sha256": "9bf3076d5da858987319e0e148782ef48992e240e369966df21ef2332bba5551"
+    },
+    {
+      "file": "native-cu-parallel-h4-long-v1/result.json",
+      "archive_path": "native-cu-parallel-h4-long-v1/result.json",
+      "sha256": "3661553fc49a5b3a35c10d84d9d575b5dd74d27ac4dda117338d19be6b494914"
+    },
+    {
+      "file": "native-cu-parallel-h4-long-v1/validator.py",
+      "archive_path": "native-cu-parallel-h4-long-v1/validator.py",
+      "sha256": "61161ad6878a977c39e7357d355d6e2b6bce4c22ec062fb0d567b8187109d5e2"
+    },
+    {
+      "file": "artifacts/native-cu-parallel-h4-long-v1.log",
+      "archive_path": "artifacts/native-cu-parallel-h4-long-v1.log",
+      "sha256": "a89cd2fc2b9fd173efc8eac6fe3dbf8b99c2bd134271d2de6099706f78c42e29"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-short-v1/measurement-guard.json",
+      "archive_path": "native-cu-parallel-h4-paired-short-v1/measurement-guard.json",
+      "sha256": "4a17969f07562865ba52693030c1fcef3bbd3edece53aa4595086e738d27cc09"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-short-v1/profiler_driver.py",
+      "archive_path": "native-cu-parallel-h4-paired-short-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-short-v1/result.json",
+      "archive_path": "native-cu-parallel-h4-paired-short-v1/result.json",
+      "sha256": "40ce4571319a563f5de65ea0dd272885d3dfd0c766d8291d4f9ef3989d676110"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-short-v1/task-summary.json",
+      "archive_path": "native-cu-parallel-h4-paired-short-v1/task-summary.json",
+      "sha256": "54088c2efe8390b7f81c2eb2e540e69a9cebdf3e7e3b187dccf5b95477033dbb"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-short-v1/validator.py",
+      "archive_path": "native-cu-parallel-h4-paired-short-v1/validator.py",
+      "sha256": "61161ad6878a977c39e7357d355d6e2b6bce4c22ec062fb0d567b8187109d5e2"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-v1/device_0-sample.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-v1/all-cases/PROF_000001_20261206065013889_00446322NKLPKLKR/device_0/sample.json",
+      "sha256": "ac0b39cdeb466755c5bb34b9e2f516232b6fa9a8c733e488d8de8f4d873be767"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-v1/host-info.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-v1/all-cases/PROF_000001_20261206065013889_00446322NKLPKLKR/host/info.json",
+      "sha256": "36f97d0ac1debc7000809ff84f79c1632f5692c1c9083d9fd4f17d48c1242a08"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-v1/host-sample.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-v1/all-cases/PROF_000001_20261206065013889_00446322NKLPKLKR/host/sample.json",
+      "sha256": "3030d7dde461d70c0103182c732e710ff04b7156b1dfa918e3d8560ea3a01afd"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-v1/api_statistic_20261206065020.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-v1/all-cases/PROF_000001_20261206065013889_00446322NKLPKLKR/mindstudio_profiler_output/api_statistic_20261206065020.csv",
+      "sha256": "f8c1f823c0fb782b8225acce215242f378c0a6eaf2f4481cec1e4a82d6597244"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-v1/msprof_20261206065019.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-v1/all-cases/PROF_000001_20261206065013889_00446322NKLPKLKR/mindstudio_profiler_output/msprof_20261206065019.json",
+      "sha256": "73b532bac6861fa9366e19e454d56f937922a5901d609a1b2c5026c7c77428c1"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-v1/op_summary_20261206065020.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-v1/all-cases/PROF_000001_20261206065013889_00446322NKLPKLKR/mindstudio_profiler_output/op_summary_20261206065020.csv",
+      "sha256": "58d8c9c88054cd3e3dd5c537095d0429cef0a201949cee8187d74ee1408a45f8"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-v1/task_time_20261206065020.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-v1/all-cases/PROF_000001_20261206065013889_00446322NKLPKLKR/mindstudio_profiler_output/task_time_20261206065020.csv",
+      "sha256": "9ee4d48f74910309efbbe4c4a58aa07b1f6dc22e77b4dfcbd2bbf02bc2f9e265"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-v1/collection-config.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-v1/collection-config.json",
+      "sha256": "605e7ec818d16ad9a8dac18baede4532ea24c9d306395266a5722510d8c147c0"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-v1/guard.py",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-v1/processes.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-v1/processes.json",
+      "sha256": "0d2ab27c24bc1d0ea2ff5f6bfa7b63032ac41917615ca5be7da7315650a3496e"
+    },
+    {
+      "file": "artifacts/native-cu-parallel-h4-paired-short-v1.log",
+      "archive_path": "artifacts/native-cu-parallel-h4-paired-short-v1.log",
+      "sha256": "d2b33ff0e635a8560332fd1a5e26d58119fb69e9b7f52e4ea1a691645c10bce3"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-short-reverse-v1/measurement-guard.json",
+      "archive_path": "native-cu-parallel-h4-paired-short-reverse-v1/measurement-guard.json",
+      "sha256": "1e576c8945e4f0ed87665209d1dc71190374bcea6d780560043144463ba359d3"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-short-reverse-v1/profiler_driver.py",
+      "archive_path": "native-cu-parallel-h4-paired-short-reverse-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-short-reverse-v1/result.json",
+      "archive_path": "native-cu-parallel-h4-paired-short-reverse-v1/result.json",
+      "sha256": "eb6cca01433ebee86f51b75dbb30e6e287a23958c0f293a7b9bb10e2dd2777f9"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-short-reverse-v1/task-summary.json",
+      "archive_path": "native-cu-parallel-h4-paired-short-reverse-v1/task-summary.json",
+      "sha256": "ab145fa1ab41e730870d4dcb8f21b13ae3008ac278a57fbb00f4aa887d4b0767"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-short-reverse-v1/validator.py",
+      "archive_path": "native-cu-parallel-h4-paired-short-reverse-v1/validator.py",
+      "sha256": "61161ad6878a977c39e7357d355d6e2b6bce4c22ec062fb0d567b8187109d5e2"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-reverse-v1/device_12-sample.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-reverse-v1/all-cases/PROF_000001_20261206065628478_00456229EIANOEEF/device_12/sample.json",
+      "sha256": "c11bffec891f16c49d1b4d00b026702b90b959399bb19e0a98c7c394c603c1c4"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-reverse-v1/host-info.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-reverse-v1/all-cases/PROF_000001_20261206065628478_00456229EIANOEEF/host/info.json",
+      "sha256": "c7f208859ecdf0bb7cfb84735f7c6d78ab72a1a432c6ba4448dd4c8751ab7de4"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-reverse-v1/host-sample.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-reverse-v1/all-cases/PROF_000001_20261206065628478_00456229EIANOEEF/host/sample.json",
+      "sha256": "151e4b98171f10381d0c765548b8f3980140cf37cffc2b3d54e136b9473ec86c"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-reverse-v1/api_statistic_20261206065644.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-reverse-v1/all-cases/PROF_000001_20261206065628478_00456229EIANOEEF/mindstudio_profiler_output/api_statistic_20261206065644.csv",
+      "sha256": "56f54a52bbbf9e638002dd35b9883f0f667bf4ec36e6885547036909d6a7c3ab"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-reverse-v1/msprof_20261206065643.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-reverse-v1/all-cases/PROF_000001_20261206065628478_00456229EIANOEEF/mindstudio_profiler_output/msprof_20261206065643.json",
+      "sha256": "667578c9b941991dc563f7ec48d6aa3f6ec1ed83474c7f3977977898508077f4"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-reverse-v1/op_summary_20261206065644.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-reverse-v1/all-cases/PROF_000001_20261206065628478_00456229EIANOEEF/mindstudio_profiler_output/op_summary_20261206065644.csv",
+      "sha256": "6944bbe0366fd8d547c300d9364712ef35461db77fcc7b75f9278327600b7889"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-reverse-v1/task_time_20261206065644.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-reverse-v1/all-cases/PROF_000001_20261206065628478_00456229EIANOEEF/mindstudio_profiler_output/task_time_20261206065644.csv",
+      "sha256": "d43a6cc17897a24e3e7cb2b1b1d4fe31ee9762de88051bca695758a76189e28c"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-reverse-v1/collection-config.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-reverse-v1/collection-config.json",
+      "sha256": "141ccb21e28961a453f5a93f46b72ecb3a10c1e8801b7f492962350a8c52b485"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-reverse-v1/guard.py",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-reverse-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-short-reverse-v1/processes.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-short-reverse-v1/processes.json",
+      "sha256": "af4a77a69f38ea69282c76a3fea634387cdbc7f7cefd212bd861a477d8cf595a"
+    },
+    {
+      "file": "artifacts/native-cu-parallel-h4-paired-short-reverse-v1.log",
+      "archive_path": "artifacts/native-cu-parallel-h4-paired-short-reverse-v1.log",
+      "sha256": "16edba7b5f7aa3392445b50a4b67143b71558678aa275e0cd82c84e5ac5c7bab"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-long-v1/measurement-guard.json",
+      "archive_path": "native-cu-parallel-h4-paired-long-v1/measurement-guard.json",
+      "sha256": "39facc34a0357f191051f0f44f10b448597f352f68fdc38066502266b1a636e7"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-long-v1/profiler_driver.py",
+      "archive_path": "native-cu-parallel-h4-paired-long-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-long-v1/result.json",
+      "archive_path": "native-cu-parallel-h4-paired-long-v1/result.json",
+      "sha256": "94b42e8edd979ba1c8dcd6b63aeabb4e5e1a276d5c19b25008a75c4f7a835cae"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-long-v1/task-summary.json",
+      "archive_path": "native-cu-parallel-h4-paired-long-v1/task-summary.json",
+      "sha256": "ac6cf9d1e0312262ad5a10880b3854146175c719b12c8be549334230fd800e8e"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-long-v1/validator.py",
+      "archive_path": "native-cu-parallel-h4-paired-long-v1/validator.py",
+      "sha256": "61161ad6878a977c39e7357d355d6e2b6bce4c22ec062fb0d567b8187109d5e2"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-v1/device_0-sample.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-v1/all-cases/PROF_000001_20261206070714214_00521190ARAILNJC/device_0/sample.json",
+      "sha256": "af1705912ef34cd6401593be204d6fb1f78d9cadf59fc8365af1003d78703ffb"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-v1/host-info.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-v1/all-cases/PROF_000001_20261206070714214_00521190ARAILNJC/host/info.json",
+      "sha256": "d6dd31b465ddd0034c1699cdf48a97280a6ce826fddc4ee52525f068a56c52cf"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-v1/host-sample.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-v1/all-cases/PROF_000001_20261206070714214_00521190ARAILNJC/host/sample.json",
+      "sha256": "dc9e0ad344d205c248bb6bf898d0884ac0bc16803cfa38fb75132ae0abfb5627"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-v1/api_statistic_20261206070731.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-v1/all-cases/PROF_000001_20261206070714214_00521190ARAILNJC/mindstudio_profiler_output/api_statistic_20261206070731.csv",
+      "sha256": "6f151550baf090f8a5f19543f2616dd663a8b51d28bee361563ac6541b87b0c2"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-v1/msprof_20261206070730.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-v1/all-cases/PROF_000001_20261206070714214_00521190ARAILNJC/mindstudio_profiler_output/msprof_20261206070730.json",
+      "sha256": "81d8c61b0de54103d39a55e4ac16fcdafdf7665c521b8b3cb73e16fe91c92cbd"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-v1/op_summary_20261206070731.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-v1/all-cases/PROF_000001_20261206070714214_00521190ARAILNJC/mindstudio_profiler_output/op_summary_20261206070731.csv",
+      "sha256": "3051c96c9cafa2b041b349a8fce3b63c0e6f121aa3b53985e7173feae9ff7cb3"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-v1/task_time_20261206070731.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-v1/all-cases/PROF_000001_20261206070714214_00521190ARAILNJC/mindstudio_profiler_output/task_time_20261206070731.csv",
+      "sha256": "f55f7f21de076ece297729ddf3f742297253de16d8a73aad81a620bf42c53d2d"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-v1/collection-config.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-v1/collection-config.json",
+      "sha256": "9108bef75c71855c2b709aa0c6396aeadbe1508469d236fce2c74fcde47fabe3"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-v1/guard.py",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-v1/processes.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-v1/processes.json",
+      "sha256": "621a7d53148048a348a638aafedc9b266ffd30c4b3a8868c1527cdec45fccb29"
+    },
+    {
+      "file": "artifacts/native-cu-parallel-h4-paired-long-v1.log",
+      "archive_path": "artifacts/native-cu-parallel-h4-paired-long-v1.log",
+      "sha256": "0041124e7820b0f2c747b8ebc4b2a1bdcfadb717332702051bfdb8960f61608b"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-long-reverse-v1/measurement-guard.json",
+      "archive_path": "native-cu-parallel-h4-paired-long-reverse-v1/measurement-guard.json",
+      "sha256": "18bffc7c66f581ccc112033095b815909d0c205ec3aa5237600358425f1e1de2"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-long-reverse-v1/profiler_driver.py",
+      "archive_path": "native-cu-parallel-h4-paired-long-reverse-v1/profiler_driver.py",
+      "sha256": "eeb9e6421286ad16869d2375473fdb6ec01c3525f70f463ee35e1f3961bd0d28"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-long-reverse-v1/result.json",
+      "archive_path": "native-cu-parallel-h4-paired-long-reverse-v1/result.json",
+      "sha256": "d6c9b96874ff79bf674524f287c42759f9f36952f0ed12982c4c5dc270eb0cbc"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-long-reverse-v1/task-summary.json",
+      "archive_path": "native-cu-parallel-h4-paired-long-reverse-v1/task-summary.json",
+      "sha256": "f20e91b8d6dfba9894e5b2b3b08256ee9a07c2ece1fd59a56838e7cc52b02dbd"
+    },
+    {
+      "file": "native-cu-parallel-h4-paired-long-reverse-v1/validator.py",
+      "archive_path": "native-cu-parallel-h4-paired-long-reverse-v1/validator.py",
+      "sha256": "61161ad6878a977c39e7357d355d6e2b6bce4c22ec062fb0d567b8187109d5e2"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-reverse-v1/device_0-sample.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-reverse-v1/all-cases/PROF_000001_20261206070745169_00522852LPPPIBAR/device_0/sample.json",
+      "sha256": "cca8e6c8270e73bcb92432d5bf05385e8193c6dd0e16d9faf9caa0a42093299c"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-reverse-v1/host-info.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-reverse-v1/all-cases/PROF_000001_20261206070745169_00522852LPPPIBAR/host/info.json",
+      "sha256": "1404b9dbb4415ec9d1424788ead87ece158430fe307b2be4b686f148676895b9"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-reverse-v1/host-sample.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-reverse-v1/all-cases/PROF_000001_20261206070745169_00522852LPPPIBAR/host/sample.json",
+      "sha256": "4b231ea4a98cc8a80217402cb5e42107894a693291fb0bf54cc57a5553304d7a"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-reverse-v1/api_statistic_20261206070755.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-reverse-v1/all-cases/PROF_000001_20261206070745169_00522852LPPPIBAR/mindstudio_profiler_output/api_statistic_20261206070755.csv",
+      "sha256": "706b01b217f649c676984bcbdddf5a6476df35926d8662b5571978b6cfa44620"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-reverse-v1/msprof_20261206070754.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-reverse-v1/all-cases/PROF_000001_20261206070745169_00522852LPPPIBAR/mindstudio_profiler_output/msprof_20261206070754.json",
+      "sha256": "73f5ce31194740896dff9031feebda72a53dbe677094c5618f3df2235c207603"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-reverse-v1/op_summary_20261206070755.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-reverse-v1/all-cases/PROF_000001_20261206070745169_00522852LPPPIBAR/mindstudio_profiler_output/op_summary_20261206070755.csv",
+      "sha256": "2743968f4564481adda1c85d01dea7da63f5ce04f5342f5a9d8764babbea584b"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-reverse-v1/task_time_20261206070755.csv",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-reverse-v1/all-cases/PROF_000001_20261206070745169_00522852LPPPIBAR/mindstudio_profiler_output/task_time_20261206070755.csv",
+      "sha256": "913fc955a26b9c8f4ad9a03fd44b559e9ac84ac96ecd30d03cd371b11e296e75"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-reverse-v1/collection-config.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-reverse-v1/collection-config.json",
+      "sha256": "c652911228ce486b8a5cc17775db80eba4675111a69df47f5431906dd3a908fe"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-reverse-v1/guard.py",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-reverse-v1/guard.py",
+      "sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9"
+    },
+    {
+      "file": "profile-native-cu-parallel-h4-paired-long-reverse-v1/processes.json",
+      "archive_path": "profile-native-cu-parallel-h4-paired-long-reverse-v1/processes.json",
+      "sha256": "4c429fa9d709778779ddbbe8ff8764fde39fc76f0b88d2faafb0b5624cea4c96"
+    },
+    {
+      "file": "artifacts/native-cu-parallel-h4-paired-long-reverse-v1.log",
+      "archive_path": "artifacts/native-cu-parallel-h4-paired-long-reverse-v1.log",
+      "sha256": "46b64483c07b1c200d4e445b1f6d688909a36d7003ecac003ac16b8b6ac364c7"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/map-build.json",
+      "archive_path": "native-cu-parallel-h4-batch-v1/map-build.json",
+      "sha256": "79b8701611505da062d42fa4b6f2149d17a526f614e2fc09b73e72f222964a44"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_fwd_32_cu_schedule.h",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h",
+      "sha256": "277251b5cfa15d366a8ae68463aaaec9a33645346ecd7b20155eb9602f1d078f"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_fwd_32_native_cu_parallel.h",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h",
+      "sha256": "058ace37ec17b0fc1142430801efbf77e5d52a9b51355039fc2afcd696e20ce7"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-parallel-h4-batch-v1/frozen-source/chunk_kda_c32_native_cu_parallel.cpp",
+      "archive_path": "native-cu-parallel-h4-batch-v1/sources/tests/compile/chunk_kda_c32_native_cu_parallel.cpp",
+      "sha256": "ed841c72f878a17660d714a209937146b210c71511ca4be8abf6218d04bae558"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/map-build.json",
+      "archive_path": "native-cu-h4-batch-control-v1/map-build.json",
+      "sha256": "34fec9f6a2dedae5b2cd9b0061958bcdf9f4c4162b08fa929006d6987784bae2"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/frozen-source/chunk_kda_fwd_32_cu_schedule.h",
+      "archive_path": "native-cu-h4-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h",
+      "sha256": "277251b5cfa15d366a8ae68463aaaec9a33645346ecd7b20155eb9602f1d078f"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "native-cu-h4-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "native-cu-h4-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_parallel.h",
+      "archive_path": "native-cu-h4-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h",
+      "sha256": "058ace37ec17b0fc1142430801efbf77e5d52a9b51355039fc2afcd696e20ce7"
+    },
+    {
+      "file": "native-cu-h4-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-h4-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-parallel-h4-long-batch-v1/map-build.json",
+      "archive_path": "native-cu-parallel-h4-long-batch-v1/map-build.json",
+      "sha256": "7f577a89edbf2d768e8b01ba4282e78bee4e6233750a689ebdccd8bfae1c249a"
+    },
+    {
+      "file": "native-cu-parallel-h4-long-batch-v1/frozen-source/chunk_kda_fwd_32_cu_schedule.h",
+      "archive_path": "native-cu-parallel-h4-long-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h",
+      "sha256": "277251b5cfa15d366a8ae68463aaaec9a33645346ecd7b20155eb9602f1d078f"
+    },
+    {
+      "file": "native-cu-parallel-h4-long-batch-v1/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "native-cu-parallel-h4-long-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "native-cu-parallel-h4-long-batch-v1/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "native-cu-parallel-h4-long-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "native-cu-parallel-h4-long-batch-v1/frozen-source/chunk_kda_fwd_32_native_cu_parallel.h",
+      "archive_path": "native-cu-parallel-h4-long-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h",
+      "sha256": "058ace37ec17b0fc1142430801efbf77e5d52a9b51355039fc2afcd696e20ce7"
+    },
+    {
+      "file": "native-cu-parallel-h4-long-batch-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-parallel-h4-long-batch-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-parallel-h4-long-batch-v1/frozen-source/chunk_kda_c32_native_cu_parallel.cpp",
+      "archive_path": "native-cu-parallel-h4-long-batch-v1/sources/tests/compile/chunk_kda_c32_native_cu_parallel.cpp",
+      "sha256": "ed841c72f878a17660d714a209937146b210c71511ca4be8abf6218d04bae558"
+    },
+    {
+      "file": "native-cu-h4-long-batch-control-v1/map-build.json",
+      "archive_path": "native-cu-h4-long-batch-control-v1/map-build.json",
+      "sha256": "781986a948b6e1aa0dd7e165d8319a1b081f943471d8718746b3d587038ff3dd"
+    },
+    {
+      "file": "native-cu-h4-long-batch-control-v1/frozen-source/chunk_kda_fwd_32_cu_schedule.h",
+      "archive_path": "native-cu-h4-long-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h",
+      "sha256": "277251b5cfa15d366a8ae68463aaaec9a33645346ecd7b20155eb9602f1d078f"
+    },
+    {
+      "file": "native-cu-h4-long-batch-control-v1/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "native-cu-h4-long-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "native-cu-h4-long-batch-control-v1/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "native-cu-h4-long-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "native-cu-h4-long-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_cu_parallel.h",
+      "archive_path": "native-cu-h4-long-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h",
+      "sha256": "058ace37ec17b0fc1142430801efbf77e5d52a9b51355039fc2afcd696e20ce7"
+    },
+    {
+      "file": "native-cu-h4-long-batch-control-v1/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-h4-long-batch-control-v1/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-parallel-h4-current-index-v2/map-build.json",
+      "archive_path": "native-cu-parallel-h4-current-index-v2/map-build.json",
+      "sha256": "baeb80de1c47f70131637cfcdf03b677e7d81378930ea360686d4cbcd3fe858a"
+    },
+    {
+      "file": "native-cu-parallel-h4-current-index-v2/frozen-source/chunk_kda_fwd_32_cu_schedule.h",
+      "archive_path": "native-cu-parallel-h4-current-index-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h",
+      "sha256": "277251b5cfa15d366a8ae68463aaaec9a33645346ecd7b20155eb9602f1d078f"
+    },
+    {
+      "file": "native-cu-parallel-h4-current-index-v2/frozen-source/chunk_kda_fwd_32_global_wu.h",
+      "archive_path": "native-cu-parallel-h4-current-index-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h",
+      "sha256": "071466aa03a387ea3c14100cccce45980ed6f766241b1af37dc8aee5271ff80c"
+    },
+    {
+      "file": "native-cu-parallel-h4-current-index-v2/frozen-source/chunk_kda_fwd_32_global_wu_ahead.h",
+      "archive_path": "native-cu-parallel-h4-current-index-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h",
+      "sha256": "0023b82b19abe432e3d57fb05db44832eebeb755d330a6f629197b9f4c559944"
+    },
+    {
+      "file": "native-cu-parallel-h4-current-index-v2/frozen-source/chunk_kda_fwd_32_native_cu_parallel.h",
+      "archive_path": "native-cu-parallel-h4-current-index-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h",
+      "sha256": "058ace37ec17b0fc1142430801efbf77e5d52a9b51355039fc2afcd696e20ce7"
+    },
+    {
+      "file": "native-cu-parallel-h4-current-index-v2/frozen-source/chunk_kda_fwd_32_native_wu_resident.h",
+      "archive_path": "native-cu-parallel-h4-current-index-v2/sources/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h",
+      "sha256": "8c68df36f5a9bc2c6d43d1d1757752cacdc940ebd63b96d1cc46b9056a2c9913"
+    },
+    {
+      "file": "native-cu-parallel-h4-current-index-v2/frozen-source/chunk_kda_c32_native_cu_parallel.cpp",
+      "archive_path": "native-cu-parallel-h4-current-index-v2/sources/tests/compile/chunk_kda_c32_native_cu_parallel.cpp",
+      "sha256": "ed841c72f878a17660d714a209937146b210c71511ca4be8abf6218d04bae558"
+    },
+    {
+      "file": "artifacts/native-cu-parallel-any-idle-v1.json",
+      "archive_path": "artifacts/native-cu-parallel-any-idle-v1.json",
+      "sha256": "6dfd0750b27046cee21c3736a12fa514fb5258dc52df7af1f7e8b36a7c3028e7"
+    },
+    {
+      "file": "artifacts/native-cu-parallel-long-any-idle-v1.json",
+      "archive_path": "artifacts/native-cu-parallel-long-any-idle-v1.json",
+      "sha256": "c4d23dbc8e1bb3df8707163d61e4d29b649306312c2f2ab32b238284e5146e66"
+    },
+    {
+      "file": "artifacts/native-cu-h4-first-two-targets.json",
+      "archive_path": "artifacts/native-cu-h4-first-two-targets.json",
+      "sha256": "dada758ba05cbec17a12a4e51599d475d8c16ab3039e0e2f17da2de49fe2fdb2"
+    },
+    {
+      "file": "orchestration/run_native_cu_parallel_v1.py",
+      "archive_path": "orchestration/run_native_cu_parallel_v1.py",
+      "sha256": "348efeebdd372a0080e3a7b651aac43aa30640da3b6c587a88e34336b9824494"
+    },
+    {
+      "file": "orchestration/run_native_cu_parallel_long_v1.py",
+      "archive_path": "orchestration/run_native_cu_parallel_long_v1.py",
+      "sha256": "42e6cb3c2bc3c8cf5a3f8d6bb016cf2da4a8037e2f88dfd3559c86344e39197e"
+    },
+    {
+      "file": "orchestration/archive_native_cu_h4_actual.py",
+      "archive_path": "orchestration/archive_native_cu_h4_actual.py",
+      "sha256": "3e7012d5ca3d1244b31b64594e57f41031765ea3c77c206314729bb2aefa9130"
+    }
+  ]
+}
