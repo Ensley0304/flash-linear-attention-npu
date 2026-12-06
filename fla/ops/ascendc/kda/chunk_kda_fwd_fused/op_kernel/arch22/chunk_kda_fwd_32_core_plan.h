@@ -8,6 +8,10 @@
 namespace KdaC32Core {
 enum class Family : uint64_t { H4Dense=1,H8Dense=2,H4Cu=3,H8Cu=4 };
 constexpr uint64_t Version=1;
+// chunk_kda_fwd_32_layout.h: UbBytes=180KiB; packed gamma adds8KiB;
+// dense gate-preindex adds128B. Compare live allocation to available capacity,
+// not a nominal192KiB (the actual A3 query reports196352B, not196608B).
+constexpr uint64_t RequiredUb=180*1024+8*1024+128;
 struct Capabilities {
     uint64_t arch,aic,aiv,ub,l1,l0a,l0b,l0c;
 };
@@ -38,10 +42,10 @@ constexpr bool SupportedFamily(Family family) {
 }
 constexpr bool Fits(const Capabilities& c,uint64_t active)
 {
-    // Live peak, including packed gamma and 128B reduction scratch, is <192KiB.
+    // Live peak includes packed gamma and128B gate-preindex scratch.
     // Zero/unknown capacities fail closed; ACL's UB=0 is not a capacity proof.
     return c.arch==2201 && (active==20 || active==24) && active<=c.aic &&
-        2*active<=c.aiv && c.ub>=192*1024 && c.l1>=200*1024 &&
+        2*active<=c.aiv && c.ub>=RequiredUb && c.l1>=200*1024 &&
         c.l0a>=64*1024 && c.l0b>=56*1024 && c.l0c>=128*1024;
 }
 inline bool Select(const Capabilities& c,Family family,uint64_t requested,Plan& plan)

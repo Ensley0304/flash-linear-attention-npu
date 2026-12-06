@@ -77,7 +77,8 @@ int main() {
     setenv("KDA_C32_ACTIVE_AIC","21",1);assert(!ReadControl().valid);
     setenv("KDA_A3_C32_NATIVE","0",1);assert(!ReadControl().enabled);
     unsetenv("KDA_A3_C32_NATIVE");unsetenv("KDA_C32_CORE_MODE");unsetenv("KDA_C32_ACTIVE_AIC");
-    Capabilities actual{2201,20,40,192*1024,512*1024,64*1024,64*1024,128*1024};
+    // Actual public Host query receipt: actual-host-capacity-v4.json.
+    Capabilities actual{2201,20,40,196352,524032,65536,65536,131072};
     Plan result{};
     for(uint32_t family=1;family<=4;++family) {
         const auto f=Family(family);assert(Select(actual,f,0,result)&&result.activeAic==20);
@@ -90,7 +91,7 @@ int main() {
             auto bad=actual;
             switch(field) {
                 case 0:bad.arch=0;break;case 1:bad.aic=19;break;case 2:bad.aiv=39;break;
-                case 3:bad.ub=192*1024-1;break;case 4:bad.l1=200*1024-1;break;
+                case 3:bad.ub=RequiredUb-1;break;case 4:bad.l1=200*1024-1;break;
                 case 5:bad.l0a=64*1024-1;break;case 6:bad.l0b=56*1024-1;break;
                 case 7:bad.l0c=128*1024-1;break;
             }

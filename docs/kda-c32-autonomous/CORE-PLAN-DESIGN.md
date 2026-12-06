@@ -4,7 +4,9 @@
 
 ## 资源和计划
 
-Host通过实际 `PlatformAscendC` 查询arch、AIC、AIV及UB/L1/L0A/L0B/L0C容量。共享 `chunk_kda_fwd_32_core_plan.h` 同时供Host、device模板和CPU模型使用。实际arch须DAV_2201；所选N须属于已编译20/24列表且满足N≤AIC、2N≤AIV。容量未知/不足明确失败：UB≥192KiB、L1≥200KiB、L0A≥64KiB、L0B≥56KiB、L0C≥128KiB。ACL查询UB返回0不能作为容量证明。
+Host通过实际 `PlatformAscendC` 查询arch、AIC、AIV及UB/L1/L0A/L0B/L0C容量。共享 `chunk_kda_fwd_32_core_plan.h` 同时供Host、device模板和CPU模型使用。实际arch须DAV_2201；所选N须属于已编译20/24列表且满足N≤AIC、2N≤AIV。容量未知/不足明确失败：UB≥192640B（180KiB原layout+8KiB packed gamma+128B gate-preindex）、L1≥200KiB、L0A≥64KiB、L0B≥56KiB、L0C≥128KiB。ACL查询UB返回0不能作为容量证明。
+
+真实公开GetWorkspaceSize诊断读取arch2201/AIC20/AIV40、UB196352/L1524032/L0A65536/L0B65536/L0C131072B，且没有调用launch。首版以标称192KiB=196608B作UB门限造成误拒，已保存该失败并修正为源码真实峰值192640B；未把未知容量当足够，也未修改设备缓冲或数学。
 
 当前A3实际20AIC/40AIV；不因服务器名称推测核数。没有真实24/48设备，因此默认仍选择已验20控制。24仅为显式开发控制，20设备强制24应在Host拒绝，不能发出24核任务。未来24形状策略需同机20/24完整实测再晋升。
 
