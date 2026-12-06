@@ -23,9 +23,14 @@ aclnnStatus FlashKdaFwdC32(const aclTensor* q,const aclTensor* k,const aclTensor
     aclTensor* views[8]={};
     for(size_t i=0;i<8;++i) {
         const auto* source=originals[i];
-        views[i]=executor->CreateView(source,source->GetViewShape(),source->GetViewShape(),
+        views[i]=executor->CreateView(source,source->GetViewShape(),source->GetStorageShape(),
             source->GetViewStrides(),source->GetViewOffset());
         if(views[i]==nullptr)return ACLNN_ERR_INNER_NULLPTR;
+        // CreateView validates offset against the real allocation first. The
+        // following temporary metadata are only for shape inference; no data
+        // are read until the exact storage extent/offset are restored below.
+        views[i]->SetStorageShape(source->GetViewShape());
+        views[i]->SetViewOffset(0);
         views[i]->SetOriginalShape(source->GetViewShape());
         views[i]->SetStorageFormat(Format::FORMAT_ND);
         views[i]->SetViewFormat(Format::FORMAT_ND);
