@@ -1,0 +1,32 @@
+[
+  {
+    "pid": 1644006,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py --build /data/codex-kda-c32-peak-a3-20261206/h8-cube-b2-full-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-peak-a3-20261206/h8-cube-b2-full-long-task-reverse-v1 --case h8-t131072-dense --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-peak-a3-20261206/native-b1-cd71-anchor-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 72028.41753528
+  },
+  {
+    "pid": 1644006,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py --build /data/codex-kda-c32-peak-a3-20261206/h8-cube-b2-full-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-peak-a3-20261206/h8-cube-b2-full-long-task-reverse-v1 --case h8-t131072-dense --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-peak-a3-20261206/native-b1-cd71-anchor-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 72030.95365963
+  },
+  {
+    "pid": 1644006,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py --build /data/codex-kda-c32-peak-a3-20261206/h8-cube-b2-full-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-peak-a3-20261206/h8-cube-b2-full-long-task-reverse-v1 --case h8-t131072-dense --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-peak-a3-20261206/native-b1-cd71-anchor-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 72033.49936698
+  },
+  {
+    "pid": 1644006,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py --build /data/codex-kda-c32-peak-a3-20261206/h8-cube-b2-full-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-peak-a3-20261206/h8-cube-b2-full-long-task-reverse-v1 --case h8-t131072-dense --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-peak-a3-20261206/native-b1-cd71-anchor-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 72036.06742705
+  },
+  {
+    "pid": 1644006,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py --build /data/codex-kda-c32-peak-a3-20261206/h8-cube-b2-full-v1 --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-peak-a3-20261206/h8-cube-b2-full-long-task-reverse-v1 --case h8-t131072-dense --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --reference-map-build /data/codex-kda-c32-peak-a3-20261206/native-b1-cd71-anchor-v1 --reverse-bracket --host-poison ",
+    "observed_monotonic": 72038.60950924
+  }
+]

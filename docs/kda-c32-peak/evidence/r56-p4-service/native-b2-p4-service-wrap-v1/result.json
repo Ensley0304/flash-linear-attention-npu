@@ -1,0 +1,556 @@
+{
+  "case": "h8-t16384-dense",
+  "heads": 8,
+  "tokens": 672,
+  "diagnostic_tokens": 672,
+  "weak": false,
+  "loaded": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_trace_gp_peakp4obs1_sf_pb_on",
+    "file": "dgl_ab_off_o1_s1_p0.o",
+    "sha256": "2f2a888f04fc18d819d8c168f39d398da8b63ee8a609c2e145e1cf205b923226",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DNATIVE_ENTRY=chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_trace_gp_peakp4obs1_sf_pb_on",
+      "-DKDA_NATIVE_VALUE_BANDS=2",
+      "-DKDA_C32_Y_FULL_FIX=true",
+      "-DKDA_NATIVE_TRACE=true",
+      "-DKDA_NATIVE_PACKED_GAMMA=true",
+      "-DKDA_NATIVE_V_BATCH=false",
+      "-DKDA_NATIVE_MERGED_READY=false",
+      "-DKDA_NATIVE_PAIR_WAVEFRONT=false",
+      "-DKDA_NATIVE_PACK_V=false",
+      "-DKDA_NATIVE_SINGLE_FREE=true",
+      "-DKDA_C32_GATE_INPUT_BATCH=true",
+      "-DKDA_NATIVE_GATE_PREINDEX=true",
+      "-DKDA_C32_GATE_PREFIX_REPEAT_SCAN=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_native_score_service.cpp",
+      "-o",
+      "/data/codex-kda-c32-peak-a3-20261206/native-b2-p4-service-observer-v1/dgl_ab_off_o1_s1_p0.o"
+    ]
+  },
+  "baseline": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "mode": "full",
+    "entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+    "file": "dgl_ab_off_o1_s1_p0/full.o",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DREPLAY_MODE=0",
+      "-DREPLAY_ENTRY=chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+      "-c",
+      "tests/compile/chunk_kda_c32_replay.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/dgl_ab_off_o1_s1_p0/full.o"
+    ],
+    "sha256": "e6a98582cbd410beeeef1d234c65de5841a66c8237e75d1a571950fd96e70961"
+  },
+  "physical_chip": 2,
+  "guard_card": 1,
+  "guard_chip": 0,
+  "soc": "Ascend910_9362",
+  "output_uint8_equal": false,
+  "state_uint8_equal": false,
+  "finite": true,
+  "poison_equal": true,
+  "workspace_bytes": 8995840,
+  "factor_bytes": 128,
+  "product_bytes": 0,
+  "dual": false,
+  "matrix_add": false,
+  "rank_update": false,
+  "pool": true,
+  "native_resident": true,
+  "value_bands": 2,
+  "head_group": 1,
+  "math_changed": true,
+  "model_case": false,
+  "wu_gamma": false,
+  "wu_m_beta": false,
+  "wu_cube_y": false,
+  "correctness_windows": [
+    {
+      "begin_monotonic": 70981.03698151,
+      "end_monotonic": 70981.04087269,
+      "scope": "both candidate poison launches and their captured diagnostic state"
+    }
+  ],
+  "trace_enabled": true,
+  "native_diagnostic_cycles": [
+    {
+      "group": 0,
+      "role": "producer",
+      "cube_total": 10567,
+      "vector_total": [
+        10618,
+        10796
+      ],
+      "vector_free_wait": [
+        348,
+        305
+      ]
+    },
+    {
+      "group": 1,
+      "role": "producer",
+      "cube_total": 10687,
+      "vector_total": [
+        10756,
+        10835
+      ],
+      "vector_free_wait": [
+        381,
+        304
+      ]
+    },
+    {
+      "group": 2,
+      "role": "producer",
+      "cube_total": 10756,
+      "vector_total": [
+        10832,
+        10967
+      ],
+      "vector_free_wait": [
+        344,
+        309
+      ]
+    },
+    {
+      "group": 3,
+      "role": "producer",
+      "cube_total": 10821,
+      "vector_total": [
+        10884,
+        10973
+      ],
+      "vector_free_wait": [
+        351,
+        310
+      ]
+    },
+    {
+      "group": 4,
+      "role": "consumer",
+      "cube_total": 10690,
+      "vector_total": [
+        10642,
+        10639
+      ],
+      "cube_factor_wait": 6550,
+      "cube_gamma_wait": 526,
+      "cube_solve_wait": 2845,
+      "cube_corr_retirement_wait": 8
+    },
+    {
+      "group": 5,
+      "role": "consumer",
+      "cube_total": 10692,
+      "vector_total": [
+        10637,
+        10635
+      ],
+      "cube_factor_wait": 6449,
+      "cube_gamma_wait": 540,
+      "cube_solve_wait": 2893,
+      "cube_corr_retirement_wait": 2
+    },
+    {
+      "group": 6,
+      "role": "consumer",
+      "cube_total": 10849,
+      "vector_total": [
+        10834,
+        10833
+      ],
+      "cube_factor_wait": 6702,
+      "cube_gamma_wait": 563,
+      "cube_solve_wait": 2885,
+      "cube_corr_retirement_wait": 9
+    },
+    {
+      "group": 7,
+      "role": "consumer",
+      "cube_total": 10859,
+      "vector_total": [
+        10848,
+        10847
+      ],
+      "cube_factor_wait": 6623,
+      "cube_gamma_wait": 528,
+      "cube_solve_wait": 2952,
+      "cube_corr_retirement_wait": 6
+    },
+    {
+      "group": 8,
+      "role": "consumer",
+      "cube_total": 10920,
+      "vector_total": [
+        10898,
+        10896
+      ],
+      "cube_factor_wait": 6715,
+      "cube_gamma_wait": 603,
+      "cube_solve_wait": 2869,
+      "cube_corr_retirement_wait": 3
+    },
+    {
+      "group": 9,
+      "role": "consumer",
+      "cube_total": 10937,
+      "vector_total": [
+        10909,
+        10914
+      ],
+      "cube_factor_wait": 6569,
+      "cube_gamma_wait": 725,
+      "cube_solve_wait": 2899,
+      "cube_corr_retirement_wait": 5
+    },
+    {
+      "group": 10,
+      "role": "consumer",
+      "cube_total": 10972,
+      "vector_total": [
+        10961,
+        10956
+      ],
+      "cube_factor_wait": 6637,
+      "cube_gamma_wait": 690,
+      "cube_solve_wait": 2884,
+      "cube_corr_retirement_wait": 8
+    },
+    {
+      "group": 11,
+      "role": "consumer",
+      "cube_total": 10980,
+      "vector_total": [
+        10914,
+        10910
+      ],
+      "cube_factor_wait": 6688,
+      "cube_gamma_wait": 589,
+      "cube_solve_wait": 2892,
+      "cube_corr_retirement_wait": 10
+    },
+    {
+      "group": 12,
+      "role": "consumer",
+      "cube_total": 10891,
+      "vector_total": [
+        10895,
+        10892
+      ],
+      "cube_factor_wait": 6982,
+      "cube_gamma_wait": 330,
+      "cube_solve_wait": 2877,
+      "cube_corr_retirement_wait": 6
+    },
+    {
+      "group": 13,
+      "role": "consumer",
+      "cube_total": 10886,
+      "vector_total": [
+        10877,
+        10878
+      ],
+      "cube_factor_wait": 6826,
+      "cube_gamma_wait": 352,
+      "cube_solve_wait": 2932,
+      "cube_corr_retirement_wait": 8
+    },
+    {
+      "group": 14,
+      "role": "consumer",
+      "cube_total": 10946,
+      "vector_total": [
+        10936,
+        10934
+      ],
+      "cube_factor_wait": 6882,
+      "cube_gamma_wait": 401,
+      "cube_solve_wait": 2942,
+      "cube_corr_retirement_wait": 5
+    },
+    {
+      "group": 15,
+      "role": "consumer",
+      "cube_total": 10902,
+      "vector_total": [
+        10890,
+        10889
+      ],
+      "cube_factor_wait": 6769,
+      "cube_gamma_wait": 385,
+      "cube_solve_wait": 3006,
+      "cube_corr_retirement_wait": 10
+    },
+    {
+      "group": 16,
+      "role": "consumer",
+      "cube_total": 11069,
+      "vector_total": [
+        11049,
+        11049
+      ],
+      "cube_factor_wait": 6910,
+      "cube_gamma_wait": 443,
+      "cube_solve_wait": 2952,
+      "cube_corr_retirement_wait": 9
+    },
+    {
+      "group": 17,
+      "role": "consumer",
+      "cube_total": 11038,
+      "vector_total": [
+        11021,
+        11018
+      ],
+      "cube_factor_wait": 6972,
+      "cube_gamma_wait": 392,
+      "cube_solve_wait": 2945,
+      "cube_corr_retirement_wait": 4
+    },
+    {
+      "group": 18,
+      "role": "consumer",
+      "cube_total": 11062,
+      "vector_total": [
+        11008,
+        11006
+      ],
+      "cube_factor_wait": 6894,
+      "cube_gamma_wait": 374,
+      "cube_solve_wait": 3008,
+      "cube_corr_retirement_wait": 8
+    },
+    {
+      "group": 19,
+      "role": "consumer",
+      "cube_total": 11071,
+      "vector_total": [
+        11050,
+        11049
+      ],
+      "cube_factor_wait": 6894,
+      "cube_gamma_wait": 384,
+      "cube_solve_wait": 3030,
+      "cube_corr_retirement_wait": 4
+    }
+  ],
+  "trace_scope": "diagnostic; Corr adds MTE2_S; no timing acceptance, no cross-core clock subtraction or addition of local elapsed",
+  "validator_sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476",
+  "poison_initialization": "host copy; same bytes; outside timing",
+  "runtime_config": {
+    "heads": 8,
+    "chunks": 21,
+    "dual": false,
+    "initial": false,
+    "correctness_export": true,
+    "timing_export": false,
+    "sequences": 1,
+    "cu_seqlens": null
+  },
+  "op_timeout_ms": 30000,
+  "reference_map_loaded": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_gp_peakp4base1_sf_pb_on",
+    "file": "dgl_ab_off_o1_s1_p0.o",
+    "sha256": "1dd80e0346b3f0908506eecaf8de6f888fcedb828e1d72e317e499b01ad79c2c",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DNATIVE_ENTRY=chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_gp_peakp4base1_sf_pb_on",
+      "-DKDA_NATIVE_VALUE_BANDS=2",
+      "-DKDA_C32_Y_FULL_FIX=true",
+      "-DKDA_NATIVE_TRACE=false",
+      "-DKDA_NATIVE_PACKED_GAMMA=true",
+      "-DKDA_NATIVE_V_BATCH=false",
+      "-DKDA_NATIVE_MERGED_READY=false",
+      "-DKDA_NATIVE_PAIR_WAVEFRONT=false",
+      "-DKDA_NATIVE_PACK_V=false",
+      "-DKDA_NATIVE_SINGLE_FREE=true",
+      "-DKDA_C32_GATE_INPUT_BATCH=true",
+      "-DKDA_NATIVE_GATE_PREINDEX=true",
+      "-DKDA_C32_GATE_PREFIX_REPEAT_SCAN=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_native_resident.cpp",
+      "-o",
+      "/data/codex-kda-c32-peak-a3-20261206/native-b2-p4-control-v1/dgl_ab_off_o1_s1_p0.o"
+    ]
+  },
+  "reference_output_uint8_equal": true,
+  "reference_state_uint8_equal": true,
+  "timing_baseline_identity": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_gp_peakp4base1_sf_pb_on",
+    "file": "dgl_ab_off_o1_s1_p0.o",
+    "sha256": "1dd80e0346b3f0908506eecaf8de6f888fcedb828e1d72e317e499b01ad79c2c",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DNATIVE_ENTRY=chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_gp_peakp4base1_sf_pb_on",
+      "-DKDA_NATIVE_VALUE_BANDS=2",
+      "-DKDA_C32_Y_FULL_FIX=true",
+      "-DKDA_NATIVE_TRACE=false",
+      "-DKDA_NATIVE_PACKED_GAMMA=true",
+      "-DKDA_NATIVE_V_BATCH=false",
+      "-DKDA_NATIVE_MERGED_READY=false",
+      "-DKDA_NATIVE_PAIR_WAVEFRONT=false",
+      "-DKDA_NATIVE_PACK_V=false",
+      "-DKDA_NATIVE_SINGLE_FREE=true",
+      "-DKDA_C32_GATE_INPUT_BATCH=true",
+      "-DKDA_NATIVE_GATE_PREINDEX=true",
+      "-DKDA_C32_GATE_PREFIX_REPEAT_SCAN=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_native_resident.cpp",
+      "-o",
+      "/data/codex-kda-c32-peak-a3-20261206/native-b2-p4-control-v1/dgl_ab_off_o1_s1_p0.o"
+    ]
+  },
+  "timing_order": "reference/candidate/reference",
+  "baseline_wall_us": [
+    278.64000003319234
+  ],
+  "wall_us": [
+    275.19000286702067
+  ],
+  "bracket_wall_us": [
+    270.1299963518977
+  ],
+  "measurement_windows": [
+    {
+      "begin_monotonic": 70981.27738567,
+      "end_monotonic": 70981.28142209,
+      "scope": "baseline brackets, candidate, warmups and C64"
+    }
+  ],
+  "precision_pass": true,
+  "mixed_rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  },
+  "output_mixed": {
+    "filename": "attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": 4.530825936654992e-09,
+    "max_abs_diff": 3.259815275669098e-05,
+    "max_abs_idx": 525881,
+    "max_rel_diff": 0.0
+  },
+  "state_mixed_auxiliary": {
+    "filename": "final_state_auxiliary",
+    "result": false,
+    "error_info": "\u5c0f\u503c\u57df\u6700\u5927\u7edd\u5bf9\u8bef\u5dee\u4e3a0.00047856569290161133, \u8d85\u8fc7\u9608\u503c6.103515625e-05.\n",
+    "error_balance": -7.812086977310173e-08,
+    "max_abs_diff": 0.00047856569290161133,
+    "max_abs_idx": 13341,
+    "max_rel_diff": 0.0
+  },
+  "fp64_nrmse": 0.004230053935842172,
+  "reference_output_mixed": {
+    "filename": "reference_attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": 4.530825936654992e-09,
+    "max_abs_diff": 3.259815275669098e-05,
+    "max_abs_idx": 525881,
+    "max_rel_diff": 0.0
+  }
+}

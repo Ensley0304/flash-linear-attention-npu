@@ -1,0 +1,4 @@
+2026-12-06 13:29:58 [INFO] [msprof_cpp_pipeline.py:117] - Run full C pipeline for /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132945382_01795734ELRQROFL.
+2026-12-06 13:29:59 [INFO] [msprof_cpp_pipeline.py:125] - Full C pipeline completed for /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132945382_01795734ELRQROFL.
+2026-12-06 13:29:59 [INFO] [msprof_cpp_pipeline.py:117] - Run full C pipeline for /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132945382_01795734ELRQROFL.
+2026-12-06 13:30:00 [INFO] [msprof_cpp_pipeline.py:125] - Full C pipeline completed for /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132945382_01795734ELRQROFL.

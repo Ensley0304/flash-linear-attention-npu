@@ -1,0 +1,7 @@
+{
+  "path": "/data/codex-kda-c32-peak-a3-20261206/artifacts/round56-native-p4-control-and-service-v1-evidence.tar.gz",
+  "bytes": 424887989,
+  "sha256": "51d7f3a2eddacc1d5b84cb38e00012aabdb039961c4abcf894509371ebc56a8f",
+  "files": 470,
+  "scope": "exact compiled objects/frozen source; original controls/observer input+actual tensors; original FP64/mixed receipts, raw profiler/PID guards; diagnostic observer never a speed acceptance"
+}

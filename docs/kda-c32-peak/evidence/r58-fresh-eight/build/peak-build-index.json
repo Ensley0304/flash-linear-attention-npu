@@ -1,0 +1,86 @@
+{
+  "scope": "private direct candidate; fresh eight precision/performance still required",
+  "baseline_commit": "cd71a56c69763b5a7d1179a50de0a6a16a34fbe4",
+  "configs": [
+    {
+      "id": "h4-dense-short",
+      "cases": [
+        "h4-t16384-dense"
+      ],
+      "receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h4-dense-short/map-build.json",
+      "baseline_receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h4-dense-short/map-build.json",
+      "object_sha256": "8a5d94550fa2a7a3174801199dc0056f733f2d1493f93aac5802c4639105937a",
+      "baseline_object_sha256": "8a5d94550fa2a7a3174801199dc0056f733f2d1493f93aac5802c4639105937a",
+      "changed": false
+    },
+    {
+      "id": "h4-dense-long",
+      "cases": [
+        "h4-t131072-dense"
+      ],
+      "receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h4-dense-long/map-build.json",
+      "baseline_receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h4-dense-long/map-build.json",
+      "object_sha256": "df1cf071b765d227de601d3fae6ed87b9cad53b55779e542eb24c6bc2cc0bf54",
+      "baseline_object_sha256": "df1cf071b765d227de601d3fae6ed87b9cad53b55779e542eb24c6bc2cc0bf54",
+      "changed": false
+    },
+    {
+      "id": "h4-cu-short",
+      "cases": [
+        "h4-t16384-varlen"
+      ],
+      "receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h4-cu-short/map-build.json",
+      "baseline_receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h4-cu-short/map-build.json",
+      "object_sha256": "aeffc7c756ca7026328a684442c0e52859dc8c8b8999bee96a023965e8ba950a",
+      "baseline_object_sha256": "aeffc7c756ca7026328a684442c0e52859dc8c8b8999bee96a023965e8ba950a",
+      "changed": false
+    },
+    {
+      "id": "h4-cu-long",
+      "cases": [
+        "h4-t131072-varlen"
+      ],
+      "receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h4-cu-long/map-build.json",
+      "baseline_receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h4-cu-long/map-build.json",
+      "object_sha256": "00350ef727b75d10f5f831a8c878620f5054508ec55d75fa6b02b8f4805a67f3",
+      "baseline_object_sha256": "00350ef727b75d10f5f831a8c878620f5054508ec55d75fa6b02b8f4805a67f3",
+      "changed": false
+    },
+    {
+      "id": "h8-dense",
+      "cases": [
+        "h8-t16384-dense",
+        "h8-t131072-dense"
+      ],
+      "receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/h8-cube-b2/map-build.json",
+      "baseline_receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-dense/map-build.json",
+      "object_sha256": "0d1653a6a61a122a327070e78e56dcda7b81654c8f0e36e191fe861a2900658e",
+      "baseline_object_sha256": "409fdbfaa0b61f0e90a5d6837410463d2bdaecdc023672e45a89bc0e6541f5d4",
+      "changed": true
+    },
+    {
+      "id": "h8-cu-short",
+      "cases": [
+        "h8-t16384-varlen"
+      ],
+      "receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-cu-short/map-build.json",
+      "baseline_receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-cu-short/map-build.json",
+      "object_sha256": "8f4ad12b7d50cf73e54e6ea9c9034cc6db6243e3e12451079d5c39dee1bd9455",
+      "baseline_object_sha256": "8f4ad12b7d50cf73e54e6ea9c9034cc6db6243e3e12451079d5c39dee1bd9455",
+      "changed": false
+    },
+    {
+      "id": "h8-cu-long",
+      "cases": [
+        "h8-t131072-varlen"
+      ],
+      "receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-cu-long/map-build.json",
+      "baseline_receipt": "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-cu-long/map-build.json",
+      "object_sha256": "7032097d73448fbdbadb9575affd7d6af5ed97f3fcfba949fdd8115e9d367db7",
+      "baseline_object_sha256": "7032097d73448fbdbadb9575affd7d6af5ed97f3fcfba949fdd8115e9d367db7",
+      "changed": false
+    }
+  ],
+  "all_seven_baseline_rebuilds_byte_equal": true,
+  "goal_complete": false
+}

@@ -1,0 +1,298 @@
+{
+  "scope": "phase57 original targeted precision and full timings; final eight acceptance remains separate",
+  "object_sha256": "0d1653a6a61a122a327070e78e56dcda7b81654c8f0e36e191fe861a2900658e",
+  "rows": [
+    {
+      "size": "short",
+      "original_attention_precision_pass": true,
+      "auxiliary_state_strict": false,
+      "actual_factor_audit_pass": true,
+      "reports": [
+        {
+          "name": "h8-cube-b2-full-short-task-v1",
+          "statistics": {
+            "case": "h8-t16384-dense",
+            "C32": {
+              "samples_us": [
+                1370.563,
+                1371.083,
+                1362.483,
+                1374.703,
+                1368.144
+              ],
+              "median_us": 1370.563,
+              "min_us": 1362.483,
+              "max_us": 1374.703
+            },
+            "C64_complete": {
+              "samples_us": [
+                3063.213,
+                3035.316,
+                3066.274,
+                3050.175,
+                3038.435
+              ],
+              "median_us": 3050.175,
+              "min_us": 3035.316,
+              "max_us": 3066.274
+            },
+            "C64_over_C32": 2.2254905465856,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "baseline_before": {
+              "samples_us": [
+                1651.495,
+                1647.855,
+                1649.695,
+                1648.735,
+                1653.614
+              ],
+              "median_us": 1649.695,
+              "min_us": 1647.855,
+              "max_us": 1653.614
+            },
+            "baseline_after": {
+              "samples_us": [
+                1651.695,
+                1651.835,
+                1644.515,
+                1648.615,
+                1650.115
+              ],
+              "median_us": 1650.115,
+              "min_us": 1644.515,
+              "max_us": 1651.835
+            },
+            "before_over_candidate": 1.203662290606123,
+            "after_over_candidate": 1.2039687340166048
+          },
+          "c64_identity_equal_round53": true,
+          "original_PID_guard_pass": true
+        },
+        {
+          "name": "h8-cube-b2-full-short-task-reverse-v1",
+          "statistics": {
+            "case": "h8-t16384-dense",
+            "C32": {
+              "samples_us": [
+                1379.802,
+                1380.742,
+                1384.241,
+                1376.542,
+                1384.061
+              ],
+              "median_us": 1380.742,
+              "min_us": 1376.542,
+              "max_us": 1384.241
+            },
+            "C64_complete": {
+              "samples_us": [
+                3048.075,
+                3080.511,
+                3043.096,
+                3062.814,
+                3058.394
+              ],
+              "median_us": 3058.394,
+              "min_us": 3043.096,
+              "max_us": 3080.511
+            },
+            "C64_over_C32": 2.2150365528100107,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "timing_order": "candidate/reference/candidate",
+            "baseline_middle": {
+              "samples_us": [
+                1645.176,
+                1647.235,
+                1644.495,
+                1643.655,
+                1643.076
+              ],
+              "median_us": 1644.495,
+              "min_us": 1643.076,
+              "max_us": 1647.235
+            },
+            "C32_after": {
+              "samples_us": [
+                1341.446,
+                1376.142,
+                1378.302,
+                1384.242,
+                1382.682
+              ],
+              "median_us": 1378.302,
+              "min_us": 1341.446,
+              "max_us": 1384.242
+            },
+            "middle_over_candidate_before": 1.1910226530372798,
+            "middle_over_candidate_after": 1.1931311135005245,
+            "C64_over_C32_after": 2.218957819113663
+          },
+          "c64_identity_equal_round53": true,
+          "original_PID_guard_pass": true
+        }
+      ]
+    },
+    {
+      "size": "long",
+      "original_attention_precision_pass": true,
+      "auxiliary_state_strict": false,
+      "actual_factor_audit_pass": true,
+      "reports": [
+        {
+          "name": "h8-cube-b2-full-long-task-v1",
+          "statistics": {
+            "case": "h8-t131072-dense",
+            "C32": {
+              "samples_us": [
+                10614.278,
+                10619.817,
+                10635.796,
+                10615.758,
+                10618.978
+              ],
+              "median_us": 10618.978,
+              "min_us": 10614.278,
+              "max_us": 10635.796
+            },
+            "C64_complete": {
+              "samples_us": [
+                23878.891,
+                23919.888,
+                23980.582,
+                23928.947,
+                23798.440000000002
+              ],
+              "median_us": 23919.888,
+              "min_us": 23798.440000000002,
+              "max_us": 23980.582
+            },
+            "C64_over_C32": 2.252560274632832,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "baseline_before": {
+              "samples_us": [
+                13200.9,
+                13192.401,
+                13187.401,
+                13201.64,
+                13199.06
+              ],
+              "median_us": 13199.06,
+              "min_us": 13187.401,
+              "max_us": 13201.64
+            },
+            "baseline_after": {
+              "samples_us": [
+                13201.919,
+                13200.239,
+                13196.22,
+                13196.98,
+                13204.079
+              ],
+              "median_us": 13200.239,
+              "min_us": 13196.22,
+              "max_us": 13204.079
+            },
+            "before_over_candidate": 1.2429689561462507,
+            "after_over_candidate": 1.2430799837799833
+          },
+          "c64_identity_equal_round53": true,
+          "original_PID_guard_pass": true
+        },
+        {
+          "name": "h8-cube-b2-full-long-task-reverse-v1",
+          "statistics": {
+            "case": "h8-t131072-dense",
+            "C32": {
+              "samples_us": [
+                10630.897,
+                10617.478,
+                10642.435,
+                10631.296,
+                10627.477
+              ],
+              "median_us": 10630.897,
+              "min_us": 10617.478,
+              "max_us": 10642.435
+            },
+            "C64_complete": {
+              "samples_us": [
+                23795.161,
+                23905.369,
+                23904.35,
+                23968.783,
+                23903.289
+              ],
+              "median_us": 23904.35,
+              "min_us": 23795.161,
+              "max_us": 23968.783
+            },
+            "C64_over_C32": 2.2485731918952836,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "timing_order": "candidate/reference/candidate",
+            "baseline_middle": {
+              "samples_us": [
+                13228.737,
+                13217.398,
+                13219.438,
+                13223.518,
+                13205.799
+              ],
+              "median_us": 13219.438,
+              "min_us": 13205.799,
+              "max_us": 13228.737
+            },
+            "C32_after": {
+              "samples_us": [
+                10647.175,
+                10633.876,
+                10694.371,
+                10624.598,
+                10622.238
+              ],
+              "median_us": 10633.876,
+              "min_us": 10622.238,
+              "max_us": 10694.371
+            },
+            "middle_over_candidate_before": 1.2434922471734982,
+            "middle_over_candidate_after": 1.2431438922176636,
+            "C64_over_C32_after": 2.2479432711082956
+          },
+          "c64_identity_equal_round53": true,
+          "original_PID_guard_pass": true
+        }
+      ]
+    }
+  ]
+}

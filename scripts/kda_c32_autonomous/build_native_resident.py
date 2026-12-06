@@ -11,6 +11,7 @@ def main():
     p.add_argument('--value-bands',type=int,choices=(1,2,4),default=1)
     p.add_argument('--y-full-fix',action='store_true')
     p.add_argument('--trace',action='store_true',help='diagnostic scalar waits; not performance evidence')
+    p.add_argument('--score-service-trace',action='store_true',help='diagnostic original Native H8 B2/P4 FULL; retire ready and score FIX to observe service, not production timing')
     p.add_argument('--packed-gamma',action='store_true',help='eight online diagonal NZ fractals; unchanged Gamma arithmetic')
     p.add_argument('--v-batch',action='store_true',help='one strided V copy instead of sixteen row copies; unchanged arithmetic')
     p.add_argument('--merged-ready',action='store_true',help='acquire factors and Gamma together after actual Gamma DMA retirement')
@@ -92,8 +93,12 @@ def main():
     if a.dense_cube_corr:source='tests/compile/chunk_kda_c32_native_dense_cube_corr.cpp'
     if a.native_slots8:source='tests/compile/chunk_kda_c32_native_slots8.cpp'
     if a.h4_cube_corr:source='tests/compile/chunk_kda_c32_native_h4_cube_corr.cpp'
+    if a.score_service_trace:
+        if not a.trace or a.value_bands!=2 or source!='tests/compile/chunk_kda_c32_native_resident.cpp':p.error('score-service-trace requires original Native B2, trace and unmodified scheduling')
+        source='tests/compile/chunk_kda_c32_native_score_service.cpp'
     cases={c['key']:c for c in read_cases()['cases'] if a.case in ('all',c['id'])}
     if not cases:p.error('unknown H4/H8 case')
+    if a.score_service_trace and any(c['heads']!=8 or c['varlen'] for c in cases.values()):p.error('score-service-trace is an H8 dense P4/C16 observer only')
     if a.native_slots8 and any(c['heads']!=4 or c['varlen'] for c in cases.values()):p.error('native-slots8 prototype is H4 dense only')
     if a.h4_cube_corr and any(c['heads']!=4 or c['varlen'] for c in cases.values()):p.error('h4-cube-corr prototype is H4 dense only')
     if a.dense_av_roles and any(c['heads']!=8 or c['varlen'] for c in cases.values()):p.error('dense-av-roles prototype is H8 dense only')
@@ -175,6 +180,7 @@ def main():
     paths=list((ROOT/'fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22').glob('*.h'))
     paths+=list((ROOT/'fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22').glob('*.inc'))
     paths+=[ROOT/source,Path(__file__).resolve()]
+    if a.score_service_trace:paths.append(ROOT/'tests/compile/chunk_kda_c32_native_resident.cpp')
     for source in paths:
         dest=a.output/'sources'/source.relative_to(ROOT);dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,dest)
     receipt=dict(objects=rows,family='native_cu_av_ahead' if a.cu_av_ahead else 'native_cu_av_roles' if a.cu_av_roles else 'native_cu_pair_parallel' if a.cu_pair_parallel else 'native_cu_parallel' if a.cu_parallel else 'global_wu_cube_y' if a.wu_global_vectors else 'native_wu_cube_y' if a.wu_cube_y else 'native_wu_gamma' if a.wu_gamma else 'native_resident',native_resident=True,cu_parallel=a.cu_parallel or a.cu_pair_parallel or a.cu_av_roles,cu_pair_parallel=a.cu_pair_parallel,cu_av_roles=a.cu_av_roles,cu_av_ahead=a.cu_av_ahead,wu_gamma=a.wu_gamma,wu_early_project=a.wu_early_project,wu_m_beta=a.wu_m_beta,wu_prune_ready=a.wu_prune_ready,wu_cube_y=a.wu_cube_y,wu_global_vectors=a.wu_global_vectors,wu_score_ahead=a.wu_score_ahead,wu_score_distance=a.wu_score_distance,wu_score_opportunistic=a.wu_score_opportunistic,math_changed=True,blocks=20,
@@ -196,6 +202,7 @@ def main():
     if a.cu_av_score_early:
         receipt.update(family='native_cu_av_score_early',cu_av_score_early=True,score_ready='FactorOdd after both real score halves MTE3_S; FactorEven remains all projection/metadata')
     receipt['gate_input_batch']=a.gate_input_batch
+    receipt['score_service_trace']=a.score_service_trace
     receipt['gate_preindex']=a.gate_preindex
     receipt['gate_prefix_repeat_scan']=a.gate_prefix_repeat_scan
     if a.dense_av_roles:

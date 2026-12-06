@@ -1,0 +1,84 @@
+{
+  "command": [
+    "/data/codex-kda-c32-autonomous-a3-20261205/venv/bin/python",
+    "/data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py",
+    "--build",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-cu-short",
+    "--baseline-build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build",
+    "--case",
+    "h8-t16384-varlen",
+    "--card",
+    "1",
+    "--chip",
+    "0",
+    "--host-poison",
+    "--skip-fp64",
+    "--repeat",
+    "1",
+    "--wait-idle-seconds",
+    "600",
+    "--clean-idle-seconds",
+    "3",
+    "--dump-context",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-varlen/context.pt",
+    "--output",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-varlen/capture"
+  ],
+  "windows": [
+    {
+      "begin_monotonic": 73634.16967866,
+      "end_monotonic": 73634.18563763,
+      "scope": "both candidate poison launches and their captured diagnostic state"
+    }
+  ],
+  "policy": "two-second padding; PID ancestry, no foreign commands inspected",
+  "audit": [
+    {
+      "pid": 1784718,
+      "own": false,
+      "observed_monotonic": 73614.52512072
+    },
+    {
+      "pid": 1784718,
+      "own": false,
+      "observed_monotonic": 73615.57147608
+    },
+    {
+      "pid": 1784718,
+      "own": false,
+      "observed_monotonic": 73616.62081876
+    },
+    {
+      "pid": 1784718,
+      "own": false,
+      "observed_monotonic": 73617.67025383
+    },
+    {
+      "pid": 1784718,
+      "own": false,
+      "observed_monotonic": 73618.71705391
+    },
+    {
+      "pid": 1784718,
+      "own": false,
+      "observed_monotonic": 73619.77230878
+    },
+    {
+      "pid": 1785717,
+      "own": true,
+      "observed_monotonic": 73634.548721
+    },
+    {
+      "pid": 1785717,
+      "own": true,
+      "observed_monotonic": 73635.58970379
+    },
+    {
+      "pid": 1785717,
+      "own": true,
+      "observed_monotonic": 73636.64195359
+    }
+  ],
+  "foreign": []
+}

@@ -1,0 +1,705 @@
+{
+  "scope": "developer CPU self-verification; actual saved NPU inputs/outputs, original FP64 and original case508 mixed; not ATK or independent review",
+  "case": "h8-t16384-dense",
+  "passed": true,
+  "original_mixed": {
+    "filename": "attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": 6.265638008429164e-10,
+    "max_abs_diff": 4.472769796848297e-05,
+    "max_abs_idx": 2362960,
+    "max_rel_diff": 0.0
+  },
+  "auxiliary_FP32_state_strict": {
+    "filename": "final_state_auxiliary",
+    "result": false,
+    "error_info": "\u5c0f\u503c\u57df\u6700\u5927\u7edd\u5bf9\u8bef\u5dee\u4e3a0.0005398094654083252, \u8d85\u8fc7\u9608\u503c6.103515625e-05.\n",
+    "error_balance": -1.3072092031052307e-07,
+    "max_abs_diff": 0.0005398094654083252,
+    "max_abs_idx": 73533,
+    "max_rel_diff": 0.0
+  },
+  "input_sha256": {
+    "q": "f72f8317b5bc4298ea2975fda0f532ec25470b3a52b66f38925e8b50b7e10c36",
+    "k": "dd1ad945f37eead750edcf9b5192d2e83ee3efdec51260a552933dad753fd3a8",
+    "v": "58a809a0d2c06f1496b1c2428582ad9070a52f467f2cb15b607ee80938ff1a97",
+    "g": "68162124dc25c5623ffbcda89193b1a0b1f1f04c7296d77166bf654f2c68c98e",
+    "beta": "fb6d654d381c4370e50c85efa066824a15aeb242f04865281350f82ddb9a0481",
+    "alog": "aab15e6e8add54e4cd13153c8eedf4e1c756af7a417a7b30666a321f6d70d320",
+    "dt": "d9108cee756663d183b0e98573ae380d9f8dbf5c0094ff5f996d5721c97c7654",
+    "initial": "2aaf6c75295ad4fc5a75adaae9f6c95004656a5ccba45ed105d73b4931e3c25d"
+  },
+  "tensor_storage_sha256": {
+    "actual_output": "3ae7eb746c4784b07ccd51a815cd03985dc40b9c5a3204de9dbc5f4bfd294b58",
+    "actual_state": "0da7500e6b31f7e4e4b1a337f4918b543b39d4b6060ce488b096bbe3bb24b283",
+    "golden_output": "2583af4997b4ec5118de6fd4c51e70569fad2df7e1c5317f1a8eaff6753df4d4",
+    "golden_state": "9739a90796d4b8ff1dc3b9653cb6d045fc7b7f491626aea3732a9ac0b4e3ee67"
+  },
+  "roundtrip_storage_verified": true,
+  "context_sha256": "ab7d95734461d66df290bb79374a5ded70d4cb52e1e034c82219038d9b6b0126",
+  "actual_and_golden_file_sha256": "3a963f1a588f69c59df9ae5d80bff08cb8cd5e910be18d982d2356006cc0ecdf",
+  "original_rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  },
+  "spec": {
+    "layout": "BSND",
+    "T": 16384,
+    "HV": 8,
+    "K": 128,
+    "chunk_size": 32,
+    "scale": 0.08838834764831845,
+    "safe_gate": true,
+    "lower_bound": -5.0,
+    "use_gate_in_kernel": true,
+    "use_qk_l2norm_in_kernel": true,
+    "use_beta_sigmoid_in_kernel": true,
+    "epsilon": 1e-06,
+    "output_final_state": true,
+    "disable_recompute": false,
+    "return_intermediate_states": false,
+    "state_v_first": false
+  },
+  "output_NRMSE": 0.004576296801972544,
+  "output_max_abs": 4.4727700206544704e-05,
+  "output_nonfinite": 0,
+  "state_nonfinite": 0,
+  "heads": [
+    {
+      "head": 0,
+      "original_mixed": {
+        "filename": "head_0",
+        "result": true,
+        "error_info": "",
+        "error_balance": 1.484169342980124e-09,
+        "max_abs_diff": 3.7695979699492455e-05,
+        "max_abs_idx": 501675,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "head": 1,
+      "original_mixed": {
+        "filename": "head_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.570721330779179e-11,
+        "max_abs_diff": 3.303680568933487e-05,
+        "max_abs_idx": 1068011,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "head": 2,
+      "original_mixed": {
+        "filename": "head_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": 1.812748728902136e-09,
+        "max_abs_diff": 4.458939656615257e-05,
+        "max_abs_idx": 463931,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "head": 3,
+      "original_mixed": {
+        "filename": "head_3",
+        "result": true,
+        "error_info": "",
+        "error_balance": -3.152469840728145e-09,
+        "max_abs_diff": 3.2583484426140785e-05,
+        "max_abs_idx": 579441,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "head": 4,
+      "original_mixed": {
+        "filename": "head_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": -8.094452885742953e-10,
+        "max_abs_diff": 4.472769796848297e-05,
+        "max_abs_idx": 295376,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "head": 5,
+      "original_mixed": {
+        "filename": "head_5",
+        "result": true,
+        "error_info": "",
+        "error_balance": 1.4063168407574267e-09,
+        "max_abs_diff": 3.511388786137104e-05,
+        "max_abs_idx": 1837690,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "head": 6,
+      "original_mixed": {
+        "filename": "head_6",
+        "result": true,
+        "error_info": "",
+        "error_balance": 3.8381702260892325e-09,
+        "max_abs_diff": 2.8552021831274033e-05,
+        "max_abs_idx": 1827433,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "head": 7,
+      "original_mixed": {
+        "filename": "head_7",
+        "result": true,
+        "error_info": "",
+        "error_balance": 4.4872905391457607e-10,
+        "max_abs_diff": 3.581540659070015e-05,
+        "max_abs_idx": 1813759,
+        "max_rel_diff": 0.0
+      }
+    }
+  ],
+  "boundary_windows": [
+    {
+      "sequence": 0,
+      "head": 0,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_0_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": -2.9058183415031635e-08,
+        "max_abs_diff": 1.1542302672751248e-05,
+        "max_abs_idx": 3733,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 0,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_0_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": -3.116749880405223e-08,
+        "max_abs_diff": 1.953146420419216e-05,
+        "max_abs_idx": 4826,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 0,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_0_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": -5.161177796253469e-08,
+        "max_abs_diff": 1.953146420419216e-05,
+        "max_abs_idx": 4826,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 0,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_0_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": -3.293416384053671e-08,
+        "max_abs_diff": 1.953146420419216e-05,
+        "max_abs_idx": 4826,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 1,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_1_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": 1.5455213997483952e-08,
+        "max_abs_diff": 1.2018950656056404e-05,
+        "max_abs_idx": 2042,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 1,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_1_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": 5.9768314741859285e-09,
+        "max_abs_diff": 1.503736712038517e-05,
+        "max_abs_idx": 5028,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 1,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_1_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": 9.38177890930092e-09,
+        "max_abs_diff": 2.025009598582983e-05,
+        "max_abs_idx": 14177,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 1,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_1_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": 5.064567432100375e-09,
+        "max_abs_diff": 2.266222145408392e-05,
+        "max_abs_idx": 29825,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 2,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_2_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": -4.280950705037867e-09,
+        "max_abs_diff": 1.4517456293106079e-05,
+        "max_abs_idx": 522,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 2,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_2_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": -2.4326359593374036e-08,
+        "max_abs_diff": 1.822877675294876e-05,
+        "max_abs_idx": 5760,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 2,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_2_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": 9.008569890056606e-09,
+        "max_abs_diff": 1.8881401047110558e-05,
+        "max_abs_idx": 15751,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 2,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_2_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": 4.442144874161613e-09,
+        "max_abs_diff": 1.8881401047110558e-05,
+        "max_abs_idx": 15751,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 3,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_3_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.765586432611599e-08,
+        "max_abs_diff": 1.2301257811486721e-05,
+        "max_abs_idx": 2356,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 3,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_3_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.512509761880665e-08,
+        "max_abs_diff": 1.3376702554523945e-05,
+        "max_abs_idx": 5725,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 3,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_3_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.643769032000364e-08,
+        "max_abs_diff": 1.8426217138767242e-05,
+        "max_abs_idx": 13171,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 3,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_3_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.134182880946355e-08,
+        "max_abs_diff": 2.4585984647274017e-05,
+        "max_abs_idx": 24295,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 4,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_4_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": 3.9578665678163816e-08,
+        "max_abs_diff": 1.757405698299408e-05,
+        "max_abs_idx": 3914,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 4,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_4_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": 1.6021292736922987e-08,
+        "max_abs_diff": 1.7860729712992907e-05,
+        "max_abs_idx": 6896,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 4,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_4_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": 1.234005342354294e-08,
+        "max_abs_diff": 2.239231253042817e-05,
+        "max_abs_idx": 11732,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 4,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_4_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": 2.8231244897369834e-08,
+        "max_abs_diff": 2.5475863367319107e-05,
+        "max_abs_idx": 29405,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 5,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_5_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": -9.558055680258803e-09,
+        "max_abs_diff": 1.2685311958193779e-05,
+        "max_abs_idx": 1837,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 5,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_5_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": -5.992910701024812e-08,
+        "max_abs_diff": 2.0230188965797424e-05,
+        "max_abs_idx": 4424,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 5,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_5_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": -4.659229446701829e-08,
+        "max_abs_diff": 2.0230188965797424e-05,
+        "max_abs_idx": 4424,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 5,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_5_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": -9.803948763931203e-09,
+        "max_abs_diff": 2.4282955564558506e-05,
+        "max_abs_idx": 17048,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 6,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_6_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": -3.6588517104974017e-08,
+        "max_abs_diff": 1.1057592928409576e-05,
+        "max_abs_idx": 3323,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 6,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_6_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.7212613556694123e-08,
+        "max_abs_diff": 1.9074766896665096e-05,
+        "max_abs_idx": 6566,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 6,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_6_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": -2.7330639973399684e-09,
+        "max_abs_diff": 1.9074766896665096e-05,
+        "max_abs_idx": 6566,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 6,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_6_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": -4.296774935852454e-09,
+        "max_abs_diff": 1.9074766896665096e-05,
+        "max_abs_idx": 6566,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 7,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_7_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": -5.4519066594593824e-08,
+        "max_abs_diff": 1.8460676074028015e-05,
+        "max_abs_idx": 2194,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 7,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_7_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.809839034194738e-08,
+        "max_abs_diff": 1.8460676074028015e-05,
+        "max_abs_idx": 2194,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 7,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_7_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.4464976771932925e-08,
+        "max_abs_diff": 1.8460676074028015e-05,
+        "max_abs_idx": 2194,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 7,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_7_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": -2.201193893824893e-09,
+        "max_abs_diff": 2.208608202636242e-05,
+        "max_abs_idx": 21165,
+        "max_rel_diff": 0.0
+      }
+    }
+  ],
+  "negative_controls": [],
+  "fresh_original_FP64": true,
+  "published_golden_policy": "original FP64 reference -> FP32, unchanged comparator policy",
+  "CPU_wall_seconds": 4.603436510005849,
+  "original_executor_sha256": "fe350a6ac48d045ee32175e37e6e4fe8fed18872c86d7c9ab73c8d1477812a39",
+  "verifier_sha256": "3bfaa0565721cdebc4069edc5b2f1c1dce15a18626b404d1e6d86eb9c9cc25c4",
+  "PID": 1782504,
+  "starttick": "7355743",
+  "all_eight_input_storages_equal_accepted_baseline": true
+}

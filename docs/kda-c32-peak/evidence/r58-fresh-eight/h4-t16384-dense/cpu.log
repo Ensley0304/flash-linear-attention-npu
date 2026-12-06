@@ -1,0 +1,1 @@
+{"case": "h4-t16384-dense", "passed": true, "output_NRMSE": 0.004475507773182614, "output_nonfinite": 0, "state_nonfinite": 0, "CPU_wall_seconds": 3.053986309998436}

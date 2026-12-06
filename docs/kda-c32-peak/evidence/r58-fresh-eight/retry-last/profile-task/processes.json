@@ -1,0 +1,26 @@
+[
+  {
+    "pid": 1857809,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py --build /data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-cu-long --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-last-timing-retry-v1/task --case h8-t131072-varlen --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --host-poison ",
+    "observed_monotonic": 74393.1032161
+  },
+  {
+    "pid": 1857809,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py --build /data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-cu-long --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-last-timing-retry-v1/task --case h8-t131072-varlen --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --host-poison ",
+    "observed_monotonic": 74395.65031425
+  },
+  {
+    "pid": 1857809,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py --build /data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-cu-long --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-last-timing-retry-v1/task --case h8-t131072-varlen --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --host-poison ",
+    "observed_monotonic": 74398.19619789
+  },
+  {
+    "pid": 1857809,
+    "own": true,
+    "command": "/root/a3_fla/bin/python3.12 /data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py --build /data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-cu-long --baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build --output /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-last-timing-retry-v1/task --case h8-t131072-varlen --card 1 --chip 0 --wait-idle-seconds 600 --clean-idle-seconds 2.1 --c64 --skip-fp64 --host-poison ",
+    "observed_monotonic": 74400.73286424
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/data/codex-kda-c32-autonomous-a3-20261205/venv/bin/python",
+    "/data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/profile_peak_state_map.py",
+    "--build",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-cu-long",
+    "--baseline-build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build",
+    "--case",
+    "h8-t131072-varlen",
+    "--card",
+    "1",
+    "--chip",
+    "0",
+    "--host-poison",
+    "--output",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-last-timing-retry-v1/task",
+    "--profile-dir",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-last-timing-retry-v1/profile-task"
+  ],
+  "selector": 2
+}

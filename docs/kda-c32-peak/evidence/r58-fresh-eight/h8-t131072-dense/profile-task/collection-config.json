@@ -1,0 +1,34 @@
+{
+  "command": [
+    "/data/codex-kda-c32-autonomous-a3-20261205/venv/bin/python",
+    "/data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py",
+    "--build",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/h8-cube-b2",
+    "--baseline-build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build",
+    "--output",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/task",
+    "--case",
+    "h8-t131072-dense",
+    "--card",
+    "1",
+    "--chip",
+    "0",
+    "--wait-idle-seconds",
+    "600",
+    "--clean-idle-seconds",
+    "2.1",
+    "--c64",
+    "--skip-fp64",
+    "--reference-map-build",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-dense",
+    "--host-poison"
+  ],
+  "profiler_options": [
+    "--task-time=l0",
+    "--ai-core=off"
+  ],
+  "guard_sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9",
+  "card": 1,
+  "chip": 0
+}

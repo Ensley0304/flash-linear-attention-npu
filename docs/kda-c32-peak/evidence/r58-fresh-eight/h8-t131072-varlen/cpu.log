@@ -1,0 +1,1 @@
+{"case": "h8-t131072-varlen", "passed": true, "output_NRMSE": 0.004482716104452043, "output_nonfinite": 0, "state_nonfinite": 0, "CPU_wall_seconds": 36.497110090000206}

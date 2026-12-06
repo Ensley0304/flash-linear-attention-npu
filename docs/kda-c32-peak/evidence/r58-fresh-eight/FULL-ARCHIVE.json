@@ -1,0 +1,9 @@
+{
+  "path": "/data/codex-kda-c32-peak-a3-20261206/artifacts/round58-fresh-eight-full-evidence-v1.tar.gz",
+  "bytes": 7802400414,
+  "sha256": "bebf9821e94b5b5a6b2e12288d0f344692a10d09ff8ba38500b4bf4628d7cde7",
+  "files": 2042,
+  "input_bytes": 9234053019,
+  "PID": 1881610,
+  "scope": "private exact objects/frozen inputs, eight actual original input/output/workspace tensors and read-back actual+CPU golden, accepted raw16 profiles plus rejected foreign-PID attempt; no public ACLNN/ATK acceptance"
+}

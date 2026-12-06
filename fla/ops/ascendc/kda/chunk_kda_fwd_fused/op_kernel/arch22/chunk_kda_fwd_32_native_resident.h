@@ -10,6 +10,9 @@
 #ifndef KDA_NATIVE_TRACE
 #define KDA_NATIVE_TRACE false
 #endif
+#ifndef KDA_NATIVE_SCORE_SERVICE_TRACE
+#define KDA_NATIVE_SCORE_SERVICE_TRACE false
+#endif
 #ifndef KDA_NATIVE_PACKED_GAMMA
 #define KDA_NATIVE_PACKED_GAMMA false
 #endif
@@ -26,6 +29,7 @@
 #define KDA_NATIVE_SINGLE_FREE false
 #endif
 namespace KdaForward::Arch22::Chunk32::NativeResident {
+static_assert(!KDA_NATIVE_SCORE_SERVICE_TRACE || KDA_NATIVE_TRACE);
 constexpr uint32_t Bands=KDA_NATIVE_VALUE_BANDS,Columns=128/Bands;
 static_assert(Bands==1 || Bands==2);
 constexpr uint32_t HeadBytes=PcHeadBytes;
@@ -134,6 +138,7 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
     AscendC::TPipe pipe;AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
     uint64_t begin=0,freeWait=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
 #if defined(__DAV_C220_CUBE__)
+    uint64_t scoreReadyWait=0,scoreService=0,scoreJobs=0,scoreAt=0;
     AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;
     AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,L1Bytes);pipe.InitBuffer(l0a,32*KiB);pipe.InitBuffer(l0b,32*KiB);pipe.InitBuffer(l0c,L0CBytes);
@@ -165,11 +170,22 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
         GM_ADDR rec=workspace+uint64_t(head)*HeadBytes+slot*RecordBytes;
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
 #if defined(__DAV_C220_CUBE__)
+        if constexpr(KDA_NATIVE_SCORE_SERVICE_TRACE)scoreAt=AscendC::GetSystemCycle();
         AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(VecReadyFlag(n,0));
+        if constexpr(KDA_NATIVE_SCORE_SERVICE_TRACE){
+            // Diagnostic only: retire the real MTE2 ready wait before timing
+            // service. Enqueue-to-enqueue timestamps would miss that wait.
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+            const uint64_t now=AscendC::GetSystemCycle();scoreReadyWait+=now-scoreAt;scoreAt=now;
+        }
         const uint32_t pb=bank*PFieldBytes/2;
         LoadScoreFactor32(nz[QscoreL1/2+pb],record[QscoreP/2]);LoadScoreFactor32(nz[KscorePlusL1/2+pb],record[KscorePlusP/2]);LoadScoreFactor32(nz[KscoreMinusL1/2+pb],record[KscoreMinusP/2]);
         ComputeScoreTriangular32(nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
         AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(n,0));
+        if constexpr(KDA_NATIVE_SCORE_SERVICE_TRACE){
+            AscendC::SetFlag<AscendC::HardEvent::FIX_S>(0);AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(0);
+            scoreService+=AscendC::GetSystemCycle()-scoreAt;++scoreJobs;
+        }
 #elif defined(__DAV_C220_VEC__)
         const bool owner=lane==bank;
         if(n==0) {if(owner)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,vg,gg,bg,ag,dg,workspace,flags,group,lane,0);else AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(0,0));}
@@ -197,6 +213,7 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
     AscendC::PipeBarrier<PIPE_ALL>();
 #if defined(__DAV_C220_CUBE__)
     if constexpr(KDA_NATIVE_TRACE)Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);
+    if constexpr(KDA_NATIVE_SCORE_SERVICE_TRACE){Trace(workspace,Heads,1,scoreReadyWait);Trace(workspace,Heads,2,scoreService);Trace(workspace,Heads,3,scoreJobs);}
 #elif defined(__DAV_C220_VEC__)
     if constexpr(KDA_NATIVE_TRACE){Trace(workspace,Heads,6+lane,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,4+lane,freeWait);}
 #endif

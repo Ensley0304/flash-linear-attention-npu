@@ -1,0 +1,29 @@
+{
+  "scope": "actual raw task start+duration order, no monotonic/epoch-clock subtraction",
+  "checks": [
+    {
+      "case": "h8-t16384-dense",
+      "timing_group": "task",
+      "extra_tasks": 3,
+      "all_retired_before_first_timed_warmup": true
+    },
+    {
+      "case": "h8-t16384-dense",
+      "timing_group": "task-reverse",
+      "extra_tasks": 3,
+      "all_retired_before_first_timed_warmup": true
+    },
+    {
+      "case": "h8-t131072-dense",
+      "timing_group": "task",
+      "extra_tasks": 3,
+      "all_retired_before_first_timed_warmup": true
+    },
+    {
+      "case": "h8-t131072-dense",
+      "timing_group": "task-reverse",
+      "extra_tasks": 3,
+      "all_retired_before_first_timed_warmup": true
+    }
+  ]
+}

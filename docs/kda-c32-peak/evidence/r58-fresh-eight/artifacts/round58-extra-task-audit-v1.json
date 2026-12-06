@@ -1,0 +1,121 @@
+{
+  "other_counts": {
+    "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full": 4,
+    "aclnnIsFinite_IsFiniteAiCore_IsFinite": 4,
+    "aclnnAll_ReduceAll_ReduceAll": 4
+  },
+  "examples": [
+    {
+      "case": "h8-t16384-dense",
+      "suffix": "task",
+      "other": [
+        {
+          "Op Name": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+          "Task Duration(us)": "2557.785",
+          "Task Start Time(us)": "1796534761384323.096\t"
+        },
+        {
+          "Op Name": "aclnnIsFinite_IsFiniteAiCore_IsFinite",
+          "Task Duration(us)": "9.419",
+          "Task Start Time(us)": "1796534761661158.147\t"
+        },
+        {
+          "Op Name": "aclnnAll_ReduceAll_ReduceAll",
+          "Task Duration(us)": "11.679",
+          "Task Start Time(us)": "1796534761672657.737\t"
+        }
+      ],
+      "measurement_windows": [
+        {
+          "begin_monotonic": 73581.29315287,
+          "end_monotonic": 73581.49609293,
+          "scope": "baseline brackets, candidate, warmups and C64"
+        }
+      ]
+    },
+    {
+      "case": "h8-t16384-dense",
+      "suffix": "task-reverse",
+      "other": [
+        {
+          "Op Name": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+          "Task Duration(us)": "2550.305",
+          "Task Start Time(us)": "1796534783447682.725\t"
+        },
+        {
+          "Op Name": "aclnnIsFinite_IsFiniteAiCore_IsFinite",
+          "Task Duration(us)": "9.739",
+          "Task Start Time(us)": "1796534783753714.556\t"
+        },
+        {
+          "Op Name": "aclnnAll_ReduceAll_ReduceAll",
+          "Task Duration(us)": "10.779",
+          "Task Start Time(us)": "1796534783765917.715\t"
+        }
+      ],
+      "measurement_windows": [
+        {
+          "begin_monotonic": 73603.38667459,
+          "end_monotonic": 73603.63580864,
+          "scope": "baseline brackets, candidate, warmups and C64"
+        }
+      ]
+    },
+    {
+      "case": "h8-t131072-dense",
+      "suffix": "task",
+      "other": [
+        {
+          "Op Name": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+          "Task Duration(us)": "20354.824",
+          "Task Start Time(us)": "1796534964588454.249\t"
+        },
+        {
+          "Op Name": "aclnnIsFinite_IsFiniteAiCore_IsFinite",
+          "Task Duration(us)": "9.819",
+          "Task Start Time(us)": "1796534965326145.225\t"
+        },
+        {
+          "Op Name": "aclnnAll_ReduceAll_ReduceAll",
+          "Task Duration(us)": "11.619",
+          "Task Start Time(us)": "1796534965337663.673\t"
+        }
+      ],
+      "measurement_windows": [
+        {
+          "begin_monotonic": 73784.95847215,
+          "end_monotonic": 73785.8446039,
+          "scope": "baseline brackets, candidate, warmups and C64"
+        }
+      ]
+    },
+    {
+      "case": "h8-t131072-dense",
+      "suffix": "task-reverse",
+      "other": [
+        {
+          "Op Name": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+          "Task Duration(us)": "20336.326",
+          "Task Start Time(us)": "1796534993131155.723\t"
+        },
+        {
+          "Op Name": "aclnnIsFinite_IsFiniteAiCore_IsFinite",
+          "Task Duration(us)": "9.259",
+          "Task Start Time(us)": "1796534993869604.504\t"
+        },
+        {
+          "Op Name": "aclnnAll_ReduceAll_ReduceAll",
+          "Task Duration(us)": "11.799",
+          "Task Start Time(us)": "1796534993881080.416\t"
+        }
+      ],
+      "measurement_windows": [
+        {
+          "begin_monotonic": 73813.50195834,
+          "end_monotonic": 73814.37840087,
+          "scope": "baseline brackets, candidate, warmups and C64"
+        }
+      ]
+    }
+  ]
+}

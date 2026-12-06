@@ -1,0 +1,568 @@
+{
+  "case": "h8-t16384-dense",
+  "heads": 8,
+  "tokens": 16384,
+  "diagnostic_tokens": null,
+  "weak": false,
+  "loaded": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_trace_gp_peakp4obs1_sf_pb_on",
+    "file": "dgl_ab_off_o1_s1_p0.o",
+    "sha256": "2f2a888f04fc18d819d8c168f39d398da8b63ee8a609c2e145e1cf205b923226",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DNATIVE_ENTRY=chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_trace_gp_peakp4obs1_sf_pb_on",
+      "-DKDA_NATIVE_VALUE_BANDS=2",
+      "-DKDA_C32_Y_FULL_FIX=true",
+      "-DKDA_NATIVE_TRACE=true",
+      "-DKDA_NATIVE_PACKED_GAMMA=true",
+      "-DKDA_NATIVE_V_BATCH=false",
+      "-DKDA_NATIVE_MERGED_READY=false",
+      "-DKDA_NATIVE_PAIR_WAVEFRONT=false",
+      "-DKDA_NATIVE_PACK_V=false",
+      "-DKDA_NATIVE_SINGLE_FREE=true",
+      "-DKDA_C32_GATE_INPUT_BATCH=true",
+      "-DKDA_NATIVE_GATE_PREINDEX=true",
+      "-DKDA_C32_GATE_PREFIX_REPEAT_SCAN=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_native_score_service.cpp",
+      "-o",
+      "/data/codex-kda-c32-peak-a3-20261206/native-b2-p4-service-observer-v1/dgl_ab_off_o1_s1_p0.o"
+    ]
+  },
+  "baseline": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "mode": "full",
+    "entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+    "file": "dgl_ab_off_o1_s1_p0/full.o",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DREPLAY_MODE=0",
+      "-DREPLAY_ENTRY=chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+      "-c",
+      "tests/compile/chunk_kda_c32_replay.cpp",
+      "-o",
+      "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/dgl_ab_off_o1_s1_p0/full.o"
+    ],
+    "sha256": "e6a98582cbd410beeeef1d234c65de5841a66c8237e75d1a571950fd96e70961"
+  },
+  "physical_chip": 2,
+  "guard_card": 1,
+  "guard_chip": 0,
+  "soc": "Ascend910_9362",
+  "output_uint8_equal": false,
+  "state_uint8_equal": false,
+  "finite": true,
+  "poison_equal": true,
+  "workspace_bytes": 8995840,
+  "factor_bytes": 128,
+  "product_bytes": 0,
+  "dual": false,
+  "matrix_add": false,
+  "rank_update": false,
+  "pool": true,
+  "native_resident": true,
+  "value_bands": 2,
+  "head_group": 1,
+  "math_changed": true,
+  "model_case": true,
+  "wu_gamma": false,
+  "wu_m_beta": false,
+  "wu_cube_y": false,
+  "correctness_windows": [
+    {
+      "begin_monotonic": 70999.13296888,
+      "end_monotonic": 70999.15547233,
+      "scope": "both candidate poison launches and their captured diagnostic state"
+    }
+  ],
+  "trace_enabled": true,
+  "native_diagnostic_cycles": [
+    {
+      "group": 0,
+      "role": "producer",
+      "cube_total": 266552,
+      "vector_total": [
+        266563,
+        266793
+      ],
+      "vector_free_wait": [
+        9234,
+        9942
+      ]
+    },
+    {
+      "group": 1,
+      "role": "producer",
+      "cube_total": 266758,
+      "vector_total": [
+        266776,
+        266973
+      ],
+      "vector_free_wait": [
+        9504,
+        10083
+      ]
+    },
+    {
+      "group": 2,
+      "role": "producer",
+      "cube_total": 267337,
+      "vector_total": [
+        267342,
+        267554
+      ],
+      "vector_free_wait": [
+        9123,
+        10412
+      ]
+    },
+    {
+      "group": 3,
+      "role": "producer",
+      "cube_total": 267304,
+      "vector_total": [
+        267313,
+        267536
+      ],
+      "vector_free_wait": [
+        8592,
+        9997
+      ]
+    },
+    {
+      "group": 4,
+      "role": "consumer",
+      "cube_total": 266508,
+      "vector_total": [
+        266514,
+        266504
+      ],
+      "cube_factor_wait": 166272,
+      "cube_gamma_wait": 14709,
+      "cube_solve_wait": 70701,
+      "cube_corr_retirement_wait": 154
+    },
+    {
+      "group": 5,
+      "role": "consumer",
+      "cube_total": 266500,
+      "vector_total": [
+        266488,
+        266496
+      ],
+      "cube_factor_wait": 166653,
+      "cube_gamma_wait": 14413,
+      "cube_solve_wait": 70568,
+      "cube_corr_retirement_wait": 163
+    },
+    {
+      "group": 6,
+      "role": "consumer",
+      "cube_total": 266643,
+      "vector_total": [
+        266627,
+        266620
+      ],
+      "cube_factor_wait": 167594,
+      "cube_gamma_wait": 13556,
+      "cube_solve_wait": 71075,
+      "cube_corr_retirement_wait": 164
+    },
+    {
+      "group": 7,
+      "role": "consumer",
+      "cube_total": 266644,
+      "vector_total": [
+        266606,
+        266611
+      ],
+      "cube_factor_wait": 167625,
+      "cube_gamma_wait": 13506,
+      "cube_solve_wait": 71054,
+      "cube_corr_retirement_wait": 200
+    },
+    {
+      "group": 8,
+      "role": "consumer",
+      "cube_total": 267203,
+      "vector_total": [
+        267145,
+        267142
+      ],
+      "cube_factor_wait": 167395,
+      "cube_gamma_wait": 13406,
+      "cube_solve_wait": 72175,
+      "cube_corr_retirement_wait": 196
+    },
+    {
+      "group": 9,
+      "role": "consumer",
+      "cube_total": 267228,
+      "vector_total": [
+        267183,
+        267183
+      ],
+      "cube_factor_wait": 166581,
+      "cube_gamma_wait": 12924,
+      "cube_solve_wait": 73101,
+      "cube_corr_retirement_wait": 191
+    },
+    {
+      "group": 10,
+      "role": "consumer",
+      "cube_total": 267173,
+      "vector_total": [
+        267185,
+        267180
+      ],
+      "cube_factor_wait": 165721,
+      "cube_gamma_wait": 14070,
+      "cube_solve_wait": 72219,
+      "cube_corr_retirement_wait": 165
+    },
+    {
+      "group": 11,
+      "role": "consumer",
+      "cube_total": 267189,
+      "vector_total": [
+        267190,
+        267188
+      ],
+      "cube_factor_wait": 165821,
+      "cube_gamma_wait": 14068,
+      "cube_solve_wait": 72193,
+      "cube_corr_retirement_wait": 148
+    },
+    {
+      "group": 12,
+      "role": "consumer",
+      "cube_total": 266893,
+      "vector_total": [
+        266881,
+        266876
+      ],
+      "cube_factor_wait": 173295,
+      "cube_gamma_wait": 9353,
+      "cube_solve_wait": 69868,
+      "cube_corr_retirement_wait": 163
+    },
+    {
+      "group": 13,
+      "role": "consumer",
+      "cube_total": 266914,
+      "vector_total": [
+        266905,
+        266894
+      ],
+      "cube_factor_wait": 173431,
+      "cube_gamma_wait": 9331,
+      "cube_solve_wait": 69811,
+      "cube_corr_retirement_wait": 172
+    },
+    {
+      "group": 14,
+      "role": "consumer",
+      "cube_total": 267072,
+      "vector_total": [
+        267072,
+        267066
+      ],
+      "cube_factor_wait": 171979,
+      "cube_gamma_wait": 10218,
+      "cube_solve_wait": 70245,
+      "cube_corr_retirement_wait": 164
+    },
+    {
+      "group": 15,
+      "role": "consumer",
+      "cube_total": 267061,
+      "vector_total": [
+        267050,
+        267047
+      ],
+      "cube_factor_wait": 172831,
+      "cube_gamma_wait": 10284,
+      "cube_solve_wait": 69529,
+      "cube_corr_retirement_wait": 150
+    },
+    {
+      "group": 16,
+      "role": "consumer",
+      "cube_total": 267619,
+      "vector_total": [
+        267625,
+        267628
+      ],
+      "cube_factor_wait": 172689,
+      "cube_gamma_wait": 9847,
+      "cube_solve_wait": 70709,
+      "cube_corr_retirement_wait": 162
+    },
+    {
+      "group": 17,
+      "role": "consumer",
+      "cube_total": 267620,
+      "vector_total": [
+        267579,
+        267582
+      ],
+      "cube_factor_wait": 171551,
+      "cube_gamma_wait": 10120,
+      "cube_solve_wait": 71371,
+      "cube_corr_retirement_wait": 178
+    },
+    {
+      "group": 18,
+      "role": "consumer",
+      "cube_total": 267603,
+      "vector_total": [
+        267601,
+        267600
+      ],
+      "cube_factor_wait": 172667,
+      "cube_gamma_wait": 9627,
+      "cube_solve_wait": 70480,
+      "cube_corr_retirement_wait": 178
+    },
+    {
+      "group": 19,
+      "role": "consumer",
+      "cube_total": 267606,
+      "vector_total": [
+        267580,
+        267576
+      ],
+      "cube_factor_wait": 172895,
+      "cube_gamma_wait": 9500,
+      "cube_solve_wait": 70436,
+      "cube_corr_retirement_wait": 160
+    }
+  ],
+  "trace_scope": "diagnostic; Corr adds MTE2_S; no timing acceptance, no cross-core clock subtraction or addition of local elapsed",
+  "validator_sha256": "d322c4bd302952cf5ff9ee5fa0672a6fe7cbb8fe17e388fd768ac2471fbc1476",
+  "poison_initialization": "host copy; same bytes; outside timing",
+  "runtime_config": {
+    "heads": 8,
+    "chunks": 512,
+    "dual": false,
+    "initial": false,
+    "correctness_export": true,
+    "timing_export": false,
+    "sequences": 1,
+    "cu_seqlens": null
+  },
+  "op_timeout_ms": 30000,
+  "reference_map_loaded": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_gp_peakp4base1_sf_pb_on",
+    "file": "dgl_ab_off_o1_s1_p0.o",
+    "sha256": "1dd80e0346b3f0908506eecaf8de6f888fcedb828e1d72e317e499b01ad79c2c",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DNATIVE_ENTRY=chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_gp_peakp4base1_sf_pb_on",
+      "-DKDA_NATIVE_VALUE_BANDS=2",
+      "-DKDA_C32_Y_FULL_FIX=true",
+      "-DKDA_NATIVE_TRACE=false",
+      "-DKDA_NATIVE_PACKED_GAMMA=true",
+      "-DKDA_NATIVE_V_BATCH=false",
+      "-DKDA_NATIVE_MERGED_READY=false",
+      "-DKDA_NATIVE_PAIR_WAVEFRONT=false",
+      "-DKDA_NATIVE_PACK_V=false",
+      "-DKDA_NATIVE_SINGLE_FREE=true",
+      "-DKDA_C32_GATE_INPUT_BATCH=true",
+      "-DKDA_NATIVE_GATE_PREINDEX=true",
+      "-DKDA_C32_GATE_PREFIX_REPEAT_SCAN=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_native_resident.cpp",
+      "-o",
+      "/data/codex-kda-c32-peak-a3-20261206/native-b2-p4-control-v1/dgl_ab_off_o1_s1_p0.o"
+    ]
+  },
+  "reference_output_uint8_equal": true,
+  "reference_state_uint8_equal": true,
+  "timing_baseline_identity": {
+    "key": "dgl_ab_off_o1_s1_p0",
+    "entry": "chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_gp_peakp4base1_sf_pb_on",
+    "file": "dgl_ab_off_o1_s1_p0.o",
+    "sha256": "1dd80e0346b3f0908506eecaf8de6f888fcedb828e1d72e317e499b01ad79c2c",
+    "command": [
+      "bisheng",
+      "-xcce",
+      "-std=c++17",
+      "-O2",
+      "--cce-aicore-arch=dav-c220",
+      "--cce-aicore-only",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/asc/include/basic_api",
+      "-I/usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/ascendc/include/highlevel_api",
+      "-DKDA_C32_PREPARE_QK_BATCH=true",
+      "-DKDA_C32_FACTOR_SUB_BATCH=true",
+      "-DKDA_C32_INDEPENDENT_Y_INPUTS=false",
+      "-DKDA_C32_SCORE_ORDER=1",
+      "-DKDA_C32_NEXT_INPUT_POLICY=0",
+      "-DKDA_C32_BULK_COPY=true",
+      "-DKDA_C32_SLOT_PIPELINE=true",
+      "-DKDA_D_BRIDGE_BF16=true",
+      "-DKDA_EARLY_GAMMA=true",
+      "-DKDA_DELTA_BRIDGE_BF16=true",
+      "-DKDA_REPLAY_SYNC_BASE=1",
+      "-DNATIVE_ENTRY=chunk_kda_c32_native_resident_dgl_ab_off_o1_s1_p0_vb2_yfull_gp_peakp4base1_sf_pb_on",
+      "-DKDA_NATIVE_VALUE_BANDS=2",
+      "-DKDA_C32_Y_FULL_FIX=true",
+      "-DKDA_NATIVE_TRACE=false",
+      "-DKDA_NATIVE_PACKED_GAMMA=true",
+      "-DKDA_NATIVE_V_BATCH=false",
+      "-DKDA_NATIVE_MERGED_READY=false",
+      "-DKDA_NATIVE_PAIR_WAVEFRONT=false",
+      "-DKDA_NATIVE_PACK_V=false",
+      "-DKDA_NATIVE_SINGLE_FREE=true",
+      "-DKDA_C32_GATE_INPUT_BATCH=true",
+      "-DKDA_NATIVE_GATE_PREINDEX=true",
+      "-DKDA_C32_GATE_PREFIX_REPEAT_SCAN=true",
+      "-c",
+      "tests/compile/chunk_kda_c32_native_resident.cpp",
+      "-o",
+      "/data/codex-kda-c32-peak-a3-20261206/native-b2-p4-control-v1/dgl_ab_off_o1_s1_p0.o"
+    ]
+  },
+  "timing_order": "reference/candidate/reference",
+  "baseline_wall_us": [
+    5406.199998105876,
+    5408.480006735772,
+    5395.890009822324,
+    5414.560000644997,
+    5408.580007497221
+  ],
+  "wall_us": [
+    5419.650013209321,
+    5423.27000584919,
+    5420.339992269874,
+    5432.270001620054,
+    5414.05999683775
+  ],
+  "bracket_wall_us": [
+    5406.380005297251,
+    5403.4799977671355,
+    5408.019991591573,
+    5410.17999057658,
+    5408.709999755956
+  ],
+  "measurement_windows": [
+    {
+      "begin_monotonic": 70999.78287586,
+      "end_monotonic": 70999.92173582,
+      "scope": "baseline brackets, candidate, warmups and C64"
+    }
+  ],
+  "precision_pass": true,
+  "mixed_rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  },
+  "output_mixed": {
+    "filename": "attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": -6.833770216374546e-10,
+    "max_abs_diff": 4.271091893315315e-05,
+    "max_abs_idx": 12543096,
+    "max_rel_diff": 0.0
+  },
+  "state_mixed_auxiliary": {
+    "filename": "final_state_auxiliary",
+    "result": false,
+    "error_info": "\u5c0f\u503c\u57df\u6700\u5927\u7edd\u5bf9\u8bef\u5dee\u4e3a0.0006493404507637024, \u8d85\u8fc7\u9608\u503c6.103515625e-05.\n",
+    "error_balance": -3.978826157435833e-08,
+    "max_abs_diff": 0.0006493404507637024,
+    "max_abs_idx": 97444,
+    "max_rel_diff": 0.0
+  },
+  "fp64_nrmse": 0.004265433511175127,
+  "reference_output_mixed": {
+    "filename": "reference_attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": -6.833770216374546e-10,
+    "max_abs_diff": 4.271091893315315e-05,
+    "max_abs_idx": 12543096,
+    "max_rel_diff": 0.0
+  }
+}

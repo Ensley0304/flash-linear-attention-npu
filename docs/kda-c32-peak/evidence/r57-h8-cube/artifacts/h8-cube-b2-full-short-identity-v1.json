@@ -1,0 +1,19 @@
+{
+  "round53_reference": "/data/codex-kda-c32-autonomous-a3-20261205/final-direct-v1-h8-t16384-dense-task/result.json",
+  "checks": [
+    {
+      "name": "h8-cube-b2-full-short-task-v1",
+      "loaded_sha256": "0d1653a6a61a122a327070e78e56dcda7b81654c8f0e36e191fe861a2900658e",
+      "timing_anchor_sha256": "409fdbfaa0b61f0e90a5d6837410463d2bdaecdc023672e45a89bc0e6541f5d4",
+      "c64_identity_equal_round53": true,
+      "library_count": 29
+    },
+    {
+      "name": "h8-cube-b2-full-short-task-reverse-v1",
+      "loaded_sha256": "0d1653a6a61a122a327070e78e56dcda7b81654c8f0e36e191fe861a2900658e",
+      "timing_anchor_sha256": "409fdbfaa0b61f0e90a5d6837410463d2bdaecdc023672e45a89bc0e6541f5d4",
+      "c64_identity_equal_round53": true,
+      "library_count": 29
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+2026-12-06 13:23:41 [INFO] [1775709] [1775709] [py_init_parser.cpp:122] Start unified C pipeline, path: /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN, flags: 0x10.
+2026-12-06 13:23:41 [INFO] [1775709] [1775709] [export_manager.cpp:221] The report parameter is not used.
+2026-12-06 13:23:41 [INFO] [1775709] [1775709] [db_runner.h:91] Start query data
+2026-12-06 13:23:41 [INFO] [1775709] [1775709] [db_runner.h:104] Query data success: PRAGMA quick_check
+2026-12-06 13:23:41 [INFO] [1775709] [1775709] [db_runner.h:91] Start query data
+2026-12-06 13:23:41 [INFO] [1775709] [1775709] [db_runner.h:104] Query data success: SELECT name FROM sqlite_master WHERE type='table' AND name NOT GLOB 'PcieOriginalDataStage_*' LIMIT 1
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [data_processor.cpp:39] HBM Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775717] [data_processor.cpp:39] COMMUNICATION_STATISTIC Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [data_processor.cpp:39] PMU Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [metric_processor.cpp:124] TaskBasedProcess, dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775716] [data_processor.cpp:39] TASK Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775714] [data_processor.cpp:39] HASH_INIT Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.cpp:39] NPU_MEM Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775711] [data_processor.cpp:39] NPU_MODULE_MEM Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [WARN] [1775709] [1775713] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/hbm.db.
+2026-12-06 13:23:41 [WARN] [1775709] [1775715] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/metric_summary.db.
+2026-12-06 13:23:41 [WARN] [1775709] [1775714] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/host/sqlite/ge_logic_stream_info.db.
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [metric_processor.cpp:159] There is no db to export, prof path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN.
+2026-12-06 13:23:41 [INFO] [1775709] [1775712] [data_processor.cpp:39] API Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [WARN] [1775709] [1775710] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/npu_mem.db.
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [data_processor.h:85] Save HBM data into dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.h:85] Save NPU_MEM data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775711] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/npu_module_mem.db.
+2026-12-06 13:23:41 [WARN] [1775709] [1775710] [data_processor.h:88] NPU_MEM no data to inject to dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775713] [data_processor.h:88] HBM no data to inject to dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775719] [data_processor.cpp:39] FUSION_OP Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [data_processor.h:85] Save HBM data into dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775717] [data_processor.cpp:39] HOST_TASK Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775711] [data_processor.h:85] Save NPU_MODULE_MEM data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775713] [data_processor.h:88] HBM no data to inject to dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775718] [data_processor.cpp:39] MODEL_NAME Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775714] [hash_init_processor.cpp:70] Init Hash data, dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.cpp:39] STEP_TRACE Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [data_processor.cpp:39] PAGE_FAULT Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [WARN] [1775709] [1775719] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/host/sqlite/ge_model_info.db.
+2026-12-06 13:23:41 [WARN] [1775709] [1775711] [data_processor.h:88] NPU_MODULE_MEM no data to inject to dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775718] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/host/sqlite/ge_model_info.db.
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [summary_assembler.h:42] Begin to Assemble COMMUNICATION_STATISTIC data
+2026-12-06 13:23:41 [WARN] [1775709] [1775713] [comm_statistic_assembler.cpp:72] Communication Statistic data not exist.
+2026-12-06 13:23:41 [INFO] [1775709] [1775711] [summary_assembler.h:42] Begin to Assemble HBM data
+2026-12-06 13:23:41 [WARN] [1775709] [1775713] [summary_assembler.h:66] No need to Export COMMUNICATION_STATISTIC data
+2026-12-06 13:23:41 [INFO] [1775709] [1775719] [summary_assembler.h:42] Begin to Assemble NPU_MEM data
+2026-12-06 13:23:41 [WARN] [1775709] [1775711] [hbm_summary_assembler.cpp:44] No data to export HBM summary.
+2026-12-06 13:23:41 [WARN] [1775709] [1775719] [npu_memory_assembler.cpp:42] No data to export npu memory summary
+2026-12-06 13:23:41 [WARN] [1775709] [1775711] [summary_assembler.h:66] No need to Export HBM data
+2026-12-06 13:23:41 [WARN] [1775709] [1775719] [summary_assembler.h:66] No need to Export NPU_MEM data
+2026-12-06 13:23:41 [INFO] [1775709] [1775718] [summary_assembler.h:42] Begin to Assemble NPU_MODULE_MEM data
+2026-12-06 13:23:41 [WARN] [1775709] [1775718] [npu_module_mem_assembler.cpp:53] No data to export npu module memory summary
+2026-12-06 13:23:41 [WARN] [1775709] [1775718] [summary_assembler.h:66] No need to Export NPU_MODULE_MEM data
+2026-12-06 13:23:41 [INFO] [1775709] [1775712] [data_processor.cpp:73] Check /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/host/sqlite/api_event.db and ApiData success.
+2026-12-06 13:23:41 [INFO] [1775709] [1775716] [data_processor.cpp:73] Check /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/ascend_task.db and AscendTask success.
+2026-12-06 13:23:41 [INFO] [1775709] [1775712] [db_runner.cpp:206] Start get ApiData headers
+2026-12-06 13:23:41 [INFO] [1775709] [1775716] [db_runner.h:91] Start query data
+2026-12-06 13:23:41 [INFO] [1775709] [1775714] [data_processor.cpp:73] Check /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/host/sqlite/ge_hash.db and GeHashInfo success.
+2026-12-06 13:23:41 [INFO] [1775709] [1775714] [db_runner.h:91] Start query data
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [data_processor.cpp:73] Check /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/host/sqlite/ge_info.db and TaskInfo success.
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [db_runner.h:91] Start query data
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.cpp:73] Check /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/trace.db and training_trace success.
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [db_runner.h:91] Start query data
+2026-12-06 13:23:41 [INFO] [1775709] [1775717] [db_runner.h:91] Start query data
+2026-12-06 13:23:41 [INFO] [1775709] [1775712] [db_runner.cpp:221] Get ApiData columns success
+2026-12-06 13:23:41 [INFO] [1775709] [1775716] [db_runner.h:104] Query data success: SELECT a.start_time, a.duration, a.model_id, a.index_id, a.stream_id, a.task_id, a.context_id,a.batch_id, a.connection_id, a.host_task_type, a.device_task_type FROM AscendTask a WHERE a.device_task_type != 'UNKNOWN'
+2026-12-06 13:23:41 [INFO] [1775709] [1775714] [db_runner.h:104] Query data success: SELECT hash_key, hash_value FROM GeHashInfo
+2026-12-06 13:23:41 [INFO] [1775709] [1775712] [db_runner.h:91] Start query data
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [db_runner.h:104] Query data success: SELECT model_id, iteration_id, FP_start, BP_end, iteration_end, iteration_time, fp_bp_time, grad_refresh_bound, data_aug_bound FROM training_trace
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [data_processor.cpp:39] COMMUNICATION Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775711] [data_processor.cpp:39] COMPUTE_TASK_INFO Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [db_runner.h:104] Query data success: SELECT op_name, stream_id, task_id, device_id FROM TaskInfo
+2026-12-06 13:23:41 [INFO] [1775709] [1775719] [summary_assembler.h:42] Begin to Assemble FUSION_OP data
+2026-12-06 13:23:41 [WARN] [1775709] [1775719] [fusion_op_assembler.cpp:89] fusion op data not exist.
+2026-12-06 13:23:41 [WARN] [1775709] [1775719] [summary_assembler.h:66] No need to Export FUSION_OP data
+2026-12-06 13:23:41 [WARN] [1775709] [1775713] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/hccl_single_device.db.
+2026-12-06 13:23:41 [INFO] [1775709] [1775717] [db_runner.h:104] Query data success: SELECT stream_id, request_id, batch_id, task_id, context_ids, model_id, task_type, kernel_name, connection_id, device_id FROM HostTask
+2026-12-06 13:23:41 [WARN] [1775709] [1775713] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/hccl_single_device.db.
+2026-12-06 13:23:41 [WARN] [1775709] [1775713] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/hccl_single_device.db.
+2026-12-06 13:23:41 [WARN] [1775709] [1775710] [step_trace_processor.h:92] training_trace, has no data
+2026-12-06 13:23:41 [WARN] [1775709] [1775713] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/hccl_single_device.db.
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.h:73] There are 0 records before STEP_TRACE data filtering, filterTime is 1796534610914895000.
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [data_processor.h:73] There are 0 records before COMMUNICATION_TASK_INFO data filtering, filterTime is 1796534610914895000.
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.h:78] There are 0 records after STEP_TRACE data filtering.
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [data_processor.h:78] There are 0 records after COMMUNICATION_TASK_INFO data filtering.
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [data_processor.h:73] There are 0 records before COMMUNICATION_TASK_INFO data filtering, filterTime is 1796534610914895000.
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [data_processor.h:78] There are 0 records after COMMUNICATION_TASK_INFO data filtering.
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [data_processor.h:85] Save COMMUNICATION_TASK_INFO data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775713] [data_processor.h:88] COMMUNICATION_TASK_INFO no data to inject to dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [data_processor.h:85] Save COMMUNICATION_OP data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775713] [data_processor.h:88] COMMUNICATION_OP no data to inject to dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775715] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/soc_pmu.db.
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [data_processor.h:85] Save PAGE_FAULT data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775715] [data_processor.h:88] PAGE_FAULT no data to inject to dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775717] [data_processor.h:85] Save HOST_TASK data into dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775718] [summary_assembler.h:42] Begin to Assemble PAGE_FAULT data
+2026-12-06 13:23:41 [WARN] [1775709] [1775718] [page_fault_assembler.cpp:42] No data to export page fault summary
+2026-12-06 13:23:41 [WARN] [1775709] [1775718] [summary_assembler.h:66] No need to Export PAGE_FAULT data
+2026-12-06 13:23:41 [WARN] [1775709] [1775710] [data_processor.cpp:69] Check get_next not exists
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.h:73] There are 0 records before STEP_TRACE data filtering, filterTime is 1796534610914895000.
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.h:78] There are 0 records after STEP_TRACE data filtering.
+2026-12-06 13:23:41 [INFO] [1775709] [1775712] [db_runner.h:104] Query data success: SELECT struct_type, id, level, thread_id, item_id, start, end, connection_id, key FROM ApiData
+2026-12-06 13:23:41 [INFO] [1775709] [1775711] [data_processor.cpp:73] Check /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/host/sqlite/ge_info.db and TaskInfo success.
+2026-12-06 13:23:41 [INFO] [1775709] [1775711] [db_runner.h:91] Start query data
+2026-12-06 13:23:41 [INFO] [1775709] [1775716] [data_processor.h:73] There are 89 records before TASK data filtering, filterTime is 1796534610914895000.
+2026-12-06 13:23:41 [INFO] [1775709] [1775716] [data_processor.h:78] There are 89 records after TASK data filtering.
+2026-12-06 13:23:41 [INFO] [1775709] [1775716] [data_processor.h:85] Save TASK data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775710] [data_processor.cpp:69] Check all_reduce not exists
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.h:73] There are 0 records before STEP_TRACE data filtering, filterTime is 1796534610914895000.
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.h:78] There are 0 records after STEP_TRACE data filtering.
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.h:85] Save STEP_TRACE data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775710] [data_processor.h:88] STEP_TRACE no data to inject to dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.h:85] Save STEP_TRACE data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775710] [data_processor.h:88] STEP_TRACE no data to inject to dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [data_processor.h:85] Save STEP_TRACE data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775710] [data_processor.h:88] STEP_TRACE no data to inject to dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775714] [summary_assembler.h:42] Begin to Assemble STEP_TRACE data
+2026-12-06 13:23:41 [WARN] [1775709] [1775714] [summary_step_trace_assembler.cpp:78] trainTraceData not exists, can't export step trace data.
+2026-12-06 13:23:41 [WARN] [1775709] [1775714] [summary_assembler.h:66] No need to Export STEP_TRACE data
+2026-12-06 13:23:41 [INFO] [1775709] [1775711] [db_runner.h:104] Query data success: SELECT hashid, model_id, op_name, stream_id, task_id, block_num, mix_block_num, task_type, op_type, op_flag, batch_id, IFNULL(input_formats, 'NULL'), IFNULL(input_data_types, 'NULL'), IFNULL(input_shapes, 'NULL'), IFNULL(output_formats, 'NULL'), IFNULL(output_data_types, 'NULL'), IFNULL(output_shapes, 'NULL'), device_id, context_id, (case when op_state is 'N/A' then 'N/A' when op_state is '1' then 'dynamic' when op_state is '0' then 'static' end), IFNULL(grid_dim, 'N/A'), IFNULL(block_dim, 'N/A') FROM TaskInfo
+2026-12-06 13:23:41 [INFO] [1775709] [1775711] [data_processor.h:85] Save COMPUTE_TASK_INFO data into dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [data_processor.cpp:39] TASK_ASSOCIATION Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [summary_assembler.h:42] Begin to Assemble TASK_TIME_SUMMARY data
+2026-12-06 13:23:41 [INFO] [1775709] [1775719] [data_processor.cpp:39] AICPU Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [INFO] [1775709] [1775713] [task_association_processor.cpp:112] Task association matched 45 records.
+2026-12-06 13:23:41 [INFO] [1775709] [1775718] [summary_assembler.h:42] Begin to Assemble OP_SUMMARY data
+2026-12-06 13:23:41 [INFO] [1775709] [1775717] [data_processor.cpp:39] OP_STATISTIC Run. Dir is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+2026-12-06 13:23:41 [WARN] [1775709] [1775719] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/ai_cpu.db.
+2026-12-06 13:23:41 [WARN] [1775709] [1775719] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/ai_cpu.db.
+2026-12-06 13:23:41 [INFO] [1775709] [1775717] [data_processor.h:85] Save OP_STATISTIC data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775717] [data_processor.h:88] OP_STATISTIC no data to inject to dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775719] [data_processor.cpp:52] Can't find the db, the path is /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/device_2/sqlite/data_preprocess.db.
+2026-12-06 13:23:41 [INFO] [1775709] [1775719] [data_processor.h:85] Save AICPU data into dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775718] [deliverable_consumer.cpp:637] Start dump /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/mindstudio_profiler_output/op_summary.csv, timestamp is 20261206132341.
+2026-12-06 13:23:41 [INFO] [1775709] [1775716] [summary_assembler.h:42] Begin to Assemble OP_STATISTIC data
+2026-12-06 13:23:41 [WARN] [1775709] [1775719] [data_processor.h:88] AICPU no data to inject to dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [deliverable_consumer.cpp:637] Start dump /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/mindstudio_profiler_output/task_time.csv, timestamp is 20261206132341.
+2026-12-06 13:23:41 [INFO] [1775709] [1775719] [data_processor.h:85] Save AICPU data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775716] [op_statistic_assembler.cpp:67] Op Statistic data not exist.
+2026-12-06 13:23:41 [WARN] [1775709] [1775719] [data_processor.h:88] AICPU no data to inject to dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775716] [summary_assembler.h:66] No need to Export OP_STATISTIC data
+2026-12-06 13:23:41 [INFO] [1775709] [1775719] [data_processor.h:85] Save AICPU data into dataInventory
+2026-12-06 13:23:41 [WARN] [1775709] [1775719] [data_processor.h:88] AICPU no data to inject to dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775710] [summary_assembler.h:42] Begin to Assemble AICPU data
+2026-12-06 13:23:41 [WARN] [1775709] [1775710] [aicpu_assembler.cpp:60] No data to export aicpu/dp/aicpu_mi summary
+2026-12-06 13:23:41 [WARN] [1775709] [1775710] [summary_assembler.h:66] No need to Export AICPU data
+2026-12-06 13:23:41 [INFO] [1775709] [1775720] [file.cpp:659] The file not exists: /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/mindstudio_profiler_output/task_time_20261206132341.csv.
+2026-12-06 13:23:41 [INFO] [1775709] [1775727] [file.cpp:659] The file not exists: /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/mindstudio_profiler_output/op_summary_20261206132341.csv.
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [deliverable_consumer.cpp:683] Generate /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/mindstudio_profiler_output/task_time.csv finished, 51 rows, timestamp is 20261206132341.
+2026-12-06 13:23:41 [INFO] [1775709] [1775715] [summary_assembler.h:61] Assemble and export TASK_TIME_SUMMARY data success
+2026-12-06 13:23:41 [INFO] [1775709] [1775718] [deliverable_consumer.cpp:683] Generate /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/mindstudio_profiler_output/op_summary.csv finished, 45 rows, timestamp is 20261206132341.
+2026-12-06 13:23:41 [INFO] [1775709] [1775718] [summary_assembler.h:61] Assemble and export OP_SUMMARY data success
+2026-12-06 13:23:41 [INFO] [1775709] [1775712] [data_processor.h:73] There are 277 records before API data filtering, filterTime is 1796534610907185000.
+2026-12-06 13:23:41 [INFO] [1775709] [1775712] [data_processor.h:78] There are 277 records after API data filtering.
+2026-12-06 13:23:41 [INFO] [1775709] [1775712] [data_processor.h:85] Save API data into dataInventory
+2026-12-06 13:23:41 [INFO] [1775709] [1775714] [summary_assembler.h:42] Begin to Assemble API data
+2026-12-06 13:23:41 [INFO] [1775709] [1775714] [deliverable_consumer.cpp:637] Start dump /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/mindstudio_profiler_output/api_statistic.csv, timestamp is 20261206132341.
+2026-12-06 13:23:41 [INFO] [1775709] [1775722] [file.cpp:659] The file not exists: /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/mindstudio_profiler_output/api_statistic_20261206132341.csv.
+2026-12-06 13:23:41 [INFO] [1775709] [1775714] [deliverable_consumer.cpp:683] Generate /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/mindstudio_profiler_output/api_statistic.csv finished, 28 rows, timestamp is 20261206132341.
+2026-12-06 13:23:41 [INFO] [1775709] [1775714] [summary_assembler.h:61] Assemble and export API data success
+2026-12-06 13:23:41 [INFO] [1775709] [1775709] [unified_pipeline.cpp:144] Unified pipeline statistics: ===============================================================================
+deivce file in /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN
+chip id: 0, process levels:9
+-------------------------------------------------------------------------------
+level[0] generalResult:true, process num:1
+	process0[FLOW_CONTROL/profile/Environment.Load]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: 
+		startTime:73,440,766,527 us, duration: 812 us
+-------------------------------------------------------------------------------
+level[1] generalResult:true, process num:1
+	process0[FLOW_CONTROL/export/Export.Init]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/profile/Environment.Load, 
+		startTime:73,440,767,374 us, duration: 10 us
+-------------------------------------------------------------------------------
+level[2] generalResult:true, process num:13
+	process0[DATA_PROCESSING/export/PAGE_FAULT]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,610 us, duration: 1,802 us
+	process1[DATA_PROCESSING/export/STEP_TRACE]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,609 us, duration: 2,139 us
+	process2[DATA_PROCESSING/export/COMMUNICATION_STATISTIC]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,443 us, duration: 41 us
+	process3[DATA_PROCESSING/export/HBM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,415 us, duration: 204 us
+	process4[DATA_PROCESSING/export/HASH_INIT]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,496 us, duration: 1,604 us
+	process5[DATA_PROCESSING/export/PMU]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,459 us, duration: 99 us
+	process6[DATA_PROCESSING/export/TASK]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,478 us, duration: 2,122 us
+	process7[DATA_PROCESSING/export/NPU_MEM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,506 us, duration: 89 us
+	process8[DATA_PROCESSING/export/NPU_MODULE_MEM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,507 us, duration: 136 us
+	process9[DATA_PROCESSING/export/API]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,530 us, duration: 3,927 us
+	process10[DATA_PROCESSING/export/FUSION_OP]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,569 us, duration: 71 us
+	process11[DATA_PROCESSING/export/MODEL_NAME]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,588 us, duration: 58 us
+	process12[DATA_PROCESSING/export/HOST_TASK]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,597 us, duration: 1,822 us
+-------------------------------------------------------------------------------
+level[3] generalResult:true, process num:10
+	process0[SUMMARY_GENERATION/export/PAGE_FAULT]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/PAGE_FAULT, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,769,426 us, duration: 26 us
+	process1[SUMMARY_GENERATION/export/STEP_TRACE]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/STEP_TRACE, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,769,758 us, duration: 28 us
+	process2[SUMMARY_GENERATION/export/COMMUNICATION_STATISTIC]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/COMMUNICATION_STATISTIC, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,631 us, duration: 42 us
+	process3[SUMMARY_GENERATION/export/HBM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/HBM, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,654 us, duration: 38 us
+	process4[DATA_PROCESSING/export/COMMUNICATION]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/HASH_INIT, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,769,116 us, duration: 131 us
+	process5[DATA_PROCESSING/export/COMPUTE_TASK_INFO]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/HASH_INIT, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,769,117 us, duration: 806 us
+	process6[SUMMARY_GENERATION/export/NPU_MEM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/NPU_MEM, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,654 us, duration: 41 us
+	process7[SUMMARY_GENERATION/export/NPU_MODULE_MEM]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/NPU_MODULE_MEM, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,767,667 us, duration: 50 us
+	process8[SUMMARY_GENERATION/export/API]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/API, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,771,469 us, duration: 378 us
+	process9[SUMMARY_GENERATION/export/FUSION_OP]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/FUSION_OP, DATA_PROCESSING/export/MODEL_NAME, DATA_PROCESSING/export/HASH_INIT, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,769,119 us, duration: 41 us
+-------------------------------------------------------------------------------
+level[4] generalResult:true, process num:3
+	process0[DATA_PROCESSING/export/AICPU]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/TASK, DATA_PROCESSING/export/COMPUTE_TASK_INFO, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,769,943 us, duration: 137 us
+	process1[DATA_PROCESSING/export/TASK_ASSOCIATION]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/COMPUTE_TASK_INFO, DATA_PROCESSING/export/TASK, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,769,941 us, duration: 32 us
+	process2[SUMMARY_GENERATION/export/TASK_TIME_SUMMARY]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/COMPUTE_TASK_INFO, DATA_PROCESSING/export/HOST_TASK, DATA_PROCESSING/export/TASK, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,769,943 us, duration: 965 us
+-------------------------------------------------------------------------------
+level[5] generalResult:true, process num:3
+	process0[SUMMARY_GENERATION/export/OP_SUMMARY]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/TASK_ASSOCIATION, DATA_PROCESSING/export/COMMUNICATION, DATA_PROCESSING/export/PMU, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,769,986 us, duration: 913 us
+	process1[DATA_PROCESSING/export/OP_STATISTIC]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/TASK_ASSOCIATION, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,769,985 us, duration: 41 us
+	process2[SUMMARY_GENERATION/export/AICPU]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/AICPU, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,770,091 us, duration: 21 us
+-------------------------------------------------------------------------------
+level[6] generalResult:true, process num:1
+	process0[SUMMARY_GENERATION/export/OP_STATISTIC]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: DATA_PROCESSING/export/OP_STATISTIC, FLOW_CONTROL/export/Export.Init, 
+		startTime:73,440,770,039 us, duration: 32 us
+-------------------------------------------------------------------------------
+level[7] generalResult:true, process num:1
+	process0[FLOW_CONTROL/export/Export.Finalize]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/profile/Environment.Load, SUMMARY_GENERATION/export/OP_SUMMARY, SUMMARY_GENERATION/export/COMMUNICATION_STATISTIC, SUMMARY_GENERATION/export/OP_STATISTIC, SUMMARY_GENERATION/export/NPU_MEM, SUMMARY_GENERATION/export/NPU_MODULE_MEM, SUMMARY_GENERATION/export/API, SUMMARY_GENERATION/export/FUSION_OP, SUMMARY_GENERATION/export/TASK_TIME_SUMMARY, SUMMARY_GENERATION/export/STEP_TRACE, SUMMARY_GENERATION/export/PAGE_FAULT, SUMMARY_GENERATION/export/AICPU, SUMMARY_GENERATION/export/HBM, 
+		startTime:73,440,771,922 us, duration: 0 us
+-------------------------------------------------------------------------------
+level[8] generalResult:true, process num:1
+	process0[FLOW_CONTROL/profile/Pipeline.Done]:return: 0x0, mandatory:true, dfxStop:false
+		chip id: 0
+		dependProcessNames: FLOW_CONTROL/export/Export.Finalize, 
+		startTime:73,440,771,935 us, duration: 0 us
+
+

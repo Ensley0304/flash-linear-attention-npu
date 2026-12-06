@@ -1,0 +1,4 @@
+2026-12-06 12:32:14 [INFO] [msprof_cpp_pipeline.py:117] - Run full C pipeline for /data/codex-kda-c32-peak-a3-20261206/profile-native-b2-p4-control-task-v1/all-cases/PROF_000001_20261206123208460_01545060HCDDCINL.
+2026-12-06 12:32:15 [INFO] [msprof_cpp_pipeline.py:125] - Full C pipeline completed for /data/codex-kda-c32-peak-a3-20261206/profile-native-b2-p4-control-task-v1/all-cases/PROF_000001_20261206123208460_01545060HCDDCINL.
+2026-12-06 12:32:15 [INFO] [msprof_cpp_pipeline.py:117] - Run full C pipeline for /data/codex-kda-c32-peak-a3-20261206/profile-native-b2-p4-control-task-v1/all-cases/PROF_000001_20261206123208460_01545060HCDDCINL.
+2026-12-06 12:32:16 [INFO] [msprof_cpp_pipeline.py:125] - Full C pipeline completed for /data/codex-kda-c32-peak-a3-20261206/profile-native-b2-p4-control-task-v1/all-cases/PROF_000001_20261206123208460_01545060HCDDCINL.

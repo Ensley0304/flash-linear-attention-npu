@@ -1,0 +1,176 @@
+{
+  "stage": "failed:h8-t131072-varlen:task",
+  "PID": 1756792,
+  "starttick": "7319855",
+  "identity": {
+    "hostname": "localhost.localdomain",
+    "whoami": "root",
+    "pwd": "/data/codex-kda-c32-peak-a3-20261206/source"
+  },
+  "completed": [
+    {
+      "case": "h4-t16384-dense",
+      "config": "h4-dense-short",
+      "object_sha256": "8a5d94550fa2a7a3174801199dc0056f733f2d1493f93aac5802c4639105937a",
+      "changed": false,
+      "original_attention_pass": true,
+      "head_passes": 4,
+      "boundary_passes": 16,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "ratios": [
+        2.8711272666797334,
+        2.8592327172159044,
+        2.862571127653288
+      ],
+      "min_ratio": 2.8592327172159044,
+      "all_at_least_1p8": true,
+      "C32_forward_us": 841.815,
+      "C64_complete_forward_us": 2416.958,
+      "baseline_relation": "same exact compiled object as accepted cd71; fresh timing brackets are historical G5, not a separate cd71 call"
+    },
+    {
+      "case": "h4-t16384-varlen",
+      "config": "h4-cu-short",
+      "object_sha256": "aeffc7c756ca7026328a684442c0e52859dc8c8b8999bee96a023965e8ba950a",
+      "changed": false,
+      "original_attention_pass": true,
+      "head_passes": 4,
+      "boundary_passes": 48,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "ratios": [
+        1.8374896066891935,
+        1.8331461750021802,
+        1.8543851351965877
+      ],
+      "min_ratio": 1.8331461750021802,
+      "all_at_least_1p8": true,
+      "C32_forward_us": 1110.089,
+      "C64_complete_forward_us": 2039.777,
+      "baseline_relation": "same exact compiled object as accepted cd71; fresh timing brackets are historical G5, not a separate cd71 call"
+    },
+    {
+      "case": "h4-t131072-dense",
+      "config": "h4-dense-long",
+      "object_sha256": "df1cf071b765d227de601d3fae6ed87b9cad53b55779e542eb24c6bc2cc0bf54",
+      "changed": false,
+      "original_attention_pass": true,
+      "head_passes": 4,
+      "boundary_passes": 16,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "ratios": [
+        2.860662099607402,
+        2.854747618753777,
+        2.8560856310879497
+      ],
+      "min_ratio": 2.854747618753777,
+      "all_at_least_1p8": true,
+      "C32_forward_us": 6855.615,
+      "C64_complete_forward_us": 19611.597999999998,
+      "baseline_relation": "same exact compiled object as accepted cd71; fresh timing brackets are historical G5, not a separate cd71 call"
+    },
+    {
+      "case": "h4-t131072-varlen",
+      "config": "h4-cu-long",
+      "object_sha256": "00350ef727b75d10f5f831a8c878620f5054508ec55d75fa6b02b8f4805a67f3",
+      "changed": false,
+      "original_attention_pass": true,
+      "head_passes": 4,
+      "boundary_passes": 48,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "ratios": [
+        1.8885895731978277,
+        1.8863416632304775,
+        1.875526743105107
+      ],
+      "min_ratio": 1.875526743105107,
+      "all_at_least_1p8": true,
+      "C32_forward_us": 8816.778,
+      "C64_complete_forward_us": 16651.274999999998,
+      "baseline_relation": "same exact compiled object as accepted cd71; fresh timing brackets are historical G5, not a separate cd71 call"
+    },
+    {
+      "case": "h8-t16384-dense",
+      "config": "h8-dense",
+      "object_sha256": "0d1653a6a61a122a327070e78e56dcda7b81654c8f0e36e191fe861a2900658e",
+      "changed": true,
+      "original_attention_pass": true,
+      "head_passes": 8,
+      "boundary_passes": 32,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "ratios": [
+        2.177005331293517,
+        2.20190590160761,
+        2.2062414957489764
+      ],
+      "min_ratio": 2.177005331293517,
+      "all_at_least_1p8": true,
+      "C32_forward_us": 1377.902,
+      "C64_complete_forward_us": 2999.7,
+      "same_session_baseline_over_candidate": [
+        1.1987608697860952,
+        1.200226866642185,
+        1.221115970211855,
+        1.2235203705281967
+      ]
+    },
+    {
+      "case": "h8-t16384-varlen",
+      "config": "h8-cu-short",
+      "object_sha256": "8f4ad12b7d50cf73e54e6ea9c9034cc6db6243e3e12451079d5c39dee1bd9455",
+      "changed": false,
+      "original_attention_pass": true,
+      "head_passes": 8,
+      "boundary_passes": 96,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "ratios": [
+        1.8358322548697448,
+        1.8376043601919356,
+        1.836785273934216
+      ],
+      "min_ratio": 1.8358322548697448,
+      "all_at_least_1p8": true,
+      "C32_forward_us": 1530.727,
+      "C64_complete_forward_us": 2810.158,
+      "baseline_relation": "same exact compiled object as accepted cd71; fresh timing brackets are historical G5, not a separate cd71 call"
+    },
+    {
+      "case": "h8-t131072-dense",
+      "config": "h8-dense",
+      "object_sha256": "0d1653a6a61a122a327070e78e56dcda7b81654c8f0e36e191fe861a2900658e",
+      "changed": true,
+      "original_attention_pass": true,
+      "head_passes": 8,
+      "boundary_passes": 32,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "ratios": [
+        2.2230334814726658,
+        2.208986990136539,
+        2.1573334006339207
+      ],
+      "min_ratio": 2.1573334006339207,
+      "all_at_least_1p8": true,
+      "C32_forward_us": 10687.911,
+      "C64_complete_forward_us": 23759.584,
+      "same_session_baseline_over_candidate": [
+        1.2387430995636097,
+        1.2383594885848133,
+        1.2353300208483537,
+        1.206443825464642
+      ]
+    }
+  ]
+}

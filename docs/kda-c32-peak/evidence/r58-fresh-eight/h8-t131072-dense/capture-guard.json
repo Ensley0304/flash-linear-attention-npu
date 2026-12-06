@@ -1,0 +1,101 @@
+{
+  "command": [
+    "/data/codex-kda-c32-autonomous-a3-20261205/venv/bin/python",
+    "/data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py",
+    "--build",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/h8-cube-b2",
+    "--baseline-build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build",
+    "--case",
+    "h8-t131072-dense",
+    "--card",
+    "1",
+    "--chip",
+    "0",
+    "--host-poison",
+    "--skip-fp64",
+    "--repeat",
+    "1",
+    "--wait-idle-seconds",
+    "600",
+    "--clean-idle-seconds",
+    "3",
+    "--dump-context",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/context.pt",
+    "--output",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/capture",
+    "--reference-map-build",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h8-dense"
+  ],
+  "windows": [
+    {
+      "begin_monotonic": 73714.96899375,
+      "end_monotonic": 73715.05343795,
+      "scope": "both candidate poison launches and their captured diagnostic state"
+    }
+  ],
+  "policy": "two-second padding; PID ancestry, no foreign commands inspected",
+  "audit": [
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73709.61513609
+    },
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73710.65346539
+    },
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73711.69179213
+    },
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73712.73585596
+    },
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73713.77841528
+    },
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73714.8234585
+    },
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73715.86748417
+    },
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73716.91481839
+    },
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73717.95883208
+    },
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73718.99897051
+    },
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73720.04348021
+    },
+    {
+      "pid": 1791390,
+      "own": true,
+      "observed_monotonic": 73721.08217891
+    }
+  ],
+  "foreign": []
+}

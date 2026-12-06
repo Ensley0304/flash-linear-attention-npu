@@ -1,0 +1,74 @@
+{
+  "command": [
+    "/data/codex-kda-c32-autonomous-a3-20261205/venv/bin/python",
+    "/data/codex-kda-c32-peak-a3-20261206/source/scripts/kda_c32_autonomous/validate_peak_state_map.py",
+    "--build",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-candidates-v1/baseline-rebuild/h4-dense-long",
+    "--baseline-build",
+    "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build",
+    "--case",
+    "h4-t131072-dense",
+    "--card",
+    "1",
+    "--chip",
+    "0",
+    "--host-poison",
+    "--skip-fp64",
+    "--repeat",
+    "1",
+    "--wait-idle-seconds",
+    "600",
+    "--clean-idle-seconds",
+    "3",
+    "--dump-context",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/context.pt",
+    "--output",
+    "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/capture"
+  ],
+  "windows": [
+    {
+      "begin_monotonic": 73358.43770354,
+      "end_monotonic": 73358.48103852,
+      "scope": "both candidate poison launches and their captured diagnostic state"
+    }
+  ],
+  "policy": "two-second padding; PID ancestry, no foreign commands inspected",
+  "audit": [
+    {
+      "pid": 1768464,
+      "own": true,
+      "observed_monotonic": 73356.34175463
+    },
+    {
+      "pid": 1768464,
+      "own": true,
+      "observed_monotonic": 73357.38974697
+    },
+    {
+      "pid": 1768464,
+      "own": true,
+      "observed_monotonic": 73358.43538001
+    },
+    {
+      "pid": 1768464,
+      "own": true,
+      "observed_monotonic": 73359.4862834
+    },
+    {
+      "pid": 1768464,
+      "own": true,
+      "observed_monotonic": 73360.53258318
+    },
+    {
+      "pid": 1768464,
+      "own": true,
+      "observed_monotonic": 73361.57313913
+    },
+    {
+      "pid": 1768464,
+      "own": true,
+      "observed_monotonic": 73362.62525018
+    }
+  ],
+  "foreign": []
+}

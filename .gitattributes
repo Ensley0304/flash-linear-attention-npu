@@ -29,3 +29,13 @@ docs/kda-c32-autonomous/evidence/**/profile-*/README.txt -whitespace
 docs/kda-c32-autonomous/evidence/round-11-cu-taskonly/orchestration/msprof-help-task-only.txt -whitespace
 # Keep the measured AV-role compilation input byte-identical (CRLF included).
 fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h -text whitespace=cr-at-eol
+
+# Retain original peak-experiment evidence bytes and raw profiler whitespace.
+docs/kda-c32-peak/evidence/** -text -whitespace
+
+# Preserve exact measured private prototype inputs, including CRLF.
+fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h -text whitespace=cr-at-eol
+tests/compile/chunk_kda_c32_native_h8_cube_corr.cpp -text whitespace=cr-at-eol
+tests/compile/chunk_kda_c32_native_h8_slots8.cpp -text whitespace=cr-at-eol
+scripts/kda_c32_autonomous/validate_peak_state_map.py -text whitespace=cr-at-eol
+scripts/kda_c32_autonomous/profile_peak_state_map.py -text whitespace=cr-at-eol

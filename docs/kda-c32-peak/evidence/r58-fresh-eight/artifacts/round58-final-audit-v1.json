@@ -1,0 +1,1501 @@
+{
+  "scope": "developer self-verified complete private direct selection; not formal ACLNN/Stable/ATK acceptance",
+  "baseline_commit": "cd71a56c69763b5a7d1179a50de0a6a16a34fbe4",
+  "rows": [
+    {
+      "case": "h4-t16384-dense",
+      "config": "h4-dense-short",
+      "object_sha256": "8a5d94550fa2a7a3174801199dc0056f733f2d1493f93aac5802c4639105937a",
+      "baseline_object_sha256": "8a5d94550fa2a7a3174801199dc0056f733f2d1493f93aac5802c4639105937a",
+      "changed": false,
+      "original_attention_pass": true,
+      "heads_pass": 4,
+      "boundary_windows_pass": 16,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "input_sha256": {
+        "q": "9361d84a9c9c71fcb175c856f3b0d5433a6b8ed3c46f7de238a0b901ad0793de",
+        "k": "99fd7a5dfaa45c321ad43f8c4ef436492b3142ab866cb471b238eb1577ddd500",
+        "v": "d98347d3dea48f3e99c74c30db3334b9150e37794e551dca02282cb97e2e72bc",
+        "g": "ee92237e78cbc8d680f3e5d17d82b06b44315d188c998633cc81bf8e506001e0",
+        "beta": "fd1de68e11ea14992ae3b85124248943a692d749da2f4d85d89a10f36bc1f885",
+        "alog": "dda778d9c895c84f92c2630b10679d8c65d10cbbdd91f12dfadaf87552ac1de6",
+        "dt": "fa91a09a761ce907081adaf0c5041a2b3ac691757311d310c8d39bf1b6a9bfc5",
+        "initial": "4540b73cf87dcc1d0f6f94b30dd5996979204929e940c22f4b34e423325b2fa7"
+      },
+      "actual_tensor_sha256": {
+        "actual_output": "a2943c263adf77da966b72ffb5bfb459bdebf1502b60239bcbbda8961d6d2420",
+        "actual_state": "64a7cc6a482c74667f819bff39ff647d915dbdd7987c9a7d9448e8afa177aca4",
+        "golden_output": "f2fd5f739cf8a268421a6572270522ca66a17d4469ec13ae937050cceee38442",
+        "golden_state": "edf618af03efc1e4d07936b627cd17de68ba870f42f8b196d754afafd94c0dc5"
+      },
+      "original_FP64_report": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-dense/cpu/original-CPU.json",
+      "context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-dense/context.pt",
+      "actual_and_original_golden": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-dense/cpu/actual-and-original-golden.pt",
+      "ratios": [
+        2.8711272666797334,
+        2.8592327172159044,
+        2.862571127653288
+      ],
+      "all_at_least_1p8": true,
+      "workspace_bytes": 7502336,
+      "reports": [
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-dense/task",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-dense/profile-task/all-cases/PROF_000001_20261206132025802_01758554OIHQKLBC/mindstudio_profiler_output/op_summary_20261206132032.csv",
+          "csv_sha256": "9643457251e6fd68e1dc7ec24745829af04ac77f224672a77fc195021dfaa308",
+          "task_statistics": {
+            "case": "h4-t16384-dense",
+            "C32": {
+              "samples_us": [
+                841.815,
+                840.855,
+                842.856,
+                842.116,
+                841.796
+              ],
+              "median_us": 841.815,
+              "min_us": 840.855,
+              "max_us": 842.856
+            },
+            "C64_complete": {
+              "samples_us": [
+                2423.017,
+                2404.319,
+                2461.053,
+                2416.958,
+                2407.738
+              ],
+              "median_us": 2416.958,
+              "min_us": 2404.319,
+              "max_us": 2461.053
+            },
+            "C64_over_C32": 2.8711272666797334,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "baseline_before": {
+              "samples_us": [
+                1961.224,
+                1975.243,
+                1961.984,
+                1968.063,
+                1962.164
+              ],
+              "median_us": 1962.164,
+              "min_us": 1961.224,
+              "max_us": 1975.243
+            },
+            "baseline_after": {
+              "samples_us": [
+                1959.984,
+                1967.983,
+                1961.184,
+                1961.784,
+                1970.962
+              ],
+              "median_us": 1961.784,
+              "min_us": 1959.984,
+              "max_us": 1970.962
+            },
+            "before_over_candidate": 2.3308731728467653,
+            "after_over_candidate": 2.3304217672529
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        },
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-dense/task-reverse",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-dense/profile-task-reverse/all-cases/PROF_000001_20261206132045458_01759759AKFEFIJN/mindstudio_profiler_output/op_summary_20261206132052.csv",
+          "csv_sha256": "81e8e49e0f0fad352eab630ed544310c6741462748ffa3edbb9406f4c653dfee",
+          "task_statistics": {
+            "case": "h4-t16384-dense",
+            "C32": {
+              "samples_us": [
+                841.516,
+                839.556,
+                841.675,
+                839.996,
+                840.316
+              ],
+              "median_us": 840.316,
+              "min_us": 839.556,
+              "max_us": 841.675
+            },
+            "C64_complete": {
+              "samples_us": [
+                2411.259,
+                2402.659,
+                2400.9790000000003,
+                2448.494,
+                2401.4
+              ],
+              "median_us": 2402.659,
+              "min_us": 2400.9790000000003,
+              "max_us": 2448.494
+            },
+            "C64_over_C32": 2.8592327172159044,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "timing_order": "candidate/reference/candidate",
+            "baseline_middle": {
+              "samples_us": [
+                1956.944,
+                1956.384,
+                1948.925,
+                1958.464,
+                1949.985
+              ],
+              "median_us": 1956.384,
+              "min_us": 1948.925,
+              "max_us": 1958.464
+            },
+            "C32_after": {
+              "samples_us": [
+                840.116,
+                839.336,
+                839.156,
+                841.336,
+                836.316
+              ],
+              "median_us": 839.336,
+              "min_us": 836.316,
+              "max_us": 841.336
+            },
+            "middle_over_candidate_before": 2.3281527425397113,
+            "middle_over_candidate_after": 2.3308710695120904,
+            "C64_over_C32_after": 2.862571127653288
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        }
+      ],
+      "baseline_relation": "exact unchanged object; fresh bracket is G5"
+    },
+    {
+      "case": "h4-t131072-dense",
+      "config": "h4-dense-long",
+      "object_sha256": "df1cf071b765d227de601d3fae6ed87b9cad53b55779e542eb24c6bc2cc0bf54",
+      "baseline_object_sha256": "df1cf071b765d227de601d3fae6ed87b9cad53b55779e542eb24c6bc2cc0bf54",
+      "changed": false,
+      "original_attention_pass": true,
+      "heads_pass": 4,
+      "boundary_windows_pass": 16,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "input_sha256": {
+        "q": "7b5c7177a4a79a1489ad1e9ef74cc1b3bc881c81ced5c41d5bfeb7a060974953",
+        "k": "8928e6bd058b8bd6a1b492b3cc6fdc128cf154d5245f0c32ff8a1f47a17fb82b",
+        "v": "92fc0749cb4d27c3ecc7b0fe5c7db24ea7c820d3018ee74137544971f44dc3b4",
+        "g": "9d8f65aaeb0d0d9f873eb169a267402da2db083807850e0712019d90f1e866db",
+        "beta": "23fd094c121718a27f928d899fdf9cde378d34b3e3022d283b284baabe733ab3",
+        "alog": "31045f272c119e64719226ec4fda719fe87613e5101c26704bd8bea2505fae77",
+        "dt": "97b4d61d28432b7a0651a7a24077dc6adfd85e8a38818aebf44bf20739fb8447",
+        "initial": "a39f813d5a385368e635968f47d1d69c83372433241e38d8ab8d98dfa0c616c3"
+      },
+      "actual_tensor_sha256": {
+        "actual_output": "387ab3fdced89e5536a9301bd293cc076b9fdb293f23abb778d33ff9058a24b1",
+        "actual_state": "2bc6eb8cdd2fdbb8ae1f0e07e2078190447b95163c7fa92dfaf4f981804c97ec",
+        "golden_output": "f35cd3e7b4b39619491e332a5963c082037411a0c238e9980d21f43c38d3cd56",
+        "golden_state": "20efa97c04fbc6fd77b34bb1a367015989785458e3ec0e9f3f43f5ef0c787970"
+      },
+      "original_FP64_report": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/cpu/original-CPU.json",
+      "context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/context.pt",
+      "actual_and_original_golden": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/cpu/actual-and-original-golden.pt",
+      "ratios": [
+        2.860662099607402,
+        2.854747618753777,
+        2.8560856310879497
+      ],
+      "all_at_least_1p8": true,
+      "workspace_bytes": 7502336,
+      "reports": [
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/task",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task/all-cases/PROF_000001_20261206132304931_01773321GDLOOKNG/mindstudio_profiler_output/op_summary_20261206132315.csv",
+          "csv_sha256": "d6871e3929ec9701c534f672a9625938538fc951add3806a612ee383e8c43bf3",
+          "task_statistics": {
+            "case": "h4-t131072-dense",
+            "C32": {
+              "samples_us": [
+                6858.074,
+                6860.034,
+                6855.554,
+                6855.615,
+                6854.214
+              ],
+              "median_us": 6855.615,
+              "min_us": 6854.214,
+              "max_us": 6860.034
+            },
+            "C64_complete": {
+              "samples_us": [
+                19642.135,
+                19929.566000000003,
+                19596.54,
+                19584.64,
+                19611.597999999998
+              ],
+              "median_us": 19611.597999999998,
+              "min_us": 19584.64,
+              "max_us": 19929.566000000003
+            },
+            "C64_over_C32": 2.860662099607402,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "baseline_before": {
+              "samples_us": [
+                15094.75,
+                15054.374,
+                15102.849,
+                15093.13,
+                15115.808
+              ],
+              "median_us": 15094.75,
+              "min_us": 15054.374,
+              "max_us": 15115.808
+            },
+            "baseline_after": {
+              "samples_us": [
+                15115.468,
+                15097.61,
+                15103.849,
+                15086.531,
+                15055.894
+              ],
+              "median_us": 15097.61,
+              "min_us": 15055.894,
+              "max_us": 15115.468
+            },
+            "before_over_candidate": 2.2018082987448975,
+            "after_over_candidate": 2.202225475030322
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        },
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/task-reverse",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132330571_01774610HFHEDPHN/mindstudio_profiler_output/op_summary_20261206132341.csv",
+          "csv_sha256": "c8bae7c7c9923e207ad4e34b3835fca9204d5a2457aa77784079d93f9d524242",
+          "task_statistics": {
+            "case": "h4-t131072-dense",
+            "C32": {
+              "samples_us": [
+                6875.693,
+                6873.792,
+                6871.192,
+                6864.914,
+                6870.573
+              ],
+              "median_us": 6871.192,
+              "min_us": 6864.914,
+              "max_us": 6875.693
+            },
+            "C64_complete": {
+              "samples_us": [
+                19615.519,
+                19625.817,
+                19953.644,
+                19592.82,
+                19585.721
+              ],
+              "median_us": 19615.519,
+              "min_us": 19585.721,
+              "max_us": 19953.644
+            },
+            "C64_over_C32": 2.854747618753777,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "timing_order": "candidate/reference/candidate",
+            "baseline_middle": {
+              "samples_us": [
+                15109.689,
+                15076.093,
+                15076.072,
+                15068.413,
+                15131.446
+              ],
+              "median_us": 15076.093,
+              "min_us": 15068.413,
+              "max_us": 15131.446
+            },
+            "C32_after": {
+              "samples_us": [
+                6862.974,
+                6860.714,
+                6867.973,
+                6869.293,
+                6872.072
+              ],
+              "median_us": 6867.973,
+              "min_us": 6860.714,
+              "max_us": 6872.072
+            },
+            "middle_over_candidate_before": 2.1941015474462073,
+            "middle_over_candidate_after": 2.1951299167891314,
+            "C64_over_C32_after": 2.8560856310879497
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        }
+      ],
+      "baseline_relation": "exact unchanged object; fresh bracket is G5"
+    },
+    {
+      "case": "h4-t16384-varlen",
+      "config": "h4-cu-short",
+      "object_sha256": "aeffc7c756ca7026328a684442c0e52859dc8c8b8999bee96a023965e8ba950a",
+      "baseline_object_sha256": "aeffc7c756ca7026328a684442c0e52859dc8c8b8999bee96a023965e8ba950a",
+      "changed": false,
+      "original_attention_pass": true,
+      "heads_pass": 4,
+      "boundary_windows_pass": 48,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "input_sha256": {
+        "q": "9361d84a9c9c71fcb175c856f3b0d5433a6b8ed3c46f7de238a0b901ad0793de",
+        "k": "99fd7a5dfaa45c321ad43f8c4ef436492b3142ab866cb471b238eb1577ddd500",
+        "v": "d98347d3dea48f3e99c74c30db3334b9150e37794e551dca02282cb97e2e72bc",
+        "g": "ee92237e78cbc8d680f3e5d17d82b06b44315d188c998633cc81bf8e506001e0",
+        "beta": "fd1de68e11ea14992ae3b85124248943a692d749da2f4d85d89a10f36bc1f885",
+        "alog": "dda778d9c895c84f92c2630b10679d8c65d10cbbdd91f12dfadaf87552ac1de6",
+        "dt": "fa91a09a761ce907081adaf0c5041a2b3ac691757311d310c8d39bf1b6a9bfc5",
+        "initial": "5ad3bb742eda7ffd6086607ea69fa6d96adee31715728c41e11ae5fe690aa245"
+      },
+      "actual_tensor_sha256": {
+        "actual_output": "7010d10292c39c1c23d6f661d9b7114ace07d5ee3b98abc6f147dff338cde745",
+        "actual_state": "c1f6d5bbf4802ff6cfc55046ef650e7cfa10890841a4f1ed4de67ecaa5f45b7b",
+        "golden_output": "266497a5c81d2c0035eb218fb3c9aa027efa50879da8caea2c92c1b2fe65d480",
+        "golden_state": "6bdf8f2c13b46edf2e1eed1ed4388f86e016cdec612d079f2f767fef534af0f7"
+      },
+      "original_FP64_report": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-varlen/cpu/original-CPU.json",
+      "context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-varlen/context.pt",
+      "actual_and_original_golden": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-varlen/cpu/actual-and-original-golden.pt",
+      "ratios": [
+        1.8374896066891935,
+        1.8331461750021802,
+        1.8543851351965877
+      ],
+      "all_at_least_1p8": true,
+      "workspace_bytes": 10453760,
+      "reports": [
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-varlen/task",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-varlen/profile-task/all-cases/PROF_000001_20261206132132911_01762654ANGCJBHP/mindstudio_profiler_output/op_summary_20261206132140.csv",
+          "csv_sha256": "a916d9b67ce99157a2cfbc6f64f2824f661bb0634c0563e1517b4b49d06bf390",
+          "task_statistics": {
+            "case": "h4-t16384-varlen",
+            "C32": {
+              "samples_us": [
+                1110.089,
+                1108.929,
+                1112.168,
+                1109.969,
+                1112.189
+              ],
+              "median_us": 1110.089,
+              "min_us": 1108.929,
+              "max_us": 1112.189
+            },
+            "C64_complete": {
+              "samples_us": [
+                2041.4560000000001,
+                2029.2359999999999,
+                2039.777,
+                2033.057,
+                2072.233
+              ],
+              "median_us": 2039.777,
+              "min_us": 2029.2359999999999,
+              "max_us": 2072.233
+            },
+            "C64_over_C32": 1.8374896066891935,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "baseline_before": {
+              "samples_us": [
+                1564.803,
+                1568.843,
+                1563.543,
+                1566.143,
+                1565.523
+              ],
+              "median_us": 1565.523,
+              "min_us": 1563.543,
+              "max_us": 1568.843
+            },
+            "baseline_after": {
+              "samples_us": [
+                1567.503,
+                1566.484,
+                1568.323,
+                1563.783,
+                1564.764
+              ],
+              "median_us": 1566.484,
+              "min_us": 1563.783,
+              "max_us": 1568.323
+            },
+            "before_over_candidate": 1.4102680055382946,
+            "after_over_candidate": 1.4111337018923709
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        },
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-varlen/task-reverse",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-varlen/profile-task-reverse/all-cases/PROF_000001_20261206132155206_01765695ECNIMCLK/mindstudio_profiler_output/op_summary_20261206132201.csv",
+          "csv_sha256": "86cdabfd4533860558fb63a93f52cd8bec540f2a1b06e05a4a5dc364ec9c33c3",
+          "task_statistics": {
+            "case": "h4-t16384-varlen",
+            "C32": {
+              "samples_us": [
+                1113.288,
+                1114.328,
+                1109.249,
+                1111.689,
+                1112.249
+              ],
+              "median_us": 1112.249,
+              "min_us": 1109.249,
+              "max_us": 1114.328
+            },
+            "C64_complete": {
+              "samples_us": [
+                2022.337,
+                2050.254,
+                2033.516,
+                2063.273,
+                2038.915
+              ],
+              "median_us": 2038.915,
+              "min_us": 2022.337,
+              "max_us": 2063.273
+            },
+            "C64_over_C32": 1.8331461750021802,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "timing_order": "candidate/reference/candidate",
+            "baseline_middle": {
+              "samples_us": [
+                1577.283,
+                1579.962,
+                1580.522,
+                1579.462,
+                1578.902
+              ],
+              "median_us": 1579.462,
+              "min_us": 1577.283,
+              "max_us": 1580.522
+            },
+            "C32_after": {
+              "samples_us": [
+                1103.27,
+                1097.09,
+                1099.51,
+                1096.55,
+                1100.57
+              ],
+              "median_us": 1099.51,
+              "min_us": 1096.55,
+              "max_us": 1103.27
+            },
+            "middle_over_candidate_before": 1.420061515002486,
+            "middle_over_candidate_after": 1.4365144473447262,
+            "C64_over_C32_after": 1.8543851351965877
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        }
+      ],
+      "baseline_relation": "exact unchanged object; fresh bracket is G5"
+    },
+    {
+      "case": "h4-t131072-varlen",
+      "config": "h4-cu-long",
+      "object_sha256": "00350ef727b75d10f5f831a8c878620f5054508ec55d75fa6b02b8f4805a67f3",
+      "baseline_object_sha256": "00350ef727b75d10f5f831a8c878620f5054508ec55d75fa6b02b8f4805a67f3",
+      "changed": false,
+      "original_attention_pass": true,
+      "heads_pass": 4,
+      "boundary_windows_pass": 48,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "input_sha256": {
+        "q": "7b5c7177a4a79a1489ad1e9ef74cc1b3bc881c81ced5c41d5bfeb7a060974953",
+        "k": "8928e6bd058b8bd6a1b492b3cc6fdc128cf154d5245f0c32ff8a1f47a17fb82b",
+        "v": "92fc0749cb4d27c3ecc7b0fe5c7db24ea7c820d3018ee74137544971f44dc3b4",
+        "g": "9d8f65aaeb0d0d9f873eb169a267402da2db083807850e0712019d90f1e866db",
+        "beta": "23fd094c121718a27f928d899fdf9cde378d34b3e3022d283b284baabe733ab3",
+        "alog": "31045f272c119e64719226ec4fda719fe87613e5101c26704bd8bea2505fae77",
+        "dt": "97b4d61d28432b7a0651a7a24077dc6adfd85e8a38818aebf44bf20739fb8447",
+        "initial": "152df5f86729fba601c4b88b965d91773b663700e734c85a23b82210c22dbeef"
+      },
+      "actual_tensor_sha256": {
+        "actual_output": "03b1b62d03301e50d90cac1b1dfbec459a5e69e2467ba78e08daff3e965b1a28",
+        "actual_state": "1a4779af88a56ea885581af21ce4e42b25feadfa1846bba3a9c3d53a84c1c1fd",
+        "golden_output": "608d949c0e0bcca5b60df8d4fe21e3c621b968b407e8479d94ea2f2148ab64e2",
+        "golden_state": "c1edc5186fd6871eaeab9c2345a39e82f468ef585b3ea474cd8a4b50e03f0557"
+      },
+      "original_FP64_report": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/cpu/original-CPU.json",
+      "context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt",
+      "actual_and_original_golden": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/cpu/actual-and-original-golden.pt",
+      "ratios": [
+        1.8885895731978277,
+        1.8863416632304775,
+        1.875526743105107
+      ],
+      "all_at_least_1p8": true,
+      "workspace_bytes": 10453760,
+      "reports": [
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/task",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/profile-task/all-cases/PROF_000001_20261206132442188_01778586KBGILMRP/mindstudio_profiler_output/op_summary_20261206132452.csv",
+          "csv_sha256": "25ad1f61f4c88c4f1644dc95083301e074d0f321ae34c80153587c22cfae9951",
+          "task_statistics": {
+            "case": "h4-t131072-varlen",
+            "C32": {
+              "samples_us": [
+                8811.978,
+                8818.818,
+                8814.739,
+                8818.598,
+                8816.778
+              ],
+              "median_us": 8816.778,
+              "min_us": 8811.978,
+              "max_us": 8818.818
+            },
+            "C64_complete": {
+              "samples_us": [
+                16763.863,
+                16607.558,
+                16856.654,
+                16651.274999999998,
+                16564.843
+              ],
+              "median_us": 16651.274999999998,
+              "min_us": 16564.843,
+              "max_us": 16856.654
+            },
+            "C64_over_C32": 1.8885895731978277,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "baseline_before": {
+              "samples_us": [
+                14669.052,
+                14618.918,
+                14635.057,
+                14645.195,
+                14674.812
+              ],
+              "median_us": 14645.195,
+              "min_us": 14618.918,
+              "max_us": 14674.812
+            },
+            "baseline_after": {
+              "samples_us": [
+                14642.355,
+                14647.235,
+                14674.693,
+                14662.174,
+                14626.217
+              ],
+              "median_us": 14647.235,
+              "min_us": 14626.217,
+              "max_us": 14674.693
+            },
+            "before_over_candidate": 1.6610597431397274,
+            "after_over_candidate": 1.6612911201801837
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        },
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/task-reverse",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/profile-task-reverse/all-cases/PROF_000001_20261206132506635_01779980JBICIMEF/mindstudio_profiler_output/op_summary_20261206132516.csv",
+          "csv_sha256": "ec534db08cd240f8ecce20622504bf4c5c24d8d4b3f8d02d488364ce6b9250d4",
+          "task_statistics": {
+            "case": "h4-t131072-varlen",
+            "C32": {
+              "samples_us": [
+                8820.198,
+                8823.637,
+                8819.098,
+                8822.758,
+                8825.597
+              ],
+              "median_us": 8822.758,
+              "min_us": 8819.098,
+              "max_us": 8825.597
+            },
+            "C64_complete": {
+              "samples_us": [
+                16598.078999999998,
+                16848.655,
+                16642.736,
+                16556.044,
+                16756.983
+              ],
+              "median_us": 16642.736,
+              "min_us": 16556.044,
+              "max_us": 16848.655
+            },
+            "C64_over_C32": 1.8863416632304775,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "timing_order": "candidate/reference/candidate",
+            "baseline_middle": {
+              "samples_us": [
+                14655.334,
+                14656.554,
+                14627.597,
+                14629.336,
+                14636.616
+              ],
+              "median_us": 14636.616,
+              "min_us": 14627.597,
+              "max_us": 14656.554
+            },
+            "C32_after": {
+              "samples_us": [
+                8872.313,
+                8876.592,
+                8871.432,
+                8875.872,
+                8873.633
+              ],
+              "median_us": 8873.633,
+              "min_us": 8871.432,
+              "max_us": 8876.592
+            },
+            "middle_over_candidate_before": 1.6589615174756012,
+            "middle_over_candidate_after": 1.6494502308130166,
+            "C64_over_C32_after": 1.875526743105107
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        }
+      ],
+      "baseline_relation": "exact unchanged object; fresh bracket is G5"
+    },
+    {
+      "case": "h8-t16384-dense",
+      "config": "h8-dense",
+      "object_sha256": "0d1653a6a61a122a327070e78e56dcda7b81654c8f0e36e191fe861a2900658e",
+      "baseline_object_sha256": "409fdbfaa0b61f0e90a5d6837410463d2bdaecdc023672e45a89bc0e6541f5d4",
+      "changed": true,
+      "original_attention_pass": true,
+      "heads_pass": 8,
+      "boundary_windows_pass": 32,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "input_sha256": {
+        "q": "f72f8317b5bc4298ea2975fda0f532ec25470b3a52b66f38925e8b50b7e10c36",
+        "k": "dd1ad945f37eead750edcf9b5192d2e83ee3efdec51260a552933dad753fd3a8",
+        "v": "58a809a0d2c06f1496b1c2428582ad9070a52f467f2cb15b607ee80938ff1a97",
+        "g": "68162124dc25c5623ffbcda89193b1a0b1f1f04c7296d77166bf654f2c68c98e",
+        "beta": "fb6d654d381c4370e50c85efa066824a15aeb242f04865281350f82ddb9a0481",
+        "alog": "aab15e6e8add54e4cd13153c8eedf4e1c756af7a417a7b30666a321f6d70d320",
+        "dt": "d9108cee756663d183b0e98573ae380d9f8dbf5c0094ff5f996d5721c97c7654",
+        "initial": "2aaf6c75295ad4fc5a75adaae9f6c95004656a5ccba45ed105d73b4931e3c25d"
+      },
+      "actual_tensor_sha256": {
+        "actual_output": "3ae7eb746c4784b07ccd51a815cd03985dc40b9c5a3204de9dbc5f4bfd294b58",
+        "actual_state": "0da7500e6b31f7e4e4b1a337f4918b543b39d4b6060ce488b096bbe3bb24b283",
+        "golden_output": "2583af4997b4ec5118de6fd4c51e70569fad2df7e1c5317f1a8eaff6753df4d4",
+        "golden_state": "9739a90796d4b8ff1dc3b9653cb6d045fc7b7f491626aea3732a9ac0b4e3ee67"
+      },
+      "original_FP64_report": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-dense/cpu/original-CPU.json",
+      "context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-dense/context.pt",
+      "actual_and_original_golden": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-dense/cpu/actual-and-original-golden.pt",
+      "ratios": [
+        2.177005331293517,
+        2.20190590160761,
+        2.2062414957489764
+      ],
+      "all_at_least_1p8": true,
+      "workspace_bytes": 14969856,
+      "reports": [
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-dense/task",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-dense/profile-task/all-cases/PROF_000001_20261206132600012_01783136QNPOLKJN/mindstudio_profiler_output/op_summary_20261206132607.csv",
+          "csv_sha256": "f92b0f928d8e693965e5d58562d6997dcd0a450c42b6e00cce6439d6e0093e55",
+          "task_statistics": {
+            "case": "h8-t16384-dense",
+            "C32": {
+              "samples_us": [
+                1376.223,
+                1377.902,
+                1381.201,
+                1360.124,
+                1379.422
+              ],
+              "median_us": 1377.902,
+              "min_us": 1360.124,
+              "max_us": 1381.201
+            },
+            "C64_complete": {
+              "samples_us": [
+                2992.341,
+                3036.6769999999997,
+                2999.7,
+                2995.721,
+                3038.817
+              ],
+              "median_us": 2999.7,
+              "min_us": 2992.341,
+              "max_us": 3038.817
+            },
+            "C64_over_C32": 2.177005331293517,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "baseline_before": {
+              "samples_us": [
+                1653.175,
+                1651.775,
+                1650.334,
+                1650.875,
+                1654.154
+              ],
+              "median_us": 1651.775,
+              "min_us": 1650.334,
+              "max_us": 1654.154
+            },
+            "baseline_after": {
+              "samples_us": [
+                1653.795,
+                1654.034,
+                1652.894,
+                1653.515,
+                1657.494
+              ],
+              "median_us": 1653.795,
+              "min_us": 1652.894,
+              "max_us": 1657.494
+            },
+            "before_over_candidate": 1.1987608697860952,
+            "after_over_candidate": 1.200226866642185
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        },
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-dense/task-reverse",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-dense/profile-task-reverse/all-cases/PROF_000001_20261206132622133_01784595LPMOKCNF/mindstudio_profiler_output/op_summary_20261206132629.csv",
+          "csv_sha256": "da798ddf9796eadd6034c4d33bc55a07a90b98488ec5943ba4198305a6df3fbe",
+          "task_statistics": {
+            "case": "h8-t16384-dense",
+            "C32": {
+              "samples_us": [
+                1376.042,
+                1372.403,
+                1363.764,
+                1341.246,
+                1362.384
+              ],
+              "median_us": 1363.764,
+              "min_us": 1341.246,
+              "max_us": 1376.042
+            },
+            "C64_complete": {
+              "samples_us": [
+                3045.935,
+                2996.68,
+                3030.396,
+                2996.52,
+                3002.88
+              ],
+              "median_us": 3002.88,
+              "min_us": 2996.52,
+              "max_us": 3045.935
+            },
+            "C64_over_C32": 2.20190590160761,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "timing_order": "candidate/reference/candidate",
+            "baseline_middle": {
+              "samples_us": [
+                1669.273,
+                1664.054,
+                1666.613,
+                1664.634,
+                1665.314
+              ],
+              "median_us": 1665.314,
+              "min_us": 1664.054,
+              "max_us": 1669.273
+            },
+            "C32_after": {
+              "samples_us": [
+                1341.746,
+                1361.084,
+                1376.922,
+                1385.241,
+                1344.726
+              ],
+              "median_us": 1361.084,
+              "min_us": 1341.746,
+              "max_us": 1385.241
+            },
+            "middle_over_candidate_before": 1.221115970211855,
+            "middle_over_candidate_after": 1.2235203705281967,
+            "C64_over_C32_after": 2.2062414957489764
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        }
+      ],
+      "baseline_over_candidate": [
+        1.1987608697860952,
+        1.200226866642185,
+        1.221115970211855,
+        1.2235203705281967
+      ]
+    },
+    {
+      "case": "h8-t131072-dense",
+      "config": "h8-dense",
+      "object_sha256": "0d1653a6a61a122a327070e78e56dcda7b81654c8f0e36e191fe861a2900658e",
+      "baseline_object_sha256": "409fdbfaa0b61f0e90a5d6837410463d2bdaecdc023672e45a89bc0e6541f5d4",
+      "changed": true,
+      "original_attention_pass": true,
+      "heads_pass": 8,
+      "boundary_windows_pass": 32,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "input_sha256": {
+        "q": "e073668cec5e34a283e430a47da886f22784509315b50572a7ad8ed77b5bfd14",
+        "k": "69f571fbf4d03af8040a444b76cfa5e78113665d6b446cc5b1f9b3c871349973",
+        "v": "bfd7ad2dd5992170a319307e1f91f96f6e82effc0d4151f9eff722cafa413b90",
+        "g": "c59262b87b327a2b91253b26575fbb8030604d77097b16684e3dc17e092d2f57",
+        "beta": "b466606b8ec94619331a5841ba407e7d843839fcb17558aaf5ee8894177da582",
+        "alog": "0256f779542728e869a0c4dabe6ecf12f5bd37502a4218ea8389c9202da9c758",
+        "dt": "3cc4838293cc95c86dbcf7cf443fb1fb4822ed9079f7d094ed2191b79d47adad",
+        "initial": "78e69e45fefaa23be25a9e562c3e471dd77e74c359642cbd295cac80787b2e95"
+      },
+      "actual_tensor_sha256": {
+        "actual_output": "e472272fbeeaa3e2246d8100de632e3a4f6d97b32b7e21fc02781043bc88ae68",
+        "actual_state": "42ed83bc8ce4906df3d08d01b4a25808f1753852eec839cb9b21b67e2f2664dc",
+        "golden_output": "abc11988de335a27b0e1e9c75e38e11b06bc863fb4b3d64704a2f0f8718f2c6a",
+        "golden_state": "735018b8e8af10a39577597f1dd1040e69a8f6f2c587ff755e4782f3b4bc423f"
+      },
+      "original_FP64_report": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/cpu/original-CPU.json",
+      "context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/context.pt",
+      "actual_and_original_golden": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/cpu/actual-and-original-golden.pt",
+      "ratios": [
+        2.2230334814726658,
+        2.208986990136539,
+        2.1573334006339207
+      ],
+      "all_at_least_1p8": true,
+      "workspace_bytes": 14969856,
+      "reports": [
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/task",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/profile-task/all-cases/PROF_000001_20261206132917231_01794149JRGMANPO/mindstudio_profiler_output/op_summary_20261206132931.csv",
+          "csv_sha256": "7802047f383f799e1612826a4de3335caf929f1e2207d142ee28f16ae9a96b5a",
+          "task_statistics": {
+            "case": "h8-t131072-dense",
+            "C32": {
+              "samples_us": [
+                10667.753,
+                10651.755,
+                10775.463,
+                10747.065,
+                10687.911
+              ],
+              "median_us": 10687.911,
+              "min_us": 10651.755,
+              "max_us": 10775.463
+            },
+            "C64_complete": {
+              "samples_us": [
+                23759.584,
+                24015.859,
+                23642.515,
+                23702.849,
+                23956.324
+              ],
+              "median_us": 23759.584,
+              "min_us": 23642.515,
+              "max_us": 24015.859
+            },
+            "C64_over_C32": 2.2230334814726658,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "baseline_before": {
+              "samples_us": [
+                13243.075,
+                13246.895,
+                13226.197,
+                13239.576,
+                13236.236
+              ],
+              "median_us": 13239.576,
+              "min_us": 13226.197,
+              "max_us": 13246.895
+            },
+            "baseline_after": {
+              "samples_us": [
+                13234.276,
+                13235.476,
+                13231.997,
+                13250.095,
+                13248.015
+              ],
+              "median_us": 13235.476,
+              "min_us": 13231.997,
+              "max_us": 13250.095
+            },
+            "before_over_candidate": 1.2387430995636097,
+            "after_over_candidate": 1.2383594885848133
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        },
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/task-reverse",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/profile-task-reverse/all-cases/PROF_000001_20261206132945382_01795734ELRQROFL/mindstudio_profiler_output/op_summary_20261206133000.csv",
+          "csv_sha256": "f12d1db83ee5edd203e06ee84c10cade40ca1910e3fb4db3de29aa739760093e",
+          "task_statistics": {
+            "case": "h8-t131072-dense",
+            "C32": {
+              "samples_us": [
+                11021.018,
+                10655.994,
+                10757.684,
+                11016.798,
+                10724.608
+              ],
+              "median_us": 10757.684,
+              "min_us": 10655.994,
+              "max_us": 11021.018
+            },
+            "C64_complete": {
+              "samples_us": [
+                24020.217,
+                23763.584,
+                24003.299,
+                23614.478,
+                23753.385
+              ],
+              "median_us": 23763.584,
+              "min_us": 23614.478,
+              "max_us": 24020.217
+            },
+            "C64_over_C32": 2.208986990136539,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "timing_order": "candidate/reference/candidate",
+            "baseline_middle": {
+              "samples_us": [
+                13289.291,
+                13277.552,
+                13296.45,
+                13289.29,
+                13280.932
+              ],
+              "median_us": 13289.29,
+              "min_us": 13277.552,
+              "max_us": 13296.45
+            },
+            "C32_after": {
+              "samples_us": [
+                10842.856,
+                11024.657,
+                11049.035,
+                11007.039,
+                11015.258
+              ],
+              "median_us": 11015.258,
+              "min_us": 10842.856,
+              "max_us": 11049.035
+            },
+            "middle_over_candidate_before": 1.2353300208483537,
+            "middle_over_candidate_after": 1.206443825464642,
+            "C64_over_C32_after": 2.1573334006339207
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        }
+      ],
+      "baseline_over_candidate": [
+        1.2387430995636097,
+        1.2383594885848133,
+        1.2353300208483537,
+        1.206443825464642
+      ]
+    },
+    {
+      "case": "h8-t16384-varlen",
+      "config": "h8-cu-short",
+      "object_sha256": "8f4ad12b7d50cf73e54e6ea9c9034cc6db6243e3e12451079d5c39dee1bd9455",
+      "baseline_object_sha256": "8f4ad12b7d50cf73e54e6ea9c9034cc6db6243e3e12451079d5c39dee1bd9455",
+      "changed": false,
+      "original_attention_pass": true,
+      "heads_pass": 8,
+      "boundary_windows_pass": 96,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "input_sha256": {
+        "q": "f72f8317b5bc4298ea2975fda0f532ec25470b3a52b66f38925e8b50b7e10c36",
+        "k": "dd1ad945f37eead750edcf9b5192d2e83ee3efdec51260a552933dad753fd3a8",
+        "v": "58a809a0d2c06f1496b1c2428582ad9070a52f467f2cb15b607ee80938ff1a97",
+        "g": "68162124dc25c5623ffbcda89193b1a0b1f1f04c7296d77166bf654f2c68c98e",
+        "beta": "fb6d654d381c4370e50c85efa066824a15aeb242f04865281350f82ddb9a0481",
+        "alog": "aab15e6e8add54e4cd13153c8eedf4e1c756af7a417a7b30666a321f6d70d320",
+        "dt": "d9108cee756663d183b0e98573ae380d9f8dbf5c0094ff5f996d5721c97c7654",
+        "initial": "a64c3cb584137f016aa478d0d382fcdab54fdef8320b11ea7f2a1f954beea3af"
+      },
+      "actual_tensor_sha256": {
+        "actual_output": "4b36ea80d3df876fefa2e1fd04b6c6ed1ade3cdb6e96e7a6e8b605b6fa19c63a",
+        "actual_state": "b4cb790dfc661ebdba62090c12e892a36d1566e83e0830e9b65a4fde5be3e1be",
+        "golden_output": "51721088462837d0f9b8fc3fcff9069c1bdf7a9a09627d64987a82b5f8a4a0b2",
+        "golden_state": "bb7345be77438cfba7db567225452bf3aa1f1f38d1180eb5f056e77e872849c0"
+      },
+      "original_FP64_report": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-varlen/cpu/original-CPU.json",
+      "context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-varlen/context.pt",
+      "actual_and_original_golden": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-varlen/cpu/actual-and-original-golden.pt",
+      "ratios": [
+        1.8358322548697448,
+        1.8376043601919356,
+        1.836785273934216
+      ],
+      "all_at_least_1p8": true,
+      "workspace_bytes": 20880896,
+      "reports": [
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-varlen/task",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-varlen/profile-task/all-cases/PROF_000001_20261206132722713_01788806BOGDMAFK/mindstudio_profiler_output/op_summary_20261206132731.csv",
+          "csv_sha256": "dd02697387b599671b809abd286d7e21f8267f4c4bc0830ae54041b61eaf500c",
+          "task_statistics": {
+            "case": "h8-t16384-varlen",
+            "C32": {
+              "samples_us": [
+                1531.026,
+                1529.167,
+                1530.727,
+                1526.107,
+                1531.947
+              ],
+              "median_us": 1530.727,
+              "min_us": 1526.107,
+              "max_us": 1531.947
+            },
+            "C64_complete": {
+              "samples_us": [
+                2810.158,
+                2810.9590000000003,
+                2805.839,
+                2811.139,
+                2809.178
+              ],
+              "median_us": 2810.158,
+              "min_us": 2805.839,
+              "max_us": 2811.139
+            },
+            "C64_over_C32": 1.8358322548697448,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "baseline_before": {
+              "samples_us": [
+                2274.813,
+                2280.272,
+                2276.132,
+                2280.312,
+                2277.832
+              ],
+              "median_us": 2277.832,
+              "min_us": 2274.813,
+              "max_us": 2280.312
+            },
+            "baseline_after": {
+              "samples_us": [
+                2276.232,
+                2278.492,
+                2275.572,
+                2280.232,
+                2277.252
+              ],
+              "median_us": 2277.252,
+              "min_us": 2275.572,
+              "max_us": 2280.232
+            },
+            "before_over_candidate": 1.4880720076146823,
+            "after_over_candidate": 1.4876931026891143
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        },
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-varlen/task-reverse",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-varlen/profile-task-reverse/all-cases/PROF_000001_20261206132746999_01790260ELNIIABI/mindstudio_profiler_output/op_summary_20261206132754.csv",
+          "csv_sha256": "6a6dd547943fca9d0972ee537786c3cf66d77f734c82a064edbcb67e95d7c1dc",
+          "task_statistics": {
+            "case": "h8-t16384-varlen",
+            "C32": {
+              "samples_us": [
+                1524.887,
+                1525.107,
+                1528.747,
+                1522.808,
+                1524.407
+              ],
+              "median_us": 1524.887,
+              "min_us": 1522.808,
+              "max_us": 1528.747
+            },
+            "C64_complete": {
+              "samples_us": [
+                2802.139,
+                2800.619,
+                2805.46,
+                2802.9790000000003,
+                2796.821
+              ],
+              "median_us": 2802.139,
+              "min_us": 2796.821,
+              "max_us": 2805.46
+            },
+            "C64_over_C32": 1.8376043601919356,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "timing_order": "candidate/reference/candidate",
+            "baseline_middle": {
+              "samples_us": [
+                2271.973,
+                2272.953,
+                2272.633,
+                2274.453,
+                2272.613
+              ],
+              "median_us": 2272.633,
+              "min_us": 2271.973,
+              "max_us": 2274.453
+            },
+            "C32_after": {
+              "samples_us": [
+                1524.408,
+                1527.127,
+                1527.648,
+                1523.648,
+                1525.567
+              ],
+              "median_us": 1525.567,
+              "min_us": 1523.648,
+              "max_us": 1527.648
+            },
+            "middle_over_candidate_before": 1.4903615808909119,
+            "middle_over_candidate_after": 1.4896972732105505,
+            "C64_over_C32_after": 1.836785273934216
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        }
+      ],
+      "baseline_relation": "exact unchanged object; fresh bracket is G5"
+    },
+    {
+      "case": "h8-t131072-varlen",
+      "config": "h8-cu-long",
+      "object_sha256": "7032097d73448fbdbadb9575affd7d6af5ed97f3fcfba949fdd8115e9d367db7",
+      "baseline_object_sha256": "7032097d73448fbdbadb9575affd7d6af5ed97f3fcfba949fdd8115e9d367db7",
+      "changed": false,
+      "original_attention_pass": true,
+      "heads_pass": 8,
+      "boundary_windows_pass": 96,
+      "nonfinite_output": 0,
+      "nonfinite_state": 0,
+      "auxiliary_FP32_state_strict_pass": false,
+      "input_sha256": {
+        "q": "e073668cec5e34a283e430a47da886f22784509315b50572a7ad8ed77b5bfd14",
+        "k": "69f571fbf4d03af8040a444b76cfa5e78113665d6b446cc5b1f9b3c871349973",
+        "v": "bfd7ad2dd5992170a319307e1f91f96f6e82effc0d4151f9eff722cafa413b90",
+        "g": "c59262b87b327a2b91253b26575fbb8030604d77097b16684e3dc17e092d2f57",
+        "beta": "b466606b8ec94619331a5841ba407e7d843839fcb17558aaf5ee8894177da582",
+        "alog": "0256f779542728e869a0c4dabe6ecf12f5bd37502a4218ea8389c9202da9c758",
+        "dt": "3cc4838293cc95c86dbcf7cf443fb1fb4822ed9079f7d094ed2191b79d47adad",
+        "initial": "9b4ac1ad8c2fec4be74c648bc06f74c9dc1ed6a89bbf36198491dce200a58cd1"
+      },
+      "actual_tensor_sha256": {
+        "actual_output": "e6c1f35f30773211275af45a7b387a6415324579c3294c49792f9070f7e6cea0",
+        "actual_state": "bdf927081e4029c2ae30bd340544a91df44a6c796233895a673a4a34ad894ee1",
+        "golden_output": "e7f387341618050ddb68503f7bf5b098c2052c5b2757d8abd88742d2fb6255a0",
+        "golden_state": "6afb2a63e68af03a7a07ad93588eca60d9df7fef6e20ebe1a8a68b5c7a64c31d"
+      },
+      "original_FP64_report": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-varlen/cpu/original-CPU.json",
+      "context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-varlen/context.pt",
+      "actual_and_original_golden": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-varlen/cpu/actual-and-original-golden.pt",
+      "ratios": [
+        1.8455584960180944,
+        1.8455063764739805,
+        1.8455335257315129
+      ],
+      "all_at_least_1p8": true,
+      "workspace_bytes": 20880896,
+      "reports": [
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-last-timing-retry-v1/task",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-last-timing-retry-v1/profile-task/all-cases/PROF_000001_20261206133921336_01857809RAOKEJNA/mindstudio_profiler_output/op_summary_20261206133944.csv",
+          "csv_sha256": "83f8d1a9bb74989e1b67b9d285a4b7a70483c3bd20f9b77b9ecc98c6f034c768",
+          "task_statistics": {
+            "case": "h8-t131072-varlen",
+            "C32": {
+              "samples_us": [
+                12213.498,
+                12217.258,
+                12219.298,
+                12204.32,
+                12208.738
+              ],
+              "median_us": 12213.498,
+              "min_us": 12204.32,
+              "max_us": 12219.298
+            },
+            "C64_complete": {
+              "samples_us": [
+                22536.325,
+                22540.725000000002,
+                22570.022,
+                22528.767,
+                22575.963
+              ],
+              "median_us": 22540.725000000002,
+              "min_us": 22528.767,
+              "max_us": 22575.963
+            },
+            "C64_over_C32": 1.8455584960180944,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "baseline_before": {
+              "samples_us": [
+                20621.118,
+                20638.436,
+                20606.359,
+                20628.297,
+                20617.717
+              ],
+              "median_us": 20621.118,
+              "min_us": 20606.359,
+              "max_us": 20638.436
+            },
+            "baseline_after": {
+              "samples_us": [
+                20632.956,
+                20628.197,
+                20623.298,
+                20609.579,
+                20608.978
+              ],
+              "median_us": 20623.298,
+              "min_us": 20608.978,
+              "max_us": 20632.956
+            },
+            "before_over_candidate": 1.6883875528534085,
+            "after_over_candidate": 1.688566043896679
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        },
+        {
+          "path": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-last-timing-retry-v1/task-reverse",
+          "csv": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-last-timing-retry-v1/profile-task-reverse/all-cases/PROF_000001_20261206133959529_01863466KDHJRLGP/mindstudio_profiler_output/op_summary_20261206134014.csv",
+          "csv_sha256": "e0342fbb9f0988902be7cd9b7642383f30a57d2d3de58687bbf91ed3cf73cb93",
+          "task_statistics": {
+            "case": "h8-t131072-varlen",
+            "C32": {
+              "samples_us": [
+                12235.796,
+                12230.877,
+                12235.916,
+                12236.936,
+                12245.555
+              ],
+              "median_us": 12235.916,
+              "min_us": 12230.877,
+              "max_us": 12245.555
+            },
+            "C64_complete": {
+              "samples_us": [
+                22566.263,
+                22584.121,
+                22570.861999999997,
+                22587.0,
+                22581.461
+              ],
+              "median_us": 22581.461,
+              "min_us": 22566.263,
+              "max_us": 22587.0
+            },
+            "C64_over_C32": 1.8455063764739805,
+            "mapping": [
+              "2",
+              "20",
+              "40"
+            ],
+            "occupancy_verified": false,
+            "original_precision_verified": false,
+            "target_accepted": false,
+            "note": "Statistics only. Check PID guards, loaded C64 identities, source/binary match, precision, and reverse A/B/A before accepting a target.",
+            "timing_order": "candidate/reference/candidate",
+            "baseline_middle": {
+              "samples_us": [
+                20546.685,
+                20560.284,
+                20549.805,
+                20547.865,
+                20544.285
+              ],
+              "median_us": 20547.865,
+              "min_us": 20544.285,
+              "max_us": 20560.284
+            },
+            "C32_after": {
+              "samples_us": [
+                12230.097,
+                12236.416,
+                12241.136,
+                12235.736,
+                12235.556
+              ],
+              "median_us": 12235.736,
+              "min_us": 12230.097,
+              "max_us": 12241.136
+            },
+            "middle_over_candidate_before": 1.6793074584689862,
+            "middle_over_candidate_after": 1.6793321627730444,
+            "C64_over_C32_after": 1.8455335257315129
+          },
+          "guard_pass": true,
+          "c64_identity_equal_round53": true
+        }
+      ],
+      "baseline_relation": "exact unchanged object; fresh bracket is G5"
+    }
+  ],
+  "whole_passes": 8,
+  "head_passes": 48,
+  "boundary_window_passes": 384,
+  "actual_input_storages_equal_baseline": 64,
+  "all_original_attention_pass": true,
+  "all_at_least_1p8": true,
+  "auxiliary_FP32_state_strict_failures": 8,
+  "accepted_profile_batches": 16,
+  "accepted_raw_tasks": 732,
+  "C64_ordered_complete_calls": 112,
+  "rejected_attempt": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-varlen/task",
+  "negative_controls_rejected": true,
+  "goal_complete": false
+}
