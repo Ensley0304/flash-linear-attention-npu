@@ -1,0 +1,187 @@
+// Copyright (c) 2026. SPDX-License-Identifier: BSD-3-Clause
+#include "op_common/log/log.h"
+#include "aclnn_flash_kda_fwd_c32.h"
+#include "flash_kda_fwd_c32.h"
+#include "../flash_kda_fwd_c32_host_validation.h"
+#include "aclnn_kernels/common/op_error_check.h"
+#include "opdev/common_types.h"
+#include "opdev/op_dfx.h"
+#include "opdev/op_executor.h"
+#include "opdev/make_op_executor.h"
+#include "opdev/op_log.h"
+#include "opdev/platform.h"
+#include "opdev/tensor_view_utils.h"
+#include "acl/acl_rt.h"
+#include <array>
+#include <cstdint>
+#include <cstring>
+#include <limits>
+#include <string>
+#include <vector>
+
+namespace {
+constexpr const char* Api="aclnnFlashKdaFwdC32";
+aclnnStatus Invalid(const char* name,const char* actual,const char* expected) {
+    OP_LOGE_FOR_INVALID_VALUE(Api,name,actual,expected);return ACLNN_ERR_PARAM_INVALID;
+}
+struct Range { uintptr_t begin,end; };
+bool TensorRange(const aclTensor* t,Range& r) {
+    if(t==nullptr || t->GetData()==nullptr || t->Numel()<=0)return false;
+    const uint64_t count=t->Numel(),width=op::TypeSize(t->GetDataType());
+    if(width==0 || count>std::numeric_limits<uint64_t>::max()/width)return false;
+    const uintptr_t start=reinterpret_cast<uintptr_t>(t->GetData());
+    const uint64_t bytes=count*width;
+    if(bytes>std::numeric_limits<uintptr_t>::max()-start)return false;
+    r={start,start+bytes};return true;
+}
+bool Overlap(Range a,Range b) {return a.begin<b.end && b.begin<a.end;}
+aclnnStatus CheckData(const std::array<const aclTensor*,8>& data) {
+    using namespace FlashKdaC32Host;
+    for(size_t i=0;i<data.size();++i) {
+        if(data[i]==nullptr) {OP_LOGE_WITH_INVALID_INPUT(Api,Names[i]);return ACLNN_ERR_PARAM_NULLPTR;}
+    }
+    const auto& q=data[0]->GetViewShape();
+    if(!FlashKdaC32Contract::QueryShape(q)) {
+        OP_LOGE_FOR_INVALID_SHAPE(Api,"q","unsupported","[1,T,H,128],T=1..131072,H=4/8");return ACLNN_ERR_PARAM_INVALID;
+    }
+    int32_t device=-1;
+    if(aclrtGetDevice(&device)!=ACL_SUCCESS)return Invalid("current device","unavailable","active A2/A3 NPU context");
+    for(size_t i=0;i<data.size();++i) {
+        const auto* t=data[i];
+        const auto expected=i<3 || i==7 ? op::DataType::DT_BF16:op::DataType::DT_FLOAT;
+        if(t->GetDataType()!=expected) {
+            OP_LOGE_FOR_INVALID_DTYPE(Api,Names[i],"unsupported",i<3 || i==7 ? "BF16":"FP32");return ACLNN_ERR_PARAM_INVALID;
+        }
+        if(!FlashKdaC32Contract::DataShape(t->GetViewShape(),i,q.GetDim(1),q.GetDim(2))) {
+            OP_LOGE_FOR_INVALID_SHAPE(Api,Names[i],"mismatch","BSND;beta[1,T,H],a_log[H],dt_bias[H*128]");return ACLNN_ERR_PARAM_INVALID;
+        }
+        if(t->GetStorageFormat()!=op::Format::FORMAT_ND || t->GetViewFormat()!=op::Format::FORMAT_ND ||
+            t->GetOriginalFormat()!=op::Format::FORMAT_ND) {
+            OP_LOGE_FOR_INVALID_FORMAT(Api,Names[i],"non-ND","ND");return ACLNN_ERR_PARAM_INVALID;
+        }
+        if(!op::IsContiguous(t))return Invalid(Names[i],"noncontiguous","contiguous ND, no implicit copy");
+        Range range{};
+        if(!TensorRange(t,range))return Invalid(Names[i],"null/overflow data range","nonempty addressable device data");
+        aclrtPtrAttributes attributes{};
+        if(aclrtPointerGetAttributes(t->GetData(),&attributes)!=ACL_SUCCESS ||
+            attributes.location.type!=ACL_MEM_LOCATION_TYPE_DEVICE || attributes.location.id!=uint32_t(device))
+            return Invalid(Names[i],"wrong placement/device","same active NPU device for all numerical inputs/output");
+    }
+    Range output{};TensorRange(data[7],output);
+    for(size_t i=0;i<7;++i) {Range input{};TensorRange(data[i],input);
+        if(Overlap(input,output))return Invalid("attn_out alias","overlaps input","output range disjoint from all inputs");
+    }
+    return ACLNN_SUCCESS;
+}
+aclnnStatus CheckMetadata(const aclTensor* q,const aclIntArray* cu,const aclIntArray* indices) {
+    std::vector<int64_t> c,ci;
+    if(cu!=nullptr) {
+        if(cu->Size()!=2 && cu->Size()!=4)return Invalid("cu_seqlens size","unsupported","2 or4");
+        for(size_t i=0;i<cu->Size();++i)c.push_back((*cu)[i]);
+    }
+    if(indices!=nullptr) {
+        // Maximum: three ceil-rounded sequences over <=131072 tokens.
+        if(indices->Size()>2*(131072/32+2))return Invalid("chunk_indices size","too large","canonical C32 sequence-major pairs");
+        for(size_t i=0;i<indices->Size();++i)ci.push_back((*indices)[i]);
+    }
+    FlashKdaC32Contract::Variant variant;
+    const auto e=FlashKdaC32Contract::Metadata(q->GetViewShape().GetDim(1),q->GetViewShape().GetDim(2),
+        cu==nullptr ? nullptr:c.data(),c.size(),indices==nullptr ? nullptr:ci.data(),ci.size(),indices!=nullptr,variant);
+    return e==FlashKdaC32Contract::Error::None ? ACLNN_SUCCESS:
+        Invalid("sequence metadata","unsupported",FlashKdaC32Contract::Reason(e));
+}
+aclnnStatus CheckWorkspace(void* workspace,uint64_t size,aclOpExecutor* executor) {
+    if(executor==nullptr) {OP_LOGE_WITH_INVALID_INPUT(Api,"executor");return ACLNN_ERR_PARAM_NULLPTR;}
+    const auto need=executor->GetWorkspaceSize();
+    if(size<need || (need!=0 && workspace==nullptr))return Invalid("workspace","null/undersized","allocated bytes >= GetWorkspaceSize result");
+    if(size==0)return ACLNN_SUCCESS;
+    const auto start=reinterpret_cast<uintptr_t>(workspace);
+    if(size>std::numeric_limits<uintptr_t>::max()-start)return Invalid("workspace","range overflow","addressable allocation");
+    const Range range{start,start+size};
+    for(const auto* t:executor->GetInputTensors()) {Range tensor{};
+        if(TensorRange(t,tensor) && Overlap(range,tensor))return Invalid("workspace alias","overlaps input","disjoint allocation");
+    }
+    for(const auto* t:executor->GetOutputTensors()) {Range tensor{};
+        if(TensorRange(t,tensor) && Overlap(range,tensor))return Invalid("workspace alias","overlaps output","disjoint allocation");
+    }
+    return ACLNN_SUCCESS;
+}
+} // namespace
+extern "C" {
+aclnnStatus aclnnFlashKdaFwdC32GetWorkspaceSize(
+    const aclTensor *q,
+    const aclTensor *k,
+    const aclTensor *v,
+    const aclTensor *g,
+    const aclTensor *beta,
+    const aclTensor *aLogOptional,
+    const aclTensor *dtBiasOptional,
+    const aclTensor *initialStateOptional,
+    const aclIntArray *cuSeqlensOptional,
+    const aclIntArray *chunkIndicesOptional,
+    const char *layout,
+    double scale,
+    bool safeGate,
+    double lowerBound,
+    bool useGateInKernel,
+    bool stateVFirst,
+    double epsilon,
+    bool useQkL2normInKernel,
+    bool useBetaSigmoidInKernel,
+    bool allowNegEigval,
+    bool useExp2,
+    const aclTensor *attnOut,
+    const aclTensor *finalStateOut,
+    const aclTensor *gkOut,
+    const aclTensor *aqkOut,
+    const aclTensor *akkOut,
+    const aclTensor *wOut,
+    const aclTensor *uOut,
+    const aclTensor *qgOut,
+    const aclTensor *kgOut,
+    const aclTensor *vNewOut,
+    const aclTensor *hOut,
+    const aclTensor *qHatOut,
+    const aclTensor *kHatOut,
+    const aclTensor *qRstdOut,
+    const aclTensor *kRstdOut,
+    const aclTensor *betaEffOut,
+    uint64_t *workspaceSize,
+    aclOpExecutor **executor)
+{
+    // Validate before DFX: an L2 cache hit must not bypass the contract.
+    if(workspaceSize!=nullptr)*workspaceSize=0;
+    if(executor!=nullptr)*executor=nullptr;
+    if(workspaceSize==nullptr || executor==nullptr || layout==nullptr) {
+        OP_LOGE_WITH_INVALID_INPUT(Api,"workspaceSize/executor/layout");return ACLNN_ERR_PARAM_NULLPTR;
+    }
+    const aclTensor* unsupported[]={initialStateOptional,finalStateOut,gkOut,aqkOut,akkOut,wOut,uOut,qgOut,kgOut,
+        vNewOut,hOut,qHatOut,kHatOut,qRstdOut,kRstdOut,betaEffOut};
+    for(const auto* t:unsupported)if(t!=nullptr)return Invalid("state/intermediate argument","present","all unsupported state/intermediate arguments must be null");
+    if(std::strcmp(layout,"BSND")!=0 || !FlashKdaC32Contract::Scalars(scale,lowerBound,epsilon) ||
+        !FlashKdaC32Contract::Flags(safeGate,useGateInKernel,stateVFirst,useQkL2normInKernel,useBetaSigmoidInKernel,allowNegEigval,useExp2))
+        return Invalid("attributes","unsupported","BSND and exact FlashKdaFwdC32 attention-only fixed attributes");
+    const std::array<const aclTensor*,8> data={q,k,v,g,beta,aLogOptional,dtBiasOptional,attnOut};
+    auto status=CheckData(data);if(status!=ACLNN_SUCCESS)return status;
+    status=CheckMetadata(q,cuSeqlensOptional,chunkIndicesOptional);if(status!=ACLNN_SUCCESS)return status;
+    if(op::GetCurrentPlatformInfo().GetCurNpuArch()!=NpuArch::DAV_2201)
+        return Invalid("platform","unsupported","A2/A3 DAV_2201");
+    const int64_t policyIdentity=FlashKdaC32Contract::PolicyIdentity;
+    L2_DFX_PHASE_1(aclnnFlashKdaFwdC32,
+        DFX_IN(q,k,v,g,beta,aLogOptional,dtBiasOptional,initialStateOptional,cuSeqlensOptional,chunkIndicesOptional,
+            layout,scale,safeGate,lowerBound,useGateInKernel,stateVFirst,epsilon,useQkL2normInKernel,
+            useBetaSigmoidInKernel,allowNegEigval,useExp2,policyIdentity),DFX_OUT(attnOut));
+    auto unique=CREATE_EXECUTOR();
+    if(unique.get()==nullptr)return ACLNN_ERR_INNER_CREATE_EXECUTOR;
+    status=l0op::FlashKdaFwdC32(q,k,v,g,beta,aLogOptional,dtBiasOptional,cuSeqlensOptional,chunkIndicesOptional,attnOut,unique.get());
+    if(status!=ACLNN_SUCCESS)return status;
+    *workspaceSize=unique->GetWorkspaceSize();unique.ReleaseTo(executor);return ACLNN_SUCCESS;
+}
+aclnnStatus aclnnFlashKdaFwdC32(void* workspace,uint64_t workspaceSize,aclOpExecutor* executor,aclrtStream stream)
+{
+    const auto status=CheckWorkspace(workspace,workspaceSize,executor);
+    if(status!=ACLNN_SUCCESS)return status;
+    L2_DFX_PHASE_2(aclnnFlashKdaFwdC32);
+    return CommonOpExecutorRun(workspace,workspaceSize,executor,stream);
+}
+} // extern C

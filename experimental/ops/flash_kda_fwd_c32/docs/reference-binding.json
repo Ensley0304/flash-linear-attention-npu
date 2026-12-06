@@ -1,0 +1,16 @@
+{
+  "stage01": "confirmed by explicit user/coordinator S3 contract; no new semantic choice pending",
+  "stage02": "reuse original independently accepted CPU FP64, raw factory and case508 thresholds; migration has no mathematical change",
+  "production_commit": "9011ac0b093ffdddf5137c522ce8e274e5dd4892",
+  "delivery_base": "69da4eb674d005aadaa7b5bd09f4d6d553361e24",
+  "interface_source": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\experimental-c32-interface-20261206\\FlashKdaFwdC32\u63a5\u53e3\u5951\u7ea6.md",
+  "interface_source_sha256": "f4f94d66c914de453017f8811d486fff93aac61b75d7a902610f7bf4d17b3003",
+  "S2_acceptance": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\three-stage-acceptance-20261206\\S2\\coordinator-acceptance.json",
+  "S2_acceptance_sha256": "65327afcd040a2ba96ee8dad817184c201fc416e32a295c8dad92364e9182dd5",
+  "original_comparator_sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+  "CPU_executor": "tests/atk/chunk_kda_fwd/executor_chunk_kda_fwd.py",
+  "CPU_executor_sha256": "fe350a6ac48d045ee32175e37e6e4fe8fed18872c86d7c9ab73c8d1477812a39",
+  "actual_storage_index": "C:/Users/w00929470/Documents/ChatGPT/flan/outputs/kda-c32-s2-v5/actual-storage-index.json",
+  "fresh_S3_NPU_actual": false,
+  "new_math": false
+}

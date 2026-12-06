@@ -1,0 +1,23 @@
+[
+  {
+    "source": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_core_plan.h",
+    "source_sha256": "8412e5c66452a81268a772e7163c4ee9583056dd6017c583759ce99ff76831b2",
+    "destination": "op_kernel/shared/core_plan.h",
+    "sha256": "fcdc62da1350374fb7551082d2f7017b1e0cb0f530b75a8ab0e522d8ca316286",
+    "reverse_byte_equal": true
+  },
+  {
+    "source": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_tail_layout.h",
+    "source_sha256": "d79a594bad3716da308889456c2deb45becfe4c55198fd32eab891fb974da7b1",
+    "destination": "op_kernel/shared/tail_layout.h",
+    "sha256": "7a310de988abb23727e49e82f749dc3f24bc8d964fe18096c24736f8a66e079a",
+    "reverse_byte_equal": true
+  },
+  {
+    "source": "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_plan.h",
+    "source_sha256": "a2742e07fbee587e548cae049f6fc7b8a859111792761c471388cdeb62472e6e",
+    "destination": "op_kernel/shared/plan.h",
+    "sha256": "2d5a02583201bfbbd7c7ed47a3caf8e2cc56e19c84d9dac33db9487e35363b54",
+    "reverse_byte_equal": true
+  }
+]

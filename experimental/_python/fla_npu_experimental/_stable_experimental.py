@@ -73,7 +73,7 @@ def load():
     _LIB = probe
 
 
-def invoke(name, reference, arguments):
+def invoke(name, reference, arguments, *, host_tensor_indexes=()):
     load()
     if name not in _OPS:
         raise RuntimeError(f"Operator {name} was not selected in this experimental build")
@@ -81,8 +81,12 @@ def invoke(name, reference, arguments):
     import torch_npu
     if reference.device.type != "npu":
         raise RuntimeError("Experimental reference tensor must be on NPU")
-    for value in arguments:
+    for index, value in enumerate(arguments):
         if not isinstance(value, torch.Tensor):
+            continue
+        if index in host_tensor_indexes:
+            if value.device.type != "cpu" or value.dtype != torch.int64 or value.ndim != 1 or not value.is_contiguous():
+                raise RuntimeError("Experimental host metadata must be contiguous rank1 CPU INT64")
             continue
         if value.device != reference.device:
             raise RuntimeError("All experimental data tensor arguments must be on the same NPU device")
@@ -180,3 +184,76 @@ def fused_recurrent_rwkv8(
     return invoke("npu_fused_recurrent_rwkv8", q,
                   (q, w, k, v, z, b, initial_state, float(scale), reverse,
                    output_chunk_state, output_sa, chunk_len))
+
+
+def flash_kda_fwd_c32(
+    q, k, v, g, beta, scale, *, layout="BSND", initial_state=None,
+    output_final_state=False, cu_seqlens=None, chunk_indices=None,
+    safe_gate=True, lower_bound=None, use_gate_in_kernel=True, A_log=None,
+    dt_bias=None, disable_recompute=False, return_intermediate_states=False,
+    state_v_first=False, epsilon=1e-6, use_qk_l2norm_in_kernel=True,
+    use_beta_sigmoid_in_kernel=True, allow_neg_eigval=False, use_exp2=True,
+    q_hat_out=None, k_hat_out=None, q_rstd_out=None, k_rstd_out=None, beta_eff_out=None,
+):
+    """Complete inference-only C32 KDA, BSND B1/H4 or H8/K=V128, including native tails.
+
+    T is 1..131072. All inputs are raw; q/k/v are BF16 and gate/beta/A_log/
+    dt_bias are FP32. See the packaged FlashKdaFwdC32 contract for supported cu.
+    Returns twelve slots: attention followed by eleven None values.
+    """
+    from . import _flash_kda_c32_contract as contract
+    import torch
+
+    if layout != "BSND":
+        raise ValueError("FlashKdaFwdC32 supports only BSND")
+    flags = dict(safe_gate=(safe_gate, True), use_gate_in_kernel=(use_gate_in_kernel, True),
+                 state_v_first=(state_v_first, False), use_qk_l2norm_in_kernel=(use_qk_l2norm_in_kernel, True),
+                 use_beta_sigmoid_in_kernel=(use_beta_sigmoid_in_kernel, True), allow_neg_eigval=(allow_neg_eigval, False),
+                 use_exp2=(use_exp2, True), output_final_state=(output_final_state, False),
+                 disable_recompute=(disable_recompute, False), return_intermediate_states=(return_intermediate_states, False))
+    for name, (value, expected) in flags.items():
+        if type(value) is not bool or value is not expected:
+            raise ValueError(f"FlashKdaFwdC32 requires {name}={expected}")
+    if any(value is not None for value in (initial_state, q_hat_out, k_hat_out, q_rstd_out, k_rstd_out, beta_eff_out)):
+        raise ValueError("FlashKdaFwdC32 supports zero initial state and attention-only output")
+    scale = contract.scalar(scale, "scale", 128**-0.5, fp32=True)
+    lower_bound = contract.scalar(-5.0 if lower_bound is None else lower_bound, "lower_bound", -5.0)
+    epsilon = contract.scalar(1e-6 if epsilon is None else epsilon, "epsilon", 1e-6)
+    tensors = {"q": q, "k": k, "v": v, "g": g, "beta": beta, "A_log": A_log, "dt_bias": dt_bias}
+    for name, value in tensors.items():
+        ensure_npu_tensor(value, name)
+    if q.ndim != 4 or q.shape[0] != 1 or not 1 <= q.shape[1] <= 131072 or q.shape[2] not in (4, 8) or q.shape[3] != 128:
+        raise ValueError("FlashKdaFwdC32 requires q[1,T,H,128], T1..131072,H4/8")
+    tokens, heads = q.shape[1:3]
+    import torch_npu
+    for name, value in tensors.items():
+        expected = (1, tokens, heads) if name == "beta" else (heads,) if name == "A_log" else (heads*128,) if name == "dt_bias" else tuple(q.shape)
+        dtype = torch.bfloat16 if name in ("q", "k", "v") else torch.float32
+        if tuple(value.shape) != expected or value.dtype != dtype or value.device != q.device:
+            raise ValueError(f"FlashKdaFwdC32 {name} must have shape {expected},dtype {dtype},device {q.device}")
+        if not value.is_contiguous() or int(torch_npu.get_npu_format(value)) != 2:
+            raise ValueError(f"FlashKdaFwdC32 {name} must be contiguous ND, without implicit copies")
+        if value.requires_grad:
+            raise RuntimeError("FlashKdaFwdC32 has no backward implementation; requires_grad is unsupported")
+
+    def host_values(value, name):
+        if value is None:
+            return None
+        if isinstance(value, torch.Tensor):
+            if value.device.type != "cpu" or value.dtype != torch.int64 or value.ndim != 1 or not value.is_contiguous():
+                raise ValueError(f"{name} must be contiguous rank1 CPU INT64; no implicit D2H")
+            value = value.tolist()
+        return contract.sequence(value, name)
+
+    cu, ci = host_values(cu_seqlens, "cu_seqlens"), host_values(chunk_indices, "chunk_indices")
+    contract.metadata(tokens, heads, cu, ci)
+    # Owned exact-length Host buffers avoid reading a CPU view's unrelated storage.
+    cu_tensor = None if cu is None else torch.tensor(cu, dtype=torch.int64, device="cpu")
+    ci_tensor = None if ci is None else torch.tensor(ci, dtype=torch.int64, device="cpu")
+    result = invoke("npu_flash_kda_fwd_c32", q,
+        (q, k, v, g, beta, A_log, dt_bias, None, cu_tensor, ci_tensor, 0, scale,
+         safe_gate, lower_bound, use_gate_in_kernel, state_v_first, epsilon,
+         use_qk_l2norm_in_kernel, use_beta_sigmoid_in_kernel, allow_neg_eigval, use_exp2,
+         output_final_state, disable_recompute, return_intermediate_states,
+         q_hat_out, k_hat_out, q_rstd_out, k_rstd_out, beta_eff_out), host_tensor_indexes=(8, 9))
+    return (*result, None)
