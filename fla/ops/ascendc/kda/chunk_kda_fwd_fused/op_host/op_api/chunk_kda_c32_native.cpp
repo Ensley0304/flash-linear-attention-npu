@@ -20,6 +20,13 @@ OP_TYPE_REGISTER(KdaC32H4CuLong);
 OP_TYPE_REGISTER(KdaC32H8Dense);
 OP_TYPE_REGISTER(KdaC32H8CuShort);
 OP_TYPE_REGISTER(KdaC32H8CuLong);
+OP_TYPE_REGISTER(KdaC32H4DenseShortTail);
+OP_TYPE_REGISTER(KdaC32H4DenseLongTail);
+OP_TYPE_REGISTER(KdaC32H4CuShortTail);
+OP_TYPE_REGISTER(KdaC32H4CuLongTail);
+OP_TYPE_REGISTER(KdaC32H8DenseTail);
+OP_TYPE_REGISTER(KdaC32H8CuShortTail);
+OP_TYPE_REGISTER(KdaC32H8CuLongTail);
 
 const aclTensor* TryKdaChunkForwardNative(
     const aclTensor* q,const aclTensor* k,const aclTensor* v,const aclTensor* g,
@@ -84,6 +91,20 @@ const aclTensor* TryKdaChunkForwardNative(
             KDA_NATIVE_LAUNCH(KdaC32H8CuShort);break;
         case KdaC32Native::Variant::H8CuLong:
             KDA_NATIVE_LAUNCH(KdaC32H8CuLong);break;
+        case KdaC32Native::Variant::H4DenseTailShort:
+            KDA_NATIVE_LAUNCH(KdaC32H4DenseShortTail);break;
+        case KdaC32Native::Variant::H4DenseTailLong:
+            KDA_NATIVE_LAUNCH(KdaC32H4DenseLongTail);break;
+        case KdaC32Native::Variant::H4CuTailShort:
+            KDA_NATIVE_LAUNCH(KdaC32H4CuShortTail);break;
+        case KdaC32Native::Variant::H4CuTailLong:
+            KDA_NATIVE_LAUNCH(KdaC32H4CuLongTail);break;
+        case KdaC32Native::Variant::H8DenseTail:
+            KDA_NATIVE_LAUNCH(KdaC32H8DenseTail);break;
+        case KdaC32Native::Variant::H8CuTailShort:
+            KDA_NATIVE_LAUNCH(KdaC32H8CuShortTail);break;
+        case KdaC32Native::Variant::H8CuTailLong:
+            KDA_NATIVE_LAUNCH(KdaC32H8CuLongTail);break;
         default:return nullptr;
     }
 #undef KDA_NATIVE_LAUNCH

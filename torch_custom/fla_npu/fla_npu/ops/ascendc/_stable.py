@@ -1456,9 +1456,9 @@ def npu_chunk_kda_fwd(q, k, v, g, beta, scale, chunk_size=64, *,
             "npu_chunk_kda_fwd: allow_neg_eigval=True requires "
             "use_beta_sigmoid_in_kernel=True.")
     if int(chunk_size) == 32:
-        # A3 uses bounded full-chunk native capability routing, with a complete
-        # C64 adapter for legal lengths/cu outside it. Keep the requested 32
-        # here: ACLNN validates its metadata/outputs before selecting fallback.
+        # A3 uses native whole/tail chunks and a distinct T=0 identity branch.
+        # Other unsupported legal attributes/cu use the complete adapter.
+        # Keep requested32: L2 validates its metadata and visible outputs.
         npu_ns = getattr(torch, "npu", None)
         get_device_name = getattr(npu_ns, "get_device_name", None) if npu_ns is not None else None
         device_name = str(get_device_name(q.device)) if get_device_name is not None else ""
@@ -1470,7 +1470,7 @@ def npu_chunk_kda_fwd(q, k, v, g, beta, scale, chunk_size=64, *,
                 f"but got device '{device_name or 'unknown'}'.")
         if is_a3_c32 and (
                 layout != "BSND" or q.ndim != 4 or q.shape[0] != 1
-                or int(q.shape[1]) <= 0
+                or int(q.shape[1]) < 0
                 or q.shape[2] not in (4, 8)
                 or int(v.shape[2]) != int(q.shape[2])
                 or g.dtype != torch.float32 or beta.dtype != torch.float32
@@ -1478,7 +1478,7 @@ def npu_chunk_kda_fwd(q, k, v, g, beta, scale, chunk_size=64, *,
                 or (state_v_first and (initial_state is not None or output_final_state))):
             raise RuntimeError(
                 "npu_chunk_kda_fwd: Ascend910_93 C32 currently "
-                "requires B1 BSND, H=HV in {4,8}, positive T, "
+                "requires B1 BSND, H=HV in {4,8}, nonnegative T, "
                 "FP32 g/beta, dt_bias, legal cu, "
                 "and K-first state.")
         if not bool(safe_gate):

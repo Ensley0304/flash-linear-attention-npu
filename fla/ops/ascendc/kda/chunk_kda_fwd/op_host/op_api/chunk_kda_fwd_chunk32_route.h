@@ -269,7 +269,7 @@ aclnnStatus CheckChunkKdaFwd32Outputs(const ChunkKdaFwdParams &params, const Kda
 }
 
 aclnnStatus CheckChunkKdaFwd32Params(const ChunkKdaFwdParams &params, KdaFwdLayout &layout,
-                                     KdaShapeInfo &info)
+                                     KdaShapeInfo &info, bool allowEmpty = false)
 {
     const aclTensor *required[] = {params.q, params.k, params.v, params.g, params.beta, params.attnOut};
     const char *names[] = {"q", "k", "v", "g", "beta", "attnOut"};
@@ -291,9 +291,9 @@ aclnnStatus CheckChunkKdaFwd32Params(const ChunkKdaFwdParams &params, KdaFwdLayo
     // This is much wider than any physical allocation and preserves ordinary
     // valid requests while avoiding overflow from synthetic ACL descriptors.
     constexpr int64_t maxTokens = std::numeric_limits<int64_t>::max() / (128 * 128 * 4);
-    if (info.seqlen <= 0 || info.seqlen > maxTokens) {
+    if (info.seqlen < 0 || (!allowEmpty && info.seqlen == 0) || info.seqlen > maxTokens) {
         OP_LOGE_FOR_INVALID_VALUE("aclnnChunkKdaFwd", "T", std::to_string(info.seqlen),
-                                  "positive T with all token/head/FP32 byte products in int64");
+                                  "supported nonnegative T with all token/head/FP32 byte products in int64");
         return ACLNN_ERR_PARAM_INVALID;
     }
     status = CheckChunkKdaFwd32Metadata(params, info);
@@ -361,8 +361,8 @@ aclnnStatus CheckChunkKdaFwd32Params(const ChunkKdaFwdParams &params, KdaFwdLayo
         OP_LOGE_FOR_INVALID_VALUE("aclnnChunkKdaFwd", "K/V", std::to_string(info.kDim) + "/" + std::to_string(info.vDim), "128/128");
         return ACLNN_ERR_PARAM_INVALID;
     }
-    if (info.seqlen <= 0) {
-        OP_LOGE_FOR_INVALID_VALUE("aclnnChunkKdaFwd", "T", std::to_string(info.seqlen), ">0");
+    if (info.seqlen < 0 || (!allowEmpty && info.seqlen == 0)) {
+        OP_LOGE_FOR_INVALID_VALUE("aclnnChunkKdaFwd", "T", std::to_string(info.seqlen), allowEmpty ? ">=0" : ">0");
         return ACLNN_ERR_PARAM_INVALID;
     }
     return CheckChunkKdaFwd32Outputs(params, info);
@@ -689,6 +689,31 @@ aclnnStatus RunChunkKdaFwd32FusedVarlen(ChunkKdaFwdParams &params, aclOpExecutor
     return ACLNN_SUCCESS;
 }
 
+// Empty attention has no token work. All normal shape/dtype/attribute/cu/state
+// validation runs before this branch. Only optional state copy/zero is queued;
+// no Prepare/H/Finalize or native math kernel is launched.
+aclnnStatus RunChunkKdaFwd32A3Empty(const ChunkKdaFwdParams &params, aclOpExecutor *executor)
+{
+    if (params.finalStateOut == nullptr) return ACLNN_SUCCESS;
+    const aclTensor *state = params.initialStateOptional;
+    if (state == nullptr) {
+        // Use an owned shape descriptor: a caller output can be a strided
+        // view into a larger guarded storage, which must not determine how
+        // many state elements the SDK zero implementation allocates.
+        const auto *shapeTensor = AllocTensor(executor, params.finalStateOut->GetViewShape(), DataType::DT_FLOAT);
+        if (shapeTensor == nullptr) return ACLNN_ERR_INNER_NULLPTR;
+        state = l0op::ZerosLike(shapeTensor, executor);
+        // The SDK zero implementation may expose a flattened result view.
+        // Restore the public K-first state shape before ViewCopy validates it.
+        if (state != nullptr) state = l0op::Reshape(state, params.finalStateOut->GetViewShape(), executor);
+    }
+    if (state == nullptr || l0op::ViewCopy(state, params.finalStateOut, executor) == nullptr) {
+        OP_LOGE_WITHOUT_REPORT(OP_NAME, "A3 C32 empty request failed to initialize final state");
+        return ACLNN_ERR_INNER_NULLPTR;
+    }
+    return ACLNN_SUCCESS;
+}
+
 // A real C64 composition behind the C32 public contract. Validate C32 first;
 // then rebuild C64 metadata and internal-only Aqk. No C64 intermediate is
 // exposed through a C32 return slot, and initial/final state keep their layout.
@@ -775,6 +800,7 @@ aclnnStatus RunChunkKdaFwd32A3C64Fallback(ChunkKdaFwdParams &params,
         const auto *shapeTensor=AllocTensor(executor,shape,DataType::DT_FLOAT);
         if (shapeTensor==nullptr) return fail("full state shape");
         const auto *restored=l0op::ZerosLike(shapeTensor,executor);
+        if (restored!=nullptr) restored=l0op::Reshape(restored,shape,executor);
         if (restored==nullptr) return fail("zero empty state");
         if (params.initialStateOptional!=nullptr) {
             const auto *emptyIndex=indexTensor(empty);
@@ -819,7 +845,7 @@ aclnnStatus RunChunkKdaFwd32Fused(ChunkKdaFwdParams &params, aclOpExecutor *exec
     if (arch22) {
         KdaFwdLayout layout = KdaFwdLayout::BSND;
         KdaShapeInfo fixed;
-        const aclnnStatus checked = CheckChunkKdaFwd32Params(params, layout, fixed);
+        const aclnnStatus checked = CheckChunkKdaFwd32Params(params, layout, fixed, true);
         if (checked != ACLNN_SUCCESS) return checked;
         if (layout != KdaFwdLayout::BSND ||
             fixed.batch != 1 || (fixed.hNum != 4 && fixed.hNum != 8) ||
@@ -828,9 +854,10 @@ aclnnStatus RunChunkKdaFwd32Fused(ChunkKdaFwdParams &params, aclOpExecutor *exec
             params.beta->GetDataType() != DataType::DT_FLOAT) {
             OP_LOGE_FOR_INVALID_VALUE("aclnnChunkKdaFwd", "A3 C32 candidate",
                                       "unsupported shape/layout/dtype",
-                                      "B1 BSND, H=4/8, K=V=128, positive T, legal cu, FP32 g/beta");
+                                      "B1 BSND, H=4/8, K=V=128, nonnegative T, legal cu, FP32 g/beta");
             return ACLNN_ERR_PARAM_INVALID;
         }
+        if (fixed.seqlen == 0) return RunChunkKdaFwd32A3Empty(params, executor);
         const auto *cu=params.cuSeqlensOptional;
         int64_t bounds[4]={};const size_t size=cu==nullptr?0:cu->Size();
         if (size<=4) for (size_t i=0;i<size;++i) bounds[i]=(*cu)[i];
@@ -839,6 +866,7 @@ aclnnStatus RunChunkKdaFwd32Fused(ChunkKdaFwdParams &params, aclOpExecutor *exec
         const bool native=variant!=KdaC32Native::Variant::None &&
             (enabled==nullptr || std::strcmp(enabled,"0")!=0) &&
             params.initialStateOptional==nullptr && params.finalStateOut==nullptr &&
+            IsContiguous(params.attnOut) &&
             static_cast<float>(params.scale)==0.08838834764831845F &&
             static_cast<float>(params.lowerBound)==-5.0F;
         if (!native) return RunChunkKdaFwd32A3C64Fallback(params,fixed,executor);

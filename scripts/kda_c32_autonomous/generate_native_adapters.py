@@ -88,6 +88,30 @@ __global__ __aicore__ void {directory}(
 #endif
 }}
 '''
+        if 'Tail' in variant:
+            yield base/'README.md',f'''# {name}（尾块候选，未验收）
+
+内部A3 C32完整前向 `{row['id']}`，BF16 q/k/v [T,H,128]、FP32 g及beta、原始A_log/dt_bias；固定零初态且仅attention输出。模板标识{variant_id}，按OpType和单选TilingKey共同识别。
+
+T按每seq的ceil(span/32)处理；只有不满32行的尾块在同一MIX启动内局部补零，计算后只搬出有效行。原七个对齐内核及证据保持独立，不能将其通过结论套到此新Tail候选。
+
+能力/真实与虚拟索引、workspace、FREE及排空、原CPU FP64/mixed和公开路由验收见仓库docs/kda-c32-autonomous/T-GENERALIZATION-TAIL-DESIGN.md。源码由generate_native_adapters.py/native_adapter_specs.json生成；数学头 `{row['header']}` 是显式尾块兄弟版本。当前没有NPU通过声明。
+'''
+            yield base/'docs/api.md',f'''# {name}内部接口
+
+沿原公开Python/Stable/aclnnChunkKdaFwdV2进入，内部八输入q/k/v/g/beta/a_log/dt_bias/cu和一个BF16 attention输出，没有新增公开C ABI。共享plan选择`{variant}`并保留实际cu；Config仍80bytes。无初态/末态导出，原属性guard保留；其它合法属性采用可靠后备。非法参数仍返回错误。
+
+此候选尚待真实NPU精度、公开poison/canary、实际OpType/对象SHA和完整性能验收，不把对齐路径的旧数据当作Tail数据。
+'''
+            yield base/'docs/design.md',f'''# {name}尾块设计
+
+复用原family的角色、槽位、算术顺序和A3 FIX等待，仅修改实际token地址与尾块补零/有效行拷贝。新头`{row['header']}`由generate_tail_bodies.py生成；原对齐头不改。所有online Prepare/H/O及局部Pack/Copy都在一发20AIC/40AIV内。
+
+每seq以ceil(span/32)生成虚拟chunk，原CuSchedule分工保持不变；GM访问用实际cu起点。每seq最后不足32行放入固定小workspace，输出先落尾块缓冲，统一drain后仅写有效行。beta非对齐源使用DataCopyPad。系统prefix仍由SDK处理/GetUserWorkspace取得用户区域。
+
+完整设计和验收状态见docs/kda-c32-autonomous/T-GENERALIZATION-TAIL-DESIGN.md。当前为候选，不宣称已通过。
+'''
+            continue
         yield base/'README.md',f'''# {name}
 
 ## 功能

@@ -1,5 +1,7 @@
 # A3 C32动态T与完整后备路径设计（实施中，未验收）
 
+> 这是fed440d/v6d阶段的历史设计。用户随后要求0..131072任意整数T并在C32内部处理尾块，最新实现与验收以[T-GENERALIZATION-TAIL-DESIGN.md](T-GENERALIZATION-TAIL-DESIGN.md)为准；本文的对齐限制不再是当前目标。
+
 依据用户task-and-acceptance.md执行，本阶段只改变能力路由和合法cu/尾块处理。协调已验cd71、公开H8-B2 e8781d94/round61、泛化候选三个检查点分开；七个kernel数学、分核、slot和同步实现不改变。最后须完成全部矩阵后等待协调亲验，不继续其它性能变量。
 
 ## 接口与可观察语义
@@ -23,6 +25,8 @@ C32可见返回仍只含attention/可选final以及原None槽，Python尾槽仍�
 dense允许无cu或[0,T]。三段native要求4个边界、起点0/终点T、两个内部边界为正且递增/各为32倍、第二边界<=T/2；保证每span完整块且第三span>=前两span之和。其它序列数、空序列、非对齐边界或不满足schedule的三段均后备。
 
 T上限对应chunks<=4096、H<=8，最大FP32输入字节索引536870912<INT32_MAX，producer jobs<=32768，lookahead+40不溢出uint32；四槽epoch<=1024、八槽<=512。原4/8槽单写者、Decode/Encode owner、bank、最后读FREE、A3全L1 FIX等待不改变。CPU测试直接包含实际device indexing头，检查18个T边界、invalid大数与Cu两种scheduler的完整job双射；GPU仍必须覆盖1/2/3/7/8/9/21块cold/steady/drain和真实序列切换，不能以CPU替代。
+
+已逐处复核实际冷启动/尾部控制：dense H4/H8 Vector与score循环分别使用`f<Heads*chunks`，零job worker不进入Prepare/Load；不依靠整除Producer/SupplyCount，消费者以`chunk<pastChunk`覆盖全部。8slot dense只在local>=8时等上一代FREE，H4/H8 B2两band均需确认最后读；记录初始化/全核SyncAll在每次完整launch内，未改成跨调用假定。Cu H4的12producer最小合法n=4时共有16job，已避开无符号jobs减group下溢；Cu H8的4producer最小共有32job。其future预备与发token都有`n+1<jobs`保护，末次不等待不存在的future任务；每seq有独立task*HeadBytes与local%4/epoch，序列切换重置state，owner/bank按原n轮次连续编号。GPU矩阵的1/2/3/7/8/9/21块、16448长family的1/1/512块seq以及131040排空仍按实际结果收口。
 
 host Config仍为六uint64+四int64（80bytes），chunks=T/32只在已证满块能力内生成。用户workspace七配置不变，系统前缀仍SDK查询，入口仍GetUserWorkspace。不为尾块floor、不假padding。
 

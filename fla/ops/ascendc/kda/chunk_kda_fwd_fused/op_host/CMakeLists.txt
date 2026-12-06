@@ -10,7 +10,7 @@ add_op_to_compiled_list()
 # Internal variants have distinct compile-time pipelines. Include their OpDefs,
 # tiling and kernels even for --ops=chunk_kda_fwd filtered packages.
 set(_kda_native_variants
-    "fla/ops/ascendc/kda/kda_c32_h4_dense_short;fla/ops/ascendc/kda/kda_c32_h4_dense_long;fla/ops/ascendc/kda/kda_c32_h4_cu_short;fla/ops/ascendc/kda/kda_c32_h4_cu_long;fla/ops/ascendc/kda/kda_c32_h8_dense;fla/ops/ascendc/kda/kda_c32_h8_cu_short;fla/ops/ascendc/kda/kda_c32_h8_cu_long"
+    "fla/ops/ascendc/kda/kda_c32_h4_dense_short;fla/ops/ascendc/kda/kda_c32_h4_dense_long;fla/ops/ascendc/kda/kda_c32_h4_cu_short;fla/ops/ascendc/kda/kda_c32_h4_cu_long;fla/ops/ascendc/kda/kda_c32_h8_dense;fla/ops/ascendc/kda/kda_c32_h8_cu_short;fla/ops/ascendc/kda/kda_c32_h8_cu_long;fla/ops/ascendc/kda/kda_c32_h4_dense_short_tail;fla/ops/ascendc/kda/kda_c32_h4_dense_long_tail;fla/ops/ascendc/kda/kda_c32_h4_cu_short_tail;fla/ops/ascendc/kda/kda_c32_h4_cu_long_tail;fla/ops/ascendc/kda/kda_c32_h8_dense_tail;fla/ops/ascendc/kda/kda_c32_h8_cu_short_tail;fla/ops/ascendc/kda/kda_c32_h8_cu_long_tail"
     )
 set(_native_build_all FALSE)
 if (NOT DEFINED ASCEND_OP_NAME OR "${ASCEND_OP_NAME}" STREQUAL ""

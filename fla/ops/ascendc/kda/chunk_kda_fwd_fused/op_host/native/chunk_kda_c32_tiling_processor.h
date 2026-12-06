@@ -31,7 +31,7 @@ inline ge::graphStatus TilingKdaC32Native(gert::TilingContext* context,KdaC32Nat
     }
     const auto q=context->GetInputShape(0)->GetStorageShape();
     if(q.GetDimNum()!=3 || q.GetDim(0)<=0 || q.GetDim(1)<=0 || q.GetDim(2)!=128) {
-        OP_LOGE_FOR_INVALID_SHAPE(context->GetNodeName(),"q","not fixed TND","[T,H,128], T16384/131072,H4/8");return ge::GRAPH_FAILED;
+        OP_LOGE_FOR_INVALID_SHAPE(context->GetNodeName(),"q","invalid TND","[T,H,128], positive T,H4/8; partial chunks supported by tail variants");return ge::GRAPH_FAILED;
     }
     const uint64_t tokens=q.GetDim(0),heads=q.GetDim(1);
     if(context->GetOutputDesc(0)==nullptr || context->GetOutputShape(0)==nullptr) {
@@ -62,7 +62,7 @@ inline ge::graphStatus TilingKdaC32Native(gert::TilingContext* context,KdaC32Nat
     }
     Config config{};
     if(!KdaC32Native::MakeConfig(variant,tokens,heads,cu,size,config)) {
-        OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(),"native configuration","shape/cu differs","matching fixed variant and cu=[0,T] or [0,T/8,3T/8,T]");return ge::GRAPH_FAILED;
+        OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(),"native configuration","shape/cu differs","matching dense/three-sequence capability and whole/tail family");return ge::GRAPH_FAILED;
     }
     KdaC32NativeTilingData tiling;
     tiling.set_heads(config.heads);tiling.set_chunks(config.chunks);tiling.set_dual(0);

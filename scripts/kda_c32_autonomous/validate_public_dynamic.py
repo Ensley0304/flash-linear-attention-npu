@@ -21,10 +21,12 @@ def main():
     assert h in (4,8) and t>0
     selector=os.environ.get('ASCEND_RT_VISIBLE_DEVICES','');assert re.fullmatch(r'\d+',selector)
     physical=int(selector);assert physical not in (0,13)
-    def occupied():
+    def pids():
         value=subprocess.check_output(['npu-smi','info','-t','proc-mem','-i',str(physical//2),'-c',str(physical%2)],text=True)
-        return bool(re.search(r'Process id:\s*\d+',value))
-    assert not occupied(),'occupied before imports; no device context opened'
+        return [int(v) for v in re.findall(r'Process id:\s*(\d+)',value)]
+    def occupied():return any(pid!=os.getpid() for pid in pids())
+    entry_pids=pids();owned_context_on_entry=os.getpid() in entry_pids
+    assert all(pid==os.getpid() for pid in entry_pids),'foreign occupancy before imports; no new device context opened'
     fs=os.statvfs(a.output);is_root=os.geteuid()==0
     usable=(fs.f_bfree if is_root else fs.f_bavail)*fs.f_frsize
     assert usable>=16*1024**3,'less than16GiB usable for the actual execution UID'
@@ -69,7 +71,8 @@ def main():
     else:
         torch.save(dict(raw_inputs=raw,input_sha256=raw_sha,seed=20261201,profile='original case508 chunk32_fused'),bank)
     # Fresh original FP64 from the actual quantized raw tensors. Reference is
-    # computed before opening a device context and is never a device argument.
+    # computed before this case's DUT and is never a device argument. A finite
+    # multi-T job may already own the same context from its preceding case.
     reference_start=time.monotonic()
     prepared=_PreparedInputs(q=raw[0].double(),k=raw[1].double(),v=raw[2].double(),g=raw[3].double(),
         beta=raw[4].double(),A_log=raw[5].double(),dt_bias=raw[6].double(),
@@ -84,7 +87,7 @@ def main():
         if occupied():clean=None
         elif clean is None:clean=time.monotonic()
         elif time.monotonic()-clean>=3:break
-        if time.monotonic()-begin>600:raise RuntimeError('bounded idle wait expired; no context opened')
+        if time.monotonic()-begin>90:raise RuntimeError('bounded idle wait expired; no context opened')
         time.sleep(.5)
     torch.npu.set_device(0);assert torch.npu.get_device_name(0)=='Ascend910_9362'
     acl=ctypes.CDLL('libascendcl.so');acl.aclrtSetOpExecuteTimeOutWithMs.argtypes=[ctypes.c_uint32]
@@ -126,14 +129,27 @@ def main():
     ref_opts=dict(kwargs);reference_cu_compacted=False
     if cu is not None and any(a==b for a,b in zip(cu,cu[1:])):
         # The ordinary C64 public wrapper rejects empty cu with its norm switches.
-        # For attention-only comparison, removing no-token sequences changes no
-        # input pointer or token. Stateful empty cases use FP64, not a fake C64.
+        # Removing no-token sequences changes no raw token. A stateful control
+        # independently compacts caller initial rows and restores final rows.
         ref_opts['cu_seqlens']=list(dict.fromkeys(cu));reference_cu_compacted=True
-    do_reference=not (reference_cu_compacted and (initial or final))
-    reference_actual=None
+        if initial:
+            active=[seq for seq,(start,end) in enumerate(zip(cu,cu[1:])) if start<end]
+            # Build the independent C64 control's state on CPU. It receives
+            # only caller initial data, never any DUT result or FP64 golden.
+            ref_opts['initial_state']=made.initial_state[active].contiguous().npu()
+    do_reference=True
+    reference_actual=None;reference_state=None;reference_state_equal=None
     if do_reference:
         value,_=call(64,'C64-correctness',ref_opts);reference_actual=value[0].cpu()
         assert torch.isfinite(reference_actual).all()
+        if final:
+            reference_state=value[1].cpu()
+            if reference_cu_compacted:
+                restored=made.initial_state.clone() if initial else torch.zeros_like(state)
+                active=[seq for seq,(start,end) in enumerate(zip(cu,cu[1:])) if start<end]
+                restored[active]=reference_state;reference_state=restored
+            reference_state_equal=equal(state,reference_state)
+            assert reference_state_equal,'C32 fallback final state differs from complete C64 control'
     if case.get('performance',False):
         assert do_reference
         for index,chunk in enumerate((64,32,64,32,64,32)):
@@ -145,11 +161,22 @@ def main():
             assert equal(value[0].cpu(),reference_actual if chunk==64 else actual)
             groups.append(dict(index=index,requested_chunk=chunk,warmup=2,repeat=5,wall_us=walls))
     if initial:assert tensor_sha(device_initial.cpu())==initial_sha,'caller initial state was mutated'
+    rejections=[]
+    if case.get('rejections',False):
+        from public_dynamic_rejections import check as reject
+        (a.output/'public_dynamic_rejections.py').write_bytes(Path(__file__).with_name('public_dynamic_rejections.py').read_bytes())
+        rejections=reject(chunk_kda_fwd,torch,device_raw,kwargs)
     poison=[]
     if case.get('poison',False):
         from public_dynamic_canary import check
         (a.output/'public_dynamic_canary.py').write_bytes(Path(__file__).with_name('public_dynamic_canary.py').read_bytes())
-        poison=check(torch,device_raw,device_initial,cu,actual,state,calls)
+        strided=bool(case.get('canary_strided'))
+        # A strided output deliberately selects the complete C64 adapter.
+        # Compare its bits with that independent public C64 control, while
+        # both ordinary C32 and C64 retain their original FP64/mixed checks.
+        poison=check(torch,device_raw,device_initial,cu,reference_actual if strided else actual,
+            reference_state if strided and final else state,calls,strided=strided)
+        for item in poison:item['expected_control']='public C64' if strided else 'public C32 DUT'
         if initial:assert tensor_sha(device_initial.cpu())==initial_sha
     whole=compare(actual,expected[0],'attention')
     heads=[dict(head=i,mixed=compare(actual[:,:,i].contiguous(),expected[0][:,:,i].contiguous(),f'head_{i}')) for i in range(h)]
@@ -184,10 +211,10 @@ def main():
         assert all(not x['mixed']['result'] for x in negative)
     payload=dict(case=case,spec=spec,actual_output=actual,golden_output=expected[0],input_sha256=raw_sha,
         raw_input_bank=str(bank),initial_state=made.initial_state if initial else None)
-    if final:payload.update(actual_final_state=state,golden_final_state=expected[1])
+    if final:payload.update(actual_final_state=state,golden_final_state=expected[1],C64_final_state=reference_state)
     target=a.output/'actual-and-original-golden.pt';torch.save(payload,target)
     reread=torch.load(target,map_location='cpu',weights_only=False)
-    keys=['actual_output','golden_output']+(['actual_final_state','golden_final_state'] if final else [])
+    keys=['actual_output','golden_output']+(['actual_final_state','golden_final_state','C64_final_state'] if final else [])
     storages={key:tensor_sha(payload[key]) for key in keys}
     assert all(tensor_sha(reread[key])==sha for key,sha in storages.items())
     mapped={}
@@ -196,18 +223,24 @@ def main():
         if path.startswith('/') and any(value in path for value in ('fla_npu','libcust_','liboptiling','libopapi.so')) and Path(path).is_file():mapped[path]=file_sha(path)
     report=dict(scope='normal public requested C32; original FP64/case508 mixed; dynamic stage developer verification',case=case,
         spec=spec,precision_pass=passed,whole=whole,heads=heads,seq_first_last_tail_windows=windows,negative_controls=negative,
-        auxiliary_FP32_final_strict=auxiliary,empty_final_exact=empty_state_equal,initial_not_mutated=True,
+        auxiliary_FP32_final_strict=auxiliary,empty_final_exact=empty_state_equal,initial_not_mutated=True,illegal_public_requests=rejections,
         output_nonfinite=0,final_nonfinite=0 if final else None,repeat_uint8_equal=True,public_poison_test=bool(poison),public_poison_canary=poison,
         original_eight_control_uint8_equal=True if control is not None else None,original_diagnostic_initial_sha256=original_initial_sha,
         original_rule=rule,fresh_original_FP64=True,CPU_reference_seconds=reference_seconds,C64_original_mixed=ref_mixed,
         C64_reference_cu_compacted=reference_cu_compacted,C64_reference_performed=do_reference,
+        C64_final_state_uint8_equal=reference_state_equal,
         input_sha256=raw_sha,actual_NPU_input_sha256=actual_input_sha,initial_sha256=initial_sha,raw_input_bank=str(bank),raw_input_bank_sha256=file_sha(bank),
         tensor_storage_sha256=storages,roundtrip_storage_verified=True,actual_golden_file_sha256=file_sha(target),
         physical_chip=physical,package=str(fla_npu.__file__),mapped_libraries=mapped,storage=storage,public_memory=memory,
         cold_wall_us=cold_walls,calls=calls,groups=groups,
         python_executable=sys.executable,python_prefix=sys.prefix,torch=torch.__version__,torch_npu=torch_npu.__version__,
+        same_owned_context_on_case_entry=owned_context_on_entry,
         original_executor_sha256=file_sha(ROOT/'tests/atk/chunk_kda_fwd/executor_chunk_kda_fwd.py'),
         validator_sha256=file_sha(Path(__file__)))
+    # Keep our existing context alive through the unchanged +2s audit window.
+    # No card reservation, task filtering or relaxation of the guard.
+    grace_start=time.monotonic();time.sleep(max(0.,3.-(grace_start-max(c['end_monotonic'] for c in calls))))
+    report['owned_context_post_call_grace']=dict(begin_monotonic=grace_start,end_monotonic=time.monotonic(),minimum_since_last_call_seconds=3.)
     (a.output/'result.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(dict(case=case['id'],attention_pass=passed,heads=len(heads),windows=len(windows),auxiliary_final_strict=auxiliary['result'] if final else None)),flush=True)
     assert passed
