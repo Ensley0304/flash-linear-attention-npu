@@ -14,6 +14,8 @@ for source in sorted((op/'op_host').rglob('*.cpp')):
  (a.output/(source.stem+'.log')).write_text(result.stdout)
  results.append({'source':str(source),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'command':command,'returncode':result.returncode})
  print(source.name,result.returncode,flush=True)
- if result.returncode: print(result.stdout[:11000],flush=True)
+ if result.returncode:
+  lines=result.stdout.splitlines();first=next((i for i,line in enumerate(lines) if 'error:' in line),0)
+  print('\n'.join(lines[max(0,first-3):first+25])[:11000],flush=True)
 (a.output/'result.json').write_text(json.dumps({'sdk':str(sdk),'results':results,'all_pass':all(r['returncode']==0 for r in results),'NPU_launch':False},indent=2))
 raise SystemExit(0 if all(r['returncode']==0 for r in results) else 1)

@@ -198,7 +198,7 @@ S3接纳后的同一实验版本。真实A2/A3范围分别记录，24/48、ATK/M
 它进入INFER_SHAPE/launcher OP_ATTR以及原有L2 DFX身份，Python/dispatcher/39参数ACLNN均不暴露它，也不能用它选择24核。
 这使固定策略版本在两层缓存中显式可见；24编译实例仍不可经公开请求自动选中。
 
-Torch默认公开格式0（以及2/30/47的公开连续格式）采用同一无padding的连续存储；Python独立验证实际公开格式和连续性后，Stable以`nd_tensor/nd_out_tensor`仅构造ND descriptor。
+Torch默认公开格式0（以及2/30/47的公开连续格式）采用同一无padding的连续存储；Python独立验证实际公开格式和连续性后，Stable以`TensorArg(meta,ND,false)/nd_out_tensor`仅构造ND descriptor。
 这不进行format cast、连续化或数据复制；ACLNN直调仍仅接受ND descriptor。私有格式（例如29/FRACTAL_NZ）拒绝。v3短例暴露原包装误拒绝默认格式0，原失败日志完整保留，未作为实验算子精度/性能结果。
 
 ### 缓存句柄协议修正（v4首错）
@@ -206,10 +206,7 @@ Torch默认公开格式0（以及2/30/47的公开连续格式）采用同一无p
 实际GDB首调句柄为executor，重调句柄首字为SDK `K_CACHE_WRAP_MAGIC_NUMBER=0xAFBECDDCEBFA`。
 第二段禁止对不透明句柄调用`GetWorkspaceSize/GetInputTensors/GetOutputTensors`；实际首错栈为
 `OpExecutorImpl::GetWorkspaceSize`。按SDK惯例只由`CommonOpExecutorRun`解释和运行缓存句柄。
-本层保留executor/workspace非空、最小容量与地址加法溢出检查，exact容量校验委托SDK并以实际负向测试确认。
-第一段在DFX cache早退前独立验证本次input/output实际range互不覆盖。workspace为单独allocation且不与IO覆盖
-属于两段协议调用方前提；通过实际双poison、IO/workspace canary、输入前后字节链验证合法调用不越界，
-不声称可以在第二段解包任意缓存句柄来截获全部workspace alias违规。无自建全局句柄表/泄漏包装。
+v5曾将exact容量守卫委托SDK；v6真实负向请求证明该假设不成立。最终使用下述v7每调用准备记录，严格校验容量、别名和device，不再委托SDK截获这些参数错误。原失败与缓存首错证据保留。
 
 ### 逻辑shape与真实storage extent（v5 direct poison首错）
 
@@ -231,3 +228,11 @@ GetWorkspaceSize现在返回本算子一次性opaque准备记录（公开类型/
 更正workspace可重试同一记录；验证通过后以RAII消费本记录，并将内部SDK句柄交给标准DFX/CommonOpExecutorRun管理。
 配对调用成功后记录释放，无额外NPU launch。调用方须按两段协议在一次准备后调用本算子第二段一次，不跨算子使用或自行解包，
 成功提交后不得复用该句柄。未调用第二段即丢弃准备结果不属于合法配对调用。最终以真实poison/同句柄错误重试/cache/alias门禁验收。
+
+### 连续offset输入（v8补验首错修复）
+
+v7的17项普通输入已通过，但额外的全输入512B前缀view在A_log上暴露CreateView校验：
+原实现以逻辑storage shape加真实offset创建描述符，对只有H个元素的A_log，SDK认为offset超出逻辑storage。
+v8先用真实物理storage extent和offset创建owned view，再将临时storage shape/offset改为逻辑shape/0供纯InferShape使用。
+InferShape结束后恢复真实storage extent/offset/stride，才提交launcher；数值地址和caller descriptor始终不变。
+该变化只在Host描述符准备；数学packed ELF须逐字节等v7，并由连续offset输出、全部parent哨兵/输入字节和实际offset metadata复验。

@@ -1,0 +1,248 @@
+[
+  {
+    "id": "h4-t8192-dense",
+    "heads": 4,
+    "tokens": 8192,
+    "cu": null,
+    "expect_tail": false,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/aligned-regression-public-v7g/cases/h4-t8192-dense/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "e47a4487c6d54250833efb726089bbcf9f367bae435c2725253b3cc99e5b9652",
+    "performance": true,
+    "poison": true,
+    "native_variant": 1,
+    "negative_descriptors": true
+  },
+  {
+    "id": "h4-t131072-dense",
+    "heads": 4,
+    "tokens": 131072,
+    "cu": null,
+    "expect_tail": false,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/aligned-regression-public-v7g/cases/h4-t131072-dense/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "e3958da7bd50afabae13a9a6343f663a565abc6ef5e221350eef5c57264a7853",
+    "performance": false,
+    "poison": true,
+    "native_variant": 2
+  },
+  {
+    "id": "h4-t16384-varlen",
+    "heads": 4,
+    "tokens": 16384,
+    "cu": [
+      0,
+      2048,
+      6144,
+      16384
+    ],
+    "expect_tail": false,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/aligned-regression-public-v7g/cases/h4-t16384-varlen/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "aa1e41c97ca02f76183516de61b70e36ebb14fe8896fd580731d4d90e595c147",
+    "performance": true,
+    "poison": true,
+    "native_variant": 3
+  },
+  {
+    "id": "h4-t131072-varlen",
+    "heads": 4,
+    "tokens": 131072,
+    "cu": [
+      0,
+      16384,
+      49152,
+      131072
+    ],
+    "expect_tail": false,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/aligned-regression-public-v7g/cases/h4-t131072-varlen/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "d81e1035b7fd845018f873eedcd794ac81efd8db0326247731b80caa633b0770",
+    "performance": true,
+    "poison": true,
+    "native_variant": 4
+  },
+  {
+    "id": "h8-t131072-dense",
+    "heads": 8,
+    "tokens": 131072,
+    "cu": null,
+    "expect_tail": false,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/aligned-remaining-public-v7g/cases/h8-t131072-dense/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "d2ab97bfe7b2cf39cb1ffe2d8ada5bfc8491d9d2492890ac96b4bffb40d006cb",
+    "performance": true,
+    "poison": true,
+    "native_variant": 5
+  },
+  {
+    "id": "h8-t16384-varlen",
+    "heads": 8,
+    "tokens": 16384,
+    "cu": [
+      0,
+      2048,
+      6144,
+      16384
+    ],
+    "expect_tail": false,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/aligned-remaining-public-v7g/cases/h8-t16384-varlen/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "9655adac0a8d922ab65da27fa1f181407bd0cc0e28e03534752c1ce806bdddb9",
+    "performance": true,
+    "poison": true,
+    "native_variant": 6
+  },
+  {
+    "id": "h8-t131072-varlen",
+    "heads": 8,
+    "tokens": 131072,
+    "cu": [
+      0,
+      16384,
+      49152,
+      131072
+    ],
+    "expect_tail": false,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/aligned-remaining-public-v7g/cases/h8-t131072-varlen/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "c50a31c8e245d3e4d94dc5f7355c4d4f802206af9eadcd1d5fea8c9e29efd3ac",
+    "performance": false,
+    "poison": true,
+    "native_variant": 7
+  },
+  {
+    "id": "h4-t8191-dense",
+    "heads": 4,
+    "tokens": 8191,
+    "cu": null,
+    "expect_tail": true,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/tail-boundaries-public-v7g/cases/h4-t8191-tail-dense/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "09c905f97ef5d38c47bdda1b9f582c3c57512d033c4d1223ea6f68fc75999e41",
+    "performance": false,
+    "poison": true,
+    "native_variant": 8
+  },
+  {
+    "id": "h4-t16385-tail-dense",
+    "heads": 4,
+    "tokens": 16385,
+    "cu": null,
+    "expect_tail": true,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/tail-boundaries-public-v7g/cases/h4-t16385-tail-dense/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "db0c99478b7c6d3372db8667e7db792be5a56143eafe4f2e42affebdfbc74030",
+    "performance": true,
+    "poison": true,
+    "native_variant": 9
+  },
+  {
+    "id": "h4-t8193-tail-varlen",
+    "heads": 4,
+    "tokens": 8193,
+    "cu": [
+      0,
+      1024,
+      3072,
+      8193
+    ],
+    "expect_tail": true,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/tail-boundaries-public-v7g/cases/h4-t8193-tail-varlen/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "bd9ca6a1a87603a7b94830a829a0ae3602e75886729f4df05e1d56a57285ed6a",
+    "performance": false,
+    "poison": true,
+    "native_variant": 10
+  },
+  {
+    "id": "h4-t131071-tail-varlen",
+    "heads": 4,
+    "tokens": 131071,
+    "cu": [
+      0,
+      16383,
+      49151,
+      131071
+    ],
+    "expect_tail": true,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/tail-boundaries-public-v7g/cases/h4-t131071-tail-varlen/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "582760bac6506ce5d7b4fac13b11d4e154e7197b97cfa99500ffaecf2d5de847",
+    "performance": false,
+    "poison": true,
+    "native_variant": 11
+  },
+  {
+    "id": "h8-t8193-dense",
+    "heads": 8,
+    "tokens": 8193,
+    "cu": null,
+    "expect_tail": true,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/tail-boundaries-public-v7g/cases/h8-t8193-tail-dense/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "60637dfef96977ca4d2e829d0cf12b5d04391a48e543a2310293a875cb5d9bdd",
+    "performance": false,
+    "poison": true,
+    "native_variant": 12
+  },
+  {
+    "id": "h8-t8193-tail-varlen",
+    "heads": 8,
+    "tokens": 8193,
+    "cu": [
+      0,
+      1024,
+      3072,
+      8193
+    ],
+    "expect_tail": true,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/tail-boundaries-public-v7g/cases/h8-t8193-tail-varlen/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "4f4e0a87e062e5ab2a5407b703e6aa03d9bfd5045cb5be716fe6641321a1384c",
+    "performance": true,
+    "poison": true,
+    "native_variant": 13
+  },
+  {
+    "id": "h8-t131071-tail-varlen",
+    "heads": 8,
+    "tokens": 131071,
+    "cu": [
+      0,
+      16383,
+      49151,
+      131071
+    ],
+    "expect_tail": true,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/tail-boundaries-public-v7g/cases/h8-t131071-tail-varlen/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "703614345f7ea9f785de1ebc81ead2234935a9677f314d502485bd5e2ee28354",
+    "performance": false,
+    "poison": true,
+    "native_variant": 14
+  },
+  {
+    "id": "h4-t1-dense",
+    "heads": 4,
+    "tokens": 1,
+    "cu": null,
+    "expect_tail": true,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/dynamic-tail-smoke-public-v7e/cases/h4-t1-dense/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "6893b58dcdaa23fe4693d4a4c72a8019c3f770b65d2f247a030598e76ac53f9b",
+    "performance": false,
+    "poison": true,
+    "native_variant": 8
+  },
+  {
+    "id": "h8-t33-dense",
+    "heads": 8,
+    "tokens": 33,
+    "cu": null,
+    "expect_tail": true,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/fallback-guards-public-v7g/h8-t33-strided-output-guard/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "ff4733f4f55951fad010e33391b0c9fa9a7b144a55c4e52ecc559aa1ac8b4147",
+    "performance": false,
+    "poison": true,
+    "native_variant": 12
+  },
+  {
+    "id": "h4-t8192-dense-cache-return",
+    "heads": 4,
+    "tokens": 8192,
+    "cu": null,
+    "expect_tail": false,
+    "golden_context": "/data/codex-kda-c32-t-generalization-a3-20261206/aligned-regression-public-v7g/cases/h4-t8192-dense/accuracy/actual-and-original-golden.pt",
+    "golden_context_sha256": "e47a4487c6d54250833efb726089bbcf9f367bae435c2725253b3cc99e5b9652",
+    "performance": false,
+    "poison": false,
+    "native_variant": 1,
+    "negative_descriptors": false
+  }
+]
