@@ -44,8 +44,12 @@ inline ge::graphStatus TilingKdaC32Core(gert::TilingContext* context,
     static_assert(sizeof(KdaC32Native::Config)==offsetof(KdaC32Core::Packet,plan));
     std::memcpy(&packet,context->GetRawTilingData()->GetData(),sizeof(KdaC32Native::Config));
     if(!KdaC32Core::Select(caps,CoreFamily(variant),uint64_t(*requested),packet.plan)) {
+        const auto actual=std::string("requested=")+std::to_string(*requested)+
+            ",arch="+std::to_string(caps.arch)+",aic="+std::to_string(caps.aic)+",aiv="+std::to_string(caps.aiv)+
+            ",ub="+std::to_string(caps.ub)+",l1="+std::to_string(caps.l1)+",l0a="+std::to_string(caps.l0a)+
+            ",l0b="+std::to_string(caps.l0b)+",l0c="+std::to_string(caps.l0c);
         OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(),"CorePlan capabilities/request",
-            "unsupported resources or capacity","DAV_2201, registered20/24 with matching AIV and sufficient UB/L1/L0");
+            actual,"DAV_2201, registered20/24 with matching AIV and sufficient UB/L1/L0");
         return ge::GRAPH_FAILED;
     }
     if(context->GetRawTilingData()->GetCapacity()<sizeof(packet)) {
