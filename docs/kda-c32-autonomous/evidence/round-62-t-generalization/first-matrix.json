@@ -1,0 +1,1 @@
+[{"id":"h4-t8192-dense","heads":4,"tokens":8192,"cu":null,"expect_fast":true,"performance":true},{"id":"h8-t8192-dense","heads":8,"tokens":8192,"cu":null,"expect_fast":true,"performance":true}]

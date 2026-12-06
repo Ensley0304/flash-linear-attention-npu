@@ -1,0 +1,51 @@
+"""Poison/canary through the public ACLNN V2 executor, never a private kernel."""
+import ctypes,time
+from selected_contract import ROOT
+
+def check(torch,raw,initial,cu,expected,expected_state,calls):
+    import sys
+    sys.path.insert(0,str(ROOT/'tests/atk/common'))
+    from aclnn_error_probe import RawApi,_CallContext
+    api=RawApi();get=api.symbol('aclnnChunkKdaFwdV2GetWorkspaceSize');launch=api.symbol('aclnnChunkKdaFwdV2')
+    launch.argtypes=[ctypes.c_void_p,ctypes.c_uint64,ctypes.c_void_p,ctypes.c_void_p];launch.restype=ctypes.c_int
+    evidence=[]
+    equal=lambda x,y:torch.equal(x.contiguous().view(torch.uint8),y.contiguous().view(torch.uint8))
+    for i,poison in enumerate((float('nan'),123.)):
+        ctx=_CallContext(api);guard=256
+        host=torch.full((expected.numel()+2*guard,),-217.,dtype=expected.dtype)
+        host[guard:-guard].fill_(poison);output_storage=host.npu()
+        output=output_storage[guard:-guard].view(expected.shape)
+        state_storage=state=None
+        if expected_state is not None:
+            host_state=torch.full((expected_state.numel()+2*guard,),-217.,dtype=expected_state.dtype)
+            host_state[guard:-guard].fill_(poison);state_storage=host_state.npu()
+            state=state_storage[guard:-guard].view(expected_state.shape)
+        metadata=None
+        if cu is not None:
+            metadata=[v for seq,(start,end) in enumerate(zip(cu,cu[1:])) for chunk in range((end-start+31)//32) for v in (seq,chunk)]
+        args=[ctx.tensor(v,'raw'+str(j),acl_format_override=2) for j,v in enumerate(raw)]
+        args+=[ctx.tensor(initial,'initial',acl_format_override=2),ctx.int_array(cu),ctx.int_array(metadata),ctypes.c_char_p(b'BSND'),ctypes.c_double(128**-.5),ctypes.c_int64(32),ctypes.c_bool(True),ctypes.c_double(-5.),ctypes.c_bool(True),ctypes.c_bool(False),ctypes.c_double(1e-6),ctypes.c_bool(True),ctypes.c_bool(True),ctypes.c_bool(False),ctypes.c_bool(True),ctx.tensor(output,'attention',acl_format_override=2),ctx.tensor(state,'final',acl_format_override=2)]+[None]*14
+        get.argtypes=[type(v) if isinstance(v,ctypes._SimpleCData) else ctypes.c_void_p for v in args]+[ctypes.POINTER(ctypes.c_uint64),ctypes.POINTER(ctypes.c_void_p)];get.restype=ctypes.c_int
+        size=ctypes.c_uint64();executor=ctypes.c_void_p()
+        begin=time.monotonic();unix=time.time_ns();timer=time.perf_counter_ns()
+        try:
+            status=get(*args,ctypes.byref(size),ctypes.byref(executor));assert status==0,(status,api._recent_error_message())
+            assert executor.value
+            workspace_storage=torch.full((size.value+1024,),0xa5 if i==0 else 0x5a,dtype=torch.uint8).npu()
+            workspace=workspace_storage[512:512+size.value]
+            assert workspace.data_ptr()%512==0
+            stream=torch.npu.current_stream().npu_stream
+            status=launch(workspace.data_ptr() if size.value else None,size.value,executor,stream);assert status==0,(status,api._recent_error_message())
+            torch.npu.synchronize()
+            wall=(time.perf_counter_ns()-timer)/1000
+            calls.append(dict(label='DUT-public-ACLNN-canary-'+str(i),requested_chunk=32,begin_monotonic=begin,end_monotonic=time.monotonic(),begin_unix_ns=unix,end_unix_ns=time.time_ns(),wall_us=wall))
+            actual=output.cpu();assert equal(actual,expected),'public ACLNN poisoned output differs from public Stable output'
+            assert torch.all(output_storage[:guard].cpu()==-217.) and torch.all(output_storage[-guard:].cpu()==-217.)
+            sentinel=0xa5 if i==0 else 0x5a
+            assert torch.all(workspace_storage[:512].cpu()==sentinel) and torch.all(workspace_storage[-512:].cpu()==sentinel)
+            if state is not None:
+                assert equal(state.cpu(),expected_state)
+                assert torch.all(state_storage[:guard].cpu()==-217.) and torch.all(state_storage[-guard:].cpu()==-217.)
+            evidence.append(dict(poison='NaN' if i==0 else 123.,workspace_poison=sentinel,workspace_bytes=size.value,output_guard_elements=guard,workspace_guard_bytes=512,all_guards_unchanged=True,attention_uint8_equal=True,final_uint8_equal=True if state is not None else None,public_API='aclnnChunkKdaFwdV2GetWorkspaceSize + aclnnChunkKdaFwdV2'))
+        finally:ctx.destroy()
+    return evidence

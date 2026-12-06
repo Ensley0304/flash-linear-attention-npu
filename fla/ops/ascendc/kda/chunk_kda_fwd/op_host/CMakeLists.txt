@@ -67,6 +67,13 @@ if (BUILD_OPEN_PROJECT)
 endif()
 
 add_modules_sources(OPTYPE chunk_kda_fwd ACLNNTYPE aclnn_exclude)
+# The complete C32 fallback uses SDK GatherV2/ScatterNdUpdate/ZerosLike
+# for empty-sequence state adaptation. These L0 functions live in libopapi,
+# not libopapi_math. Record a real DT_NEEDED dependency, rather than relying
+# on a caller to preload the SDK library into its global symbol namespace.
+if (BUILD_OPEN_PROJECT AND TARGET cust_opapi)
+    target_link_libraries(cust_opapi PRIVATE opapi)
+endif()
 add_ops_compile_options(
     OP_NAME ChunkKdaFwd
     OPTIONS --cce-auto-sync=off

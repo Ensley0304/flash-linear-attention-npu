@@ -1,0 +1,26 @@
+{
+  "fla/ops/ascendc/kda/chunk_kda_fwd/op_host/op_api/aclnn_chunk_kda_fwd.cpp": {
+    "sha256": "c7eced900d8a01009d464f14a2986df11806eb0960ed38f9fce3b73a4cd865ce",
+    "expected_prior_sha256": "f572817793847a597edbd84a0186309b50a7643b50cd63a8c5d32a4160120b4c"
+  },
+  "fla/ops/ascendc/kda/chunk_kda_fwd/op_host/op_api/chunk_kda_fwd_chunk32_route.h": {
+    "sha256": "8a7066917e0d96078470386d7eb016a058926718663685c5aab2d2ef41f2b770",
+    "expected_prior_sha256": "46ca4d6774b3d04da56175e96ff5ff4cb96f3cece895c758a4242fb8c591f381"
+  },
+  "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_plan.h": {
+    "sha256": "1d597e9ec75dc39a7ff65b77b8ffd1526211033d67b2ba1e827dc3fce52b9644",
+    "expected_prior_sha256": "dcf06dbbfbc8a589e3dace751b4590611d65dcda8ee47e9584e4e0fe1f89226f"
+  },
+  "tests/compile/chunk_kda_c32_native_plan_cpu.cpp": {
+    "sha256": "abf27dfbcd9d71ec5a9cea9861c278711fd6f13a179f44a38ec17bc660a0643d",
+    "expected_prior_sha256": "3c35c937eaa4e91503d03089d39ba28e880d7cada262c42dc23c7639c32222a0"
+  },
+  "torch_custom/fla_npu/fla_npu/ops/ascendc/_stable.py": {
+    "sha256": "e4802861984fd7b5b0e70ed34e2a46a8468c34ff690e23368f6daf0f04648f0e",
+    "expected_prior_sha256": "73a0fd004f2e858063541b52f14276af9c03ecccec5d2482d13c7b5a44ad38d4"
+  },
+  "tests/compile/chunk_kda_c32_generalized_plan_cpu.cpp": {
+    "sha256": "ea872a2fde18086c2957205061f1abaae12800ebba86257b12dc46b242208b68",
+    "expected_prior_sha256": null
+  }
+}

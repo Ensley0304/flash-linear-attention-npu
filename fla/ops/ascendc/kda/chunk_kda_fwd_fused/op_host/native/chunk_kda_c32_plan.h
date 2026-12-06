@@ -16,21 +16,30 @@ struct Config {
 };
 static_assert(offsetof(Config,cu)==48 && sizeof(Config)==80);
 
+// The first generalized range keeps every token/byte/job index well below
+// signed32 and every epoch at most 1024. Larger legal requests use the C64 path.
+// Short/long policy starts at the preserved eight-model boundary; new-length
+// measurements, not an additional shape whitelist, determine later changes.
+constexpr uint64_t MinTokens=32,MaxTokens=131072,ShortMaxTokens=16384;
+
 inline Variant Select(uint64_t tokens,uint64_t heads,const int64_t* cu,size_t size)
 {
-    if ((tokens!=16384 && tokens!=131072) || (heads!=4 && heads!=8)) return Variant::None;
-    bool dense=size==0;
+    if (tokens<MinTokens || tokens>MaxTokens || tokens%32 || (heads!=4 && heads!=8)) return Variant::None;
+    bool dense=size==0 && cu==nullptr;
     if (size==2 && cu!=nullptr && cu[0]==0 && cu[1]==static_cast<int64_t>(tokens)) dense=true;
+    // CuSchedule/CuSplitSchedule map four/eight long streams and the two short
+    // streams. Their exact Supported(a,b,n) contract is 0<a<b<=floor(n/2).
+    // Each boundary must be an entire chunk; total-T alignment is insufficient.
     const bool varlen=size==4 && cu!=nullptr && cu[0]==0 &&
-        cu[1]==static_cast<int64_t>(tokens/8) && cu[2]==static_cast<int64_t>(3*tokens/8) &&
-        cu[3]==static_cast<int64_t>(tokens);
+        cu[1]>0 && cu[1]<cu[2] && cu[2]<=static_cast<int64_t>(tokens/2) &&
+        cu[1]%32==0 && cu[2]%32==0 && cu[3]==static_cast<int64_t>(tokens);
     if (!dense && !varlen) return Variant::None;
     if (heads==4) {
-        if (dense) return tokens==16384 ? Variant::H4DenseShort : Variant::H4DenseLong;
-        return tokens==16384 ? Variant::H4CuShort : Variant::H4CuLong;
+        if (dense) return tokens<=ShortMaxTokens ? Variant::H4DenseShort : Variant::H4DenseLong;
+        return tokens<=ShortMaxTokens ? Variant::H4CuShort : Variant::H4CuLong;
     }
     if (dense) return Variant::H8Dense;
-    return tokens==16384 ? Variant::H8CuShort : Variant::H8CuLong;
+    return tokens<=ShortMaxTokens ? Variant::H8CuShort : Variant::H8CuLong;
 }
 
 inline uint64_t WorkspaceBytes(Variant variant)

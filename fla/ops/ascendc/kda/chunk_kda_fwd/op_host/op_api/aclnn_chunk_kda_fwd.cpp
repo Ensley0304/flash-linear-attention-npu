@@ -10,9 +10,12 @@
 #include "aclnn_chunk_kda_fwd_v2.h"
 #include "chunk_kda_fwd_v2.h"
 #include "../../../chunk_kda_fwd_fused/op_host/op_api/chunk_kda_fwd_fused.h"
+#include "../../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_plan.h"
 
 #include <algorithm>
 #include <cstring>
+#include <cstdlib>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -30,6 +33,15 @@
 #include "opdev/platform.h"
 #include "opdev/tensor_view_utils.h"
 #include "graph/utils/type_utils.h"
+
+// These L0 helpers are exported by the target CANN 9.3 libopapi.so. Its public
+// SDK header bundle omits them; signatures were checked against that library
+// and the repository's GatherV2 compatibility declaration.
+namespace l0op {
+const aclTensor *GatherV2(const aclTensor *, int64_t, const aclTensor *, aclOpExecutor *, int, bool);
+const aclTensor *ScatterNdUpdate(const aclTensor *, const aclTensor *, const aclTensor *, bool, aclOpExecutor *);
+const aclTensor *ZerosLike(const aclTensor *, aclOpExecutor *);
+}
 
 using namespace op;
 

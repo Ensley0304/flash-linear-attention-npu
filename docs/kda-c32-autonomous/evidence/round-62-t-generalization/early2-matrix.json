@@ -1,0 +1,89 @@
+[
+  {
+    "id": "h4-t8192-cu-unaligned",
+    "heads": 4,
+    "tokens": 8192,
+    "cu": [
+      0,
+      1,
+      4097,
+      8192
+    ],
+    "expect_fast": false,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t32-one-chunk",
+    "heads": 4,
+    "tokens": 32,
+    "cu": null,
+    "expect_fast": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t33-empty-state",
+    "heads": 4,
+    "tokens": 33,
+    "cu": [
+      0,
+      0,
+      1,
+      33
+    ],
+    "expect_fast": false,
+    "performance": false,
+    "poison": true,
+    "initial": true,
+    "final": true
+  },
+  {
+    "id": "h8-t8193-dense-tail",
+    "heads": 8,
+    "tokens": 8193,
+    "cu": null,
+    "expect_fast": false,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t8192-cu-unaligned",
+    "heads": 8,
+    "tokens": 8192,
+    "cu": [
+      0,
+      1,
+      4097,
+      8192
+    ],
+    "expect_fast": false,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t32-one-chunk",
+    "heads": 8,
+    "tokens": 32,
+    "cu": null,
+    "expect_fast": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t33-empty-state",
+    "heads": 8,
+    "tokens": 33,
+    "cu": [
+      0,
+      0,
+      1,
+      33
+    ],
+    "expect_fast": false,
+    "performance": false,
+    "poison": true,
+    "initial": true,
+    "final": true
+  }
+]
