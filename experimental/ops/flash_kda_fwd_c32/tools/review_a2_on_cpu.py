@@ -8,7 +8,10 @@ from validate_public_native import tensor_sha,file_sha
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--contexts',type=Path,required=True)
-    p.add_argument('--output',type=Path,required=True);a=p.parse_args();a.output.mkdir(exist_ok=False)
+    p.add_argument('--output',type=Path,required=True);p.add_argument('--expected-cases',type=int,default=17)
+    a=p.parse_args();files=sorted(a.contexts.glob('*/result.json'))
+    assert len(files)==a.expected_cases,('incomplete input exchange',len(files),a.expected_cases)
+    a.output.mkdir(exist_ok=False)
     import torch
     torch.set_num_threads(1);sys.path.insert(0,str(ROOT/'tests'))
     from kda_mixed_tolerance import comparator
@@ -18,7 +21,7 @@ def main():
     def checkfile(path,digest):
         if path not in hashed:hashed[path]=file_sha(path)
         assert hashed[path]==digest,path
-    for result in sorted(a.contexts.glob('*/result.json')):
+    for result in files:
         d=json.loads(result.read_text());case=d['case'];assert d['functional_pass'] and d['output_nonfinite']==0
         f=result.with_name('actual.pt');assert file_sha(f)==d['actual_file_sha256']
         ctx=torch.load(f,map_location='cpu',weights_only=False);actual=ctx['actual_output']

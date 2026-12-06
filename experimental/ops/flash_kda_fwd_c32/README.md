@@ -1,6 +1,6 @@
 # FlashKdaFwdC32
 
-实验KDA完整C32推理前向，基于已独立验收的T泛化和20/40 CorePlan。S3已完成A3真实20/40迁移门禁，17请求覆盖全部14族；待协调独立接纳，FINAL20尚未开始。
+实验KDA完整C32推理前向，基于已独立验收的T泛化和20/40 CorePlan。S3已完成A3真实20/40迁移门禁，17请求覆盖全部14族；A3范围已独立接纳，A2补验见[a2-validation.md](docs/a2-validation.md)；跨平台接纳及FINAL20待协调。
 
 - [接口契约](docs/api.md)：前六位置参数、keyword-only、12返回，无chunk_size或客户核数参数。
 - [设计](docs/design.md)：单OpType、14数学family、20/24编译实例；公开策略保守使用已测20。

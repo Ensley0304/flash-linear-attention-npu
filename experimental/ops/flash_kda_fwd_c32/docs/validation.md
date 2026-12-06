@@ -1,13 +1,13 @@
 # S3 experimental 迁移验证
 
-2026-12-07，A3真实20 AIC/40 AIV的实现与设备门禁已收口，待协调独立接纳；FINAL20尚未开始。
+2026-12-07，A3真实20 AIC/40 AIV的实现与设备门禁已收口，A3范围已协调独立接纳；A2补块见[a2-validation.md](a2-validation.md)，待接纳剩余范围。FINAL20尚未开始。
 本阶段只迁移工程、描述符和公开错误处理，未修改S2数学、事件、槽数或CorePlan分工。
 
 ## 最终候选与调用链
 
 - 生产源码：`54db4f4c2c0450e315875cafc1a9658ba98c804c`，分支`codex/flash-kda-fwd-c32-experimental-a3`。
 - 实验wheel：`flash_linear_attention_npu_experimental_a3-0.1.0.dev0+9c537b2012b6-py3-none-linux_aarch64.whl`。
-- wheel SHA256：`47016313b87dd879641d01a0c1b0cf723b5d8f8e4ad2118450f0dd9c3fe43242`，957个RECORD条目全部核验。
+- wheel SHA256：`47016313b87dd879641d01a0c1b0cf723b5d8f8e4ad2118450f0dd9c3fe43242`，RECORD为957行，956项有哈希，均核验。
 - 单packed数学ELF SHA256：`31165f3edff416e25520c7f3c3872baf1a88e090acbf72a0e08818fa58311e28`，逐字节等v7；内含28个SDK key，实际默认20选key0..13。
 - 正式S2对照wheel SHA256：`ea593098c422ef97388ffaa595ffc1df7d789bc5034bb3ce09724b7dcdb358e4`。
 - Python→实验Stable dispatcher→两段新ACLNN→单OpType `FlashKdaFwdC32`→Host能力/168B packet→模板key→全量C32。

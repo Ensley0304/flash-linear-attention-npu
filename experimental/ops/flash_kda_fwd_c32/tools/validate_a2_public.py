@@ -69,11 +69,13 @@ def main():
         if case.get('negative_descriptors'):
             # Diagnostic-only creation of a real private-format tensor. Newer
             # torch_npu defaults otherwise replace this test allocation by ND.
-            old_internal=torch.npu.config.allow_internal_format
+            has_internal=hasattr(torch.npu.config,'allow_internal_format')
+            old_internal=getattr(torch.npu.config,'allow_internal_format',None)
             try:
-                torch.npu.config.allow_internal_format=True
+                if has_internal:torch.npu.config.allow_internal_format=True
                 python_rejections=negative_python(torch,flash_kda_fwd_c32,device,cu)
-            finally:torch.npu.config.allow_internal_format=old_internal
+            finally:
+                if has_internal:torch.npu.config.allow_internal_format=old_internal
         poisoned=canary(torch,device,cu,first,calls,api) if case.get('poison',True) else []
         assert raw_sha=={n:tensor_sha(v.cpu()) for n,v in zip(names,device)}
         assert metadata==[dict(shape=list(v.shape),stride=list(v.stride()),offset=v.storage_offset()) for v in device]
