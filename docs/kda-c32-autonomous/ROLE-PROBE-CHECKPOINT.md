@@ -65,8 +65,12 @@ The private diagnostic output pointer repurposes an unused final pointer
 only for this export=false test, never a production ABI change.
 
 Six actual readiness/lease waits have deterministic sparse sampling:
-first two chunks of each sequence and each64th chunk. All job/wait call
-counts remain explicit. Maxima are sampled maxima, not whole-run maxima.
+`chunk<2 || chunk%64==0`, using the concatenated/global C32 chunk coordinate
+(`Job.chunk`), not the sequence-local `Job.local`. This samples the first two
+global chunks and each64th global chunk. For this exact fixed case, sequence
+starts0/512/1536 all coincide with64-boundaries; the second chunk of sequences
+1 and2 is not specially sampled. All job/wait call counts remain explicit.
+Maxima are sampled maxima, not whole-run maxima.
 The exact poll/throttle loop is preserved; counters are local and dumped
 only after each actor completes. SYS_CNT ticks are retained without
 assuming AI Core GHz or subtracting different actors' clocks.
