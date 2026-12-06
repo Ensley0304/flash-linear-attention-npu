@@ -2,7 +2,7 @@
 import hashlib,statistics
 from pathlib import Path
 
-def analyze(r,case,selector,expected_package,rows,*,ordered_synchronized=False):
+def analyze(r,case,selector,expected_package,rows,*,ordered_synchronized=False,explicit_assignments=None):
     assert r['precision_pass'] and r['roundtrip_storage_verified'] and r['physical_chip']==selector
     assert Path(r['package']).parent==Path(expected_package)
     maps={k:v for k,v in r['mapped_libraries'].items() if str(expected_package).replace("\\","/") in k}
@@ -13,7 +13,11 @@ def analyze(r,case,selector,expected_package,rows,*,ordered_synchronized=False):
     c64_names=('ChunkKdaFwdPrepare','ChunkFwdH','ChunkKdaFwdFinalize')
     def is64(part):return len(part)==3 and all(row['Op Name'].endswith('_'+s+'_'+s) for row,s in zip(part,c64_names))
     assignments=[[] for c in r['calls']]
-    if ordered_synchronized:
+    if explicit_assignments is not None:
+        assert len(explicit_assignments)==len(r['calls'])
+        assert [i for part in explicit_assignments for i in part]==list(range(len(rows)))
+        assignments=explicit_assignments
+    elif ordered_synchronized:
         # All calls are serial and synchronize before returning. This mode is
         # restricted to native attention and ordinary complete C64 calls: their
         # exact task counts and ordered names are checked below. Consume every
@@ -74,8 +78,10 @@ def analyze(r,case,selector,expected_package,rows,*,ordered_synchronized=False):
     ratios=[]
     if groups:
         assert len(groups)==6
-        med=[g['kernel_median_us'] for g in groups];ratios=[med[0]/med[1],med[2]/med[1],med[4]/med[3],med[4]/med[5]]
+        med=[g['kernel_median_us'] for g in groups];ratios=[med[0]/med[1],med[2]/med[1],med[2]/med[3],med[4]/med[3],med[4]/med[5]]
     summary=dict(case=case['id'],config=case,physical_chip=selector,actual_fast=fast,actual_DUT_tasks=dut_tasks,DUT_task_pattern=dut_pattern,canary_task_patterns=canary_patterns,raw_task_count=len(rows),calls=call_rows,groups=groups,ratios=ratios,min_ratio=min(ratios) if ratios else None,C32_us=groups[1]['kernel_median_us'] if groups else None,C64_complete_us=groups[0]['kernel_median_us'] if groups else None,precision_pass=True,whole_pass=True,head_passes=len(r['heads']),seq_first_last_tail_passes=len(r['seq_first_last_tail_windows']),original_eight_control_uint8_equal=r['original_eight_control_uint8_equal'],output_nonfinite=0,guard_pass=True,private_mapped_libraries=maps,public_memory=r['public_memory'],cold_wall_us=r['cold_wall_us'],auxiliary_FP32_final_strict=r['auxiliary_FP32_final_strict'],ATK=False,all_raw_tasks_accounted=True,raw_task_call_timestamp_containment=True,parser_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
-    summary['raw_task_call_timestamp_containment']=not ordered_synchronized
+    summary['ratio_group_pairs']=[[0,1],[2,1],[2,3],[4,3],[4,5]] if groups else []
+    summary['raw_task_call_timestamp_containment']=not ordered_synchronized and explicit_assignments is None
     summary['raw_task_assignment']='ordered synchronized calls; exact native1/C64 ordered3; all rows consumed' if ordered_synchronized else 'strict raw timestamp containment in host call'
+    if explicit_assignments is not None:summary['raw_task_assignment']='unique repeated complete-DUT/canary pattern and ordered C64 triples; all rows consumed'
     return summary

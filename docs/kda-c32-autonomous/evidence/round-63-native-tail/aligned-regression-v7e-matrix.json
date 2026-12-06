@@ -1,0 +1,360 @@
+[
+  {
+    "id": "h4-t8192-dense",
+    "heads": 4,
+    "tokens": 8192,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t8192-varlen",
+    "heads": 4,
+    "tokens": 8192,
+    "cu": [
+      0,
+      1024,
+      3072,
+      8192
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t12288-dense",
+    "heads": 4,
+    "tokens": 12288,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h4-t12288-varlen",
+    "heads": 4,
+    "tokens": 12288,
+    "cu": [
+      0,
+      1536,
+      4608,
+      12288
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h4-t24576-dense",
+    "heads": 4,
+    "tokens": 24576,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h4-t24576-varlen",
+    "heads": 4,
+    "tokens": 24576,
+    "cu": [
+      0,
+      3072,
+      9216,
+      24576
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h4-t32768-dense",
+    "heads": 4,
+    "tokens": 32768,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h4-t32768-varlen",
+    "heads": 4,
+    "tokens": 32768,
+    "cu": [
+      0,
+      4096,
+      12288,
+      32768
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h4-t65536-dense",
+    "heads": 4,
+    "tokens": 65536,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h4-t65536-varlen",
+    "heads": 4,
+    "tokens": 65536,
+    "cu": [
+      0,
+      8192,
+      24576,
+      65536
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h4-t16384-dense",
+    "heads": 4,
+    "tokens": 16384,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true,
+    "source_context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-dense/context.pt"
+  },
+  {
+    "id": "h4-t16384-varlen",
+    "heads": 4,
+    "tokens": 16384,
+    "cu": [
+      0,
+      2048,
+      6144,
+      16384
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true,
+    "source_context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t16384-varlen/context.pt"
+  },
+  {
+    "id": "h4-t131072-dense",
+    "heads": 4,
+    "tokens": 131072,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true,
+    "source_context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-dense/context.pt"
+  },
+  {
+    "id": "h4-t131072-varlen",
+    "heads": 4,
+    "tokens": 131072,
+    "cu": [
+      0,
+      16384,
+      49152,
+      131072
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true,
+    "source_context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt"
+  },
+  {
+    "id": "h8-t8192-dense",
+    "heads": 8,
+    "tokens": 8192,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t8192-varlen",
+    "heads": 8,
+    "tokens": 8192,
+    "cu": [
+      0,
+      1024,
+      3072,
+      8192
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t12288-dense",
+    "heads": 8,
+    "tokens": 12288,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h8-t12288-varlen",
+    "heads": 8,
+    "tokens": 12288,
+    "cu": [
+      0,
+      1536,
+      4608,
+      12288
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h8-t24576-dense",
+    "heads": 8,
+    "tokens": 24576,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h8-t24576-varlen",
+    "heads": 8,
+    "tokens": 24576,
+    "cu": [
+      0,
+      3072,
+      9216,
+      24576
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h8-t32768-dense",
+    "heads": 8,
+    "tokens": 32768,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h8-t32768-varlen",
+    "heads": 8,
+    "tokens": 32768,
+    "cu": [
+      0,
+      4096,
+      12288,
+      32768
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h8-t65536-dense",
+    "heads": 8,
+    "tokens": 65536,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h8-t65536-varlen",
+    "heads": 8,
+    "tokens": 65536,
+    "cu": [
+      0,
+      8192,
+      24576,
+      65536
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": false
+  },
+  {
+    "id": "h8-t16384-dense",
+    "heads": 8,
+    "tokens": 16384,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true,
+    "source_context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-dense/context.pt"
+  },
+  {
+    "id": "h8-t16384-varlen",
+    "heads": 8,
+    "tokens": 16384,
+    "cu": [
+      0,
+      2048,
+      6144,
+      16384
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true,
+    "source_context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t16384-varlen/context.pt"
+  },
+  {
+    "id": "h8-t131072-dense",
+    "heads": 8,
+    "tokens": 131072,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true,
+    "source_context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-dense/context.pt"
+  },
+  {
+    "id": "h8-t131072-varlen",
+    "heads": 8,
+    "tokens": 131072,
+    "cu": [
+      0,
+      16384,
+      49152,
+      131072
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": true,
+    "poison": true,
+    "source_context": "/data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h8-t131072-varlen/context.pt"
+  }
+]

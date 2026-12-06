@@ -1,0 +1,268 @@
+[
+  {
+    "id": "h4-t64-aligned-short",
+    "heads": 4,
+    "tokens": 64,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t96-aligned-short",
+    "heads": 4,
+    "tokens": 96,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t224-aligned-short",
+    "heads": 4,
+    "tokens": 224,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t256-aligned-short",
+    "heads": 4,
+    "tokens": 256,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t288-aligned-short",
+    "heads": 4,
+    "tokens": 288,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t672-aligned-short",
+    "heads": 4,
+    "tokens": 672,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t224-cu-aligned-short",
+    "heads": 4,
+    "tokens": 224,
+    "cu": [
+      0,
+      32,
+      64,
+      224
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t256-cu-aligned-short",
+    "heads": 4,
+    "tokens": 256,
+    "cu": [
+      0,
+      32,
+      64,
+      256
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t672-cu-aligned-short",
+    "heads": 4,
+    "tokens": 672,
+    "cu": [
+      0,
+      32,
+      64,
+      672
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t131072-max-ceil-cu-tail",
+    "heads": 4,
+    "tokens": 131072,
+    "cu": [
+      0,
+      1,
+      2,
+      131072
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t64-aligned-short",
+    "heads": 8,
+    "tokens": 64,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t96-aligned-short",
+    "heads": 8,
+    "tokens": 96,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t224-aligned-short",
+    "heads": 8,
+    "tokens": 224,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t256-aligned-short",
+    "heads": 8,
+    "tokens": 256,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t288-aligned-short",
+    "heads": 8,
+    "tokens": 288,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t672-aligned-short",
+    "heads": 8,
+    "tokens": 672,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t224-cu-aligned-short",
+    "heads": 8,
+    "tokens": 224,
+    "cu": [
+      0,
+      32,
+      64,
+      224
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t256-cu-aligned-short",
+    "heads": 8,
+    "tokens": 256,
+    "cu": [
+      0,
+      32,
+      64,
+      256
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t672-cu-aligned-short",
+    "heads": 8,
+    "tokens": 672,
+    "cu": [
+      0,
+      32,
+      64,
+      672
+    ],
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t131072-max-ceil-cu-tail",
+    "heads": 8,
+    "tokens": 131072,
+    "cu": [
+      0,
+      1,
+      2,
+      131072
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t8193-single-seq-cu-tail",
+    "heads": 4,
+    "tokens": 8193,
+    "cu": [
+      0,
+      8193
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t8193-single-seq-cu-tail",
+    "heads": 8,
+    "tokens": 8193,
+    "cu": [
+      0,
+      8193
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  }
+]

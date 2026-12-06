@@ -15,7 +15,7 @@ def write(p,v):p.write_text(json.dumps(v,indent=2)+'\n')
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('python','expected-package','anchor-case','input-bank','output'):p.add_argument('--'+name,type=Path,required=True)
-    p.add_argument('--child',action='store_true');a=p.parse_args()
+    p.add_argument('--child',action='store_true');p.add_argument('--attention-only',action='store_true');a=p.parse_args()
     if not a.child:
         assert not a.output.exists();a.output.mkdir(parents=True)
         text=subprocess.check_output(['npu-smi','info'],text=True)
@@ -24,30 +24,13 @@ def main():
         (a.output/'availability.txt').write_text(text);os.environ['ASCEND_RT_VISIBLE_DEVICES']=str(selector);os.environ['KDA_A3_C32_NATIVE']='1'
         wrapper=a.output/'python.sh';wrapper.write_text('#!/bin/bash\nexec '+shlex.quote(str(a.python))+' "$@"\n')
         command=['bash',str(wrapper),str(Path(__file__).resolve()),'--child','--python',str(a.python),'--expected-package',str(a.expected_package),'--anchor-case',str(a.anchor_case),'--input-bank',str(a.input_bank),'--output',str(a.output/'accuracy')]
+        if a.attention_only:command.append('--attention-only')
         write(a.output/'launch.json',dict(command=command,selector=selector))
         sys.path.insert(0,str(ROOT/'tests'));from c32_profile_guard import collect,interference
         audit=collect(command,a.output/'profile',selector//2,selector%2,profiler_options=['--task-time=l0','--ai-core=off'])
-        r=json.loads((a.output/'accuracy/result.json').read_text());foreign=interference(audit,r['calls']);assert not foreign
-        write(a.output/'guard.json',dict(foreign=foreign,original_plus_minus_2seconds=True))
-        paths=list((a.output/'profile').rglob('op_summary_*.csv'));assert len(paths)==1
-        with paths[0].open(encoding='utf-8-sig',newline='') as f:rows=list(csv.DictReader(f))
-        assignment=[[] for c in r['calls']]
-        for i,row in enumerate(rows):
-            start=float(row['Task Start Time(us)']);end=start+float(row['Task Duration(us)'])
-            owners=[j for j,c in enumerate(r['calls']) if c['begin_unix_ns']/1000<=start and end<=c['end_unix_ns']/1000]
-            assert len(owners)==1,(i,owners);assignment[owners[0]].append(row)
-        receipts=[]
-        for call,part in zip(r['calls'],assignment):
-            names=[row['Op Name'] for row in part]
-            if call['empty']:
-                assert not any(any(s in n for s in ('KdaC32','ChunkKdaFwdPrepare','ChunkFwdH','ChunkKdaFwdFinalize')) for n in names),names
-                if not call['final']:assert not part,('attention-only empty call launched work',names)
-            else:
-                assert len(part)==1 and 'TryKdaChunkForwardNative_KdaC32H4DenseShort' in names[0]
-            receipts.append(dict(**call,task_count=len(part),task_names=names,kernel_us=sum(float(x['Task Duration(us)']) for x in part)))
-        assert sum(x['task_count'] for x in receipts)==len(rows)
-        write(a.output/'summary.json',dict(scope=__doc__,zero_cases=len(r['cases']),zero_public_calls=sum(c['empty'] for c in r['calls']),anchor_calls=sum(not c['empty'] for c in r['calls']),raw_task_count=len(rows),calls=receipts,guard_pass=True,all_raw_tasks_accounted=True,all_exact_empty_and_state_checks=True,no_P_H_O_for_T0=True,attention_only_T0_has_no_AIC_tasks=True,ATK=False))
-        print('ZERO_PUBLIC_COMPLETE',len(r['cases']),'cases',len(rows),'raw tasks including anchor',flush=True);return
+        from analyze_public_zero import process
+        process(a.output,a.output/'analysis-global')
+        return
     assert not a.output.exists();a.output.mkdir(parents=True)
     (a.output/'validator.py').write_bytes(Path(__file__).read_bytes())
     for name in ('public_dynamic_canary.py','public_dynamic_rejections.py'):(a.output/name).write_bytes(Path(__file__).with_name(name).read_bytes())
@@ -64,7 +47,7 @@ def main():
     for h in (4,8):
         for cu in (None,[0,0],[0,0,0,0]):
             for initial in (False,True):
-                for final in (False,True):
+                for final in ((False,) if a.attention_only else (False,True)):
                     spec=json.loads(template['inputs'][2]['range_values']);spec.update(B=1,H=h,HV=h,K=128,V=128,T=0,layout='BSND',chunk_size=32,seed=20261201,q_dtype='bf16',g_dtype='fp32',beta_dtype='fp32',data_profile='chunk32_fused',use_gate_in_kernel=True,safe_gate=True,lower_bound=-5.,dt_bias=True,use_qk_l2norm_in_kernel=True,use_beta_sigmoid_in_kernel=True,epsilon=1e-6,allow_neg_eigval=False,use_exp2=True,state_v_first=False,initial_state=initial,output_final_state=final,disable_recompute=False,return_intermediate_states=False,explicit_chunk_indices=False,cu_seqlens=','.join(map(str,cu)) if cu is not None else None,scale=128**-.5)
                     made=_prepare_inputs(spec,torch.empty(1,dtype=torch.bfloat16),torch.empty(1),high_precision=False,seed=20261201)
                     prepared.append((h,cu,initial,final,spec,made))

@@ -1,0 +1,462 @@
+[
+  {
+    "id": "h4-t15-short-tail",
+    "heads": 4,
+    "tokens": 15,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t16-short-tail",
+    "heads": 4,
+    "tokens": 16,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t17-short-tail",
+    "heads": 4,
+    "tokens": 17,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t31-short-tail",
+    "heads": 4,
+    "tokens": 31,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t8191-tail-dense",
+    "heads": 4,
+    "tokens": 8191,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t8191-tail-varlen",
+    "heads": 4,
+    "tokens": 8191,
+    "cu": [
+      0,
+      1023,
+      3071,
+      8191
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t8193-tail-dense",
+    "heads": 4,
+    "tokens": 8193,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t8193-tail-varlen",
+    "heads": 4,
+    "tokens": 8193,
+    "cu": [
+      0,
+      1024,
+      3072,
+      8193
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t16383-tail-dense",
+    "heads": 4,
+    "tokens": 16383,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t16383-tail-varlen",
+    "heads": 4,
+    "tokens": 16383,
+    "cu": [
+      0,
+      2047,
+      6143,
+      16383
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t16385-tail-dense",
+    "heads": 4,
+    "tokens": 16385,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t16385-tail-varlen",
+    "heads": 4,
+    "tokens": 16385,
+    "cu": [
+      0,
+      2048,
+      6144,
+      16385
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t131071-tail-dense",
+    "heads": 4,
+    "tokens": 131071,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t131071-tail-varlen",
+    "heads": 4,
+    "tokens": 131071,
+    "cu": [
+      0,
+      16383,
+      49151,
+      131071
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h4-t16416-boundary-dense",
+    "heads": 4,
+    "tokens": 16416,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t16416-boundary-varlen",
+    "heads": 4,
+    "tokens": 16416,
+    "cu": [
+      0,
+      2052,
+      6156,
+      16416
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t131040-boundary-dense",
+    "heads": 4,
+    "tokens": 131040,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t131040-boundary-varlen",
+    "heads": 4,
+    "tokens": 131040,
+    "cu": [
+      0,
+      16380,
+      49140,
+      131040
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h4-t8192-ragged-spans",
+    "heads": 4,
+    "tokens": 8192,
+    "cu": [
+      0,
+      1025,
+      3073,
+      8192
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t15-short-tail",
+    "heads": 8,
+    "tokens": 15,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t16-short-tail",
+    "heads": 8,
+    "tokens": 16,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t17-short-tail",
+    "heads": 8,
+    "tokens": 17,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t31-short-tail",
+    "heads": 8,
+    "tokens": 31,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t8191-tail-dense",
+    "heads": 8,
+    "tokens": 8191,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t8191-tail-varlen",
+    "heads": 8,
+    "tokens": 8191,
+    "cu": [
+      0,
+      1023,
+      3071,
+      8191
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t8193-tail-dense",
+    "heads": 8,
+    "tokens": 8193,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t8193-tail-varlen",
+    "heads": 8,
+    "tokens": 8193,
+    "cu": [
+      0,
+      1024,
+      3072,
+      8193
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t16383-tail-dense",
+    "heads": 8,
+    "tokens": 16383,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t16383-tail-varlen",
+    "heads": 8,
+    "tokens": 16383,
+    "cu": [
+      0,
+      2047,
+      6143,
+      16383
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t16385-tail-dense",
+    "heads": 8,
+    "tokens": 16385,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t16385-tail-varlen",
+    "heads": 8,
+    "tokens": 16385,
+    "cu": [
+      0,
+      2048,
+      6144,
+      16385
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t131071-tail-dense",
+    "heads": 8,
+    "tokens": 131071,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t131071-tail-varlen",
+    "heads": 8,
+    "tokens": 131071,
+    "cu": [
+      0,
+      16383,
+      49151,
+      131071
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  {
+    "id": "h8-t16416-boundary-dense",
+    "heads": 8,
+    "tokens": 16416,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t16416-boundary-varlen",
+    "heads": 8,
+    "tokens": 16416,
+    "cu": [
+      0,
+      2052,
+      6156,
+      16416
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t131040-boundary-dense",
+    "heads": 8,
+    "tokens": 131040,
+    "cu": null,
+    "expect_fast": true,
+    "expect_tail": false,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t131040-boundary-varlen",
+    "heads": 8,
+    "tokens": 131040,
+    "cu": [
+      0,
+      16380,
+      49140,
+      131040
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": false,
+    "poison": true
+  },
+  {
+    "id": "h8-t8192-ragged-spans",
+    "heads": 8,
+    "tokens": 8192,
+    "cu": [
+      0,
+      1025,
+      3073,
+      8192
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  }
+]

@@ -13,7 +13,7 @@ def main():
     a=p.parse_args();assert not a.output.exists() or a.reuse_collected;a.output.mkdir(parents=True,exist_ok=a.reuse_collected)
     assert os.environ.get('OMP_NUM_THREADS')==os.environ.get('MKL_NUM_THREADS')=='1'
     scripts=Path(__file__).parent
-    for name in ('run_public_dynamic.py','validate_public_dynamic.py'):
+    for name in ('run_public_dynamic.py','validate_public_dynamic.py','public_dynamic_analysis.py','public_dynamic_assignment.py'):
         if not (a.output/name).exists():shutil.copyfile(scripts/name,a.output/name)
     wrapper=a.output/'public-python.sh';wrapper.write_text('#!/bin/bash\nexec '+shlex.quote(str(a.python))+' "$@"\n')
     sys.path.insert(0,str(ROOT/'tests'));from c32_profile_guard import collect,interference
@@ -58,7 +58,10 @@ def main():
             csvs=list((out/'profile').rglob('op_summary_*.csv'));assert len(csvs)==1
             with csvs[0].open(encoding='utf-8-sig',newline='') as f:rows=list(csv.DictReader(f))
             from public_dynamic_analysis import analyze
-            summary=analyze(r,case,selector,a.expected_package,rows)
+            from public_dynamic_assignment import assign
+            indexes,assignment=assign(r,case,rows)
+            write(out/'assignment-proof.json',assignment)
+            summary=analyze(r,case,selector,a.expected_package,rows,explicit_assignments=indexes)
             write(out/'summary.json',summary);completed.append(summary);write(a.output/'summary.json',dict(scope='developer public dynamic T stage; complete raw calls, no filtering; not coordinator acceptance',completed=completed));status()
             print('DYNAMIC_COMPLETE',json.dumps({k:summary[k] for k in ('case','actual_fast','actual_DUT_tasks','raw_task_count','C32_us','C64_complete_us','min_ratio')}),flush=True)
         stage='complete';status()

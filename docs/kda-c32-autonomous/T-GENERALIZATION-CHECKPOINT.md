@@ -3,13 +3,13 @@
 
 ## 原生尾块进度（2026-12-06，尚未整阶段完成）
 
-用户已将本阶段改为所有整数0<=T<=131072；最后不足32行由C32内部尾块处理。新增七个独立Tail SDK family，原七个完整块family保留。v7e包内35个设备对象，原28个与round61逐字节一致；14个native对象（7原+7Tail）身份已核；102份实际CANN src_copy源码与canonical逐字节一致。完整块直接读原输入，只为各序列最后1..31行暂存小tile；整个前向仍一发20AIC/40AIV MIX，尾复制/barrier均计入。
+用户最初要求0<=T<=131072，最新明确本阶段可限定为1<=T<=131072，不再追加T=0工作；最后不足32行由C32内部尾块处理。新增七个独立Tail SDK family，原七个完整块family保留。v7e包内35个设备对象，原28个与round61逐字节一致；14个native对象（7原+7Tail）身份已核；102份实际CANN src_copy源码与canonical逐字节一致。完整块直接读原输入，只为各序列最后1..31行暂存小tile；整个前向仍一发20AIC/40AIV MIX，尾复制/barrier均计入。
 
 v7e run SHA c613c5dfff3d1ae761aef23042131b1d45b64575d02493a1c5666d84f5699833；wheel SHA acbb2407f74be4d524829a3bac09d88218146592f71b8d0e5f03d61d58f5bd68（16857901bytes，852条RECORD）。安装根/data/codex-kda-c32-t-generalization-a3-20261206/venv-v7e；具体对象见package-v7e/package-proof.json。build/source真实HEAD仍a8e6783+逐文件WIP，不能假称本地Git HEAD。
 
 17个同进程动态T/cu请求通过原FP64/case508 mixed、whole/head/各seq首尾、两种poison、输出/workspace canary、重复调用和非有限0，覆盖全部七个Tail family及1/32/33/65/96/8193/16385。原±2sec外部干扰守卫通过。455个raw task完整消费：同步串行调用按native1或C64有序P/H/F三条核算，不过滤cold/warm/canary；长采集的设备与主机时间戳偏差逐调用保留，不谎称严格timestamp containment。首版timestamp解析失败和原采集保留；无重采样，analysis-ordered-v2复算全部455条。H4 T16385 dense约2.893x，H8 T8193 dense约2.156x；H4极不均衡cu长例约1.718x，非统一1.8x。
 
-T=0首测发现SDK ZerosLike返回flat view，公开4D末态ViewCopy形状校验拒绝；正在v7f中恢复原shape后重新验证，不能写成T=0已通过。v7f仅host修复，七个Tail内核保持v7e。完整28项对齐回归及尾边界矩阵尚未完成，阶段不标complete，不启动无关优化。
+T=0作为历史兼容检查已结束：先发现SDK ZerosLike返回flat storage view，v7f修复reshape后又发现strided output含更大storage，v7g改用私有shape descriptor再zero+reshape。24组空输入/初态/末态/空cu的公开精确语义、poison/canary通过，57条全raw=1显式正长度anchor+56条状态操作；另12组attention-only空请求48次只产生1条anchor，无空请求设备task。原始失败和时间戳解析失败均保留。此项无需继续投入，不作为正长度阶段门槛；v7g所有14个native对象逐字节等v7e。当前v7g已完成22个正常对齐请求：原FP64/mixed、真实指定family、完整计时和原±2s守卫均过，1974个raw task全核算。下一项H8 T65536 dense在imports之前检测到共享芯片外来进程而安全中止，未启动该项NPU；这批22项不重算，只换空闲芯片补余6项。所有相邻C64/C32组五个比率均纳入最低值（包括g2/g3），不只保留旧四个比率。H4 8K var本批最低1.7858x，照实保留，新增T无统一1.8x承诺。完整尾边界与其它回退矩阵仍在运行，阶段不标complete，不启动无关优化。
 
 ## 以下为v6d历史记录
 

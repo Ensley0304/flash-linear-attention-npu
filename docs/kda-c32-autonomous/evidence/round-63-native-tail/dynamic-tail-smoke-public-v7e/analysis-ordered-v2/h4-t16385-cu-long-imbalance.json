@@ -1,0 +1,1191 @@
+{
+  "case": "h4-t16385-cu-long-imbalance",
+  "config": {
+    "id": "h4-t16385-cu-long-imbalance",
+    "heads": 4,
+    "tokens": 16385,
+    "cu": [
+      0,
+      1,
+      34,
+      16385
+    ],
+    "expect_fast": true,
+    "expect_tail": true,
+    "performance": true,
+    "poison": true
+  },
+  "physical_chip": 2,
+  "actual_fast": true,
+  "actual_DUT_tasks": 1,
+  "DUT_task_pattern": [
+    [
+      "aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuLongTail",
+      "N/A",
+      "20",
+      "40"
+    ]
+  ],
+  "canary_task_patterns": [],
+  "raw_task_count": 91,
+  "calls": [
+    {
+      "label": "DUT-correctness-0",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.69013705,
+      "end_monotonic": 95106.6953411,
+      "begin_unix_ns": 1796556287070656790,
+      "end_unix_ns": 1796556287075860050,
+      "wall_us": 5196.86,
+      "raw_start": 0,
+      "raw_end": 1,
+      "task_count": 1,
+      "kernel_us": 1684.811,
+      "task_us": [
+        1684.811
+      ],
+      "raw_start_minus_host_begin_us": -2866.25,
+      "raw_end_minus_host_end_us": -6384.75
+    },
+    {
+      "label": "DUT-correctness-1",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.69585118,
+      "end_monotonic": 95106.69800294,
+      "begin_unix_ns": 1796556287076369610,
+      "end_unix_ns": 1796556287078521290,
+      "wall_us": 2149.0,
+      "raw_start": 1,
+      "raw_end": 2,
+      "task_count": 1,
+      "kernel_us": 1677.912,
+      "task_us": [
+        1677.912
+      ],
+      "raw_start_minus_host_begin_us": -5905.25,
+      "raw_end_minus_host_end_us": -6379.0
+    },
+    {
+      "label": "C64-correctness",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.74311843,
+      "end_monotonic": 95106.74766963,
+      "begin_unix_ns": 1796556287123637270,
+      "end_unix_ns": 1796556287128188260,
+      "wall_us": 4546.78,
+      "raw_start": 2,
+      "raw_end": 5,
+      "task_count": 3,
+      "kernel_us": 2947.225,
+      "task_us": [
+        470.273,
+        2392.141,
+        84.811
+      ],
+      "raw_start_minus_host_begin_us": -4786.25,
+      "raw_end_minus_host_end_us": -6386.5
+    },
+    {
+      "label": "group-0-warm-0",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.77891569,
+      "end_monotonic": 95106.7823174,
+      "begin_unix_ns": 1796556287159434540,
+      "end_unix_ns": 1796556287162835970,
+      "wall_us": 3397.6,
+      "raw_start": 5,
+      "raw_end": 8,
+      "task_count": 3,
+      "kernel_us": 2990.74,
+      "task_us": [
+        471.312,
+        2428.877,
+        90.551
+      ],
+      "raw_start_minus_host_begin_us": -5981.0,
+      "raw_end_minus_host_end_us": -6388.25
+    },
+    {
+      "label": "group-0-warm-1",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.78232979,
+      "end_monotonic": 95106.78554578,
+      "begin_unix_ns": 1796556287162847650,
+      "end_unix_ns": 1796556287166064020,
+      "wall_us": 3214.13,
+      "raw_start": 8,
+      "raw_end": 11,
+      "task_count": 3,
+      "kernel_us": 2942.885,
+      "task_us": [
+        466.613,
+        2385.481,
+        90.791
+      ],
+      "raw_start_minus_host_begin_us": -6107.5,
+      "raw_end_minus_host_end_us": -6377.5
+    },
+    {
+      "label": "group-0-sample-0",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.78555634,
+      "end_monotonic": 95106.78873212,
+      "begin_unix_ns": 1796556287166074630,
+      "end_unix_ns": 1796556287169250400,
+      "wall_us": 3174.08,
+      "raw_start": 11,
+      "raw_end": 14,
+      "task_count": 3,
+      "kernel_us": 2929.146,
+      "task_us": [
+        467.813,
+        2371.862,
+        89.471
+      ],
+      "raw_start_minus_host_begin_us": -6143.5,
+      "raw_end_minus_host_end_us": -6386.25
+    },
+    {
+      "label": "group-0-sample-1",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.7887432,
+      "end_monotonic": 95106.79191624,
+      "begin_unix_ns": 1796556287169261140,
+      "end_unix_ns": 1796556287172434410,
+      "wall_us": 3171.9,
+      "raw_start": 14,
+      "raw_end": 17,
+      "task_count": 3,
+      "kernel_us": 2938.0460000000003,
+      "task_us": [
+        469.993,
+        2385.161,
+        82.892
+      ],
+      "raw_start_minus_host_begin_us": -6147.25,
+      "raw_end_minus_host_end_us": -6379.0
+    },
+    {
+      "label": "group-0-sample-2",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.79192505,
+      "end_monotonic": 95106.79514954,
+      "begin_unix_ns": 1796556287172443160,
+      "end_unix_ns": 1796556287175667470,
+      "wall_us": 3222.88,
+      "raw_start": 17,
+      "raw_end": 20,
+      "task_count": 3,
+      "kernel_us": 2987.102,
+      "task_us": [
+        469.433,
+        2426.578,
+        91.091
+      ],
+      "raw_start_minus_host_begin_us": -6152.0,
+      "raw_end_minus_host_end_us": -6385.5
+    },
+    {
+      "label": "group-0-sample-3",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.79515708,
+      "end_monotonic": 95106.79835715,
+      "begin_unix_ns": 1796556287175675230,
+      "end_unix_ns": 1796556287178875310,
+      "wall_us": 3198.53,
+      "raw_start": 20,
+      "raw_end": 23,
+      "task_count": 3,
+      "kernel_us": 2963.0840000000003,
+      "task_us": [
+        469.173,
+        2410.539,
+        83.372
+      ],
+      "raw_start_minus_host_begin_us": -6153.75,
+      "raw_end_minus_host_end_us": -6386.5
+    },
+    {
+      "label": "group-0-sample-4",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.79836533,
+      "end_monotonic": 95106.80152393,
+      "begin_unix_ns": 1796556287178883410,
+      "end_unix_ns": 1796556287182042110,
+      "wall_us": 3157.34,
+      "raw_start": 23,
+      "raw_end": 26,
+      "task_count": 3,
+      "kernel_us": 2939.045,
+      "task_us": [
+        465.333,
+        2383.821,
+        89.891
+      ],
+      "raw_start_minus_host_begin_us": -6164.25,
+      "raw_end_minus_host_end_us": -6379.5
+    },
+    {
+      "label": "group-1-warm-0",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.81391996,
+      "end_monotonic": 95106.81607792,
+      "begin_unix_ns": 1796556287194438780,
+      "end_unix_ns": 1796556287196596370,
+      "wall_us": 2154.8,
+      "raw_start": 26,
+      "raw_end": 27,
+      "task_count": 1,
+      "kernel_us": 1703.91,
+      "task_us": [
+        1703.91
+      ],
+      "raw_start_minus_host_begin_us": -5929.75,
+      "raw_end_minus_host_end_us": -6383.25
+    },
+    {
+      "label": "group-1-warm-1",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.81608567,
+      "end_monotonic": 95106.81812265,
+      "begin_unix_ns": 1796556287196603530,
+      "end_unix_ns": 1796556287198640660,
+      "wall_us": 2035.14,
+      "raw_start": 27,
+      "raw_end": 28,
+      "task_count": 1,
+      "kernel_us": 1696.91,
+      "task_us": [
+        1696.91
+      ],
+      "raw_start_minus_host_begin_us": -6043.25,
+      "raw_end_minus_host_end_us": -6383.5
+    },
+    {
+      "label": "group-1-sample-0",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.81813223,
+      "end_monotonic": 95106.82016419,
+      "begin_unix_ns": 1796556287198650110,
+      "end_unix_ns": 1796556287200682510,
+      "wall_us": 2030.58,
+      "raw_start": 28,
+      "raw_end": 29,
+      "task_count": 1,
+      "kernel_us": 1700.01,
+      "task_us": [
+        1700.01
+      ],
+      "raw_start_minus_host_begin_us": -6056.5,
+      "raw_end_minus_host_end_us": -6389.0
+    },
+    {
+      "label": "group-1-sample-1",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.82017539,
+      "end_monotonic": 95106.82215812,
+      "begin_unix_ns": 1796556287200693270,
+      "end_unix_ns": 1796556287202676370,
+      "wall_us": 1981.19,
+      "raw_start": 29,
+      "raw_end": 30,
+      "task_count": 1,
+      "kernel_us": 1664.234,
+      "task_us": [
+        1664.234
+      ],
+      "raw_start_minus_host_begin_us": -6066.5,
+      "raw_end_minus_host_end_us": -6385.25
+    },
+    {
+      "label": "group-1-sample-2",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.82216572,
+      "end_monotonic": 95106.82416406,
+      "begin_unix_ns": 1796556287202683590,
+      "end_unix_ns": 1796556287204682250,
+      "wall_us": 1996.98,
+      "raw_start": 30,
+      "raw_end": 31,
+      "task_count": 1,
+      "kernel_us": 1664.534,
+      "task_us": [
+        1664.534
+      ],
+      "raw_start_minus_host_begin_us": -6056.25,
+      "raw_end_minus_host_end_us": -6390.5
+    },
+    {
+      "label": "group-1-sample-3",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.8241718,
+      "end_monotonic": 95106.82616961,
+      "begin_unix_ns": 1796556287204689680,
+      "end_unix_ns": 1796556287206687800,
+      "wall_us": 1996.46,
+      "raw_start": 31,
+      "raw_end": 32,
+      "task_count": 1,
+      "kernel_us": 1668.333,
+      "task_us": [
+        1668.333
+      ],
+      "raw_start_minus_host_begin_us": -6053.5,
+      "raw_end_minus_host_end_us": -6383.25
+    },
+    {
+      "label": "group-1-sample-4",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.82617702,
+      "end_monotonic": 95106.82818798,
+      "begin_unix_ns": 1796556287206694980,
+      "end_unix_ns": 1796556287208706300,
+      "wall_us": 2009.55,
+      "raw_start": 32,
+      "raw_end": 33,
+      "task_count": 1,
+      "kernel_us": 1665.114,
+      "task_us": [
+        1665.114
+      ],
+      "raw_start_minus_host_begin_us": -6060.0,
+      "raw_end_minus_host_end_us": -6406.25
+    },
+    {
+      "label": "group-2-warm-0",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.84071305,
+      "end_monotonic": 95106.8440389,
+      "begin_unix_ns": 1796556287221231570,
+      "end_unix_ns": 1796556287224557370,
+      "wall_us": 3323.29,
+      "raw_start": 33,
+      "raw_end": 36,
+      "task_count": 3,
+      "kernel_us": 2922.328,
+      "task_us": [
+        460.434,
+        2373.363,
+        88.531
+      ],
+      "raw_start_minus_host_begin_us": -5983.0,
+      "raw_end_minus_host_end_us": -6382.5
+    },
+    {
+      "label": "group-2-warm-1",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.84404831,
+      "end_monotonic": 95106.84726442,
+      "begin_unix_ns": 1796556287224566230,
+      "end_unix_ns": 1796556287227782450,
+      "wall_us": 3214.77,
+      "raw_start": 36,
+      "raw_end": 39,
+      "task_count": 3,
+      "kernel_us": 2979.2819999999997,
+      "task_us": [
+        466.753,
+        2425.057,
+        87.472
+      ],
+      "raw_start_minus_host_begin_us": -6150.25,
+      "raw_end_minus_host_end_us": -6383.25
+    },
+    {
+      "label": "group-2-sample-0",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.84727393,
+      "end_monotonic": 95106.85050408,
+      "begin_unix_ns": 1796556287227791810,
+      "end_unix_ns": 1796556287231022230,
+      "wall_us": 3228.92,
+      "raw_start": 39,
+      "raw_end": 42,
+      "task_count": 3,
+      "kernel_us": 2981.201,
+      "task_us": [
+        467.313,
+        2424.457,
+        89.431
+      ],
+      "raw_start_minus_host_begin_us": -6144.75,
+      "raw_end_minus_host_end_us": -6390.0
+    },
+    {
+      "label": "group-2-sample-1",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.85051084,
+      "end_monotonic": 95106.85373328,
+      "begin_unix_ns": 1796556287231028930,
+      "end_unix_ns": 1796556287234251440,
+      "wall_us": 3220.98,
+      "raw_start": 42,
+      "raw_end": 45,
+      "task_count": 3,
+      "kernel_us": 2988.3810000000003,
+      "task_us": [
+        468.053,
+        2429.637,
+        90.691
+      ],
+      "raw_start_minus_host_begin_us": -6155.75,
+      "raw_end_minus_host_end_us": -6386.0
+    },
+    {
+      "label": "group-2-sample-2",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.85374252,
+      "end_monotonic": 95106.85689947,
+      "begin_unix_ns": 1796556287234260420,
+      "end_unix_ns": 1796556287237417440,
+      "wall_us": 3155.28,
+      "raw_start": 45,
+      "raw_end": 48,
+      "task_count": 3,
+      "kernel_us": 2934.0860000000002,
+      "task_us": [
+        464.093,
+        2382.802,
+        87.191
+      ],
+      "raw_start_minus_host_begin_us": -6163.25,
+      "raw_end_minus_host_end_us": -6382.5
+    },
+    {
+      "label": "group-2-sample-3",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.85690739,
+      "end_monotonic": 95106.86005758,
+      "begin_unix_ns": 1796556287237425300,
+      "end_unix_ns": 1796556287240575750,
+      "wall_us": 3149.0,
+      "raw_start": 48,
+      "raw_end": 51,
+      "task_count": 3,
+      "kernel_us": 2931.367,
+      "task_us": [
+        469.593,
+        2371.243,
+        90.531
+      ],
+      "raw_start_minus_host_begin_us": -6167.25,
+      "raw_end_minus_host_end_us": -6382.25
+    },
+    {
+      "label": "group-2-sample-4",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.86006525,
+      "end_monotonic": 95106.86327651,
+      "begin_unix_ns": 1796556287240583140,
+      "end_unix_ns": 1796556287243794690,
+      "wall_us": 3210.13,
+      "raw_start": 51,
+      "raw_end": 54,
+      "task_count": 3,
+      "kernel_us": 2982.761,
+      "task_us": [
+        469.093,
+        2425.317,
+        88.351
+      ],
+      "raw_start_minus_host_begin_us": -6161.0,
+      "raw_end_minus_host_end_us": -6385.75
+    },
+    {
+      "label": "group-3-warm-0",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.8756245,
+      "end_monotonic": 95106.87774762,
+      "begin_unix_ns": 1796556287256142940,
+      "end_unix_ns": 1796556287258266090,
+      "wall_us": 2120.27,
+      "raw_start": 54,
+      "raw_end": 55,
+      "task_count": 1,
+      "kernel_us": 1708.009,
+      "task_us": [
+        1708.009
+      ],
+      "raw_start_minus_host_begin_us": -5985.75,
+      "raw_end_minus_host_end_us": -6400.75
+    },
+    {
+      "label": "group-3-warm-1",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.87776166,
+      "end_monotonic": 95106.87984397,
+      "begin_unix_ns": 1796556287258279530,
+      "end_unix_ns": 1796556287260362120,
+      "wall_us": 2080.52,
+      "raw_start": 55,
+      "raw_end": 56,
+      "task_count": 1,
+      "kernel_us": 1696.63,
+      "task_us": [
+        1696.63
+      ],
+      "raw_start_minus_host_begin_us": -6005.75,
+      "raw_end_minus_host_end_us": -6391.5
+    },
+    {
+      "label": "group-3-sample-0",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.87985344,
+      "end_monotonic": 95106.88201276,
+      "begin_unix_ns": 1796556287260371360,
+      "end_unix_ns": 1796556287262531010,
+      "wall_us": 2157.63,
+      "raw_start": 56,
+      "raw_end": 57,
+      "task_count": 1,
+      "kernel_us": 1693.871,
+      "task_us": [
+        1693.871
+      ],
+      "raw_start_minus_host_begin_us": -5927.25,
+      "raw_end_minus_host_end_us": -6393.25
+    },
+    {
+      "label": "group-3-sample-1",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.88202362,
+      "end_monotonic": 95106.8840434,
+      "begin_unix_ns": 1796556287262541500,
+      "end_unix_ns": 1796556287264561390,
+      "wall_us": 2018.04,
+      "raw_start": 57,
+      "raw_end": 58,
+      "task_count": 1,
+      "kernel_us": 1688.451,
+      "task_us": [
+        1688.451
+      ],
+      "raw_start_minus_host_begin_us": -6059.5,
+      "raw_end_minus_host_end_us": -6391.0
+    },
+    {
+      "label": "group-3-sample-2",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.88405035,
+      "end_monotonic": 95106.88606601,
+      "begin_unix_ns": 1796556287264568290,
+      "end_unix_ns": 1796556287266584170,
+      "wall_us": 2014.09,
+      "raw_start": 58,
+      "raw_end": 59,
+      "task_count": 1,
+      "kernel_us": 1687.791,
+      "task_us": [
+        1687.791
+      ],
+      "raw_start_minus_host_begin_us": -6061.0,
+      "raw_end_minus_host_end_us": -6389.25
+    },
+    {
+      "label": "group-3-sample-3",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.88607314,
+      "end_monotonic": 95106.88808226,
+      "begin_unix_ns": 1796556287266591040,
+      "end_unix_ns": 1796556287268600550,
+      "wall_us": 2007.68,
+      "raw_start": 59,
+      "raw_end": 60,
+      "task_count": 1,
+      "kernel_us": 1686.312,
+      "task_us": [
+        1686.312
+      ],
+      "raw_start_minus_host_begin_us": -6066.25,
+      "raw_end_minus_host_end_us": -6389.5
+    },
+    {
+      "label": "group-3-sample-4",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.88808919,
+      "end_monotonic": 95106.89009834,
+      "begin_unix_ns": 1796556287268607090,
+      "end_unix_ns": 1796556287270616570,
+      "wall_us": 2007.37,
+      "raw_start": 60,
+      "raw_end": 61,
+      "task_count": 1,
+      "kernel_us": 1688.551,
+      "task_us": [
+        1688.551
+      ],
+      "raw_start_minus_host_begin_us": -6069.75,
+      "raw_end_minus_host_end_us": -6390.75
+    },
+    {
+      "label": "group-4-warm-0",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.9024176,
+      "end_monotonic": 95106.90569537,
+      "begin_unix_ns": 1796556287282936120,
+      "end_unix_ns": 1796556287286213820,
+      "wall_us": 3275.11,
+      "raw_start": 61,
+      "raw_end": 64,
+      "task_count": 3,
+      "kernel_us": 2975.5229999999997,
+      "task_us": [
+        460.874,
+        2426.238,
+        88.411
+      ],
+      "raw_start_minus_host_begin_us": -6089.5,
+      "raw_end_minus_host_end_us": -6387.75
+    },
+    {
+      "label": "group-4-warm-1",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.9057052,
+      "end_monotonic": 95106.90897318,
+      "begin_unix_ns": 1796556287286223080,
+      "end_unix_ns": 1796556287289491390,
+      "wall_us": 3266.37,
+      "raw_start": 64,
+      "raw_end": 67,
+      "task_count": 3,
+      "kernel_us": 2983.3219999999997,
+      "task_us": [
+        468.813,
+        2426.298,
+        88.211
+      ],
+      "raw_start_minus_host_begin_us": -6105.75,
+      "raw_end_minus_host_end_us": -6387.0
+    },
+    {
+      "label": "group-4-sample-0",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.90898308,
+      "end_monotonic": 95106.91215674,
+      "begin_unix_ns": 1796556287289500970,
+      "end_unix_ns": 1796556287292674650,
+      "wall_us": 3172.41,
+      "raw_start": 67,
+      "raw_end": 70,
+      "task_count": 3,
+      "kernel_us": 2935.8059999999996,
+      "task_us": [
+        466.234,
+        2381.941,
+        87.631
+      ],
+      "raw_start_minus_host_begin_us": -6152.25,
+      "raw_end_minus_host_end_us": -6386.25
+    },
+    {
+      "label": "group-4-sample-1",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.91216353,
+      "end_monotonic": 95106.91532989,
+      "begin_unix_ns": 1796556287292681410,
+      "end_unix_ns": 1796556287295848060,
+      "wall_us": 3165.16,
+      "raw_start": 70,
+      "raw_end": 73,
+      "task_count": 3,
+      "kernel_us": 2926.9880000000003,
+      "task_us": [
+        465.914,
+        2371.583,
+        89.491
+      ],
+      "raw_start_minus_host_begin_us": -6153.25,
+      "raw_end_minus_host_end_us": -6388.5
+    },
+    {
+      "label": "group-4-sample-2",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.91533782,
+      "end_monotonic": 95106.91857583,
+      "begin_unix_ns": 1796556287295855700,
+      "end_unix_ns": 1796556287299094040,
+      "wall_us": 3236.77,
+      "raw_start": 73,
+      "raw_end": 76,
+      "task_count": 3,
+      "kernel_us": 2987.66,
+      "task_us": [
+        471.852,
+        2426.997,
+        88.811
+      ],
+      "raw_start_minus_host_begin_us": -6139.25,
+      "raw_end_minus_host_end_us": -6386.5
+    },
+    {
+      "label": "group-4-sample-3",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.91858394,
+      "end_monotonic": 95106.92180946,
+      "begin_unix_ns": 1796556287299101830,
+      "end_unix_ns": 1796556287302327720,
+      "wall_us": 3224.15,
+      "raw_start": 76,
+      "raw_end": 79,
+      "task_count": 3,
+      "kernel_us": 2986.701,
+      "task_us": [
+        468.413,
+        2428.737,
+        89.551
+      ],
+      "raw_start_minus_host_begin_us": -6154.25,
+      "raw_end_minus_host_end_us": -6389.25
+    },
+    {
+      "label": "group-4-sample-4",
+      "requested_chunk": 64,
+      "begin_monotonic": 95106.92181739,
+      "end_monotonic": 95106.92503116,
+      "begin_unix_ns": 1796556287302335280,
+      "end_unix_ns": 1796556287305549350,
+      "wall_us": 3212.57,
+      "raw_start": 79,
+      "raw_end": 82,
+      "task_count": 3,
+      "kernel_us": 2982.781,
+      "task_us": [
+        469.093,
+        2425.377,
+        88.311
+      ],
+      "raw_start_minus_host_begin_us": -6162.25,
+      "raw_end_minus_host_end_us": -6389.5
+    },
+    {
+      "label": "group-5-warm-0",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.93732996,
+      "end_monotonic": 95106.93945721,
+      "begin_unix_ns": 1796556287317848290,
+      "end_unix_ns": 1796556287319975540,
+      "wall_us": 2124.76,
+      "raw_start": 82,
+      "raw_end": 83,
+      "task_count": 1,
+      "kernel_us": 1715.728,
+      "task_us": [
+        1715.728
+      ],
+      "raw_start_minus_host_begin_us": -5980.25,
+      "raw_end_minus_host_end_us": -6391.75
+    },
+    {
+      "label": "group-5-warm-1",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.9394648,
+      "end_monotonic": 95106.94152967,
+      "begin_unix_ns": 1796556287319982660,
+      "end_unix_ns": 1796556287322048070,
+      "wall_us": 2063.01,
+      "raw_start": 83,
+      "raw_end": 84,
+      "task_count": 1,
+      "kernel_us": 1708.05,
+      "task_us": [
+        1708.05
+      ],
+      "raw_start_minus_host_begin_us": -6040.0,
+      "raw_end_minus_host_end_us": -6397.25
+    },
+    {
+      "label": "group-5-sample-0",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.94153773,
+      "end_monotonic": 95106.94357866,
+      "begin_unix_ns": 1796556287322055610,
+      "end_unix_ns": 1796556287324096880,
+      "wall_us": 2039.38,
+      "raw_start": 84,
+      "raw_end": 85,
+      "task_count": 1,
+      "kernel_us": 1709.349,
+      "task_us": [
+        1709.349
+      ],
+      "raw_start_minus_host_begin_us": -6059.0,
+      "raw_end_minus_host_end_us": -6391.25
+    },
+    {
+      "label": "group-5-sample-1",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.94358892,
+      "end_monotonic": 95106.94566054,
+      "begin_unix_ns": 1796556287324106810,
+      "end_unix_ns": 1796556287326178750,
+      "wall_us": 2070.14,
+      "raw_start": 85,
+      "raw_end": 86,
+      "task_count": 1,
+      "kernel_us": 1736.306,
+      "task_us": [
+        1736.306
+      ],
+      "raw_start_minus_host_begin_us": -6061.75,
+      "raw_end_minus_host_end_us": -6397.5
+    },
+    {
+      "label": "group-5-sample-2",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.9456675,
+      "end_monotonic": 95106.94773803,
+      "begin_unix_ns": 1796556287326185370,
+      "end_unix_ns": 1796556287328256210,
+      "wall_us": 2069.14,
+      "raw_start": 86,
+      "raw_end": 87,
+      "task_count": 1,
+      "kernel_us": 1738.126,
+      "task_us": [
+        1738.126
+      ],
+      "raw_start_minus_host_begin_us": -6057.5,
+      "raw_end_minus_host_end_us": -6390.25
+    },
+    {
+      "label": "group-5-sample-3",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.94774493,
+      "end_monotonic": 95106.94984498,
+      "begin_unix_ns": 1796556287328262810,
+      "end_unix_ns": 1796556287330363160,
+      "wall_us": 2098.5,
+      "raw_start": 87,
+      "raw_end": 88,
+      "task_count": 1,
+      "kernel_us": 1734.807,
+      "task_us": [
+        1734.807
+      ],
+      "raw_start_minus_host_begin_us": -6031.25,
+      "raw_end_minus_host_end_us": -6397.0
+    },
+    {
+      "label": "group-5-sample-4",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.94985225,
+      "end_monotonic": 95106.951968,
+      "begin_unix_ns": 1796556287330370120,
+      "end_unix_ns": 1796556287332486400,
+      "wall_us": 2114.19,
+      "raw_start": 88,
+      "raw_end": 89,
+      "task_count": 1,
+      "kernel_us": 1737.127,
+      "task_us": [
+        1737.127
+      ],
+      "raw_start_minus_host_begin_us": -6020.0,
+      "raw_end_minus_host_end_us": -6399.25
+    },
+    {
+      "label": "DUT-public-ACLNN-canary-0",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.96697893,
+      "end_monotonic": 95106.97206315,
+      "begin_unix_ns": 1796556287347497300,
+      "end_unix_ns": 1796556287352581690,
+      "wall_us": 5079.54,
+      "raw_start": 89,
+      "raw_end": 90,
+      "task_count": 1,
+      "kernel_us": 1710.109,
+      "task_us": [
+        1710.109
+      ],
+      "raw_start_minus_host_begin_us": -3020.25,
+      "raw_end_minus_host_end_us": -6394.75
+    },
+    {
+      "label": "DUT-public-ACLNN-canary-1",
+      "requested_chunk": 32,
+      "begin_monotonic": 95106.98925729,
+      "end_monotonic": 95106.99305165,
+      "begin_unix_ns": 1796556287369775720,
+      "end_unix_ns": 1796556287373570230,
+      "wall_us": 3789.83,
+      "raw_start": 90,
+      "raw_end": 91,
+      "task_count": 1,
+      "kernel_us": 1716.589,
+      "task_us": [
+        1716.589
+      ],
+      "raw_start_minus_host_begin_us": -4322.0,
+      "raw_end_minus_host_end_us": -6400.0
+    }
+  ],
+  "groups": [
+    {
+      "index": 0,
+      "requested_chunk": 64,
+      "warmup": 2,
+      "repeat": 5,
+      "wall_us": [
+        3174.08,
+        3171.9,
+        3222.88,
+        3198.53,
+        3157.34
+      ],
+      "kernel_samples_us": [
+        2929.146,
+        2938.0460000000003,
+        2987.102,
+        2963.0840000000003,
+        2939.045
+      ],
+      "kernel_median_us": 2939.045,
+      "wall_median_us": 3174.08
+    },
+    {
+      "index": 1,
+      "requested_chunk": 32,
+      "warmup": 2,
+      "repeat": 5,
+      "wall_us": [
+        2030.58,
+        1981.19,
+        1996.98,
+        1996.46,
+        2009.55
+      ],
+      "kernel_samples_us": [
+        1700.01,
+        1664.234,
+        1664.534,
+        1668.333,
+        1665.114
+      ],
+      "kernel_median_us": 1665.114,
+      "wall_median_us": 1996.98
+    },
+    {
+      "index": 2,
+      "requested_chunk": 64,
+      "warmup": 2,
+      "repeat": 5,
+      "wall_us": [
+        3228.92,
+        3220.98,
+        3155.28,
+        3149.0,
+        3210.13
+      ],
+      "kernel_samples_us": [
+        2981.201,
+        2988.3810000000003,
+        2934.0860000000002,
+        2931.367,
+        2982.761
+      ],
+      "kernel_median_us": 2981.201,
+      "wall_median_us": 3210.13
+    },
+    {
+      "index": 3,
+      "requested_chunk": 32,
+      "warmup": 2,
+      "repeat": 5,
+      "wall_us": [
+        2157.63,
+        2018.04,
+        2014.09,
+        2007.68,
+        2007.37
+      ],
+      "kernel_samples_us": [
+        1693.871,
+        1688.451,
+        1687.791,
+        1686.312,
+        1688.551
+      ],
+      "kernel_median_us": 1688.451,
+      "wall_median_us": 2014.09
+    },
+    {
+      "index": 4,
+      "requested_chunk": 64,
+      "warmup": 2,
+      "repeat": 5,
+      "wall_us": [
+        3172.41,
+        3165.16,
+        3236.77,
+        3224.15,
+        3212.57
+      ],
+      "kernel_samples_us": [
+        2935.8059999999996,
+        2926.9880000000003,
+        2987.66,
+        2986.701,
+        2982.781
+      ],
+      "kernel_median_us": 2982.781,
+      "wall_median_us": 3212.57
+    },
+    {
+      "index": 5,
+      "requested_chunk": 32,
+      "warmup": 2,
+      "repeat": 5,
+      "wall_us": [
+        2039.38,
+        2070.14,
+        2069.14,
+        2098.5,
+        2114.19
+      ],
+      "kernel_samples_us": [
+        1709.349,
+        1736.306,
+        1738.126,
+        1734.807,
+        1737.127
+      ],
+      "kernel_median_us": 1736.306,
+      "wall_median_us": 2070.14
+    }
+  ],
+  "ratios": [
+    1.7650713404607732,
+    1.7903885259507757,
+    1.7665783608763297,
+    1.7178890126509958
+  ],
+  "min_ratio": 1.7178890126509958,
+  "C32_us": 1665.114,
+  "C64_complete_us": 2939.045,
+  "precision_pass": true,
+  "whole_pass": true,
+  "head_passes": 4,
+  "seq_first_last_tail_passes": 120,
+  "original_eight_control_uint8_equal": null,
+  "output_nonfinite": 0,
+  "guard_pass": true,
+  "private_mapped_libraries": {
+    "/data/codex-kda-c32-t-generalization-a3-20261206/venv-v7e/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "d9d2ad187c785395ce2f616c93777ebb8b37a107e1139166c6c15ec34990ac0a",
+    "/data/codex-kda-c32-t-generalization-a3-20261206/venv-v7e/lib/python3.12/site-packages/fla_npu/libfla_npu_stable.so": "0c3bb01894635ff271ad4a23e2d0d921321bff15a135272542f0f5423c944b63",
+    "/data/codex-kda-c32-t-generalization-a3-20261206/venv-v7e/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "d9d2ad187c785395ce2f616c93777ebb8b37a107e1139166c6c15ec34990ac0a",
+    "/data/codex-kda-c32-t-generalization-a3-20261206/venv-v7e/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "2096d813db49650fef9cf0ec5f811eb1cafc50c58106384d0638d7e9a2082a18",
+    "/data/codex-kda-c32-t-generalization-a3-20261206/venv-v7e/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so": "2ae44b50ae90a381aec731d0ebcdb0e442693087df670f4979a0c955ea446036"
+  },
+  "public_memory": {
+    "scope": "torch allocator around two public C32 calls; before C64",
+    "resident_before_bytes": 85219328,
+    "peak_allocated_bytes": 146601472,
+    "peak_reserved_bytes": 465567744
+  },
+  "cold_wall_us": [
+    5196.86,
+    2149.0
+  ],
+  "auxiliary_FP32_final_strict": null,
+  "ATK": false,
+  "all_raw_tasks_accounted": true,
+  "raw_task_call_timestamp_containment": false,
+  "parser_sha256": "e185aa4df5df9a5a8ddc0d41266fb6b0746f36a36f6c3c831464803158bb106f",
+  "raw_task_assignment": "ordered synchronized calls; exact native1/C64 ordered3; all rows consumed",
+  "global_raw_csv": "/data/codex-kda-c32-t-generalization-a3-20261206/dynamic-tail-smoke-public-v7e/profile/all-cases/PROF_000001_20261206192249837_01660554QMHIBFPC/mindstudio_profiler_output/op_summary_20261206192517.csv",
+  "global_raw_row_indexes": [
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272
+  ],
+  "same_process_dynamic_T": true
+}

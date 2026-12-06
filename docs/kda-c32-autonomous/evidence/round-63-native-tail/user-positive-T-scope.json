@@ -1,0 +1,6 @@
+{
+  "scope": "1<=T<=131072; all positive integer lengths, native C32 partial chunks; no further T0 work",
+  "user": "T可以限定为大于0啊？有T可能等于0的情况吗",
+  "inflight": "zero-attention probe already finished; 28 aligned positive requests active on v7g; then tail boundaries",
+  "preserved": "cu empty spans with positive total T retain complete state-correct fallback"
+}

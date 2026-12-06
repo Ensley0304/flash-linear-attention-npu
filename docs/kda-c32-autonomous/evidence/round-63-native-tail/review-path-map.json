@@ -1,0 +1,212 @@
+[
+  {
+    "remote_archive_member": "build-v7g/build-proof.json",
+    "local": "build-v7g/build-proof.json",
+    "sha256": "77af6d1ccdb24f6762d77ad0cd281c08f9cacddb2d841be3d9e3795612ed163e"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t1-dense-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t1-dense-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t1-dense.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t1-dense.json",
+    "sha256": "5a41504437e7d3fac3ace16534acb59f2bef02b7c96969728b6c0cbed19367a0"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t16385-cu-long-imbalance-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t16385-cu-long-imbalance-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t16385-cu-long-imbalance.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t16385-cu-long-imbalance.json",
+    "sha256": "dc4334e8228785e33eb2e0b32c0ced435d84ff0901174dee6ad6ae8104c3dcd4"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t16385-dense-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t16385-dense-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t16385-dense.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t16385-dense.json",
+    "sha256": "f08b66ad184d10e79e3e7ac4e02eb885a98796444fe826565c611dd50ef41ba0"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t32-dense-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t32-dense-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t32-dense.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t32-dense.json",
+    "sha256": "2e28d4f3f061ecf7dacae9a709fedf45001ce9cbf77c8c77015626380dcee4ff"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t33-dense-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t33-dense-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t33-dense.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t33-dense.json",
+    "sha256": "9578d240187a24f52f7c931983aebc6889e6bf6d8eeeb780fa6a21390a3679bb"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t65-dense-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t65-dense-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t65-dense.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t65-dense.json",
+    "sha256": "e359dbd83b82d1f72a456675bd2f60407a02e2e09f9de231be18500579a1bc0c"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t96-cu-a-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t96-cu-a-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t96-cu-a.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t96-cu-a.json",
+    "sha256": "568002560e15e3b48255303ba9883dccbb4544ccb17cfab4ca863d6def055fdb"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t96-cu-b-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t96-cu-b-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t96-cu-b.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h4-t96-cu-b.json",
+    "sha256": "a7dd919148f1e5a58ebfdd99baf40399d5670c8fb6a288ab0f46874fe3e30ff1"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t1-dense-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t1-dense-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t1-dense.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t1-dense.json",
+    "sha256": "215ab82a86501ce24dac5b562e8ffc88a9be59ecc9af7bb4f073773300672dc3"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t16385-cu-long-imbalance-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t16385-cu-long-imbalance-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t16385-cu-long-imbalance.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t16385-cu-long-imbalance.json",
+    "sha256": "4ea55f54fb9a34797a1bb09757f385d7e27d5a3929c82f632bd7e12a4f9bc5e5"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t32-dense-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t32-dense-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t32-dense.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t32-dense.json",
+    "sha256": "fd2fe9cb21221675326524e45c9aad7cf6d4787635fa58a5495e866c80381837"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t33-dense-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t33-dense-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t33-dense.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t33-dense.json",
+    "sha256": "99418db7b8ee1bf10e9ea1fbc8a755a7b2cb488696ab81482489b090f2a2af12"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t64-cu-three-tail-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t64-cu-three-tail-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t64-cu-three-tail.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t64-cu-three-tail.json",
+    "sha256": "7697919f257e9dec8db2f5d2eca95c94ca3fe08d73cef05790824a29b9a5a1c2"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t65-dense-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t65-dense-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t65-dense.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t65-dense.json",
+    "sha256": "52e898b89eb51f7d8a341e2856b03c4a3f3651174ec657a5f57f85afd11362ba"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t8193-dense-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t8193-dense-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t8193-dense.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t8193-dense.json",
+    "sha256": "4aa9099eec6fb3780f22fd02ea10add03faf129430d62db6f6e0ae48c3f878b4"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t96-cu-a-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t96-cu-a-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t96-cu-a.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t96-cu-a.json",
+    "sha256": "0ba56f3219c201c7e050b0675c1d889cd8ed08bcf2ef6f3c73bef05ccd15c057"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t96-cu-b-guard.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t96-cu-b-guard.json",
+    "sha256": "3c09edea69e20154dfda796791cd92db95b06272800294a5fbd14b29a1775d7b"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t96-cu-b.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/h8-t96-cu-b.json",
+    "sha256": "390bb7013e5bfeb4636f14c76cf6a0d5c2f882ba6aa9714582acb61c26221cdd"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/summary.json",
+    "local": "dynamic-tail-smoke-public-v7e/analysis-ordered-v2/summary.json",
+    "sha256": "8c9e93da4e9f3dd4a1b1e00cfb93b08a70f1a2e453fac187c2f45e0471944163"
+  },
+  {
+    "remote_archive_member": "dynamic-tail-smoke-public-v7e/profile/all-cases/PROF_000001_20261206192249837_01660554QMHIBFPC/mindstudio_profiler_output/op_summary_20261206192517.csv",
+    "local": "raw-csv/dynamic-tail-smoke-public-v7e-op_summary_20261206192517.csv",
+    "sha256": "ea557db26802f2ba17f97f714bb5bb87e8954a052755e2cef7f684539f989ded"
+  },
+  {
+    "remote_archive_member": "package-v7g/package-proof.json",
+    "local": "package-v7g/package-proof.json",
+    "sha256": "c7aa51b16140e16bf7817b8617d56f6b095c96919d94ba9747bc2d4f333f2022"
+  },
+  {
+    "remote_archive_member": "source-closure-v7g.json",
+    "local": "source-closure-v7g.json",
+    "sha256": "9272333d3d58f1c810b78b6227aa794033e889194a51390e64de5a59f6e58d86"
+  },
+  {
+    "remote_archive_member": "zero-attention-public-v7g/profile/all-cases/PROF_000001_20261206193818780_01768669NRKBDQCD/mindstudio_profiler_output/op_summary_20261206193835.csv",
+    "local": "raw-csv/zero-attention-public-v7g-op_summary_20261206193835.csv",
+    "sha256": "17eb88a264f6c6426fe8d753334237854f46092db0a55cf34b436a14b68c7d36"
+  },
+  {
+    "remote_archive_member": "zero-public-v7g/analysis-global-v2/summary.json",
+    "local": "zero-public-v7g/analysis-global-v2/summary.json",
+    "sha256": "5f903e8f2afc106e7bb4a9a2a739a40dad9f63b1528aa0e9458f6829ceb798e5"
+  },
+  {
+    "remote_archive_member": "zero-public-v7g/profile/all-cases/PROF_000001_20261206193549770_01746186CIALFBPP/mindstudio_profiler_output/op_summary_20261206193610.csv",
+    "local": "raw-csv/zero-public-v7g-op_summary_20261206193610.csv",
+    "sha256": "20ff1b91bb94a093da812a8135a3c6f70fb8d370ade18e1e15832cd62d464b51"
+  }
+]
