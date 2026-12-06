@@ -1,0 +1,4 @@
+2026-12-06 15:03:01 [INFO] [msprof_cpp_pipeline.py:117] - Run full C pipeline for /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v1/h4-t131072-varlen/profile/all-cases/PROF_000001_20261206150233235_02198280CGKPONQI.
+2026-12-06 15:03:01 [INFO] [msprof_cpp_pipeline.py:125] - Full C pipeline completed for /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v1/h4-t131072-varlen/profile/all-cases/PROF_000001_20261206150233235_02198280CGKPONQI.
+2026-12-06 15:03:02 [INFO] [msprof_cpp_pipeline.py:117] - Run full C pipeline for /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v1/h4-t131072-varlen/profile/all-cases/PROF_000001_20261206150233235_02198280CGKPONQI.
+2026-12-06 15:03:02 [INFO] [msprof_cpp_pipeline.py:125] - Full C pipeline completed for /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v1/h4-t131072-varlen/profile/all-cases/PROF_000001_20261206150233235_02198280CGKPONQI.

@@ -1,0 +1,571 @@
+{
+  "scope": "normal public chunk_kda_fwd, original raw inputs and original FP64/mixed; not ATK",
+  "case": "h4-t16384-dense",
+  "package": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/__init__.py",
+  "physical_chip": 2,
+  "repeat_uint8_equal": true,
+  "direct_uint8_equal": true,
+  "direct_uint8_required": true,
+  "public_poison_test": false,
+  "output_nonfinite": 0,
+  "original_mixed": {
+    "filename": "attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": -5.503311695242985e-11,
+    "max_abs_diff": 4.176353104412556e-05,
+    "max_abs_idx": 6507645,
+    "max_rel_diff": 0.0
+  },
+  "original_rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  },
+  "precision_pass": true,
+  "heads": [
+    {
+      "head": 0,
+      "original_mixed": {
+        "filename": "head_0",
+        "result": true,
+        "error_info": "",
+        "error_balance": 9.487960417331465e-10,
+        "max_abs_diff": 4.176353104412556e-05,
+        "max_abs_idx": 1627005,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "head": 1,
+      "original_mixed": {
+        "filename": "head_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": 1.858945886112906e-09,
+        "max_abs_diff": 3.469851799309254e-05,
+        "max_abs_idx": 338781,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "head": 2,
+      "original_mixed": {
+        "filename": "head_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.3729598569156565e-09,
+        "max_abs_diff": 3.1138304620981216e-05,
+        "max_abs_idx": 619066,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "head": 3,
+      "original_mixed": {
+        "filename": "head_3",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.6549162040746523e-09,
+        "max_abs_diff": 3.5828910768032074e-05,
+        "max_abs_idx": 446036,
+        "max_rel_diff": 0.0
+      }
+    }
+  ],
+  "boundary_windows": [
+    {
+      "sequence": 0,
+      "head": 0,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_0_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": 2.0001404976710546e-08,
+        "max_abs_diff": 1.1484255082905293e-05,
+        "max_abs_idx": 989,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 0,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_0_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": 4.911242079685962e-09,
+        "max_abs_diff": 1.2798001989722252e-05,
+        "max_abs_idx": 6517,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 0,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_0_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": -2.595390791171326e-09,
+        "max_abs_diff": 1.2798001989722252e-05,
+        "max_abs_idx": 6517,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 0,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_0_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": -3.1442479730969808e-09,
+        "max_abs_diff": 2.167816273868084e-05,
+        "max_abs_idx": 26928,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 1,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_1_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": 4.3031484153743804e-08,
+        "max_abs_diff": 1.1026917491108179e-05,
+        "max_abs_idx": 3000,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 1,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_1_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": 9.768300834878119e-09,
+        "max_abs_diff": 1.6304897144436836e-05,
+        "max_abs_idx": 6661,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 1,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_1_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.4828721361936914e-08,
+        "max_abs_diff": 1.973169855773449e-05,
+        "max_abs_idx": 13475,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 1,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_1_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.749959466224027e-08,
+        "max_abs_diff": 2.3550237528979778e-05,
+        "max_abs_idx": 24340,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 2,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_2_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": 1.7223445780700786e-08,
+        "max_abs_diff": 1.4671124517917633e-05,
+        "max_abs_idx": 3183,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 2,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_2_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": 1.3507790441735779e-08,
+        "max_abs_diff": 1.8274295143783092e-05,
+        "max_abs_idx": 7154,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 2,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_2_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.90385875953325e-08,
+        "max_abs_diff": 1.9014347344636917e-05,
+        "max_abs_idx": 10338,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 2,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_2_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": -1.630445223277377e-09,
+        "max_abs_diff": 1.9014347344636917e-05,
+        "max_abs_idx": 10338,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 3,
+      "chunks": 1,
+      "start": 0,
+      "end": 32,
+      "original_mixed": {
+        "filename": "boundary_0_3_1",
+        "result": true,
+        "error_info": "",
+        "error_balance": 5.754801968294032e-09,
+        "max_abs_diff": 1.2004864402115345e-05,
+        "max_abs_idx": 2978,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 3,
+      "chunks": 2,
+      "start": 0,
+      "end": 64,
+      "original_mixed": {
+        "filename": "boundary_0_3_2",
+        "result": true,
+        "error_info": "",
+        "error_balance": 4.153917387839101e-08,
+        "max_abs_diff": 1.892959699034691e-05,
+        "max_abs_idx": 4702,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 3,
+      "chunks": 4,
+      "start": 0,
+      "end": 128,
+      "original_mixed": {
+        "filename": "boundary_0_3_4",
+        "result": true,
+        "error_info": "",
+        "error_balance": 1.094142021429434e-08,
+        "max_abs_diff": 1.892959699034691e-05,
+        "max_abs_idx": 4702,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "sequence": 0,
+      "head": 3,
+      "chunks": 8,
+      "start": 0,
+      "end": 256,
+      "original_mixed": {
+        "filename": "boundary_0_3_8",
+        "result": true,
+        "error_info": "",
+        "error_balance": 1.143267036596285e-09,
+        "max_abs_diff": 1.892959699034691e-05,
+        "max_abs_idx": 4702,
+        "max_rel_diff": 0.0
+      }
+    }
+  ],
+  "negative_controls": [
+    {
+      "kind": "all_zero",
+      "original_mixed": {
+        "filename": "negative_zero",
+        "result": false,
+        "error_info": "\u5c0f\u503c\u57df\u6700\u5927\u7edd\u5bf9\u8bef\u5dee\u4e3a0.004800369963049889, \u8d85\u8fc7\u9608\u503c0.00396728515625.\n",
+        "error_balance": 5.539409642096871e-08,
+        "max_abs_diff": 0.004800369963049889,
+        "max_abs_idx": 4988039,
+        "max_rel_diff": 0.0
+      }
+    },
+    {
+      "kind": "missing_head0",
+      "original_mixed": {
+        "filename": "negative_missing_head0",
+        "result": false,
+        "error_info": "\u5c0f\u503c\u57df\u6700\u5927\u7edd\u5bf9\u8bef\u5dee\u4e3a0.004483048338443041, \u8d85\u8fc7\u9608\u503c0.00396728515625.\n",
+        "error_balance": 6.407172747913137e-08,
+        "max_abs_diff": 0.004483048338443041,
+        "max_abs_idx": 5782645,
+        "max_rel_diff": 0.0
+      }
+    }
+  ],
+  "fresh_original_FP64": true,
+  "input_sha256": {
+    "q": "9361d84a9c9c71fcb175c856f3b0d5433a6b8ed3c46f7de238a0b901ad0793de",
+    "k": "99fd7a5dfaa45c321ad43f8c4ef436492b3142ab866cb471b238eb1577ddd500",
+    "v": "d98347d3dea48f3e99c74c30db3334b9150e37794e551dca02282cb97e2e72bc",
+    "g": "ee92237e78cbc8d680f3e5d17d82b06b44315d188c998633cc81bf8e506001e0",
+    "beta": "fd1de68e11ea14992ae3b85124248943a692d749da2f4d85d89a10f36bc1f885",
+    "alog": "dda778d9c895c84f92c2630b10679d8c65d10cbbdd91f12dfadaf87552ac1de6",
+    "dt": "fa91a09a761ce907081adaf0c5041a2b3ac691757311d310c8d39bf1b6a9bfc5",
+    "initial": "4540b73cf87dcc1d0f6f94b30dd5996979204929e940c22f4b34e423325b2fa7"
+  },
+  "actual_NPU_input_sha256": {
+    "q": "9361d84a9c9c71fcb175c856f3b0d5433a6b8ed3c46f7de238a0b901ad0793de",
+    "k": "99fd7a5dfaa45c321ad43f8c4ef436492b3142ab866cb471b238eb1577ddd500",
+    "v": "d98347d3dea48f3e99c74c30db3334b9150e37794e551dca02282cb97e2e72bc",
+    "g": "ee92237e78cbc8d680f3e5d17d82b06b44315d188c998633cc81bf8e506001e0",
+    "beta": "fd1de68e11ea14992ae3b85124248943a692d749da2f4d85d89a10f36bc1f885",
+    "alog": "dda778d9c895c84f92c2630b10679d8c65d10cbbdd91f12dfadaf87552ac1de6",
+    "dt": "fa91a09a761ce907081adaf0c5041a2b3ac691757311d310c8d39bf1b6a9bfc5"
+  },
+  "tensor_storage_sha256": {
+    "actual_output": "a2943c263adf77da966b72ffb5bfb459bdebf1502b60239bcbbda8961d6d2420",
+    "golden_output": "f2fd5f739cf8a268421a6572270522ca66a17d4469ec13ae937050cceee38442"
+  },
+  "roundtrip_storage_verified": true,
+  "context_path": "/data/codex-kda-c32-autonomous-coordinator-review-20261206/h4-t16384-dense/context.pt",
+  "context_sha256": "08b7106c04c5911b9e0dd11eb018e835b20c1efc78637e884feaf1104e8bdfa2",
+  "actual_and_golden_file_sha256": "378e60f820bdc9ffaaaa74a401b8868e5d4e24d819bb06403cf755cadcbfd11e",
+  "inputs_duplicated": false,
+  "requested_final_state": false,
+  "wall_us": [
+    202365.37999880966,
+    1274.8500012094155
+  ],
+  "correctness_windows": [
+    {
+      "begin_monotonic": 79282.54776845,
+      "end_monotonic": 79282.75254609
+    }
+  ],
+  "native_env": "1",
+  "custom_opp": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d67db834f32a427eb73cfbc75108a685/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d73cb2e8fbd2400dbe710729bf8d9b66/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/66896f1e53c14aba99006ed491c72231/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/5891f96005624f108b0a6ec76bfe34c9/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/bafd9441f2064cf1adffe732a3ced6a0/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/abd83595ebc442c48e93fda6580c4232/fla_npu/opp/vendors/fla_npu_transformer:/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer:/usr/local/Ascend/toolbox/latest/Ascend-DMI/lib64/op_models/ac_models/vendors/customize",
+  "opapi_libraries": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so",
+  "mapped_libraries": {
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "b16a792dc8c47ec1820e0976a74fd353462439059343997f82dc76a7ebe0e462",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d67db834f32a427eb73cfbc75108a685/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "aeeb63e4639bfcd9f427b834fd309cf4303a14a51519d1b9856dd793ad471ddb",
+    "/usr/local/Ascend/cann-9.3.0.P009/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/liboptiling.so": "48e742f2ddce76006388c4ee26a016460148a4e0f19d18d76d40135ae01cf10e",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d73cb2e8fbd2400dbe710729bf8d9b66/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/66896f1e53c14aba99006ed491c72231/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/5891f96005624f108b0a6ec76bfe34c9/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/bafd9441f2064cf1adffe732a3ced6a0/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/abd83595ebc442c48e93fda6580c4232/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/libfla_npu_stable.so": "0c3bb01894635ff271ad4a23e2d0d921321bff15a135272542f0f5423c944b63",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "aeeb63e4639bfcd9f427b834fd309cf4303a14a51519d1b9856dd793ad471ddb",
+    "/usr/local/Ascend/toolbox/26.1.0/Ascend-DMI/lib64/op_models/ac_models/vendors/customize/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "e8f234855c3045cb7f13e8fd679537a302482006c2c9fc85c5d52e5873597916",
+    "/usr/local/Ascend/toolbox/26.1.0/Ascend-DMI/lib64/op_models/ac_models/vendors/customize/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "e8f234855c3045cb7f13e8fd679537a302482006c2c9fc85c5d52e5873597916",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "bbf226a52046993d14d79bbefe0f3a9854840d5b533b8d63e76fd72e75e4b44f",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/abd83595ebc442c48e93fda6580c4232/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/bafd9441f2064cf1adffe732a3ced6a0/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/5891f96005624f108b0a6ec76bfe34c9/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/66896f1e53c14aba99006ed491c72231/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d73cb2e8fbd2400dbe710729bf8d9b66/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "077343294e9296a15072eabdaef93d5b144a64a1edc47ef094cefaa30b2ccf26",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d67db834f32a427eb73cfbc75108a685/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "bbf226a52046993d14d79bbefe0f3a9854840d5b533b8d63e76fd72e75e4b44f",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "b16a792dc8c47ec1820e0976a74fd353462439059343997f82dc76a7ebe0e462",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "9eeb7e3a49819c8d1ffe17946fbd8c21ea14cc0a5f5b17fcfe23099a838000ff",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/abd83595ebc442c48e93fda6580c4232/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "541d9a8e2c5b7dbe57829aad806afdf72fd9163dbe22ddfbcb6168ab6eb4a2e1",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/bafd9441f2064cf1adffe732a3ced6a0/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "541d9a8e2c5b7dbe57829aad806afdf72fd9163dbe22ddfbcb6168ab6eb4a2e1",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/5891f96005624f108b0a6ec76bfe34c9/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "541d9a8e2c5b7dbe57829aad806afdf72fd9163dbe22ddfbcb6168ab6eb4a2e1",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/66896f1e53c14aba99006ed491c72231/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "541d9a8e2c5b7dbe57829aad806afdf72fd9163dbe22ddfbcb6168ab6eb4a2e1",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d73cb2e8fbd2400dbe710729bf8d9b66/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "541d9a8e2c5b7dbe57829aad806afdf72fd9163dbe22ddfbcb6168ab6eb4a2e1",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages/fla_npu/opp/wheel_layers/d67db834f32a427eb73cfbc75108a685/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "9eeb7e3a49819c8d1ffe17946fbd8c21ea14cc0a5f5b17fcfe23099a838000ff",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "4e96062cbbdeef0dc5f2302014ff112e791682370e041caf0fcd3d2a13c877f6",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so": "0c147e97618698fde39c776ed623bead23ec155ac6c7fd2713b66082bd59fcf5"
+  },
+  "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:13:17) [GCC 14.3.0]",
+  "python_executable": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/bin/python",
+  "python_prefix": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4",
+  "torch": "2.10.0+cpu",
+  "torch_npu": "2.10.0",
+  "timing_probe": false,
+  "paired_brackets": true,
+  "timing_probe_data": {
+    "c64_wall_us": [
+      2623.8499995088205,
+      2638.5200035292655,
+      2629.559996421449,
+      2621.830004500225,
+      2609.679999295622
+    ],
+    "c32_wall_us": [
+      999.9400062952191,
+      998.1299954233691,
+      1014.7300054086372,
+      997.2400002880022,
+      1006.2700021080673
+    ],
+    "groups": [
+      {
+        "index": 0,
+        "chunk": 64,
+        "warmup": 2,
+        "repeat": 5,
+        "wall_us": [
+          2714.460002607666,
+          2899.2699953960255,
+          2604.970009997487,
+          2594.8399998014793,
+          2591.4200086845085
+        ],
+        "begin_monotonic": 79282.83229556,
+        "end_monotonic": 79282.86133019
+      },
+      {
+        "index": 1,
+        "chunk": 32,
+        "warmup": 2,
+        "repeat": 5,
+        "wall_us": [
+          973.4600025694817,
+          986.0599966486916,
+          975.4600032465532,
+          986.320010269992,
+          986.8799970718101
+        ],
+        "begin_monotonic": 79282.8613397,
+        "end_monotonic": 79282.88051486
+      },
+      {
+        "index": 2,
+        "chunk": 64,
+        "warmup": 2,
+        "repeat": 5,
+        "wall_us": [
+          2603.2000023406,
+          2595.2199939638376,
+          2600.539999548346,
+          2647.5099875824526,
+          2646.1699890205637
+        ],
+        "begin_monotonic": 79282.88051956,
+        "end_monotonic": 79282.89879553
+      },
+      {
+        "index": 3,
+        "chunk": 32,
+        "warmup": 2,
+        "repeat": 5,
+        "wall_us": [
+          999.4100109906867,
+          998.2900082832202,
+          1002.4700022768229,
+          998.889998300001,
+          1011.0099974554032
+        ],
+        "begin_monotonic": 79282.89879814,
+        "end_monotonic": 79282.91813107
+      },
+      {
+        "index": 4,
+        "chunk": 64,
+        "warmup": 2,
+        "repeat": 5,
+        "wall_us": [
+          2623.8499995088205,
+          2638.5200035292655,
+          2629.559996421449,
+          2621.830004500225,
+          2609.679999295622
+        ],
+        "begin_monotonic": 79282.91813468,
+        "end_monotonic": 79282.93640372
+      },
+      {
+        "index": 5,
+        "chunk": 32,
+        "warmup": 2,
+        "repeat": 5,
+        "wall_us": [
+          999.9400062952191,
+          998.1299954233691,
+          1014.7300054086372,
+          997.2400002880022,
+          1006.2700021080673
+        ],
+        "begin_monotonic": 79282.93640582,
+        "end_monotonic": 79282.95566084
+      }
+    ],
+    "measurement_windows": [
+      {
+        "begin_monotonic": 79282.83228923,
+        "end_monotonic": 79282.95566555
+      }
+    ]
+  },
+  "validator_sha256": "b7e072c996a75f860d5a43f24c00279d7e128900c3ce779589ded455941e4d5f"
+}

@@ -1,0 +1,3 @@
+Device_id,Model ID,Task ID,Stream ID,Op Name,OP Type,OP State,Task Type,Task Start Time(us),Task Duration(us),Task Wait Time(us),Block Num,Mix Block Num,HF32 Eligible,Input Shapes,Input Data Types,Input Formats,Output Shapes,Output Data Types,Output Formats,Context ID
+2,4294967295,0,47,aclnnChunkKdaFwdV2_KdaChunkForwardFused_ChunkKdaFwdFused,N/A,N/A,N/A,1796540873886652.370	,4054.094,0,4,8,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0
+2,4294967295,1,47,aclnnChunkKdaFwdV2_KdaChunkForwardFused_ChunkKdaFwdFused,N/A,N/A,N/A,1796540873891672.367	,3951.665,965.906000,4,8,N/A,N/A,N/A,N/A,N/A,N/A,N/A,0

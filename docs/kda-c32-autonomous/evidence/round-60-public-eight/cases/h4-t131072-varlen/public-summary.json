@@ -1,0 +1,167 @@
+{
+  "case": "h4-t131072-varlen",
+  "route": "aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4CuLong",
+  "physical_chip": 2,
+  "C32_us": 8833.477,
+  "C64_complete_us": 17124.088,
+  "ratios": [
+    1.9385444712201094,
+    1.9388976730227516,
+    1.9419239963284476,
+    1.9419460105198398
+  ],
+  "min_ratio": 1.9385444712201094,
+  "groups": [
+    {
+      "index": 0,
+      "chunk": 64,
+      "samples_us": [
+        17074.032,
+        17335.386,
+        17124.088,
+        17242.196,
+        17123.888
+      ],
+      "median_us": 17124.088,
+      "stage_medians_us": {
+        "ChunkKdaFwdPrepare": 3688.351,
+        "ChunkFwdH": 12580.562,
+        "ChunkKdaFwdFinalize": 852.995
+      },
+      "host_wall_us": [
+        17740.609997417778,
+        69720.30000179075,
+        17744.36999403406,
+        17816.06000440661,
+        17715.200010570697
+      ]
+    },
+    {
+      "index": 1,
+      "chunk": 32,
+      "samples_us": [
+        8834.937,
+        8844.215,
+        8824.577,
+        8833.477,
+        8814.279
+      ],
+      "median_us": 8833.477,
+      "stage_medians_us": null,
+      "host_wall_us": [
+        9505.809997790493,
+        9502.290005912073,
+        9471.509998547845,
+        9476.060004089959,
+        9459.430002607405
+      ]
+    },
+    {
+      "index": 2,
+      "chunk": 64,
+      "samples_us": [
+        17124.048,
+        17262.934,
+        17127.208,
+        17118.408,
+        17332.227
+      ],
+      "median_us": 17127.208,
+      "stage_medians_us": {
+        "ChunkKdaFwdPrepare": 3694.951,
+        "ChunkFwdH": 12587.461,
+        "ChunkKdaFwdFinalize": 859.594
+      },
+      "host_wall_us": [
+        17704.96000244748,
+        17875.65000995528,
+        17696.26999157481,
+        17681.529992842115,
+        17917.760007549077
+      ]
+    },
+    {
+      "index": 3,
+      "chunk": 32,
+      "samples_us": [
+        8821.337,
+        8813.539,
+        8807.619,
+        8821.737,
+        8822.758
+      ],
+      "median_us": 8821.337,
+      "stage_medians_us": null,
+      "host_wall_us": [
+        9462.129994062707,
+        9510.26999973692,
+        9487.80999169685,
+        9488.159994361922,
+        9491.449993220158
+      ]
+    },
+    {
+      "index": 4,
+      "chunk": 64,
+      "samples_us": [
+        17130.365999999998,
+        17123.667999999998,
+        17317.148,
+        17126.047000000002,
+        17262.074
+      ],
+      "median_us": 17130.365999999998,
+      "stage_medians_us": {
+        "ChunkKdaFwdPrepare": 3691.251,
+        "ChunkFwdH": 12584.041,
+        "ChunkKdaFwdFinalize": 856.735
+      },
+      "host_wall_us": [
+        17681.760000414215,
+        17658.48000650294,
+        17824.839989771135,
+        17630.390007980168,
+        17765.80000296235
+      ]
+    },
+    {
+      "index": 5,
+      "chunk": 32,
+      "samples_us": [
+        8809.339,
+        8819.457,
+        8821.237,
+        8825.377,
+        8826.098
+      ],
+      "median_us": 8821.237,
+      "stage_medians_us": null,
+      "host_wall_us": [
+        9438.59999824781,
+        9424.989999388345,
+        9459.399996558204,
+        9425.45999714639,
+        9438.799999770708
+      ]
+    }
+  ],
+  "raw_task_count": 86,
+  "whole_pass": true,
+  "head_passes": 4,
+  "boundary_passes": 48,
+  "output_nonfinite": 0,
+  "all_eight_input_storages_equal_accepted_baseline": true,
+  "seven_actual_device_inputs_copyback_equal": true,
+  "direct_uint8_equal": true,
+  "private_mapped_libraries": {
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "b16a792dc8c47ec1820e0976a74fd353462439059343997f82dc76a7ebe0e462",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/libfla_npu_stable.so": "0c3bb01894635ff271ad4a23e2d0d921321bff15a135272542f0f5423c944b63",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "b16a792dc8c47ec1820e0976a74fd353462439059343997f82dc76a7ebe0e462",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "4e96062cbbdeef0dc5f2302014ff112e791682370e041caf0fcd3d2a13c877f6",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so": "0c147e97618698fde39c776ed623bead23ec155ac6c7fd2713b66082bd59fcf5"
+  },
+  "guard_pass": true,
+  "source_sha256": "b7e072c996a75f860d5a43f24c00279d7e128900c3ce779589ded455941e4d5f",
+  "original_G5_bracket": false,
+  "ATK": false
+}

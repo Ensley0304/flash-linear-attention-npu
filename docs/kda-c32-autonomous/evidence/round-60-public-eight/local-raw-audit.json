@@ -1,0 +1,14 @@
+{
+  "scope": "local raw CSV/receipt/source cross-check; not independent NPU/CPU rerun",
+  "cases": 8,
+  "heads": 48,
+  "boundary_windows": 384,
+  "raw_tasks": 688,
+  "ordered_C64_call_sums": 168,
+  "measured_C64_calls": 120,
+  "seven_actual_OpTypes": 7,
+  "all_raw_groups_recomputed": true,
+  "all_mapped_metadata_SHA_verified": true,
+  "source_snapshot_equal_actual": true,
+  "context_and_actual_container_SHA_linked_to_full_archive": true
+}

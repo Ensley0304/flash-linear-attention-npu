@@ -1,0 +1,10 @@
+{
+  "path": "/data/codex-kda-c32-autonomous-a3-20261205/artifacts/round60-fallback-disable-full.tar.gz",
+  "bytes": 44848006,
+  "sha256": "2625a0dcef55c9781e0ce2e1fa8ccb76c76fd1687b72961d837b8a419b205c93",
+  "all_members_readback_sha_verified": true,
+  "gzip_end_verified": true,
+  "source_files": 82,
+  "input_context_embedded": false,
+  "input_context_in_round60_public_full": true
+}

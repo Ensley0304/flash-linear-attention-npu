@@ -1,0 +1,23 @@
+{
+  "command": [
+    "bash",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v1/public-python.sh",
+    "/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py",
+    "--context",
+    "/data/codex-kda-c32-autonomous-coordinator-review-20261206/h4-t16384-varlen/context.pt",
+    "--output",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v1/h4-t16384-varlen/accuracy",
+    "--expected-package",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu",
+    "--expect-direct-uint8",
+    "--reference-inputs",
+    "--paired-brackets"
+  ],
+  "profiler_options": [
+    "--task-time=l0",
+    "--ai-core=off"
+  ],
+  "guard_sha256": "0cb54b3242a1a15497e28f820232531963ad3be9cafca974e32d236932fb2ff9",
+  "card": 1,
+  "chip": 0
+}

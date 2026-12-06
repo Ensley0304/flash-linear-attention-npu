@@ -1,0 +1,25 @@
+[INFO] Start profiling....
+{"case": "h8-t131072-varlen", "precision_pass": true, "direct_uint8_equal": true, "wall_us": [261808.93000855576, 13128.430000506341]}
+[INFO] Start export data in PROF_000001_20261206150508129_02214802GRCCGBRD.
+Sun 06 Dec 2026 15:05:54 [WARNING] [MSVP] [2220326] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Sun 06 Dec 2026 15:05:54 [INFO] [MSVP] [2220326] prof_parallel_scheduler.py: PROF discovery finished: valid=1, pending=1.
+Sun 06 Dec 2026 15:05:54 [INFO] [MSVP] [2220326] prof_parallel_scheduler.py: PROF execution mode: mode=SERIAL, workers=1, reason=SINGLE_TASK.
+Sun 06 Dec 2026 15:05:54 [INFO] [MSVP] [2220326] msprof_cpp_pipeline.py: Run full C pipeline.
+Sun 06 Dec 2026 15:05:54 [INFO] [MSVP] [2220326] msprof_cpp_pipeline.py: Full C pipeline completed.
+Sun 06 Dec 2026 15:05:55 [WARNING] [MSVP] [2220435] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Sun 06 Dec 2026 15:05:55 [INFO] [MSVP] [2220435] prof_parallel_scheduler.py: PROF discovery finished: valid=1, pending=1.
+Sun 06 Dec 2026 15:05:55 [INFO] [MSVP] [2220435] prof_parallel_scheduler.py: PROF execution mode: mode=SERIAL, workers=1, reason=SINGLE_TASK.
+Sun 06 Dec 2026 15:05:55 [INFO] [MSVP] [2220435] msprof_cpp_pipeline.py: Run full C pipeline.
+Sun 06 Dec 2026 15:05:55 [INFO] [MSVP] [2220435] msprof_cpp_pipeline.py: Full C pipeline completed.
+[INFO] Export all data in PROF_000001_20261206150508129_02214802GRCCGBRD done.
+[INFO] Start query data in PROF_000001_20261206150508129_02214802GRCCGBRD.
+Sun 06 Dec 2026 15:05:56 [WARNING] [MSVP] [2220485] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Job Info	Device ID	Dir Name	Collection Time           	Model ID	Iteration Number	Top Time Iteration	Rank ID	
+
+NA      	         	host    	2026-12-06 15:05:08.461930	N/A     	N/A             	N/A               	-1     	
+
+NA      	2        	device_2	2026-12-06 15:05:08.470525	N/A     	N/A             	N/A               	-1     	
+
+[INFO] Query all data in PROF_000001_20261206150508129_02214802GRCCGBRD done.
+[INFO] Profiling finished.
+[INFO] Process profiling data complete. Data is saved in /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v1/h8-t131072-varlen/profile/all-cases/PROF_000001_20261206150508129_02214802GRCCGBRD

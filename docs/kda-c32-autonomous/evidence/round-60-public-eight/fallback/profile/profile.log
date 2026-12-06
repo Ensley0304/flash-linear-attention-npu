@@ -1,0 +1,25 @@
+[INFO] Start profiling....
+{"case": "h4-t16384-dense", "precision_pass": true, "direct_uint8_equal": false, "wall_us": [199498.51000274066, 4316.15998968482]}
+[INFO] Start export data in PROF_000001_20261206150753140_02230329KNEJFCOJ.
+Sun 06 Dec 2026 15:08:03 [WARNING] [MSVP] [2233403] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Sun 06 Dec 2026 15:08:03 [INFO] [MSVP] [2233403] prof_parallel_scheduler.py: PROF discovery finished: valid=1, pending=1.
+Sun 06 Dec 2026 15:08:03 [INFO] [MSVP] [2233403] prof_parallel_scheduler.py: PROF execution mode: mode=SERIAL, workers=1, reason=SINGLE_TASK.
+Sun 06 Dec 2026 15:08:03 [INFO] [MSVP] [2233403] msprof_cpp_pipeline.py: Run full C pipeline.
+Sun 06 Dec 2026 15:08:03 [INFO] [MSVP] [2233403] msprof_cpp_pipeline.py: Full C pipeline completed.
+Sun 06 Dec 2026 15:08:04 [WARNING] [MSVP] [2233569] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Sun 06 Dec 2026 15:08:04 [INFO] [MSVP] [2233569] prof_parallel_scheduler.py: PROF discovery finished: valid=1, pending=1.
+Sun 06 Dec 2026 15:08:04 [INFO] [MSVP] [2233569] prof_parallel_scheduler.py: PROF execution mode: mode=SERIAL, workers=1, reason=SINGLE_TASK.
+Sun 06 Dec 2026 15:08:04 [INFO] [MSVP] [2233569] msprof_cpp_pipeline.py: Run full C pipeline.
+Sun 06 Dec 2026 15:08:04 [INFO] [MSVP] [2233569] msprof_cpp_pipeline.py: Full C pipeline completed.
+[INFO] Export all data in PROF_000001_20261206150753140_02230329KNEJFCOJ done.
+[INFO] Start query data in PROF_000001_20261206150753140_02230329KNEJFCOJ.
+Sun 06 Dec 2026 15:08:05 [WARNING] [MSVP] [2233619] msprof_entrance.py: Msprof analysis is parsing data as root, which may cause potential system security risks.
+Job Info	Device ID	Dir Name	Collection Time           	Model ID	Iteration Number	Top Time Iteration	Rank ID	
+
+NA      	         	host    	2026-12-06 15:07:53.458863	N/A     	N/A             	N/A               	-1     	
+
+NA      	2        	device_2	2026-12-06 15:07:53.466458	N/A     	N/A             	N/A               	-1     	
+
+[INFO] Query all data in PROF_000001_20261206150753140_02230329KNEJFCOJ done.
+[INFO] Profiling finished.
+[INFO] Process profiling data complete. Data is saved in /data/codex-kda-c32-autonomous-a3-20261205/native-public-fallback-disable-v1/profile/all-cases/PROF_000001_20261206150753140_02230329KNEJFCOJ

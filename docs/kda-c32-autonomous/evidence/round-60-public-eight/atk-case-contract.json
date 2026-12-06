@@ -1,0 +1,11 @@
+{
+  "default_eight_byte_equal": true,
+  "total_cases": 24,
+  "seeds": [
+    20261201,
+    20261202,
+    20261203
+  ],
+  "only_id_and_seed_differ": true,
+  "ATK_run": false
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "bash",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v1/public-python.sh",
+    "/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py",
+    "--context",
+    "/data/codex-kda-c32-autonomous-coordinator-review-20261206/h4-t131072-dense/context.pt",
+    "--output",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v1/h4-t131072-dense/accuracy",
+    "--expected-package",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu",
+    "--expect-direct-uint8",
+    "--reference-inputs",
+    "--paired-brackets"
+  ],
+  "selector": 2
+}

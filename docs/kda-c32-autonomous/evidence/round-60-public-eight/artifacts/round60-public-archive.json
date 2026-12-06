@@ -1,0 +1,12 @@
+{
+  "full_archive": "/data/codex-kda-c32-autonomous-a3-20261205/artifacts/round60-public-eight-full-evidence.tar.gz",
+  "bytes": 7809134889,
+  "sha256": "9e5e45f04c96aef9d80f05b60dfec15f5c4cf1908d6be4e45ec3fc3b848d58a7",
+  "source_files": 708,
+  "original_input_contexts_embedded": true,
+  "gzip_end_verified": true,
+  "all_members_readback_sha_verified": true,
+  "all_eight": true,
+  "all_original_attention_pass": true,
+  "all_at_least_1p8": true
+}
