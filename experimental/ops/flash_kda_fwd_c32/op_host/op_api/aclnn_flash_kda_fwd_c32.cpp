@@ -13,9 +13,13 @@
 #include "opdev/tensor_view_utils.h"
 #include "acl/acl_rt.h"
 #include <array>
+#include <cstdio>
+#include <cstdlib>
 #include <cstdint>
 #include <cstring>
 #include <limits>
+#include <memory>
+#include <new>
 #include <string>
 #include <vector>
 
@@ -45,7 +49,7 @@ bool TensorRange(const aclTensor* t,Range& r) {
     r={start,start+bytes};return true;
 }
 bool Overlap(Range a,Range b) {return a.begin<b.end && b.begin<a.end;}
-aclnnStatus CheckData(const std::array<const aclTensor*,8>& data) {
+aclnnStatus CheckData(const std::array<const aclTensor*,8>& data,uint32_t& deviceOut) {
     using namespace FlashKdaC32Host;
     for(size_t i=0;i<data.size();++i) {
         if(data[i]==nullptr) {OP_LOGE_WITH_INVALID_INPUT(Api,Names[i]);return ACLNN_ERR_PARAM_NULLPTR;}
@@ -81,7 +85,7 @@ aclnnStatus CheckData(const std::array<const aclTensor*,8>& data) {
     for(size_t i=0;i<7;++i) {Range input{};TensorRange(data[i],input);
         if(Overlap(input,output))return Invalid("attn_out alias","overlaps input","output range disjoint from all inputs");
     }
-    return ACLNN_SUCCESS;
+    deviceOut=uint32_t(device);return ACLNN_SUCCESS;
 }
 aclnnStatus CheckMetadata(const aclTensor* q,const aclIntArray* cu,const aclIntArray* indices) {
     std::vector<int64_t> c,ci;
@@ -100,15 +104,29 @@ aclnnStatus CheckMetadata(const aclTensor* q,const aclIntArray* cu,const aclIntA
     return e==FlashKdaC32Contract::Error::None ? ACLNN_SUCCESS:
         Invalid("sequence metadata","unsupported",FlashKdaC32Contract::Reason(e));
 }
-aclnnStatus CheckWorkspace(void* workspace,uint64_t size,aclOpExecutor* executor) {
-    if(executor==nullptr) {OP_LOGE_WITH_INVALID_INPUT(Api,"executor");return ACLNN_ERR_PARAM_NULLPTR;}
-    // The public handle can be an SDK OpExecCacheWrap, not an aclOpExecutor.
-    // Only CommonOpExecutorRun may interpret it. Never call class members here.
+// Per-call, one-shot public preparation record. No global handle table and no
+// assumptions about the representation/lifetime of an SDK cached executor.
+constexpr uint64_t PreparedMagic=0x464c414b44413332ULL;
+struct PreparedCall {
+    uint64_t magic=PreparedMagic,required=0;
+    aclOpExecutor* sdk=nullptr;
+    uint32_t device=0;
+    bool cacheHit=false;
+    std::array<Range,8> ranges{};
+};
+aclnnStatus CheckWorkspace(void* workspace,uint64_t size,const PreparedCall& call) {
     if(workspace==nullptr)return Invalid("workspace","null","nonempty C32 workspace from GetWorkspaceSize");
-    constexpr uint64_t minimum=7502336; // Smallest preserved whole-family user workspace, before SDK overhead.
-    if(size<minimum)return Invalid("workspace","undersized","allocated bytes >= exact GetWorkspaceSize result");
+    if(size<call.required)return Invalid("workspace","undersized","allocated bytes >= exact GetWorkspaceSize result");
     const auto start=reinterpret_cast<uintptr_t>(workspace);
     if(size>std::numeric_limits<uintptr_t>::max()-start)return Invalid("workspace","range overflow","addressable allocation");
+    const Range range{start,start+size};
+    for(const auto& io:call.ranges)if(Overlap(range,io))
+        return Invalid("workspace alias","overlaps input/output","workspace allocation disjoint from every numerical input and output");
+    aclrtPtrAttributes attributes{};int32_t device=-1;
+    if(aclrtGetDevice(&device)!=ACL_SUCCESS || uint32_t(device)!=call.device ||
+        aclrtPointerGetAttributes(workspace,&attributes)!=ACL_SUCCESS ||
+        attributes.location.type!=ACL_MEM_LOCATION_TYPE_DEVICE || attributes.location.id!=call.device)
+        return Invalid("workspace device","wrong placement/context","same active NPU device as prepared inputs/output");
     return ACLNN_SUCCESS;
 }
 } // namespace
@@ -167,26 +185,59 @@ aclnnStatus aclnnFlashKdaFwdC32GetWorkspaceSize(
         !FlashKdaC32Contract::Flags(safeGate,useGateInKernel,stateVFirst,useQkL2normInKernel,useBetaSigmoidInKernel,allowNegEigval,useExp2))
         return Invalid("attributes","unsupported","BSND and exact FlashKdaFwdC32 attention-only fixed attributes");
     const std::array<const aclTensor*,8> data={q,k,v,g,beta,aLogOptional,dtBiasOptional,attnOut};
-    auto status=CheckData(data);if(status!=ACLNN_SUCCESS)return status;
+    uint32_t device=0;
+    auto status=CheckData(data,device);if(status!=ACLNN_SUCCESS)return status;
     status=CheckMetadata(q,cuSeqlensOptional,chunkIndicesOptional);if(status!=ACLNN_SUCCESS)return status;
     if(op::GetCurrentPlatformInfo().GetCurNpuArch()!=NpuArch::DAV_2201)
         return Invalid("platform","unsupported","A2/A3 DAV_2201");
+    auto prepared=std::unique_ptr<PreparedCall>(new(std::nothrow) PreparedCall());
+    if(!prepared)return ACLNN_ERR_INNER_CREATE_EXECUTOR;
+    prepared->device=device;
+    for(size_t i=0;i<data.size();++i)if(!TensorRange(data[i],prepared->ranges[i]))
+        return Invalid("IO range","changed/invalid","validated addressable numerical inputs/output");
     const int64_t policyIdentity=FlashKdaC32Contract::PolicyIdentity;
-    L2_DFX_PHASE_1(aclnnFlashKdaFwdC32,
-        DFX_IN(q,k,v,g,beta,aLogOptional,dtBiasOptional,initialStateOptional,cuSeqlensOptional,chunkIndicesOptional,
+    auto* callerExecutor=executor;auto* callerWorkspace=workspaceSize;
+    {
+        // The DFX/cache layer sees only the real SDK handle. Probe the same SDK
+        // cache explicitly so a hit cannot return before creating our bounds record.
+        auto* executor=&prepared->sdk;auto* workspaceSize=&prepared->required;
+        const auto inputs=[&] {return DFX_IN(q,k,v,g,beta,aLogOptional,dtBiasOptional,initialStateOptional,cuSeqlensOptional,chunkIndicesOptional,
             layout,scale,safeGate,lowerBound,useGateInKernel,stateVFirst,epsilon,useQkL2normInKernel,
-            useBetaSigmoidInKernel,allowNegEigval,useExp2,policyIdentity),DFX_OUT(attnOut));
-    auto unique=CREATE_EXECUTOR();
-    if(unique.get()==nullptr)return ACLNN_ERR_INNER_CREATE_EXECUTOR;
-    status=l0op::FlashKdaFwdC32(q,k,v,g,beta,aLogOptional,dtBiasOptional,cuSeqlensOptional,chunkIndicesOptional,attnOut,unique.get());
-    if(status!=ACLNN_SUCCESS)return status;
-    *workspaceSize=unique->GetWorkspaceSize();unique.ReleaseTo(executor);return ACLNN_SUCCESS;
+            useBetaSigmoidInKernel,allowNegEigval,useExp2,policyIdentity);};
+        const auto outputs=[&] {return DFX_OUT(attnOut);};
+        L2_DFX_PHASE_1_WITHOUT_CACHE(aclnnFlashKdaFwdC32,inputs(),outputs());
+        prepared->cacheHit=op::internal::GetFromCache(executor,workspaceSize,"aclnnFlashKdaFwdC32",inputs(),outputs());
+        if(!prepared->cacheHit) {
+            auto unique=CREATE_EXECUTOR();
+            if(unique.get()==nullptr)return ACLNN_ERR_INNER_CREATE_EXECUTOR;
+            status=l0op::FlashKdaFwdC32(q,k,v,g,beta,aLogOptional,dtBiasOptional,cuSeqlensOptional,chunkIndicesOptional,attnOut,unique.get());
+            if(status!=ACLNN_SUCCESS)return status;
+            *workspaceSize=unique->GetWorkspaceSize();unique.ReleaseTo(executor);
+        }
+    }
+    const char* audit=std::getenv("FLASH_KDA_C32_AUDIT");
+    if(audit!=nullptr && std::strcmp(audit,"1")==0)
+        std::fprintf(stderr,"FLASH_KDA_C32_PREPARE T=%lld H=%lld sdk_cache_hit=%u required=%llu device=%u policy=%lld\n",
+            (long long)q->GetViewShape().GetDim(1),(long long)q->GetViewShape().GetDim(2),unsigned(prepared->cacheHit),
+            (unsigned long long)prepared->required,prepared->device,(long long)policyIdentity);
+    *callerWorkspace=prepared->required;
+    *callerExecutor=reinterpret_cast<aclOpExecutor*>(prepared.release());
+    return ACLNN_SUCCESS;
 }
 aclnnStatus aclnnFlashKdaFwdC32(void* workspace,uint64_t workspaceSize,aclOpExecutor* executor,aclrtStream stream)
 {
-    const auto status=CheckWorkspace(workspace,workspaceSize,executor);
-    if(status!=ACLNN_SUCCESS)return status;
-    L2_DFX_PHASE_2(aclnnFlashKdaFwdC32);
-    return CommonOpExecutorRun(workspace,workspaceSize,executor,stream);
+    if(executor==nullptr) {OP_LOGE_WITH_INVALID_INPUT(Api,"executor");return ACLNN_ERR_PARAM_NULLPTR;}
+    uint64_t magic=0;std::memcpy(&magic,executor,sizeof(magic));
+    if(magic!=PreparedMagic)return Invalid("executor","wrong operator/handle","unconsumed FlashKdaFwdC32 preparation");
+    auto* call=reinterpret_cast<PreparedCall*>(executor);
+    const auto status=CheckWorkspace(workspace,workspaceSize,*call);
+    if(status!=ACLNN_SUCCESS)return status; // Validation failure leaves this handle retryable.
+    std::unique_ptr<PreparedCall> consumed(call);
+    consumed->magic=0;
+    {
+        auto* executor=consumed->sdk;
+        L2_DFX_PHASE_2(aclnnFlashKdaFwdC32);
+        return CommonOpExecutorRun(workspace,workspaceSize,executor,stream);
+    }
 }
 } // extern C

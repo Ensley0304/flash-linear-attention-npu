@@ -490,3 +490,10 @@ experimental/ops/flash_kda_fwd_c32/
 
 Torch默认公开格式0（以及2/30/47的公开连续格式）采用同一无padding的连续存储；Python独立验证实际公开格式和连续性后，Stable以`nd_tensor/nd_out_tensor`仅构造ND descriptor。
 这不进行format cast、连续化或数据复制；ACLNN直调仍仅接受ND descriptor。私有格式（例如29/FRACTAL_NZ）拒绝。v3短例暴露原包装误拒绝默认格式0，原失败日志完整保留，未作为实验算子精度/性能结果。
+
+### 两段句柄与workspace约定
+
+`executor`是不透明且只供本算子第二段使用的一次性准备结果。workspace实际分配及传入字节数均须至少为第一段返回的大小，
+与全部输入/输出范围不相交，并处于同一NPU device。workspace参数校验失败时该准备结果未消费，调用方可更正后重试；
+成功提交后句柄消费，须重新准备下一次调用。不可跨算子使用、调用SDK内部成员/通用执行器接口或在成功提交后再次复用。
+这些约定不增加公开参数或核数控制；源码实现用每次调用独立的准备记录适配SDK cache-wrap协议。

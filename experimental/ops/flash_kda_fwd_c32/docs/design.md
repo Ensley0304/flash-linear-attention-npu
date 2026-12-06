@@ -219,3 +219,15 @@ ADD_TO_LAUNCHER前恢复真实storage extent、原stride和offset，并保持log
 不修改caller descriptor；不改变数据地址、分配数值中间量、调用Contiguous/ViewCopy或增加NPU launch。
 Stable传ND格式的flat真实extent descriptor（已有TensorArg工厂），从而同样保留合法连续offset view的物理容量。
 真实poison/canary和动态cache再次验证后才收口；不把普通调用通过当完整迁移通过。
+
+### 完整workspace守卫与一次性准备记录（v7，取代v5委托exact容量的假设）
+
+v6直接poison的有效输出/IO与workspace边界已经通过，但P009实际接受returned-size减1；因此不能把SDK接受行为称作严格容量守卫。
+GetWorkspaceSize现在返回本算子一次性opaque准备记录（公开类型/39参数签名不变），其中保存SDK真实或cache-wrap句柄、
+精确required bytes、device及当次8个数值IO的实际地址范围。显式调用SDK GetFromCache保留原L2缓存/策略身份，不让cache-hit提前
+绕过准备记录；内层launcher仍为同一OpType/全量C32。没有全局句柄表、跨调用地址缓存或数学预处理。
+
+第二段只读本记录检查exact容量、workspace/IO别名、地址加法溢出和真实NPU device；不解引用SDK句柄。验证错误不消费记录，
+更正workspace可重试同一记录；验证通过后以RAII消费本记录，并将内部SDK句柄交给标准DFX/CommonOpExecutorRun管理。
+配对调用成功后记录释放，无额外NPU launch。调用方须按两段协议在一次准备后调用本算子第二段一次，不跨算子使用或自行解包，
+成功提交后不得复用该句柄。未调用第二段即丢弃准备结果不属于合法配对调用。最终以真实poison/同句柄错误重试/cache/alias门禁验收。
