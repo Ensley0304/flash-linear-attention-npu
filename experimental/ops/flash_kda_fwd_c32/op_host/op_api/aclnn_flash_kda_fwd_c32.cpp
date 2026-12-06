@@ -102,18 +102,13 @@ aclnnStatus CheckMetadata(const aclTensor* q,const aclIntArray* cu,const aclIntA
 }
 aclnnStatus CheckWorkspace(void* workspace,uint64_t size,aclOpExecutor* executor) {
     if(executor==nullptr) {OP_LOGE_WITH_INVALID_INPUT(Api,"executor");return ACLNN_ERR_PARAM_NULLPTR;}
-    const auto need=executor->GetWorkspaceSize();
-    if(size<need || (need!=0 && workspace==nullptr))return Invalid("workspace","null/undersized","allocated bytes >= GetWorkspaceSize result");
-    if(size==0)return ACLNN_SUCCESS;
+    // The public handle can be an SDK OpExecCacheWrap, not an aclOpExecutor.
+    // Only CommonOpExecutorRun may interpret it. Never call class members here.
+    if(workspace==nullptr)return Invalid("workspace","null","nonempty C32 workspace from GetWorkspaceSize");
+    constexpr uint64_t minimum=7502336; // Smallest preserved whole-family user workspace, before SDK overhead.
+    if(size<minimum)return Invalid("workspace","undersized","allocated bytes >= exact GetWorkspaceSize result");
     const auto start=reinterpret_cast<uintptr_t>(workspace);
     if(size>std::numeric_limits<uintptr_t>::max()-start)return Invalid("workspace","range overflow","addressable allocation");
-    const Range range{start,start+size};
-    for(const auto* t:executor->GetInputTensors()) {Range tensor{};
-        if(TensorRange(t,tensor) && Overlap(range,tensor))return Invalid("workspace alias","overlaps input","disjoint allocation");
-    }
-    for(const auto* t:executor->GetOutputTensors()) {Range tensor{};
-        if(TensorRange(t,tensor) && Overlap(range,tensor))return Invalid("workspace alias","overlaps output","disjoint allocation");
-    }
     return ACLNN_SUCCESS;
 }
 } // namespace

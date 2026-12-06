@@ -200,3 +200,13 @@ S3接纳后的同一实验版本。真实A2/A3范围分别记录，24/48、ATK/M
 
 Torch默认公开格式0（以及2/30/47的公开连续格式）采用同一无padding的连续存储；Python独立验证实际公开格式和连续性后，Stable以`nd_tensor/nd_out_tensor`仅构造ND descriptor。
 这不进行format cast、连续化或数据复制；ACLNN直调仍仅接受ND descriptor。私有格式（例如29/FRACTAL_NZ）拒绝。v3短例暴露原包装误拒绝默认格式0，原失败日志完整保留，未作为实验算子精度/性能结果。
+
+### 缓存句柄协议修正（v4首错）
+
+实际GDB首调句柄为executor，重调句柄首字为SDK `K_CACHE_WRAP_MAGIC_NUMBER=0xAFBECDDCEBFA`。
+第二段禁止对不透明句柄调用`GetWorkspaceSize/GetInputTensors/GetOutputTensors`；实际首错栈为
+`OpExecutorImpl::GetWorkspaceSize`。按SDK惯例只由`CommonOpExecutorRun`解释和运行缓存句柄。
+本层保留executor/workspace非空、最小容量与地址加法溢出检查，exact容量校验委托SDK并以实际负向测试确认。
+第一段在DFX cache早退前独立验证本次input/output实际range互不覆盖。workspace为单独allocation且不与IO覆盖
+属于两段协议调用方前提；通过实际双poison、IO/workspace canary、输入前后字节链验证合法调用不越界，
+不声称可以在第二段解包任意缓存句柄来截获全部workspace alias违规。无自建全局句柄表/泄漏包装。
