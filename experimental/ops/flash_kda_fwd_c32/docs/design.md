@@ -210,3 +210,12 @@ Torch默认公开格式0（以及2/30/47的公开连续格式）采用同一无p
 第一段在DFX cache早退前独立验证本次input/output实际range互不覆盖。workspace为单独allocation且不与IO覆盖
 属于两段协议调用方前提；通过实际双poison、IO/workspace canary、输入前后字节链验证合法调用不越界，
 不声称可以在第二段解包任意缓存句柄来截获全部workspace alias违规。无自建全局句柄表/泄漏包装。
+
+### 逻辑shape与真实storage extent（v5 direct poison首错）
+
+普通Python/cached/显式metadata已完成T1/H4的原mixed检查，随后直调canary的flat storage descriptor
+在InferShape按rank1解释。L0现在用executor-owned CreateView临时提供逻辑shape给InferShape，随后在
+ADD_TO_LAUNCHER前恢复真实storage extent、原stride和offset，并保持logical original shape。
+不修改caller descriptor；不改变数据地址、分配数值中间量、调用Contiguous/ViewCopy或增加NPU launch。
+Stable传ND格式的flat真实extent descriptor（已有TensorArg工厂），从而同样保留合法连续offset view的物理容量。
+真实poison/canary和动态cache再次验证后才收口；不把普通调用通过当完整迁移通过。
