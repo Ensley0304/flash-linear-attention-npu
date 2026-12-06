@@ -1,0 +1,13 @@
+/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/_guard.py:193: RuntimeWarning: fla_npu: detected torch_npu 2.10.0, below the recommended minimum 2.10.0.post2 for torch 2.10.0 (missing GDN fixes); import continues, but those operators may fail. See the README for the supported version matrix.
+  _check_versions(_compat())
+/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/__init__.py:394: RuntimeWarning: [fla-npu] ASCEND_CUSTOM_OPP_PATH does not contain the custom OPP implements before import fla_npu, If you need to use fla_npu operators,  run:
+
+  export ASCEND_CUSTOM_OPP_PATH="/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/opp/vendors/fla_npu_transformer:${ASCEND_CUSTOM_OPP_PATH:-}"
+  _warn_if_embedded_opp_not_preconfigured()
+Installed overlay vendor: /data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/opp/vendors/fla_npu_overlay_kda_native_v2
+  files copied : 741
+  operators    : ['ChunkFwdH', 'ChunkGatedDeltaRuleFwdH', 'ChunkKdaFwd', 'ChunkKdaFwdFinalize', 'ChunkKdaFwdFused', 'ChunkKdaFwdPrepare', 'KdaC32H4CuLong', 'KdaC32H4CuShort', 'KdaC32H4DenseLong', 'KdaC32H4DenseShort', 'KdaC32H8CuLong', 'KdaC32H8CuShort', 'KdaC32H8Dense', 'KdaGateCumsum']
+  load_priority: fla_npu_overlay_kda_native_v2,fla_npu_transformer
+  previous overlays replaced; restart processes to use this overlay and base only
+  note: pip's RECORD is intentionally not rewritten (the overlay is not a pip-managed file set). Remove it with:
+        python -m fla_npu_opp_manage --remove-overlay --overlay-name fla_npu_overlay_kda_native_v2

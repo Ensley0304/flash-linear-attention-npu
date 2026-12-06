@@ -1,0 +1,7 @@
+{
+  "run_sha256": "1596c5241a150d79ef08be13fcdad50fbb4a9cfea457c8c64b4a0cbd168bbdb6",
+  "payload": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-payload-v2",
+  "members": 744,
+  "extract_only": true,
+  "installer_executed": false
+}

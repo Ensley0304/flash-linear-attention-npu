@@ -1,0 +1,6 @@
+{
+  "path": "/data/codex-kda-c32-autonomous-a3-20261205/native-wheel-dist-v3/flash_linear_attention_npu_a3-26.10.0+main.deva8e6783-py3-none-manylinux_2_34_aarch64.whl",
+  "bytes": 16569861,
+  "sha256": "bc8049fe7446efd09857986c101c78c6beabbd4b088e8cd760e2dafefb40fc4c",
+  "scope": "normal root setup.py build with frozen prebuilt run; fresh canonical Python and Stable launcher, not NPU accepted"
+}

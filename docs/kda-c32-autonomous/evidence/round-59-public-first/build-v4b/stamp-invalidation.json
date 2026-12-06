@@ -1,0 +1,58 @@
+[
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h4_dense_short/kda_c32_h4_dense_short_ascend910_93_src_copy.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h4_dense_short_ascend910_93_src_copy.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/gen/kda_c32_h4_dense_short_ascend910_93_0.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h4_dense_short_ascend910_93_0.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h4_dense_long/kda_c32_h4_dense_long_ascend910_93_src_copy.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h4_dense_long_ascend910_93_src_copy.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/gen/kda_c32_h4_dense_long_ascend910_93_0.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h4_dense_long_ascend910_93_0.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h4_cu_short/kda_c32_h4_cu_short_ascend910_93_src_copy.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h4_cu_short_ascend910_93_src_copy.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/gen/kda_c32_h4_cu_short_ascend910_93_0.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h4_cu_short_ascend910_93_0.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h4_cu_long/kda_c32_h4_cu_long_ascend910_93_src_copy.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h4_cu_long_ascend910_93_src_copy.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/gen/kda_c32_h4_cu_long_ascend910_93_0.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h4_cu_long_ascend910_93_0.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h8_dense/kda_c32_h8_dense_ascend910_93_src_copy.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h8_dense_ascend910_93_src_copy.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/gen/kda_c32_h8_dense_ascend910_93_0.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h8_dense_ascend910_93_0.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h8_cu_short/kda_c32_h8_cu_short_ascend910_93_src_copy.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h8_cu_short_ascend910_93_src_copy.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/gen/kda_c32_h8_cu_short_ascend910_93_0.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h8_cu_short_ascend910_93_0.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h8_cu_long/kda_c32_h8_cu_long_ascend910_93_src_copy.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h8_cu_long_ascend910_93_src_copy.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/gen/kda_c32_h8_cu_long_ascend910_93_0.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v4b/previous-stamps/kda_c32_h8_cu_long_ascend910_93_0.done"
+  }
+]

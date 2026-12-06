@@ -1,0 +1,94 @@
+{
+  "scope": "normal public chunk_kda_fwd, original raw inputs and original FP64/mixed; not ATK",
+  "case": "h4-t16384-dense",
+  "package": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/__init__.py",
+  "physical_chip": 2,
+  "repeat_uint8_equal": true,
+  "direct_uint8_equal": true,
+  "direct_uint8_required": true,
+  "public_poison_test": false,
+  "output_nonfinite": 0,
+  "original_mixed": {
+    "filename": "attn_out",
+    "result": true,
+    "error_info": "",
+    "error_balance": -5.503311695242985e-11,
+    "max_abs_diff": 4.176353104412556e-05,
+    "max_abs_idx": 6507645,
+    "max_rel_diff": 0.0
+  },
+  "original_rule": {
+    "module": "/root/a3_fla/lib/python3.12/site-packages/atk/tasks/post_process/single_benchmark_compare.cpython-312-aarch64-linux-gnu.so",
+    "sha256": "a817e2281cc4b541481ca9f943ff3d2359d71a2866072ae510e71631f37e3ab2",
+    "compute_times": null,
+    "type": "high_precision",
+    "small_value": 1.0,
+    "error_threshold": {
+      "torch.bfloat16": 0.00396728515625,
+      "torch.float32": 6.103515625e-05
+    },
+    "error_balance_threshold": {
+      "torch.bfloat16": 0.0078125,
+      "torch.float32": 6.103515625e-05
+    },
+    "source_case_id": 508,
+    "standard": {
+      "acc": "mixed_tolerance_bm",
+      "perf": "not_key"
+    }
+  },
+  "precision_pass": true,
+  "requested_final_state": false,
+  "wall_us": [
+    180732.80999669805,
+    1276.240000152029
+  ],
+  "correctness_windows": [
+    {
+      "begin_monotonic": 78087.95972924,
+      "end_monotonic": 78088.14318395
+    }
+  ],
+  "native_env": "1",
+  "custom_opp": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer:/usr/local/Ascend/toolbox/latest/Ascend-DMI/lib64/op_models/ac_models/vendors/customize",
+  "opapi_libraries": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so",
+  "mapped_libraries": {
+    "/usr/local/Ascend/cann-9.3.0.P009/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/liboptiling.so": "48e742f2ddce76006388c4ee26a016460148a4e0f19d18d76d40135ae01cf10e",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/libfla_npu_stable.so": "0c3bb01894635ff271ad4a23e2d0d921321bff15a135272542f0f5423c944b63",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "b16a792dc8c47ec1820e0976a74fd353462439059343997f82dc76a7ebe0e462",
+    "/usr/local/Ascend/toolbox/26.1.0/Ascend-DMI/lib64/op_models/ac_models/vendors/customize/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "e8f234855c3045cb7f13e8fd679537a302482006c2c9fc85c5d52e5873597916",
+    "/usr/local/Ascend/toolbox/26.1.0/Ascend-DMI/lib64/op_models/ac_models/vendors/customize/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "e8f234855c3045cb7f13e8fd679537a302482006c2c9fc85c5d52e5873597916",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "b16a792dc8c47ec1820e0976a74fd353462439059343997f82dc76a7ebe0e462",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "4e96062cbbdeef0dc5f2302014ff112e791682370e041caf0fcd3d2a13c877f6",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so": "0c147e97618698fde39c776ed623bead23ec155ac6c7fd2713b66082bd59fcf5"
+  },
+  "python": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:13:17) [GCC 14.3.0]",
+  "python_executable": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/bin/python",
+  "python_prefix": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4",
+  "torch": "2.10.0+cpu",
+  "torch_npu": "2.10.0",
+  "timing_probe": true,
+  "timing_probe_data": {
+    "c32_wall_us": [
+      1012.5699918717146,
+      1172.7499950211495,
+      991.2700043059886,
+      965.4299938119948,
+      969.2499879747629
+    ],
+    "c64_wall_us": [
+      2614.9299956159666,
+      2848.090007319115,
+      2637.81999819912,
+      2616.420009871945,
+      2611.4299980690703
+    ],
+    "measurement_windows": [
+      {
+        "begin_monotonic": 78088.22170578,
+        "end_monotonic": 78088.27001422
+      }
+    ]
+  },
+  "validator_sha256": "8dbb1ea6f8087799b73c344c066cbe9f20547d8fb5a5d8e951da8ca612ed824b"
+}

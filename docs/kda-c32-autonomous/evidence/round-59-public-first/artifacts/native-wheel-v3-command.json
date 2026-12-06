@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v2/bin/python",
+    "/data/codex-kda-c32-autonomous-a3-20261205/source/setup.py",
+    "build",
+    "--build-base",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-wheel-build-v3",
+    "build_py",
+    "--opp-run",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v2/fla_npu_linux-aarch64.run",
+    "bdist_wheel",
+    "--dist-dir",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-wheel-dist-v3"
+  ],
+  "run_sha256": "1596c5241a150d79ef08be13fcdad50fbb4a9cfea457c8c64b4a0cbd168bbdb6",
+  "source_python_sha256": "73a0fd004f2e858063541b52f14276af9c03ecccec5d2482d13c7b5a44ad38d4"
+}

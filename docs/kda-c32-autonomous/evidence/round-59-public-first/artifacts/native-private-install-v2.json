@@ -1,0 +1,14 @@
+{
+  "scope": "private copy and original CANN install.sh, no shared wheel or CANN writes",
+  "python_package": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu",
+  "opp": "/data/codex-kda-c32-autonomous-a3-20261205/native-cann-opp-v2/vendors/fla_npu_transformer",
+  "shared_critical_sha256": {
+    "/root/a3_fla/lib/python3.12/site-packages/fla_npu/__init__.py": "539003d1995bcfb5afb2ecf466d1655a90084a4ff6d13bf944ebf3152daaf6a5",
+    "/root/a3_fla/lib/python3.12/site-packages/fla_npu/libfla_npu_stable.so": "fff51450f089008465625d0131fa2aae42c87f9eab9fc6b3b5fe4c651c364bee",
+    "/root/a3_fla/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so": "ba5b69529e527d3d934cc1b583b404cc6f88cceff41cab1126598d669c373d7b",
+    "/root/a3_fla/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/abi_manifest.json": "2278f192d6e0d908fc378cabd28b641f085e075d604582892c33a3b1609cfe05"
+  },
+  "shared_critical_unchanged": true,
+  "installed_regular_files_equal_payload": 740,
+  "run_sha256": "1596c5241a150d79ef08be13fcdad50fbb4a9cfea457c8c64b4a0cbd168bbdb6"
+}

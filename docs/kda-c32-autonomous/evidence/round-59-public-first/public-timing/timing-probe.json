@@ -1,0 +1,33 @@
+{
+  "scope": "representative public warm2/repeat5 timing probe, not final eight A/B/A acceptance",
+  "C32_samples_us": [
+    838.776,
+    845.435,
+    847.095,
+    837.697,
+    849.195
+  ],
+  "C64_complete_samples_us": [
+    2440.555,
+    2500.0699999999997,
+    2490.89,
+    2485.891,
+    2474.573
+  ],
+  "C32_median_us": 845.435,
+  "C64_median_us": 2485.891,
+  "C64_over_C32": 2.9403691590719574,
+  "C64_stage_medians_us": {
+    "ChunkKdaFwdPrepare": 485.092,
+    "ChunkFwdH": 1903.729,
+    "ChunkKdaFwdFinalize": 94.11
+  },
+  "raw_task_count": 30,
+  "precision_pass": true,
+  "direct_uint8_equal": true,
+  "guard": {
+    "foreign": [],
+    "no_foreign_in_original_padded_windows": true
+  },
+  "package": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/__init__.py"
+}

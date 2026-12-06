@@ -1,0 +1,46 @@
+{
+  "scope": "original overlay manager completed in isolated package; no NPU yet",
+  "all_seven_installed_object_bytes_equal_build": true,
+  "objects": [
+    {
+      "config": "h4-dense-short",
+      "installed_object": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/opp/vendors/fla_npu_overlay_kda_native_v2/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_short/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.o",
+      "sha256": "f3520eaf920a8eecb9bab60616933eb98238cf7ca712cb2f8d0e93dba5a8b4a2"
+    },
+    {
+      "config": "h4-dense-long",
+      "installed_object": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/opp/vendors/fla_npu_overlay_kda_native_v2/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_long/KdaC32H4DenseLong_8c165b23f70233488ef1c1539d9887f1.o",
+      "sha256": "24635f539ef302559f021201e7ba852bc56e5dcde19fcfcb5b0113779c7df2be"
+    },
+    {
+      "config": "h4-cu-short",
+      "installed_object": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/opp/vendors/fla_npu_overlay_kda_native_v2/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_short/KdaC32H4CuShort_bc3a73c7ee1e51692471f4441c1d58d8.o",
+      "sha256": "f14c339df2ecbc721a557ac58d672acf9a86670e93f07cca4c7bf6fbc26e78f9"
+    },
+    {
+      "config": "h4-cu-long",
+      "installed_object": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/opp/vendors/fla_npu_overlay_kda_native_v2/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_long/KdaC32H4CuLong_140dcd883cf738620eb0d8f7300592bc.o",
+      "sha256": "82d0e8a8447a89b45182ad56ea3035a24b25bffef1c577ab391808e7623cf706"
+    },
+    {
+      "config": "h8-dense",
+      "installed_object": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/opp/vendors/fla_npu_overlay_kda_native_v2/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_dense/KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25.o",
+      "sha256": "933ddf49e621ec02b8e11a2c360ab2bfc5e6ca277e960378f360aff7523d344d"
+    },
+    {
+      "config": "h8-cu-short",
+      "installed_object": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/opp/vendors/fla_npu_overlay_kda_native_v2/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_short/KdaC32H8CuShort_b8eae1e13b7a888ec80e8d270facc8a4.o",
+      "sha256": "36d0827dc1180b3b5bd73e180986f7d1ab6ac52c44fcc4884e59025a1d271489"
+    },
+    {
+      "config": "h8-cu-long",
+      "installed_object": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/opp/vendors/fla_npu_overlay_kda_native_v2/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_long/KdaC32H8CuLong_346fff70ba77ba2cf24e38ffc1d81b69.o",
+      "sha256": "c830d1dab49154e4da095e720d617bda33546e577bdd3c1f1bf191c74bfe40df"
+    }
+  ],
+  "shared_critical_unchanged": true,
+  "payload_regular_files_equal": 740,
+  "only_changed_file": "bin/set_env.bash",
+  "change_reason": "original install_opp regenerates package-local ordered activation script",
+  "private_python": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v2/bin/python"
+}

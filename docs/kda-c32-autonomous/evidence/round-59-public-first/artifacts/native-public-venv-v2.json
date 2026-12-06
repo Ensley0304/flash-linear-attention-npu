@@ -1,0 +1,10 @@
+{
+  "python": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v2/bin/python",
+  "modules": {
+    "fla_npu": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-python-v2/fla_npu/__init__.py",
+    "torch": "/root/a3_fla/lib/python3.12/site-packages/torch/__init__.py",
+    "torch_npu": "/root/a3_fla/lib/python3.12/site-packages/torch_npu/__init__.py",
+    "numpy": "/root/a3_fla/lib/python3.12/site-packages/numpy/__init__.py",
+    "atk": "/root/a3_fla/lib/python3.12/site-packages/atk/__init__.py"
+  }
+}

@@ -33,7 +33,8 @@ __global__ __aicore__ void kda_c32_h4_cu_long(
     static_assert(NATIVE_VARIANT==4);
     KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIC_1_2);
 #if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 2201)
+    GM_ADDR userWorkspace=AscendC::GetUserWorkspace(workspace);
     KdaForward::Arch22::Chunk32::NativeCuParallel::Run(
-        q,k,v,g,beta,alog,dt,nullptr,workspace,output,nullptr,tiling,tiling+48);
+        q,k,v,g,beta,alog,dt,nullptr,userWorkspace,output,nullptr,tiling,tiling+48);
 #endif
 }

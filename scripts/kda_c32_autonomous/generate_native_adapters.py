@@ -82,8 +82,9 @@ __global__ __aicore__ void {directory}(
     static_assert(NATIVE_VARIANT=={variant_id});
     KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIC_1_2);
 #if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 2201)
+    GM_ADDR userWorkspace=AscendC::GetUserWorkspace(workspace);
     KdaForward::Arch22::Chunk32::{row['namespace']}::Run(
-        q,k,v,g,beta,alog,dt,nullptr,workspace,output,nullptr,tiling,tiling+48);
+        q,k,v,g,beta,alog,dt,nullptr,userWorkspace,output,nullptr,tiling,tiling+48);
 #endif
 }}
 '''
@@ -131,7 +132,7 @@ attention为BF16 [T,H,128]，不导出末态或中间量。
 '''
         yield base/'docs/design.md',f'''# {name}设计
 
-本配置与直调已验`{row['id']}`数学一致。Stage为raw输入norm/gate/beta与Prepare、score/solve、完整resident H递推及attention输出；复用canonical `{row['header']}`，不复制数学实现。地址、slot、epoch、L1状态和最后读者沿该family实现；标准CANN包装负责系统workspace和MIX同步基址。
+本配置与直调已验`{row['id']}`数学一致。Stage为raw输入norm/gate/beta与Prepare、score/solve、完整resident H递推及attention输出；复用canonical `{row['header']}`，不复制数学实现。地址、slot、epoch、L1状态和最后读者沿该family实现；标准CANN包装负责系统workspace和MIX同步基址；入口通过GetUserWorkspace取得系统保留区之后的用户workspace，再调用canonical family。
 
 共享host plan以`{variant}`复核原H/T/cu，Config为六uint64后接四int64边界；固定无初态/无末态、20AIC/40AIV。工作区精确字节由WorkspaceBytes返回，host再加CANN系统前缀。kernel静态断言编译标识{variant_id}；SDK单选列表实际key=0，host GET_TPL_TILING_KEY与构建metadata已逐配置相等，没有额外可达实例。
 

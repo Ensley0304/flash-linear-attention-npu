@@ -1,0 +1,7 @@
+Processing ./native-wheel-dist-v4/flash_linear_attention_npu_a3-26.10.0+main.deva8e6783-py3-none-manylinux_2_34_aarch64.whl
+Installing collected packages: flash-linear-attention-npu-a3
+  Attempting uninstall: flash-linear-attention-npu-a3
+    Found existing installation: flash-linear-attention-npu-a3 26.10.0+unknown.devd20e857
+    Not uninstalling flash-linear-attention-npu-a3 at /root/a3_fla/lib/python3.12/site-packages, outside environment /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4
+    Can't uninstall 'flash-linear-attention-npu-a3'. No files were found to uninstall.
+Successfully installed flash-linear-attention-npu-a3-26.10.0+main.deva8e6783

@@ -1,0 +1,25 @@
+[ops_custom] [2026-12-06 14:03:50] [INFO] copy uninstall sh success
+[ops_custom] [2026-12-06 14:03:50] [INFO] create /data/codex-kda-c32-autonomous-a3-20261205/native-cann-opp-v2/vendors.
+[ops_custom] [2026-12-06 14:03:50] [INFO] upgrade framework
+[ops_custom] [2026-12-06 14:03:50] [INFO] no need to upgrade ops framework files
+[ops_custom] [2026-12-06 14:03:50] [INFO] upgrade op proto
+[ops_custom] [2026-12-06 14:03:50] [INFO] create /data/codex-kda-c32-autonomous-a3-20261205/native-cann-opp-v2/vendors/fla_npu_transformer/op_proto.
+[ops_custom] [2026-12-06 14:03:50] [INFO] copy new ops op_proto files ......
+[ops_custom] [2026-12-06 14:03:50] [INFO] upgrade op impl
+[ops_custom] [2026-12-06 14:03:50] [INFO] create /data/codex-kda-c32-autonomous-a3-20261205/native-cann-opp-v2/vendors/fla_npu_transformer/op_impl.
+[ops_custom] [2026-12-06 14:03:50] [INFO] copy new ops op_impl files ......
+[ops_custom] [2026-12-06 14:03:50] [INFO] upgrade op api
+[ops_custom] [2026-12-06 14:03:50] [INFO] create /data/codex-kda-c32-autonomous-a3-20261205/native-cann-opp-v2/vendors/fla_npu_transformer/op_api.
+[ops_custom] [2026-12-06 14:03:50] [INFO] copy new ops op_api files ......
+[ops_custom] [2026-12-06 14:03:50] [INFO] upgrade version.info
+[ops_custom] [2026-12-06 14:03:50] [INFO] copy new version.info files ......
+[ops_custom] [2026-12-06 14:03:50] [INFO] upgrade ABI manifest
+[ops_custom] [2026-12-06 14:03:50] [INFO] copy new abi_manifest.json files ......
+[ops_custom] [2026-12-06 14:03:50] [INFO] no need to upgrade custom.proto files
+[ops_custom] [2026-12-06 14:03:50] [INFO] fla_npu custom OPP installed to: /data/codex-kda-c32-autonomous-a3-20261205/native-cann-opp-v2/vendors/fla_npu_transformer
+[ops_custom] [2026-12-06 14:03:50] [INFO] using requirements: when custom module install finished or before you run the custom module, execute the command [ export ASCEND_CUSTOM_OPP_PATH=/data/codex-kda-c32-autonomous-a3-20261205/native-cann-opp-v2/vendors/fla_npu_transformer:/data/codex-kda-c32-autonomous-a3-20261205/native-cann-opp-v2/vendors/fla_npu_transformer/op_api/lib:${ASCEND_CUSTOM_OPP_PATH:-} ] to set the environment path
+[ops_custom] [2026-12-06 14:03:50] [WARNING] --install-path=/data/codex-kda-c32-autonomous-a3-20261205/native-cann-opp-v2 was specified; CANN will not auto-discover this custom OPP, please export ASCEND_CUSTOM_OPP_PATH as above and restart the process.
+SUCCESS
+[fla-npu] Installation successful: mode=CANN (external OPP; not wheel base/overlay), artifact=run
+[fla-npu] previous OPP: none
+[fla-npu] installed OPP: /data/codex-kda-c32-autonomous-a3-20261205/native-cann-opp-v2/vendors/fla_npu_transformer

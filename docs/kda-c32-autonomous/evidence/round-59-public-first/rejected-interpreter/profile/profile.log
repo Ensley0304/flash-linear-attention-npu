@@ -1,0 +1,15 @@
+[INFO] Start profiling....
+/root/a3_fla/lib/python3.12/site-packages/fla_npu/_guard.py:193: RuntimeWarning: fla_npu: detected torch_npu 2.10.0, below the recommended minimum 2.10.0.post2 for torch 2.10.0 (missing GDN fixes); import continues, but those operators may fail. See the README for the supported version matrix.
+  _check_versions(_compat())
+Traceback (most recent call last):
+  File "/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py", line 91, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py", line 26, in main
+    assert Path(fla_npu.__file__).resolve().parent==a.expected_package.resolve()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[WARNING] An exception has occurred in process App, terminated by signal: 1.
+[WARNING] The application exited before profiling completed. If it calls aclprofInit or aclprofStart, remove these APIs or stop msprof tool-based profiling because only one profiling configuration can exist at a time. Check the application output and logs under PROF_*/mindstudio_profiler_log/ for details.
+[ERROR] Failed to find profiling data, please check that the application executes AI-related business, or ensure that aclInit/GEInitialize is invoked in the application
+[ERROR] Running profiling failed. Please check log for more info.

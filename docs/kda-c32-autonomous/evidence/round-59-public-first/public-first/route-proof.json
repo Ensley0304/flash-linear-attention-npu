@@ -1,0 +1,30 @@
+{
+  "scope": "first actual standard public route, no timed warm2/repeat5 acceptance yet",
+  "case": "h4-t16384-dense",
+  "task_rows": [
+    {
+      "Op Name": "aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShort",
+      "Op Type": null,
+      "Task Type": "N/A",
+      "Block Num": "20",
+      "Mix Block Num": "40",
+      "Task Duration(us)": "886.051"
+    },
+    {
+      "Op Name": "aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H4DenseShort",
+      "Op Type": null,
+      "Task Type": "N/A",
+      "Block Num": "20",
+      "Mix Block Num": "40",
+      "Task Duration(us)": "846.815"
+    }
+  ],
+  "original_CPU_FP64_mixed": true,
+  "uint8_equal_frozen_direct": true,
+  "actual_package": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/__init__.py",
+  "actual_opapi": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v4/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so",
+  "original_PID_guard": {
+    "foreign": [],
+    "no_foreign_in_original_padded_windows": true
+  }
+}

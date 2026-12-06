@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "selected_operators": [
+    "fla/ops/ascendc/kda/kda_c32_h8_dense"
+  ],
+  "functional": {
+    "completed_issue_count": 188,
+    "applicable_operator_issues": []
+  },
+  "summary": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "findings": []
+}

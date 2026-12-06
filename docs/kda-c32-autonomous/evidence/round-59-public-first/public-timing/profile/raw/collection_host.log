@@ -1,0 +1,4 @@
+2026-12-06 14:41:16 [INFO] [msprof_cpp_pipeline.py:117] - Run full C pipeline for /data/codex-kda-c32-autonomous-a3-20261205/native-public-first-h4-timing-v4/profile/all-cases/PROF_000001_20261206144107871_02071768RHQCRIDK.
+2026-12-06 14:41:16 [INFO] [msprof_cpp_pipeline.py:125] - Full C pipeline completed for /data/codex-kda-c32-autonomous-a3-20261205/native-public-first-h4-timing-v4/profile/all-cases/PROF_000001_20261206144107871_02071768RHQCRIDK.
+2026-12-06 14:41:17 [INFO] [msprof_cpp_pipeline.py:117] - Run full C pipeline for /data/codex-kda-c32-autonomous-a3-20261205/native-public-first-h4-timing-v4/profile/all-cases/PROF_000001_20261206144107871_02071768RHQCRIDK.
+2026-12-06 14:41:17 [INFO] [msprof_cpp_pipeline.py:125] - Full C pipeline completed for /data/codex-kda-c32-autonomous-a3-20261205/native-public-first-h4-timing-v4/profile/all-cases/PROF_000001_20261206144107871_02071768RHQCRIDK.
