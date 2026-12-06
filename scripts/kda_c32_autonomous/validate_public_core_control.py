@@ -128,9 +128,11 @@ def main():
         poison=[]
         if case.get('poison',True):
             os.environ['KDA_C32_CORE_MODE']='core'
-            from public_dynamic_canary import check
+            from public_core_canary import check
             before=len(calls);poison=check(torch,device,None,cu,actual,None,calls)
             for c in calls[before:]:c['mode']='core20'
+        actual_input_after={n:tensor_sha(v.cpu()) for n,v in zip(names,device)}
+        assert actual_input_after==raw_sha,'caller raw inputs were mutated'
         target=out/'actual-and-reused-original-golden.pt'
         payload=dict(case=case,raw_input_bank=str(bank),input_sha256=raw_sha,actual_output=actual,
             frozen_output=frozen,C64_output=c64,golden_output=expected)
@@ -147,6 +149,7 @@ def main():
             resource_rejections=resource_rejections,
             original_golden_context=str(source),original_golden_context_sha256=file_sha(source),original_golden_receipt_sha256=file_sha(source.with_name('result.json')),
             input_sha256=raw_sha,actual_NPU_input_sha256=raw_sha,raw_input_bank=str(bank),raw_input_bank_sha256=file_sha(bank),
+            actual_NPU_input_after_sha256=actual_input_after,
             actual_golden_file_sha256=file_sha(target),tensor_storage_sha256=storages,roundtrip_storage_verified=True,
             physical_chip=selector,package=str(fla_npu.__file__),mapped_libraries=mapped,public_poison_canary=poison,
             negative_controls=negative,calls=calls,groups=groups,torch=torch.__version__,torch_npu=torch_npu.__version__,
