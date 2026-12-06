@@ -197,3 +197,6 @@ S3接纳后的同一实验版本。真实A2/A3范围分别记录，24/48、ATK/M
 内部SDK属性`execution_policy=276`为唯一定值的保留缓存身份，L0只传编译期常量，Host独立拒绝其他值。
 它进入INFER_SHAPE/launcher OP_ATTR以及原有L2 DFX身份，Python/dispatcher/39参数ACLNN均不暴露它，也不能用它选择24核。
 这使固定策略版本在两层缓存中显式可见；24编译实例仍不可经公开请求自动选中。
+
+Torch默认公开格式0（以及2/30/47的公开连续格式）采用同一无padding的连续存储；Python独立验证实际公开格式和连续性后，Stable以`nd_tensor/nd_out_tensor`仅构造ND descriptor。
+这不进行format cast、连续化或数据复制；ACLNN直调仍仅接受ND descriptor。私有格式（例如29/FRACTAL_NZ）拒绝。v3短例暴露原包装误拒绝默认格式0，原失败日志完整保留，未作为实验算子精度/性能结果。

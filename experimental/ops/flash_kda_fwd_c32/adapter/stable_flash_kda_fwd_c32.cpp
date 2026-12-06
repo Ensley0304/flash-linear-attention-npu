@@ -75,11 +75,11 @@ run_npu_flash_kda_fwd_c32(
     // Empty optional metadata is rejected above, so IntArrayArg cannot erase its presence.
     Tensor output=allocate_sizes(qm.sizes,at_shim::kBFloat16,qm);
     FLA_STABLE_EXEC("aclnnFlashKdaFwdC32",qm,stream,
-        tensor(qm),tensor(meta_of(k)),tensor(meta_of(v)),tensor(meta_of(g)),tensor(meta_of(beta)),
-        optional_tensor(A_log),optional_tensor(dt_bias),optional_tensor(initial_state),int_array(cu),int_array(ci),
+        nd_tensor(qm),nd_tensor(meta_of(k)),nd_tensor(meta_of(v)),nd_tensor(meta_of(g)),nd_tensor(meta_of(beta)),
+        nd_optional_tensor(A_log),nd_optional_tensor(dt_bias),nd_optional_tensor(initial_state),int_array(cu),int_array(ci),
         cstr(kFlashKdaC32LayoutNames,layout),scalar(scale),scalar(safe_gate),scalar(lower_bound),scalar(use_gate_in_kernel),
         scalar(state_v_first),scalar(epsilon),scalar(use_qk_l2norm_in_kernel),scalar(use_beta_sigmoid_in_kernel),
-        scalar(allow_neg_eigval),scalar(use_exp2),out_tensor(meta_of(output)),
+        scalar(allow_neg_eigval),scalar(use_exp2),nd_out_tensor(meta_of(output)),
         out_tensor(TensorMeta()),out_tensor(TensorMeta()),out_tensor(TensorMeta()),out_tensor(TensorMeta()),
         out_tensor(TensorMeta()),out_tensor(TensorMeta()),out_tensor(TensorMeta()),out_tensor(TensorMeta()),
         out_tensor(TensorMeta()),out_tensor(TensorMeta()),out_tensor(TensorMeta()),out_tensor(TensorMeta()),

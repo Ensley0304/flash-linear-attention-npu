@@ -231,8 +231,8 @@ def flash_kda_fwd_c32(
         dtype = torch.bfloat16 if name in ("q", "k", "v") else torch.float32
         if tuple(value.shape) != expected or value.dtype != dtype or value.device != q.device:
             raise ValueError(f"FlashKdaFwdC32 {name} must have shape {expected},dtype {dtype},device {q.device}")
-        if not value.is_contiguous() or int(torch_npu.get_npu_format(value)) != 2:
-            raise ValueError(f"FlashKdaFwdC32 {name} must be contiguous ND, without implicit copies")
+        if not value.is_contiguous() or int(torch_npu.get_npu_format(value)) not in contract.PUBLIC_PLAIN_FORMATS:
+            raise ValueError(f"FlashKdaFwdC32 {name} must use contiguous public plain storage (ND ABI view), without implicit copies")
         if value.requires_grad:
             raise RuntimeError("FlashKdaFwdC32 has no backward implementation; requires_grad is unsupported")
 

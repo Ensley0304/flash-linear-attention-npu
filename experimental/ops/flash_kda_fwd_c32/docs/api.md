@@ -487,3 +487,6 @@ experimental/ops/flash_kda_fwd_c32/
 - [实际核数与H/T自适应分工方案](C:/Users/w00929470/Documents/ChatGPT/flan/outputs/chunk-kda-c32-design/device-aware-core-plan-20261206/实际核数与HT自适应分工方案.md)
 
 本地实现为只读在途快照，HEAD在检查时为 `cd80743eb822cf02328ded172bdbedf3f70641e8`，不据此认定T阶段或新接口已通过验收。具体读取文件与SHA另存来源清单。
+
+Torch默认公开格式0（以及2/30/47的公开连续格式）采用同一无padding的连续存储；Python独立验证实际公开格式和连续性后，Stable以`nd_tensor/nd_out_tensor`仅构造ND descriptor。
+这不进行format cast、连续化或数据复制；ACLNN直调仍仅接受ND descriptor。私有格式（例如29/FRACTAL_NZ）拒绝。v3短例暴露原包装误拒绝默认格式0，原失败日志完整保留，未作为实验算子精度/性能结果。

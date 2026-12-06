@@ -3,6 +3,9 @@ import math
 import numbers
 import struct
 
+# Plain row-major formats; the Stable bridge passes an ND descriptor without copying.
+PUBLIC_PLAIN_FORMATS = frozenset((0, 2, 30, 47))
+
 
 def scalar(value, name, expected, *, fp32=False):
     if isinstance(value, bool) or not isinstance(value, numbers.Real):
