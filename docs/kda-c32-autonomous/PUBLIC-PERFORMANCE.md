@@ -1,4 +1,6 @@
-# 当前公开接口八项完整性能
+# v4公开接口冻结基线八项完整性能
+
+下表保留round60/v4原始基线；最新H8双band正式候选见[round61公开八项表](PUBLIC-H8-B2-PERFORMANCE.md)。两批分别使用当次C64计时，不拼接倍率。
 
 2026-12-06，A3 Ascend910_9362 / CANN9.3.0.P009，正常Python chunk_kda_fwd → 原Stable → aclnnChunkKdaFwdV2 → 七个内部OpType。公开包对应冻结cd71七配置；H8仍是原B1，并非91be9f555峰值双band版本。新一批使用相同私有v4 wheel/run，未改变内核数学。
 

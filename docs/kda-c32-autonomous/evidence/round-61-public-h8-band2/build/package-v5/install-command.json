@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/data/codex-kda-c32-autonomous-a3-20261205/venv/bin/python",
+    "-m",
+    "pip",
+    "--python",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python",
+    "install",
+    "--ignore-installed",
+    "--no-index",
+    "--no-deps",
+    "--no-cache-dir",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-wheel-dist-v5/flash_linear_attention_npu_a3-26.10.0+main.deva8e6783-py3-none-manylinux_2_34_aarch64.whl"
+  ],
+  "reason": "fresh task-only venv; ignore readonly dependency-root metadata, never uninstall shared packages"
+}

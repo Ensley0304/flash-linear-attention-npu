@@ -1,0 +1,18 @@
+{
+  "scope": "local independent raw-data recomputation, not independent NPU/FP64 rerun",
+  "counts": {
+    "tasks": 864,
+    "c64_calls": 168,
+    "c32_calls": 184,
+    "g5_calls": 176,
+    "heads": 48,
+    "windows": 384
+  },
+  "negative_controls_rejected": 2,
+  "all_metadata_sha_verified": true,
+  "compiled_source_files_equal_current_git_worktree": 32,
+  "all_G5_and_C64_groups_recomputed": true,
+  "all_eight_original_attention_and_G5_mixed": true,
+  "seven_OpTypes": 7,
+  "input_context_and_actual_SHA_linked": true
+}

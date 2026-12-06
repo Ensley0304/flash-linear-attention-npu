@@ -38,7 +38,7 @@ inline uint64_t WorkspaceBytes(Variant variant)
     switch (variant) {
         case Variant::H4DenseShort: case Variant::H4DenseLong: return 7502336;
         case Variant::H4CuShort: case Variant::H4CuLong: return 10453760;
-        case Variant::H8Dense: return 7471616;
+        case Variant::H8Dense: return 14969856;
         case Variant::H8CuShort: case Variant::H8CuLong: return 20880896;
         default: return 0;
     }

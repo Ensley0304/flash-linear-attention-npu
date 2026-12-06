@@ -1,0 +1,68 @@
+[
+  {
+    "pid": 2527723,
+    "own": true,
+    "command": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py --context /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt --output /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v5/h4-t131072-varlen/accuracy --expected-package /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu --expect-direct-uint8 --reference-inputs --paired-brackets --g5-baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 82000.43163571
+  },
+  {
+    "pid": 2527723,
+    "own": true,
+    "command": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py --context /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt --output /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v5/h4-t131072-varlen/accuracy --expected-package /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu --expect-direct-uint8 --reference-inputs --paired-brackets --g5-baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 82002.97525772
+  },
+  {
+    "pid": 2527723,
+    "own": true,
+    "command": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py --context /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt --output /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v5/h4-t131072-varlen/accuracy --expected-package /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu --expect-direct-uint8 --reference-inputs --paired-brackets --g5-baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 82005.51830448
+  },
+  {
+    "pid": 2527723,
+    "own": true,
+    "command": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py --context /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt --output /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v5/h4-t131072-varlen/accuracy --expected-package /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu --expect-direct-uint8 --reference-inputs --paired-brackets --g5-baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 82008.38030604
+  },
+  {
+    "pid": 2527723,
+    "own": true,
+    "command": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py --context /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt --output /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v5/h4-t131072-varlen/accuracy --expected-package /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu --expect-direct-uint8 --reference-inputs --paired-brackets --g5-baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 82011.17292678
+  },
+  {
+    "pid": 2527723,
+    "own": true,
+    "command": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py --context /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt --output /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v5/h4-t131072-varlen/accuracy --expected-package /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu --expect-direct-uint8 --reference-inputs --paired-brackets --g5-baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 82013.7146669
+  },
+  {
+    "pid": 2527723,
+    "own": true,
+    "command": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py --context /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt --output /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v5/h4-t131072-varlen/accuracy --expected-package /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu --expect-direct-uint8 --reference-inputs --paired-brackets --g5-baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 82016.249333
+  },
+  {
+    "pid": 2527723,
+    "own": true,
+    "command": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py --context /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt --output /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v5/h4-t131072-varlen/accuracy --expected-package /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu --expect-direct-uint8 --reference-inputs --paired-brackets --g5-baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 82018.79348984
+  },
+  {
+    "pid": 2527723,
+    "own": true,
+    "command": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py --context /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt --output /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v5/h4-t131072-varlen/accuracy --expected-package /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu --expect-direct-uint8 --reference-inputs --paired-brackets --g5-baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 82021.32826941
+  },
+  {
+    "pid": 2527723,
+    "own": true,
+    "command": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py --context /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt --output /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v5/h4-t131072-varlen/accuracy --expected-package /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu --expect-direct-uint8 --reference-inputs --paired-brackets --g5-baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 82023.87655938
+  },
+  {
+    "pid": 2527723,
+    "own": true,
+    "command": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python /data/codex-kda-c32-autonomous-a3-20261205/source/scripts/kda_c32_autonomous/validate_public_native.py --context /data/codex-kda-c32-peak-a3-20261206/peak-final-eight-v1/h4-t131072-varlen/context.pt --output /data/codex-kda-c32-autonomous-a3-20261205/native-public-eight-v5/h4-t131072-varlen/accuracy --expected-package /data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu --expect-direct-uint8 --reference-inputs --paired-brackets --g5-baseline-build /data/codex-kda-c32-autonomous-a3-20261205/baseline-build ",
+    "observed_monotonic": 82026.41608735
+  }
+]

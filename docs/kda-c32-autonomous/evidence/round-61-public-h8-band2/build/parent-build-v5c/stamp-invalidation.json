@@ -1,0 +1,18 @@
+[
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h8_dense/kda_c32_h8_dense_ascend910_93_src_copy.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v5c/previous/kda_c32_h8_dense_ascend910_93_src_copy.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/chunk_kda_fwd_fused/chunk_kda_fwd_fused_ascend910_93_src_copy.done",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v5c/previous/chunk_kda_fwd_fused_ascend910_93_src_copy.done"
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/gen/kda_c32_h8_dense_ascend910_93_0.done",
+    "already_absent": true
+  },
+  {
+    "original": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/gen/compile_stop.flag",
+    "saved": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v5c/previous/compile_stop.flag"
+  }
+]

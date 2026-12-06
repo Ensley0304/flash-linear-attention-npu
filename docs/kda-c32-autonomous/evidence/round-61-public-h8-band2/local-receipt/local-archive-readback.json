@@ -1,0 +1,14 @@
+{
+  "archive": "C:\\Users\\w00929470\\Documents\\ChatGPT\\flan\\outputs\\chunk-kda-c32-design\\autonomous-public-20261206\\round61\\round61-public-h8-b2-evidence.tar.gz",
+  "bytes": 3268068406,
+  "sha256": "6c7541575c7ce169e6e7f27fcf7c4b4a7cfacd0614836373d7ac5280555ac5fc",
+  "members_readback_sha_verified": 892,
+  "gzip_end_verified": true,
+  "input_contexts_embedded": false,
+  "input_dependencies": {
+    "path": "/data/codex-kda-c32-peak-a3-20261206/artifacts/round58-fresh-eight-full-evidence-v1.tar.gz",
+    "sha256": "bebf9821e94b5b5a6b2e12288d0f344692a10d09ff8ba38500b4bf4628d7cde7"
+  },
+  "remote_full_archive_created": false,
+  "wall_seconds": 696.734999999986
+}

@@ -112,7 +112,7 @@ attention为BF16 [T,H,128]，不导出末态或中间量。
 
 ## 已知限制
 
-标准OPP/公开链路尚在验收，不以已测直调对象冒称本入口已通过。B4不在配置表。其它公开合法属性由父L0回退到原Fused路径。
+七配置的原八模型已完成A3标准公开链路原CPU FP64/mixed、逐head/序列起始窗和完整C64/G5正反计时；具体加载对象与范围见仓库docs/kda-c32-autonomous/PUBLIC-H8-B2-PERFORMANCE.md。三种子ATK/MSS和其它属性回退尚未全部验收，不能扩大native固定范围。B4不在配置表。其它公开合法属性由父L0回退到原Fused路径。
 
 源码由仓内generate_native_adapters.py与native_adapter_specs.json生成；数学复用 `{row['header']}`。接口、构建与验证入口见[API](docs/api.md)和[设计](docs/design.md)。
 '''
@@ -128,7 +128,7 @@ attention为BF16 [T,H,128]，不导出末态或中间量。
 
 ## 执行与状态
 
-使用仓库build.sh --pkg --soc=ascend910_93 --vendor_name=fla_npu --ops=chunk_kda_fwd构建父入口及依赖。通过原tests/atk/chunk_kda_fwd公开执行器验证；不直接单独安装无公开ABI的内部包。正式验收尚未完成。
+使用仓库build.sh --pkg --soc=ascend910_93 --vendor_name=fla_npu --ops=chunk_kda_fwd构建父入口及依赖。通过原tests/atk/chunk_kda_fwd公开执行器验证；不直接单独安装无公开ABI的内部包。原八模型公开链路精度与完整正反计时已跑；三种子ATK/MSS及全属性验收尚未完成。
 '''
         yield base/'docs/design.md',f'''# {name}设计
 
@@ -136,7 +136,7 @@ attention为BF16 [T,H,128]，不导出末态或中间量。
 
 共享host plan以`{variant}`复核原H/T/cu，Config为六uint64后接四int64边界；固定无初态/无末态、20AIC/40AIV。工作区精确字节由WorkspaceBytes返回，host再加CANN系统前缀。kernel静态断言编译标识{variant_id}；SDK单选列表实际key=0，host GET_TPL_TILING_KEY与构建metadata已逐配置相等，没有额外可达实例。
 
-验证矩阵包含共享plan CPU正常/异常选择、标准host和MIX编译、公开链路原CPU FP64/mixed、poison/finite、实际路由、确定性/内存范围、原八shape完整C64对照及setup/wall。当前标准入口未完成设备验收；直调证据不能替代此矩阵。七配置合并设计见父算子的[设计](../../chunk_kda_fwd_fused/docs/design.md)。
+验证矩阵包含共享plan CPU正常/异常选择、标准host和MIX编译、公开链路原CPU FP64/mixed、poison/finite、实际路由、确定性/内存范围、原八shape完整C64对照及setup/wall。当前已跑标准公开原八模型、逐head/序列起始窗、C64与原G5完整正反计时、重复输出和native调用分配峰值；公开分配不可见，未声称public poison。三种子ATK/MSS与其它属性回退仍待验，直调证据不能替代此矩阵。七配置合并设计见父算子的[设计](../../chunk_kda_fwd_fused/docs/design.md)。
 '''
 
 

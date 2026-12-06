@@ -1,0 +1,224 @@
+{
+  "scope": "actual ZIP binary storage delta, all kernels not only seven native entries",
+  "old_wheel_sha256": "30862fc1bc9a690944e15bee3fcfc4db1e8564d7912469d53fe4de6aebb793f1",
+  "new_wheel_sha256": "fd1b88f278187f23ce35c31bafc3ad159912dd8931be7b367f457345a018f19d",
+  "total_objects": 28,
+  "changed_objects": [
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_dense/KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25.o",
+      "old_sha256": "4932383d454e0cc6871c90270c0685e2116cd2ad89e38d03b40feb5e51f7c7fb",
+      "new_sha256": "a1bde2fec955ba24fea5d4044c098a92ee57301b7f9bb4670f224e61bf84511a",
+      "changed": true
+    }
+  ],
+  "unchanged_objects": 27,
+  "C64_family_objects": [
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_fwd_h/ChunkFwdH_ad28183b8cbd1af66d4287ecbf1f111b.o",
+      "old_sha256": "35cc02f47a5a0a8a154ba65ef29879c05394ad3ac727189f7c1e086e920577e0",
+      "new_sha256": "35cc02f47a5a0a8a154ba65ef29879c05394ad3ac727189f7c1e086e920577e0",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_finalize/ChunkKdaFwdFinalize_c0d447f32579acd296e1c16d6d9c7d38.o",
+      "old_sha256": "1fd3aef6525abfaf5b29211a510090ecf6292558e7a458dde62d71b96c832af7",
+      "new_sha256": "1fd3aef6525abfaf5b29211a510090ecf6292558e7a458dde62d71b96c832af7",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_171e9a19df4c0d44ca00a177d8fe300c.o",
+      "old_sha256": "3d2c1413b4ce46e05b65a43f45aa7f009ee2307908f6479ad2b7bd27547fcef6",
+      "new_sha256": "3d2c1413b4ce46e05b65a43f45aa7f009ee2307908f6479ad2b7bd27547fcef6",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_375ce9d41fcc2d706267f3750942ed8e.o",
+      "old_sha256": "8bc197b612c301db83921f2f60ead40a0d09d5ddf6d0fd5c664a14da7e20fad0",
+      "new_sha256": "8bc197b612c301db83921f2f60ead40a0d09d5ddf6d0fd5c664a14da7e20fad0",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_9a5c7ba661140e04d3bf3c972e6629a6.o",
+      "old_sha256": "8716eedf20e5967ad69e4419249b2dc3a22c6ec5690659d0ea34dadb22722cc3",
+      "new_sha256": "8716eedf20e5967ad69e4419249b2dc3a22c6ec5690659d0ea34dadb22722cc3",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_ab956e5eb2ff99416b2f5173e788663a.o",
+      "old_sha256": "fc6ff01e340f40ae4035a71dc1666a5caf29495f72a317d38319440629101bc6",
+      "new_sha256": "fc6ff01e340f40ae4035a71dc1666a5caf29495f72a317d38319440629101bc6",
+      "changed": false
+    }
+  ],
+  "all_other_objects_byte_equal": true,
+  "objects": [
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_fwd_h/ChunkFwdH_ad28183b8cbd1af66d4287ecbf1f111b.o",
+      "old_sha256": "35cc02f47a5a0a8a154ba65ef29879c05394ad3ac727189f7c1e086e920577e0",
+      "new_sha256": "35cc02f47a5a0a8a154ba65ef29879c05394ad3ac727189f7c1e086e920577e0",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_gated_delta_rule_fwd_h/ChunkGatedDeltaRuleFwdH_91637c89c46d43802804a087973f3bc3.o",
+      "old_sha256": "cf7065ed337386a6c04b3d86d55db1d6a549df0213ff5a9ac56613d008e62f6f",
+      "new_sha256": "cf7065ed337386a6c04b3d86d55db1d6a549df0213ff5a9ac56613d008e62f6f",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_gated_delta_rule_fwd_h/ChunkGatedDeltaRuleFwdH_946f24fbbcb553a8117407855a1b6355.o",
+      "old_sha256": "b63f727fd79b9de2895b406b384b555b93ada860e2660e6c71054f34b5784c2a",
+      "new_sha256": "b63f727fd79b9de2895b406b384b555b93ada860e2660e6c71054f34b5784c2a",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_1abcbd578c0aecb0d613ba7f77626658.o",
+      "old_sha256": "b76a8f9699bc9b76eb91bf54d6dc48041d1814e06ec434a87e6fc62d43933e25",
+      "new_sha256": "b76a8f9699bc9b76eb91bf54d6dc48041d1814e06ec434a87e6fc62d43933e25",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_3d0869ad99fc0117a05ebce5fc52f4ef.o",
+      "old_sha256": "b65a4378a45e006df53839d153bc7ee51a59deba945a592f92addc70393ae9c6",
+      "new_sha256": "b65a4378a45e006df53839d153bc7ee51a59deba945a592f92addc70393ae9c6",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_5e864108d5688e456abb78f238c67b16.o",
+      "old_sha256": "ad8a8ff5518bcce5f6e4691093db80024faa44aa6a1f9d345ee2d8c396d1e55f",
+      "new_sha256": "ad8a8ff5518bcce5f6e4691093db80024faa44aa6a1f9d345ee2d8c396d1e55f",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_ab840dfc4cfa173688cbf30179316228.o",
+      "old_sha256": "3e80b10c913bcc04a17dcab50f13c9a20104f7f5e874c55a0c02bf333bd71eac",
+      "new_sha256": "3e80b10c913bcc04a17dcab50f13c9a20104f7f5e874c55a0c02bf333bd71eac",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_bdc078c5221f705217d250323b8feb82.o",
+      "old_sha256": "1dc3564577bdad2ba9f315a2f595766d5e32d92a16ffd75fe981766ddc39e7d1",
+      "new_sha256": "1dc3564577bdad2ba9f315a2f595766d5e32d92a16ffd75fe981766ddc39e7d1",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_c4ae0e35839222ca5076179abc74a4f5.o",
+      "old_sha256": "4dd827c2866905f8b5d0cd5279f7580e5d88c068d72691c82a0bb77e8ec49a2a",
+      "new_sha256": "4dd827c2866905f8b5d0cd5279f7580e5d88c068d72691c82a0bb77e8ec49a2a",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_ec37fa71324acfcc6979b4d975461463.o",
+      "old_sha256": "e6faed45e60d528b68a66d22aa7970078999976f9563644790eee11c0f24c7dd",
+      "new_sha256": "e6faed45e60d528b68a66d22aa7970078999976f9563644790eee11c0f24c7dd",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_fc61fbaf568f8d0a23b644397f403111.o",
+      "old_sha256": "929fe787a150d057b1f3355e322eb57ef7aad4fefbf5916924731d9db64e84d5",
+      "new_sha256": "929fe787a150d057b1f3355e322eb57ef7aad4fefbf5916924731d9db64e84d5",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_finalize/ChunkKdaFwdFinalize_c0d447f32579acd296e1c16d6d9c7d38.o",
+      "old_sha256": "1fd3aef6525abfaf5b29211a510090ecf6292558e7a458dde62d71b96c832af7",
+      "new_sha256": "1fd3aef6525abfaf5b29211a510090ecf6292558e7a458dde62d71b96c832af7",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_fused/ChunkKdaFwdFused_0540b5fe79b255b6df777e4717c06f12.o",
+      "old_sha256": "028d9639093b1cb8217678314da31319ae8f2ea38aeea2f933bbb3e6b172fc55",
+      "new_sha256": "028d9639093b1cb8217678314da31319ae8f2ea38aeea2f933bbb3e6b172fc55",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_fused/ChunkKdaFwdFused_6d2c8246ad7dd72a9618f14591d0966a.o",
+      "old_sha256": "b223e9841ff99439cc39efa9296acd5e8c4f62e79bee86a74b02875398262241",
+      "new_sha256": "b223e9841ff99439cc39efa9296acd5e8c4f62e79bee86a74b02875398262241",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_171e9a19df4c0d44ca00a177d8fe300c.o",
+      "old_sha256": "3d2c1413b4ce46e05b65a43f45aa7f009ee2307908f6479ad2b7bd27547fcef6",
+      "new_sha256": "3d2c1413b4ce46e05b65a43f45aa7f009ee2307908f6479ad2b7bd27547fcef6",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_375ce9d41fcc2d706267f3750942ed8e.o",
+      "old_sha256": "8bc197b612c301db83921f2f60ead40a0d09d5ddf6d0fd5c664a14da7e20fad0",
+      "new_sha256": "8bc197b612c301db83921f2f60ead40a0d09d5ddf6d0fd5c664a14da7e20fad0",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_9a5c7ba661140e04d3bf3c972e6629a6.o",
+      "old_sha256": "8716eedf20e5967ad69e4419249b2dc3a22c6ec5690659d0ea34dadb22722cc3",
+      "new_sha256": "8716eedf20e5967ad69e4419249b2dc3a22c6ec5690659d0ea34dadb22722cc3",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_ab956e5eb2ff99416b2f5173e788663a.o",
+      "old_sha256": "fc6ff01e340f40ae4035a71dc1666a5caf29495f72a317d38319440629101bc6",
+      "new_sha256": "fc6ff01e340f40ae4035a71dc1666a5caf29495f72a317d38319440629101bc6",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_long/KdaC32H4CuLong_140dcd883cf738620eb0d8f7300592bc.o",
+      "old_sha256": "1b8794ddb37e08f988503078e924673d94d3dbf7e180ffd3fb3d465e3e5e2ff1",
+      "new_sha256": "1b8794ddb37e08f988503078e924673d94d3dbf7e180ffd3fb3d465e3e5e2ff1",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_short/KdaC32H4CuShort_bc3a73c7ee1e51692471f4441c1d58d8.o",
+      "old_sha256": "9bdebdc99b0c29b172fd44ea4cf157b31733724d84c4214e89c33bf39769d205",
+      "new_sha256": "9bdebdc99b0c29b172fd44ea4cf157b31733724d84c4214e89c33bf39769d205",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_long/KdaC32H4DenseLong_8c165b23f70233488ef1c1539d9887f1.o",
+      "old_sha256": "93cdd921623b10d4f4ff062386f8b2599dd3db5b1300ca5a78d969bf636c5383",
+      "new_sha256": "93cdd921623b10d4f4ff062386f8b2599dd3db5b1300ca5a78d969bf636c5383",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_short/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.o",
+      "old_sha256": "cec028a173e224bf0ebe1616be8b3e3d8cf18689d825126dccfb0723f63d9edd",
+      "new_sha256": "cec028a173e224bf0ebe1616be8b3e3d8cf18689d825126dccfb0723f63d9edd",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_long/KdaC32H8CuLong_346fff70ba77ba2cf24e38ffc1d81b69.o",
+      "old_sha256": "3bcdc55a4c350ec172709cc68e311a8d4ea359c88bcb6ed96154b785e88194f6",
+      "new_sha256": "3bcdc55a4c350ec172709cc68e311a8d4ea359c88bcb6ed96154b785e88194f6",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_short/KdaC32H8CuShort_b8eae1e13b7a888ec80e8d270facc8a4.o",
+      "old_sha256": "03f7dafb34fd4bc4f04288d764eaf98a30a970031297c1d0b6a24d1092929b27",
+      "new_sha256": "03f7dafb34fd4bc4f04288d764eaf98a30a970031297c1d0b6a24d1092929b27",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_dense/KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25.o",
+      "old_sha256": "4932383d454e0cc6871c90270c0685e2116cd2ad89e38d03b40feb5e51f7c7fb",
+      "new_sha256": "a1bde2fec955ba24fea5d4044c098a92ee57301b7f9bb4670f224e61bf84511a",
+      "changed": true
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_gate_cumsum/KdaGateCumsum_b545d86c58bb66ad6ace2284c602c203.o",
+      "old_sha256": "34c380673b6ac20c11705ef444425aabc1f697793b944c2c566649ce1b038281",
+      "new_sha256": "34c380673b6ac20c11705ef444425aabc1f697793b944c2c566649ce1b038281",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_gate_cumsum/KdaGateCumsum_e66b419edba50be9b2d2b32ed975cc5a.o",
+      "old_sha256": "2e2852c30ab447529c83b006d5326ef3e6a1e75d0860e8bcaf8495439455a874",
+      "new_sha256": "2e2852c30ab447529c83b006d5326ef3e6a1e75d0860e8bcaf8495439455a874",
+      "changed": false
+    },
+    {
+      "member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_gate_cumsum/KdaGateCumsum_eeeeb27e6b2f39db3edc01d780ad5c56.o",
+      "old_sha256": "7fecbbc40585a898a94d464613395a046381a07b5ef79b6063f74e2bb874e252",
+      "new_sha256": "7fecbbc40585a898a94d464613395a046381a07b5ef79b6063f74e2bb874e252",
+      "changed": false
+    }
+  ]
+}

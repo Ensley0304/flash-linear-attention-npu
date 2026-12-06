@@ -1,0 +1,108 @@
+{
+  "scope": "normal root setup.py wheel + pip into fresh private v5; no NPU acceptance yet",
+  "wheel": "/data/codex-kda-c32-autonomous-a3-20261205/native-wheel-dist-v5/flash_linear_attention_npu_a3-26.10.0+main.deva8e6783-py3-none-manylinux_2_34_aarch64.whl",
+  "wheel_sha256": "fd1b88f278187f23ce35c31bafc3ad159912dd8931be7b367f457345a018f19d",
+  "wheel_bytes": 16568950,
+  "run": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v5c/fla_npu_linux-aarch64.run",
+  "run_sha256": "980913c01e1bbbce3fae63ed0491a3131275cbeb4dbe78900d69bf2cc4899f9e",
+  "build_proof_sha256": "99322db9c987e4f3f11c9d1be14e6017628cb8bd6d0ee73d46694b0388ce9888",
+  "objects": [
+    {
+      "config": "h4-dense-short",
+      "path": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_short/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.o",
+      "sha256": "cec028a173e224bf0ebe1616be8b3e3d8cf18689d825126dccfb0723f63d9edd",
+      "changed": false
+    },
+    {
+      "config": "h4-dense-long",
+      "path": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_long/KdaC32H4DenseLong_8c165b23f70233488ef1c1539d9887f1.o",
+      "sha256": "93cdd921623b10d4f4ff062386f8b2599dd3db5b1300ca5a78d969bf636c5383",
+      "changed": false
+    },
+    {
+      "config": "h4-cu-short",
+      "path": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_short/KdaC32H4CuShort_bc3a73c7ee1e51692471f4441c1d58d8.o",
+      "sha256": "9bdebdc99b0c29b172fd44ea4cf157b31733724d84c4214e89c33bf39769d205",
+      "changed": false
+    },
+    {
+      "config": "h4-cu-long",
+      "path": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_long/KdaC32H4CuLong_140dcd883cf738620eb0d8f7300592bc.o",
+      "sha256": "1b8794ddb37e08f988503078e924673d94d3dbf7e180ffd3fb3d465e3e5e2ff1",
+      "changed": false
+    },
+    {
+      "config": "h8-dense",
+      "path": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_dense/KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25.o",
+      "sha256": "a1bde2fec955ba24fea5d4044c098a92ee57301b7f9bb4670f224e61bf84511a",
+      "changed": true
+    },
+    {
+      "config": "h8-cu-short",
+      "path": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_short/KdaC32H8CuShort_b8eae1e13b7a888ec80e8d270facc8a4.o",
+      "sha256": "03f7dafb34fd4bc4f04288d764eaf98a30a970031297c1d0b6a24d1092929b27",
+      "changed": false
+    },
+    {
+      "config": "h8-cu-long",
+      "path": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_long/KdaC32H8CuLong_346fff70ba77ba2cf24e38ffc1d81b69.o",
+      "sha256": "3bcdc55a4c350ec172709cc68e311a8d4ea359c88bcb6ed96154b785e88194f6",
+      "changed": false
+    }
+  ],
+  "wheel_objects": [
+    {
+      "config": "h4-dense-short",
+      "wheel_member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_short/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.o",
+      "sha256": "cec028a173e224bf0ebe1616be8b3e3d8cf18689d825126dccfb0723f63d9edd",
+      "changed": false
+    },
+    {
+      "config": "h4-dense-long",
+      "wheel_member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_long/KdaC32H4DenseLong_8c165b23f70233488ef1c1539d9887f1.o",
+      "sha256": "93cdd921623b10d4f4ff062386f8b2599dd3db5b1300ca5a78d969bf636c5383",
+      "changed": false
+    },
+    {
+      "config": "h4-cu-short",
+      "wheel_member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_short/KdaC32H4CuShort_bc3a73c7ee1e51692471f4441c1d58d8.o",
+      "sha256": "9bdebdc99b0c29b172fd44ea4cf157b31733724d84c4214e89c33bf39769d205",
+      "changed": false
+    },
+    {
+      "config": "h4-cu-long",
+      "wheel_member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_long/KdaC32H4CuLong_140dcd883cf738620eb0d8f7300592bc.o",
+      "sha256": "1b8794ddb37e08f988503078e924673d94d3dbf7e180ffd3fb3d465e3e5e2ff1",
+      "changed": false
+    },
+    {
+      "config": "h8-dense",
+      "wheel_member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_dense/KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25.o",
+      "sha256": "a1bde2fec955ba24fea5d4044c098a92ee57301b7f9bb4670f224e61bf84511a",
+      "changed": true
+    },
+    {
+      "config": "h8-cu-short",
+      "wheel_member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_short/KdaC32H8CuShort_b8eae1e13b7a888ec80e8d270facc8a4.o",
+      "sha256": "03f7dafb34fd4bc4f04288d764eaf98a30a970031297c1d0b6a24d1092929b27",
+      "changed": false
+    },
+    {
+      "config": "h8-cu-long",
+      "wheel_member": "flash_linear_attention_npu_a3-26.10.0+main.deva8e6783.data/purelib/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_long/KdaC32H8CuLong_346fff70ba77ba2cf24e38ffc1d81b69.o",
+      "sha256": "3bcdc55a4c350ec172709cc68e311a8d4ea359c88bcb6ed96154b785e88194f6",
+      "changed": false
+    }
+  ],
+  "RECORD_hashes_verified": 782,
+  "canonical_python_sha256": "73a0fd004f2e858063541b52f14276af9c03ecccec5d2482d13c7b5a44ad38d4",
+  "package": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu",
+  "python": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/bin/python",
+  "shared_critical_unchanged": true,
+  "readonly_dependency_roots": [
+    "/root/a3_fla/lib/python3.12/site-packages",
+    "/data/codex-kda-c32-autonomous-a3-20261205/venv/lib/python3.12/site-packages",
+    "/data/codex-kda-c32-output-lag-20261203/venv-output-lag/lib/python3.12/site-packages"
+  ],
+  "six_other_objects_byte_equal": true
+}

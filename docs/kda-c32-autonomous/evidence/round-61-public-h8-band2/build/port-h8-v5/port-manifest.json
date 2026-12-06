@@ -1,0 +1,26 @@
+{
+  "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_plan.h": {
+    "sha256": "dcf06dbbfbc8a589e3dace751b4590611d65dcda8ee47e9584e4e0fe1f89226f",
+    "expected_prior_sha256": "29bc9ceef57df342b75b9f404842b49d6afe3049ff1c6a99f85ac6e9511bba45"
+  },
+  "fla/ops/ascendc/kda/kda_c32_h8_dense/op_kernel/kda_c32_h8_dense.cpp": {
+    "sha256": "6e57589e84964028f9f6256993bf2ab3b2f76f044a2ed19a457168a91484e5f9",
+    "expected_prior_sha256": "4dcf3f4a101dc36375762e0de86ba2b287d1925c7cc8a6676a31c5030b21dea3"
+  },
+  "scripts/kda_c32_autonomous/native_adapter_specs.json": {
+    "sha256": "d3bfc40db887daeb9f98212a723d6105ab68069f5e32cdd21b7400a73a4b1ab3",
+    "expected_prior_sha256": "0f43e158b60d32d46c0577dcb39bb1f983124aa441bce8a64e89ef2c396a8562"
+  },
+  "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h": {
+    "sha256": "28b1e590ad21235908eab864dc1d78840b9b649a260377fb28bf82e3660aad5e",
+    "expected_prior_sha256": null
+  },
+  "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_schedule.h": {
+    "sha256": "ae528acb9f88de6a44f8bb03d9ca6cef578bda7094a3c97e3f57f702b1d5698c",
+    "expected_prior_sha256": null
+  },
+  "scripts/kda_c32_autonomous/build_public_h8_band2.py": {
+    "sha256": "dc97933a319d9d7887f0204585ac87ed3d7f05e346ebae1e2387719ed8ec5417",
+    "expected_prior_sha256": null
+  }
+}

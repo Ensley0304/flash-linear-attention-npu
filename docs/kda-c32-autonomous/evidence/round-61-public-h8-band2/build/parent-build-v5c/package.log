@@ -1,0 +1,1018 @@
+[  3%] Built target op_host_aclnn
+[  3%] Built target op_host_aclnnInner
+[  4%] Built target version_ops-transformer_info
+[  5%] Built target opapi_math
+[ 10%] Built target ophost_transformer_infer_obj
+[ 10%] Built target update_proto_target
+[ 16%] Built target op_host_aclnnExc
+Consolidate compiler generated dependencies of target ophost_transformer_tiling_obj
+[ 17%] Built target kda_gate_cumsum_ascend910_93_mkdir
+[ 18%] Built target ops_utils_inc_kernel_ascend910_93
+[ 19%] Built target opbase_util_objs
+[ 21%] Built target common_transformer_obj
+[ 21%] Built target optiling
+[ 24%] Built target opbase_tiling_objs
+[ 24%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/chunk_gated_delta_rule_fwd_h_tiling.cpp.o
+[ 24%] Built target kda_gate_cumsum_ascend910_93_py_copy
+[ 25%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/__/__/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp.o
+[ 25%] Built target chunk_fwd_h_ascend910_93_mkdir
+[ 26%] Built target chunk_fwd_h_ascend910_93_py_copy
+[ 27%] Built target chunk_gated_delta_rule_fwd_h_ascend910_93_mkdir
+[ 27%] Built target chunk_gated_delta_rule_fwd_h_ascend910_93_src_copy
+[ 27%] Built target chunk_gated_delta_rule_fwd_h_ascend910_93_py_copy
+[ 27%] Built target chunk_kda_fwd_ascend910_93_mkdir
+[ 29%] Built target chunk_kda_fwd_prepare_ascend910_93_src_copy
+[ 29%] Built target chunk_kda_fwd_fused_ascend910_93_src_copy
+[ 30%] Built target chunk_kda_fwd_finalize_ascend910_93_mkdir
+[ 31%] Built target chunk_kda_fwd_finalize_ascend910_93_src_copy
+[ 32%] Built target chunk_kda_fwd_ascend910_93_py_copy
+[ 32%] Built target chunk_kda_fwd_finalize_ascend910_93_py_copy
+[ 33%] Built target chunk_kda_fwd_fused_ascend910_93_mkdir
+[ 33%] Built target chunk_kda_fwd_fused_ascend910_93_py_copy
+[ 34%] Built target chunk_kda_fwd_prepare_ascend910_93_mkdir
+[ 34%] Built target chunk_kda_fwd_prepare_ascend910_93_py_copy
+[ 34%] Built target kda_c32_h4_cu_long_ascend910_93_mkdir
+[ 35%] Built target kda_c32_h4_cu_long_ascend910_93_src_copy
+[ 36%] Built target kda_c32_h4_cu_long_ascend910_93_py_copy
+[ 36%] Built target kda_c32_h4_cu_short_ascend910_93_mkdir
+[ 37%] Built target kda_c32_h4_cu_short_ascend910_93_src_copy
+[ 37%] Built target kda_c32_h4_cu_short_ascend910_93_py_copy
+[ 37%] Built target kda_c32_h4_dense_long_ascend910_93_mkdir
+[ 37%] Built target kda_c32_h4_dense_long_ascend910_93_src_copy
+[ 38%] Built target kda_c32_h4_dense_long_ascend910_93_py_copy
+[ 38%] Built target kda_c32_h4_dense_short_ascend910_93_mkdir
+[ 39%] Built target kda_c32_h4_dense_short_ascend910_93_src_copy
+[ 39%] Built target kda_c32_h4_dense_short_ascend910_93_py_copy
+[ 40%] Built target kda_c32_h8_cu_long_ascend910_93_mkdir
+[ 41%] Built target kda_c32_h8_cu_long_ascend910_93_src_copy
+[ 41%] Built target kda_c32_h8_cu_short_ascend910_93_mkdir
+[ 41%] Built target kda_c32_h8_cu_long_ascend910_93_py_copy
+[ 42%] Built target kda_c32_h8_cu_short_ascend910_93_src_copy
+[ 42%] Built target kda_c32_h8_cu_short_ascend910_93_py_copy
+[ 42%] Built target kda_c32_h8_dense_ascend910_93_mkdir
+[ 43%] Built target kda_c32_h8_dense_ascend910_93_src_copy
+[ 43%] Built target kda_c32_h8_dense_ascend910_93_py_copy
+[ 44%] Built target modify_vendor
+[ 45%] Built target gen_version_info
+[ 47%] Built target abseil_build_transformer
+[ 47%] Built target opbuild_gen_inner
+[ 48%] Built target opbase_infer_objs
+[ 48%] Built target opbuild_gen_default
+[ 49%] Built target opbuild_gen_exc
+[ 49%] Built target kda_gate_cumsum_ascend910_93_src_copy
+[ 49%] Built target chunk_fwd_h_ascend910_93_src_copy
+[ 52%] Built target ascend_protobuf_build_transformer
+[ 53%] Built target ops_aclnn
+[ 53%] Filtering proto srcs from update files
+[ 54%] Built target generate_ops_info_ascend910_93
+[ 55%] Built target generate_proto_filtered_target
+[ 62%] Built target proto_transformer_cust
+[ 62%] Built target chunk_kda_fwd_ascend910_93_src_copy
+[ 62%] Built target generate_ops_info
+[ 65%] Built target op_transformer_onnx_plugin_obj
+[ 65%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_opapi_obj.dir/__/__/__/__/kda/chunk_kda_fwd_fused/op_host/op_api/chunk_kda_c32_native.cpp.o
+INFO: /data/codex-kda-c32-autonomous-a3-20261205/source/build/autogen/aic-ascend910_93-ops-info.ini does not exists in this project, skip generating compile commands.
+[ 66%] Built target generate_es_transformer_cust_code
+[ 66%] Built target generate_es_transformer_cust_whl
+[ 66%] Built target es_transformer_cust_obj
+[ 66%] Built target generate_transformer_adapt_py
+INFO: /data/codex-kda-c32-autonomous-a3-20261205/source/build/autogen/inner/aic-ascend910_93-ops-info.ini does not exists in this project, skip generating compile commands.
+[ 67%] Built target es_transformer_cust_a
+[ 67%] Built target es_transformer_cust_so
+[ 67%] Built target install_es_transformer_cust
+[ 68%] ES package 'es_transformer_cust' build completed (single-file mode)
+[ 68%] Built target build_es_transformer_cust
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+bisheng_flags is: 
+[ 76%] Built target cust_proto
+[ 76%] Built target generate_compile_cmd_ascend910_93
+[ 76%] Built target generate_compile_cmd
+[ 76%] Built target prepare_build
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/op_api/chunk_kda_c32_native.cpp:2:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/include/aclnn/opdev/common_types.h:21,
+                 from /usr/local/Ascend/cann-9.3.0.P009/aarch64-linux/include/aclnn/opdev/op_executor.h:20,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/op_api/chunk_kda_c32_native.h:3,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/op_api/chunk_kda_c32_native.cpp:3:
+/usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/tensor.h:14:111: note: ‘#pragma message: Warning: tensor.h is deprecated and will be removed after 2027-06. Include "runtime_tensor.h" instead.’
+   14 |     "Warning: tensor.h is deprecated and will be removed after 2027-06. Include \"runtime_tensor.h\" instead.")
+      |                                                                                                               ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_gated_delta_rule_fwd_h/op_host/chunk_gated_delta_rule_fwd_h_tiling.cpp:16:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_gated_delta_rule_fwd_h/op_host/chunk_gated_delta_rule_fwd_h_tiling.cpp:16:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp:20:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp:20:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_base.h:24,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_templates_registry.h:23,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_gated_delta_rule_fwd_h/op_host/chunk_gated_delta_rule_fwd_h_tiling.cpp:18:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_base.h:24,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_templates_registry.h:23,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp:22:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+/data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/op_api/chunk_kda_c32_native.cpp: In function ‘const aclTensor* l0op::TryKdaChunkForwardNative(const aclTensor*, const aclTensor*, const aclTensor*, const aclTensor*, const aclTensor*, const aclTensor*, const aclTensor*, const aclTensor*, double, double, const aclTensor*, const aclTensor*, const aclIntArray*, aclOpExecutor*, const char*, bool&)’:
+/data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/op_api/chunk_kda_c32_native.cpp:36:33: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   36 |        static_cast<float>(scale)!=0.08838834764831845F || static_cast<float>(lowerBound)!=-5.0F ||
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+/data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/op_api/chunk_kda_c32_native.cpp:36:89: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   36 |        static_cast<float>(scale)!=0.08838834764831845F || static_cast<float>(lowerBound)!=-5.0F ||
+      |                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+[ 83%] Built target ophost_transformer_opapi_obj
+[ 84%] Linking CXX shared library libcust_opapi.so
+[ 85%] Built target cust_opapi
+[ 90%] Built target ophost_transformer_tiling_obj
+[ 90%] Linking CXX shared library libcust_opmaster_rt2.0.so
+[ 90%] Built target cust_opmaster
+[ 90%] Generating compat/liboptiling.so
+[ 90%] Built target optiling_compat
+[ 90%] Built target kda_gate_cumsum_ascend910_93_2
+[ 91%] Built target chunk_kda_fwd_ascend910_93_0
+[ 92%] Built target chunk_kda_fwd_ascend910_93_7
+[ 92%] Built target chunk_gated_delta_rule_fwd_h_ascend910_93_1
+[ 92%] Built target chunk_fwd_h_ascend910_93_0
+[ 92%] Built target kda_gate_cumsum_ascend910_93_0
+[ 94%] Built target chunk_gated_delta_rule_fwd_h_ascend910_93_0
+[ 94%] Built target kda_gate_cumsum_ascend910_93_1
+[ 94%] Built target chunk_kda_fwd_ascend910_93_3
+[ 94%] Built target chunk_kda_fwd_ascend910_93_1
+[ 95%] Built target chunk_kda_fwd_ascend910_93_2
+[ 95%] Built target chunk_kda_fwd_finalize_ascend910_93_0
+[ 95%] Built target chunk_kda_fwd_ascend910_93_6
+[ 95%] Built target chunk_kda_fwd_fused_ascend910_93_1
+[ 96%] Built target chunk_kda_fwd_ascend910_93_4
+[ 96%] Built target chunk_kda_fwd_ascend910_93_5
+[ 96%] Built target chunk_kda_fwd_prepare_ascend910_93_3
+[ 96%] Built target chunk_kda_fwd_fused_ascend910_93_0
+[ 96%] Built target chunk_kda_fwd_prepare_ascend910_93_0
+[ 97%] Built target chunk_kda_fwd_prepare_ascend910_93_1
+[ 98%] Built target kda_c32_h4_cu_long_ascend910_93_0
+[ 98%] Built target chunk_kda_fwd_prepare_ascend910_93_2
+[ 98%] Built target kda_c32_h4_cu_short_ascend910_93_0
+[ 98%] Built target kda_c32_h4_dense_long_ascend910_93_0
+[ 99%] Built target kda_c32_h4_dense_short_ascend910_93_0
+[ 99%] Built target kda_c32_h8_cu_long_ascend910_93_0
+[ 99%] Built target kda_c32_h8_cu_short_ascend910_93_0
+[ 99%] Built target chunk_kda_fwd_ascend910_93
+[100%] Built target kda_c32_h8_dense_ascend910_93_0
+[100%] Built target chunk_fwd_h_ascend910_93
+[100%] Built target kda_gate_cumsum_ascend910_93
+[100%] Built target chunk_gated_delta_rule_fwd_h_ascend910_93
+[100%] Built target chunk_kda_fwd_prepare_ascend910_93
+[100%] Built target chunk_kda_fwd_finalize_ascend910_93
+[100%] Built target chunk_kda_fwd_fused_ascend910_93
+[100%] Built target kda_c32_h4_cu_long_ascend910_93
+[100%] Built target kda_c32_h8_cu_long_ascend910_93
+[100%] Built target kda_c32_h4_dense_short_ascend910_93
+[100%] Built target kda_c32_h4_dense_long_ascend910_93
+[100%] Built target kda_c32_h4_cu_short_ascend910_93
+[100%] Built target kda_c32_h8_cu_short_ascend910_93
+[100%] Built target kda_c32_h8_dense_ascend910_93
+[100%] Built target chunk_fwd_h
+[100%] Built target chunk_gated_delta_rule_fwd_h
+[100%] Built target chunk_kda_fwd
+[100%] Built target chunk_kda_fwd_finalize
+[100%] Built target chunk_kda_fwd_fused
+[100%] Built target chunk_kda_fwd_prepare
+[100%] Built target kda_c32_h4_cu_long
+[100%] Built target kda_c32_h4_cu_short
+[100%] Built target kda_c32_h4_dense_long
+[100%] Built target kda_c32_h4_dense_short
+[100%] Built target kda_c32_h8_cu_long
+[100%] Built target kda_c32_h8_cu_short
+[100%] Built target kda_c32_h8_dense
+[100%] Built target kda_gate_cumsum
+[100%] Built target ops_config_ascend910_93
+[100%] Built target ops_transformer_config
+[100%] Built target ops_transformer_kernel
+Run CPack packaging tool...
+CPack: Create package using External
+CPack: Install projects
+CPack: - Run preinstall target for: cann_ops-transformer
+CPack: - Install project: cann_ops-transformer []
+CPack: Executing pre-build script: /data/codex-kda-c32-autonomous-a3-20261205/source/cmake/write_opp_abi_manifest.cmake
+/data/codex-kda-c32-autonomous-a3-20261205/source/build/_CPack_Packages/Linux/External/fla_npu_linux-aarch64.run/packages/vendors/fla_npu_transformer/abi_manifest.json
+CPack: Create package
+
+About to compress 42344 KB of data...
+Adding files to archive named "fla_npu_linux-aarch64.run"...
+./finalize_wheel_opp.py
+./help.info
+./install.sh
+./packages/vendors/fla_npu_transformer/abi_manifest.json
+./packages/vendors/fla_npu_transformer/op_api/include/aclnnop/aclnn_chunk_fwd_h.h
+./packages/vendors/fla_npu_transformer/op_api/include/aclnnop/aclnn_chunk_gated_delta_rule_fwd_h.h
+./packages/vendors/fla_npu_transformer/op_api/include/aclnnop/aclnn_chunk_kda_fwd.h
+./packages/vendors/fla_npu_transformer/op_api/include/aclnnop/aclnn_chunk_kda_fwd_finalize.h
+./packages/vendors/fla_npu_transformer/op_api/include/aclnnop/aclnn_chunk_kda_fwd_prepare.h
+./packages/vendors/fla_npu_transformer/op_api/include/aclnnop/aclnn_chunk_kda_fwd_v2.h
+./packages/vendors/fla_npu_transformer/op_api/include/aclnnop/aclnn_kda_gate_cumsum.h
+./packages/vendors/fla_npu_transformer/op_api/include/aclnnop/aclnn_ops_transformer_fla_npu.h
+./packages/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/config/ascend910_93/aic-ascend910_93-ops-info.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_fwd_h/arch22/chunk_fwd_h_cube.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_fwd_h/arch22/chunk_fwd_h_utils.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_fwd_h/arch22/chunk_fwd_h_vec.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_fwd_h/chunk_fwd_h.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_fwd_h/chunk_fwd_h_policy.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_fwd_h/chunk_fwd_h_struct.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_fwd_h/chunk_fwd_h_tiling_key.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_fwd_h/chunk_fwd_h_utils.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_gated_delta_rule_fwd_h/chunk_gated_delta_rule_fwd_h.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_gated_delta_rule_fwd_h/chunk_gated_delta_rule_fwd_h_struct.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_gated_delta_rule_fwd_h/epilogue/block/block_epilogue_gdn_fwdh_update.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_gated_delta_rule_fwd_h/epilogue/block/block_epilogue_gdn_fwdh_update_preload.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_gated_delta_rule_fwd_h/epilogue/block/block_epilogue_gdn_fwdh_vnew.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_gated_delta_rule_fwd_h/epilogue/block/block_epilogue_gdn_fwdh_vnew_preload.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_gated_delta_rule_fwd_h/epilogue/gdn_fwd_h_epilogue_policies.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_gated_delta_rule_fwd_h/gemm/block/block_scheduler_gdn_fwd_h.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_gated_delta_rule_fwd_h/gemm/block/block_scheduler_gdn_fwd_h_preload.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_gated_delta_rule_fwd_h/gemm/kernel/gdn_fwd_h_kernel.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_gated_delta_rule_fwd_h/gemm/kernel/gdn_fwd_h_kernel_preload.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd/chunk_kda_fwd.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd/chunk_kda_fwd_common.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd/chunk_kda_fwd_finalize.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd/chunk_kda_fwd_post_wu.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd/chunk_kda_fwd_prepare.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd/chunk_kda_fwd_varlen.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_finalize/chunk_kda_fwd_finalize.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_finalize/chunk_kda_fwd_finalize_cube.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_finalize/chunk_kda_fwd_finalize_kernel.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_finalize/chunk_kda_fwd_finalize_struct.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_finalize/chunk_kda_fwd_finalize_tiling_key.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_bulk_copy.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_cp_contract.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_cp_merge.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_cp_segment.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_cu_pair_schedule.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_cu_schedule.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_cu_split_schedule.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_delta.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_factors.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_g4_trace.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_g5_trace.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_gate.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_global_wu.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_global_wu_ahead.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_inverse.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_layout.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_map_full.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_map_pool.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_map_pool_contract.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_map_rank.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_cu_av_ahead.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_cu_av_early.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_cu_av_roles.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_cu_cube_corr.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_cu_pair_parallel.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_cu_parallel.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_dense_av_roles.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_dense_cube_corr.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_dynamic.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_h4_cube_corr.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_h4_cube_schedule.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_h8_cube_schedule.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_owner_head.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_pair.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_resident.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_slots8.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_slots8_layout.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_native_wu_resident.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_norm.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_pc.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_pool.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_pool_causal_trace.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_pool_consumer.inc
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_pool_schedule.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_pool_scheduled_consumer.inc
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_pool_score_trace.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_prepare.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_projection.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_repair_contract.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_repair_prepare.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_repair_segment.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_replay_trace.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_score.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_slots.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_solve.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_state_map.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_supply_trace.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_update.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_wu.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_wu_pool.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_wu_pool_consumer.inc
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_y.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/arch22/chunk_kda_fwd_32_y_inputs_trace.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_fused/chunk_kda_fwd_fused.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/arch22/chunk_kda_fwd_prepare_common.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/arch22/chunk_kda_fwd_prepare_cube.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/arch22/chunk_kda_fwd_prepare_resource.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/arch22/chunk_kda_fwd_prepare_vector.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/chunk_kda_fwd_prepare.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/chunk_kda_fwd_prepare_kernel.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/chunk_kda_fwd_prepare_policy.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/chunk_kda_fwd_prepare_runtime_key.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/chunk_kda_fwd_prepare_struct.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/chunk_kda_fwd_prepare_tiling_fields.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/chunk_kda_fwd_prepare_tiling_key.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/chunk_kda_fwd_prepare/chunk_kda_fwd_prepare_utils.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/broadcast_base_struct.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/broadcast_sch.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/broadcast_sch_base.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/broadcast_sch_nddma.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/broadcast_sch_one_dim.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/broadcast_sch_one_dim_advance.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/broadcast_sch_ub_broadcast.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/broadcast_sch_util.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/broadcast_tiling.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/broadcast_tiling_base.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/broadcast_tiling_noncontiguous.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/noncontiguous/last_transpose/broadcast_sch_base_last_transpose.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/noncontiguous/last_transpose/broadcast_sch_last_transpose.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/noncontiguous/last_transpose/broadcast_sch_util_last_transpose.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/noncontiguous/nlast_transpose/broadcast_sch_base_nlast_transpose_naddma.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/noncontiguous/nlast_transpose/broadcast_sch_nlast_transpose_nddma.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/noncontiguous/nlast_transpose/broadcast_sch_nlast_transpose_ub_broadcast.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/noncontiguous/nlast_transpose/broadcast_sch_nlast_transpose_ub_broadcast_base.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/noncontiguous/nlast_transpose/broadcast_sch_util_nlast_transpose_naddma.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/noncontiguous/transpose/broadcast_sch_base_transpose.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/noncontiguous/transpose/broadcast_sch_nddma_transpose.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/broadcast/noncontiguous/transpose/broadcast_utils_transpose.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/elewise/elewise_base_struct.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/elewise/elewise_sch.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/elewise/elewise_sch_16b.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/elewise/elewise_sch_with_scalar.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/elewise/elewise_tiling.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_operator.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_sch.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_sch_aux.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_sch_aux_base.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_sch_aux_non_contiguous.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_sch_aux_util.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_sch_batch_invariant.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_tensor_empty.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_tensor_move.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_tiling.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_tiling_data.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_tiling_key_decl.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_tiling_key_decl_batch_invariant.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_tiling_key_decl_non_contiguous.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_tiling_key_sel.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_tiling_key_sel_batch_invariant.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_tiling_key_sel_non_contiguous.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/reduce/reduce_util.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/aux1.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/aux2.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/broadcast_utils.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/buffer.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/dag.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/dfx.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/elems.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/kernel_basic_intf_apt.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/kernel_micro_intf_apt.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/kernel_vec_intf_apt.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/log.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/loopbuf.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/node.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/placeholder.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/sync.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/atvoss/util/vec.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/arch/arch.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/arch/cross_core_sync.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/arch/local_tensor_buffer.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/arch/resource.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/catlass.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/block/block_conv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/block/block_conv2d_pingpong.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/block/block_conv2d_pingpong_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/block/block_conv3d_pingpong_bias.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/block/block_swizzle.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/device/device_conv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/dispatch_policy.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/kernel/basic_conv2d.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/kernel/basic_conv2d_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/kernel/conv2d_epilogue.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/kernel/conv3d_bias.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/ascend950/copy_gm_to_l1.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/ascend950/copy_l0c_to_dst.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/ascend950/copy_l0c_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/ascend950/copy_l1_to_l0a.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/ascend950/copy_l1_to_l0b.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/ascend960/copy_l0c_to_dst.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/ascend960/copy_l0c_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/atlasa2/copy_gm_to_l1.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/atlasa2/copy_l0c_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/atlasa2/copy_l1_to_l0a.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/atlasa2/copy_l1_to_l0b.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/copy_gm_to_l1.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/copy_l0c_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/copy_l1_to_l0a.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/copy_l1_to_l0b.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv/tile/tile_copy.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/conv_coord.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/coord.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/detail/alignment.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/detail/callback.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/detail/dependent_false.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/detail/kernel_adapter.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/detail/macros.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/detail/tag_to_layout.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_amla_tp1_rescale_o.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_amla_tp1_softmax.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_batched_matmul_softmax.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_combine_scale.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_conv2d_elemwise_no_source.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_dequant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_dual_level_quant_mx.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_dual_silu_mul.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_elemwise_no_source.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_elemwise_no_source_from_ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_elemwise_one_source.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fa_rescale_o.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fa_rescale_o_ascend950.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fa_softmax.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fa_softmax_ascend950.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fa_unshared_softmax.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fag_common.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fag_deterministic_add.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fag_op.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fag_post.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fag_pre.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fag_sfmg.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_finalize_routing.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_finalize_routing_no_deter.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_fixpipe.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_flash_attention_online_softmax_high_prec.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_flash_attention_online_softmax_low_prec.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_flash_attention_rescale_o.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_gemm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_gemv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_matmul_gather_scatter.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_matmul_permute.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_mla_fd_rescale_o.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_mla_rescale_o.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_mla_softmax.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_mla_tp1_rescale_o.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_mla_tp1_softmax.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_online_softmax_FD.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_online_softmax_copy_glm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_online_softmax_no_mask.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_per_block_quant_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_per_group_per_block.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_per_token_dequant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_per_token_dequant_fp8_regbase.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_per_token_dequant_fp8_regbase_l0c2ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_per_token_dequant_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_rain_fusion_attention_online_softmax_low_prec_bf16.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_rain_fusion_attention_online_softmax_low_prec_fp16.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_rain_fusion_attention_rescale_o.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_rescale_o_FD.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_rescale_o_no_div_rowsum.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_rescale_o_no_split_row.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_silu_scale.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_swiglu_mx_quant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_syrk_axpby.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_visitor.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_w4a4_per_token_per_channel_dequant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_xa_combine_scale_ascend950.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_xa_shared_rescale_ascend950.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_xa_shared_softmax_ascend950.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_xa_unshared_softmax_ascend950.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_xfai_combine_scale.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_xfai_online_softmax.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/block/block_epilogue_xfai_rescale_o.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/dispatch_policy.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/fusion.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/operations.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/topological_visitor.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/tree_visitor.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/visitor_acc_load.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/visitor_aux_load.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/visitor_aux_store.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/visitor_cast.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/visitor_compute.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/visitor_impl.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/visitor_impl_base.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/fusion/visitor_row_broadcast.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/matmul_permute_policy.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/amla_exponent_add.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/copy_gm_to_ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/copy_gm_to_ub_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/copy_ub_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/copy_ub_to_gm_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/copy_ub_to_l1_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_broadcast_add.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_broadcast_inplace_by_column.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_broadcast_inplace_by_row.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_broadcast_mul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_broadcast_one_blk.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_cast.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_copy.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_copy_dual_level_quant_mx.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_dequant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_elemwise_add.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_elemwise_gelu.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_elemwise_mul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_elemwise_muls.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_elemwise_silu.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_matmul_permute.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_perblock_quant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_pertoken_dequant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_silu_mul.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_swiglu_mx_quant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/epilogue/tile/tile_swizzle.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_amla_pv_tp1_spec.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_dual_shared_a.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_dynamic_aiv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_dynamic_common.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_dynamic_preload_async_with_callback.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_dynamic_single_core_splitk.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_dynamic_small.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_dynamic_streamk.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fa_pv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fa_qk.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fag_dqkv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fag_sdp.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_pv_head_tail.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_pv_head_tail_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_pv_mx_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_pv_normal.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_pv_normal_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_pv_split_row.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_pv_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_qk_head_tail.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_qk_head_tail_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_qk_mx_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_qk_normal.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_qk_normal_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_qk_split_row.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_fai_qk_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_flash_attention_pv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_flash_attention_qk.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_flash_attention_qk_DN.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_gemm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_hstu_pv_split_row_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_hstu_qk_split_row_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_mla_pv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_mla_pv_tp1_spec.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_mla_qk.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_mla_qk_tp1_spec.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_mx_a8w4.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_mx_finalize_routing_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_mx_preload_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_mx_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_bias.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_dequant_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_full_loadA.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_full_loadA_ascend950_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_full_loadA_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_mutex_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_per_group_per_block_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_preload_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_slice_k_with_prologue.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_symm_left_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_symm_right_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_tla_v2.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_pingpong_with_prologue.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_planar_complex_fused_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_preload.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_preload_async.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_preload_async_with_callback.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_preload_async_with_callback_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_preload_async_with_callback_tla_l0c_to_ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_preload_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_rain_fusion_attention_pv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_rain_fusion_attention_qk.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_single_core_splitk.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_small.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_sparse_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_streamk.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_svd_quant_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_syrk_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_unshared_fa_pv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_unshared_fa_qk.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_w4a4_per_token_per_channel_dequant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_xa_shared_pv_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_xa_shared_qk_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_xa_unshared_pv_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_xa_unshared_qk_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_xfai_pv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mmad_xfai_qk.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_mx_a8w4_prologue.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_scheduler_aswt.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_scheduler_iterateK.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_scheduler_syrk.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_swizzle.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/block/block_swizzle_grouped_aswt.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/device/device_gemm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/dispatch_policy.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/gemm_type.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/helper.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/a8w4_mx_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/basic_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/basic_matmul_preload.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/basic_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/basic_matmul_tla_ub_visitor.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/basic_matmul_tla_visitor.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/basic_syrk_polynomial_splitk_tla.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/basic_syrk_polynomial_tla.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/basic_syrk_symmetric_tla.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/basic_syrk_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/basic_syrk_workspace_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/batched_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/batched_matmul_broadcast_tla.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/batched_matmul_fixpipe_dequant_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/batched_matmul_softmax_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/batched_matmul_softmax_tla_tuning.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/batched_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/broadcast_matmul_perblock_quant_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/dual_level_quant_mx_batched_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/dual_matmul_silu_mul_tla.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/dynamic_aiv_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/dynamic_common_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/dynamic_local_padding_c_padding_common_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/dynamic_padding_common_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/dynamic_padding_multi_core_splitk_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/dynamic_padding_streamk_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/dynamic_single_core_splitk_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/dynamic_small_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/dynamic_w8a8_matmul_per_token_per_channel_dequant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/fp8_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/gemm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/group_gemm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_matmul_slice_k.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_matmul_slice_k_per_token_dequant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_matmul_slice_m.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_matmul_slice_m_gelu.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_matmul_slice_m_per_tensor_per_channel_dequant_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_matmul_slice_m_per_token_dequant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_matmul_slice_m_per_token_dequant_multistage_workspace.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_matmul_slice_m_per_token_dequant_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_matmul_slice_m_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_mx_matmul_finalize_routing_no_deter_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_mx_matmul_finalize_routing_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_mx_matmul_slice_m_aswt_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_mx_matmul_slice_m_swiglu_mx_quant_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/grouped_mx_matmul_slice_m_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matmul_activation.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matmul_bias.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matmul_epilogue.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matmul_full_dequant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matmul_full_loadA.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matmul_full_loadA_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matmul_gather_scatter_full_load.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matmul_gather_scatter_simt.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matmul_mix_fixpipe_opti.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matmul_mix_fixpipe_opti_matmul_permute.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matmul_per_token_per_channel_epilogue_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/matrix_inverse.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/multi_core_splitk_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/mx_batched_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/mx_matmul_pertoken_perchannel_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/mx_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/optimized_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/optimized_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/padding_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/padding_splitk_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/planar_complex_gemm_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/quant_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/quant_matmul_full_loadA_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/quant_matmul_multistage_workspace.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/quant_matmul_per_group_per_block_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/quant_multi_core_splitk_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/quant_optimized_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/single_core_slicek_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/small_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/sparse_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/splitk_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/streamk_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/streamk_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/strided_batched_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/svd_quant_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/symm_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/tail_multi_core_splitk_matmul_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/trmm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/w4a4_matmul_per_token_per_channel_dequant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/w4a8_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/w8a16_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/kernel/weight_quant_a8w4_grouped_mx_matmul.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend950/copy_gm_to_l1.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend950/copy_l0c_to_dst.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend950/copy_l0c_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend950/copy_l0c_to_l1.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend950/copy_l0c_to_ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend950/copy_l1_to_bt.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend950/copy_l1_to_l0a.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend950/copy_l1_to_l0b.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend960/copy_gm_to_l1.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend960/copy_l0c_to_dst.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend960/copy_l0c_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend960/copy_l0c_to_l1.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend960/copy_l0c_to_ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend960/copy_l1_to_bt.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend960/copy_l1_to_l0a.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/ascend960/copy_l1_to_l0b.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/atlasa2/cast_fp8_to_fp16.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/atlasa2/cast_int4_to_int8.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/atlasa2/cast_int8_to_fp16.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/atlasa2/copy_gm_to_l1.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/atlasa2/copy_gm_to_ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/atlasa2/copy_l0c_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/atlasa2/copy_l1_to_bt.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/atlasa2/copy_l1_to_l0a.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/atlasa2/copy_l1_to_l0b.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/atlasa2/copy_ub_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/cast_fp8_to_fp16.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/cast_int4_to_int8.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/cast_int8_to_fp16.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/copy_gm_to_l1.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/copy_gm_to_ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/copy_l0c_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/copy_l0c_to_l1.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/copy_l0c_to_ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/copy_l1_to_bt.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/copy_l1_to_fp.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/copy_l1_to_l0a.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/copy_l1_to_l0b.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/copy_ub_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/matmul_gather_scatter_tile_copy.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/tile_copy.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/tile_copy_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/tile_mmad.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/tile_muls.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm/tile/tile_traits.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemm_coord.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/block/block_gemv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/block/block_gemv_aic.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/block/block_gemv_aiv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/device/device_gemv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/helper.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/kernel/kernel_gemv_aic.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/kernel/kernel_gemv_aiv.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/tile/matrix_copy_gm_to_ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/tile/tile_copy.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/tile/tile_vmad.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/tile/tile_vmuls.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/tile/vec_copy_gm_to_ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv/tile/vec_copy_ub_to_gm.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/gemv_coord.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/layout/layout.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/layout/matrix.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/layout/tensor.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/layout/vector.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/matrix_coord.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/numeric_size.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/catlass/status.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/kernel_utils/block/block_mmad_pingpong_tla.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/kernel_utils/block/block_mmad_pingpong_tla_multi.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/kernel_utils/block/block_mmad_pingpong_tla_pipelined.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/kernel_utils/block/block_mmad_pingpong_tla_preload.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/kernel_utils/block/block_mmad_pingpong_tla_preloadA_l1B.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/kernel_utils/tile/copy_l0c_to_ub.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/kernel_utils/vector/regbase.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/integral/integral_constant.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/integral/integral_math.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/integral/integral_sequence.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/layout.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/stride.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/tensor.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/tuple.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/tuple/tuple.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/tuple/tuple_algorithms.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/tuple/tuple_math.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/utils/functional.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/utils/math.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/common/tla/utils/type_traits.hpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h4_cu_long/kda_c32_h4_cu_long.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h4_cu_long/kda_c32_h4_cu_long_tiling_key.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h4_cu_short/kda_c32_h4_cu_short.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h4_cu_short/kda_c32_h4_cu_short_tiling_key.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h4_dense_long/kda_c32_h4_dense_long.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h4_dense_long/kda_c32_h4_dense_long_tiling_key.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h4_dense_short/kda_c32_h4_dense_short.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h4_dense_short/kda_c32_h4_dense_short_tiling_key.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h8_cu_long/kda_c32_h8_cu_long.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h8_cu_long/kda_c32_h8_cu_long_tiling_key.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h8_cu_short/kda_c32_h8_cu_short.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h8_cu_short/kda_c32_h8_cu_short_tiling_key.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h8_dense/kda_c32_h8_dense.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_c32_h8_dense/kda_c32_h8_dense_tiling_key.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_gate_cumsum/kda_gate_cumsum.cpp
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/ascendc/kda_gate_cumsum/kda_gate_cumsum_kernel.h
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/chunk_fwd_h.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/chunk_gated_delta_rule_fwd_h.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/chunk_kda_fwd.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/chunk_kda_fwd_finalize.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/chunk_kda_fwd_fused.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/chunk_kda_fwd_prepare.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/kda_c32_h4_cu_long.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/kda_c32_h4_cu_short.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/kda_c32_h4_dense_long.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/kda_c32_h4_dense_short.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/kda_c32_h8_cu_long.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/kda_c32_h8_cu_short.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/kda_c32_h8_dense.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/fla_npu_transformer_impl/dynamic/kda_gate_cumsum.py
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_fwd_h/ChunkFwdH_ad28183b8cbd1af66d4287ecbf1f111b.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_fwd_h/ChunkFwdH_ad28183b8cbd1af66d4287ecbf1f111b.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_gated_delta_rule_fwd_h/ChunkGatedDeltaRuleFwdH_91637c89c46d43802804a087973f3bc3.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_gated_delta_rule_fwd_h/ChunkGatedDeltaRuleFwdH_91637c89c46d43802804a087973f3bc3.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_gated_delta_rule_fwd_h/ChunkGatedDeltaRuleFwdH_946f24fbbcb553a8117407855a1b6355.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_gated_delta_rule_fwd_h/ChunkGatedDeltaRuleFwdH_946f24fbbcb553a8117407855a1b6355.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_1abcbd578c0aecb0d613ba7f77626658.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_1abcbd578c0aecb0d613ba7f77626658.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_3d0869ad99fc0117a05ebce5fc52f4ef.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_3d0869ad99fc0117a05ebce5fc52f4ef.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_5e864108d5688e456abb78f238c67b16.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_5e864108d5688e456abb78f238c67b16.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_ab840dfc4cfa173688cbf30179316228.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_ab840dfc4cfa173688cbf30179316228.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_bdc078c5221f705217d250323b8feb82.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_bdc078c5221f705217d250323b8feb82.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_c4ae0e35839222ca5076179abc74a4f5.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_c4ae0e35839222ca5076179abc74a4f5.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_ec37fa71324acfcc6979b4d975461463.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_ec37fa71324acfcc6979b4d975461463.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_fc61fbaf568f8d0a23b644397f403111.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd/ChunkKdaFwd_fc61fbaf568f8d0a23b644397f403111.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_finalize/ChunkKdaFwdFinalize_c0d447f32579acd296e1c16d6d9c7d38.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_finalize/ChunkKdaFwdFinalize_c0d447f32579acd296e1c16d6d9c7d38.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_fused/ChunkKdaFwdFused_0540b5fe79b255b6df777e4717c06f12.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_fused/ChunkKdaFwdFused_0540b5fe79b255b6df777e4717c06f12.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_fused/ChunkKdaFwdFused_6d2c8246ad7dd72a9618f14591d0966a.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_fused/ChunkKdaFwdFused_6d2c8246ad7dd72a9618f14591d0966a.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_171e9a19df4c0d44ca00a177d8fe300c.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_171e9a19df4c0d44ca00a177d8fe300c.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_375ce9d41fcc2d706267f3750942ed8e.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_375ce9d41fcc2d706267f3750942ed8e.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_9a5c7ba661140e04d3bf3c972e6629a6.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_9a5c7ba661140e04d3bf3c972e6629a6.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_ab956e5eb2ff99416b2f5173e788663a.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/chunk_kda_fwd_prepare/ChunkKdaFwdPrepare_ab956e5eb2ff99416b2f5173e788663a.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_long/KdaC32H4CuLong_140dcd883cf738620eb0d8f7300592bc.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_long/KdaC32H4CuLong_140dcd883cf738620eb0d8f7300592bc.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_short/KdaC32H4CuShort_bc3a73c7ee1e51692471f4441c1d58d8.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_cu_short/KdaC32H4CuShort_bc3a73c7ee1e51692471f4441c1d58d8.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_long/KdaC32H4DenseLong_8c165b23f70233488ef1c1539d9887f1.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_long/KdaC32H4DenseLong_8c165b23f70233488ef1c1539d9887f1.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_short/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h4_dense_short/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_long/KdaC32H8CuLong_346fff70ba77ba2cf24e38ffc1d81b69.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_long/KdaC32H8CuLong_346fff70ba77ba2cf24e38ffc1d81b69.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_short/KdaC32H8CuShort_b8eae1e13b7a888ec80e8d270facc8a4.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_cu_short/KdaC32H8CuShort_b8eae1e13b7a888ec80e8d270facc8a4.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_dense/KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_c32_h8_dense/KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_gate_cumsum/KdaGateCumsum_b545d86c58bb66ad6ace2284c602c203.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_gate_cumsum/KdaGateCumsum_b545d86c58bb66ad6ace2284c602c203.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_gate_cumsum/KdaGateCumsum_e66b419edba50be9b2d2b32ed975cc5a.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_gate_cumsum/KdaGateCumsum_e66b419edba50be9b2d2b32ed975cc5a.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_gate_cumsum/KdaGateCumsum_eeeeb27e6b2f39db3edc01d780ad5c56.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/ascend910_93/kda_gate_cumsum/KdaGateCumsum_eeeeb27e6b2f39db3edc01d780ad5c56.o
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/binary_info_config.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/chunk_fwd_h.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/chunk_gated_delta_rule_fwd_h.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/chunk_kda_fwd.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/chunk_kda_fwd_finalize.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/chunk_kda_fwd_fused.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/chunk_kda_fwd_prepare.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/kda_c32_h4_cu_long.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/kda_c32_h4_cu_short.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/kda_c32_h4_dense_long.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/kda_c32_h4_dense_short.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/kda_c32_h8_cu_long.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/kda_c32_h8_cu_short.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/kda_c32_h8_dense.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/kernel/config/ascend910_93/kda_gate_cumsum.json
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so
+./packages/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkFwdH.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkFwdH_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkGatedDeltaRuleFwdH.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkGatedDeltaRuleFwdH_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkKdaFwd.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkKdaFwdFinalize.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkKdaFwdFinalize_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkKdaFwdFused.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkKdaFwdFused_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkKdaFwdPrepare.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkKdaFwdPrepare_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_ChunkKdaFwd_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H4CuLong.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H4CuLong_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H4CuShort.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H4CuShort_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H4DenseLong.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H4DenseLong_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H4DenseShort.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H4DenseShort_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H8CuLong.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H8CuLong_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H8CuShort.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H8CuShort_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H8Dense.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaC32H8Dense_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaGateCumsum.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_KdaGateCumsum_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_log.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_transformer_cust_ops.h
+./packages/vendors/fla_npu_transformer/op_proto/es/include/es_transformer_cust_ops_c.h
+./packages/vendors/fla_npu_transformer/op_proto/es/lib/linux/aarch64/libes_transformer_cust.so
+./packages/vendors/fla_npu_transformer/op_proto/inc/chunk_fwd_h_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/chunk_gated_delta_rule_fwd_h_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/chunk_kda_fwd_finalize_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/chunk_kda_fwd_fused_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/chunk_kda_fwd_prepare_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/chunk_kda_fwd_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/kda_c32_h4_cu_long_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/kda_c32_h4_cu_short_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/kda_c32_h4_dense_long_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/kda_c32_h4_dense_short_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/kda_c32_h8_cu_long_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/kda_c32_h8_cu_short_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/kda_c32_h8_dense_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/inc/kda_gate_cumsum_proto.h
+./packages/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so
+./packages/vendors/fla_npu_transformer/version.info
+./upgrade.sh
+CRC: 82443789
+SHA256: 928a9fd315dc83a7a97b0935be20d1fdf7857bede6650e31f067cc308ce80db0
+Skipping md5sum at user request
+
+Self-extractable archive "fla_npu_linux-aarch64.run" successfully created.
+Copy /data/codex-kda-c32-autonomous-a3-20261205/source/build/_CPack_Packages/Linux/External/fla_npu_linux-aarch64.run/fla_npu_linux-aarch64.run to /data/codex-kda-c32-autonomous-a3-20261205/source/build/
+Copy /data/codex-kda-c32-autonomous-a3-20261205/source/build/_CPack_Packages/Linux/External/fla_npu_linux-aarch64.run/fla_npu_linux-aarch64.run to /data/codex-kda-c32-autonomous-a3-20261205/source/build_out/
+CPack: - package: /data/codex-kda-c32-autonomous-a3-20261205/source/build/fla_npu_linux-aarch64.run.json generated.
+CPack: - package: /data/codex-kda-c32-autonomous-a3-20261205/source/build/fla_npu_linux-aarch64.run generated.

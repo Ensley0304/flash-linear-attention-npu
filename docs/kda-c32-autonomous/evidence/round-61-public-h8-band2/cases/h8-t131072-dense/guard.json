@@ -1,0 +1,18 @@
+{
+  "windows": [
+    {
+      "begin_monotonic": 82111.60650543,
+      "end_monotonic": 82111.88007193
+    },
+    {
+      "begin_monotonic": 82112.84145118,
+      "end_monotonic": 82112.86851763
+    },
+    {
+      "begin_monotonic": 82113.34181012,
+      "end_monotonic": 82115.89326936
+    }
+  ],
+  "foreign": [],
+  "no_foreign_in_original_padded_windows": true
+}

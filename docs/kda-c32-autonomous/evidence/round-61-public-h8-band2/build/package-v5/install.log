@@ -1,0 +1,3 @@
+Processing ./native-wheel-dist-v5/flash_linear_attention_npu_a3-26.10.0+main.deva8e6783-py3-none-manylinux_2_34_aarch64.whl
+Installing collected packages: flash-linear-attention-npu-a3
+Successfully installed flash-linear-attention-npu-a3-26.10.0+main.deva8e6783

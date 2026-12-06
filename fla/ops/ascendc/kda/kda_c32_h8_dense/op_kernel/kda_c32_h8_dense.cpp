@@ -14,7 +14,7 @@
 #define KDA_EARLY_GAMMA true
 #define KDA_DELTA_BRIDGE_BF16 true
 #define KDA_REPLAY_SYNC_BASE 1
-#define KDA_NATIVE_VALUE_BANDS 1
+#define KDA_NATIVE_VALUE_BANDS 2
 #define KDA_C32_Y_FULL_FIX true
 #define KDA_NATIVE_TRACE false
 #define KDA_NATIVE_PACKED_GAMMA true
@@ -22,11 +22,11 @@
 #define KDA_NATIVE_MERGED_READY false
 #define KDA_NATIVE_PAIR_WAVEFRONT false
 #define KDA_NATIVE_PACK_V false
-#define KDA_NATIVE_SINGLE_FREE true
+#define KDA_NATIVE_SINGLE_FREE false
 #define KDA_C32_GATE_INPUT_BATCH true
 #define KDA_NATIVE_GATE_PREINDEX true
 #define KDA_C32_GATE_PREFIX_REPEAT_SCAN true
-#include "../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_resident.h"
+#include "../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h"
 #endif
 template<uint32_t NATIVE_VARIANT>
 __global__ __aicore__ void kda_c32_h8_dense(
@@ -37,7 +37,7 @@ __global__ __aicore__ void kda_c32_h8_dense(
     KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIC_1_2);
 #if defined(__NPU_ARCH__) && (__NPU_ARCH__ == 2201)
     GM_ADDR userWorkspace=AscendC::GetUserWorkspace(workspace);
-    KdaForward::Arch22::Chunk32::NativeResident::Run(
+    KdaForward::Arch22::Chunk32::NativeH8CubeCorr::Run(
         q,k,v,g,beta,alog,dt,nullptr,userWorkspace,output,nullptr,tiling,tiling+48);
 #endif
 }

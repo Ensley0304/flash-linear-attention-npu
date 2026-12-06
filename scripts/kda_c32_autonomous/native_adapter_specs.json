@@ -127,8 +127,8 @@
       "op_name": "KdaC32H8Dense",
       "directory": "kda_c32_h8_dense",
       "variant": "H8Dense",
-      "header": "chunk_kda_fwd_32_native_resident.h",
-      "namespace": "NativeResident",
+      "header": "chunk_kda_fwd_32_native_h8_cube_corr.h",
+      "namespace": "NativeH8CubeCorr",
       "defines": [
         "KDA_C32_PREPARE_QK_BATCH=true",
         "KDA_C32_FACTOR_SUB_BATCH=true",
@@ -141,7 +141,7 @@
         "KDA_EARLY_GAMMA=true",
         "KDA_DELTA_BRIDGE_BF16=true",
         "KDA_REPLAY_SYNC_BASE=1",
-        "KDA_NATIVE_VALUE_BANDS=1",
+        "KDA_NATIVE_VALUE_BANDS=2",
         "KDA_C32_Y_FULL_FIX=true",
         "KDA_NATIVE_TRACE=false",
         "KDA_NATIVE_PACKED_GAMMA=true",
@@ -149,7 +149,7 @@
         "KDA_NATIVE_MERGED_READY=false",
         "KDA_NATIVE_PAIR_WAVEFRONT=false",
         "KDA_NATIVE_PACK_V=false",
-        "KDA_NATIVE_SINGLE_FREE=true",
+        "KDA_NATIVE_SINGLE_FREE=false",
         "KDA_C32_GATE_INPUT_BATCH=true",
         "KDA_NATIVE_GATE_PREINDEX=true",
         "KDA_C32_GATE_PREFIX_REPEAT_SCAN=true"

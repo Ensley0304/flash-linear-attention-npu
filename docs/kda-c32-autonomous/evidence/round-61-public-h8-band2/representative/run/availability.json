@@ -1,0 +1,11 @@
+{
+  "scope": "read-only observation, not reservation; avoids0/13",
+  "observations": [
+    {
+      "utc": "2026-12-06T07:37:15.989037+00:00",
+      "occupied": [
+        0
+      ]
+    }
+  ]
+}

@@ -58,7 +58,7 @@ chunk_size32、q/k L2 norm、beta sigmoid、safe gate及exp2 gate。epsilon固�
 - `op_host/chunk_kda_fwd_fused_def.cpp`：窄接口原型（默认 TilingKey）。
 - `op_host/chunk_kda_fwd_fused_tiling.cpp`：契约校验与 TilingData 填充。
 - `op_host/op_api/chunk_kda_fwd_fused.cpp`：`l0op::KdaChunkForwardFused`
-  （Exp(a_log) 预处理 + cu_seqlens 转 tensor + 发射）。
+  （A5保留Exp(a_log)预处理；A3直接接收raw a_log，cu_seqlens转tensor后发射）。
 - `op_kernel/chunk_kda_fwd_fused.cpp`：薄入口；实现位于
   `op_kernel/arch35/chunk_kda_fwd_fused/`（AIC/AIV 双角色单 kernel）。
 
@@ -67,3 +67,5 @@ chunk_size32、q/k L2 norm、beta sigmoid、safe gate及exp2 gate。epsilon固�
 → `l0op::KdaChunkForwardFused` → `ChunkKdaFwdFused`。
 
 A3原生选择为同一公开链路→TryKdaChunkForwardNative→七个内部KdaC32配置之一。共享plan/host处理器在op_host/native，数学继续复用op_kernel/arch22下已验源码；详见[设计](docs/design.md)。
+
+H8 dense现采用已验双V64 CubeCorr，16 state AIC、4 score AIC、40 S0 AIV共享每head/chunk一次因子；用户workspace 14,969,856bytes。七配置原八模型已完成正常公开链路原CPU FP64/mixed与完整C64/G5正反计时，具体范围见仓库docs/kda-c32-autonomous/PUBLIC-H8-B2-PERFORMANCE.md；三种子ATK/MSS及其它属性回退尚未全部验收。

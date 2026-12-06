@@ -1,0 +1,84 @@
+[  3%] Built target op_host_aclnn
+[  3%] Built target kda_c32_h8_dense_ascend910_93_mkdir
+[  7%] Built target common_transformer_obj
+Consolidate compiler generated dependencies of target ophost_transformer_tiling_obj
+[ 18%] Built target opbase_tiling_objs
+[ 25%] Built target opbase_util_objs
+[ 25%] Built target optiling
+[ 48%] Built target op_host_aclnnExc
+[ 48%] Built target kda_c32_h8_dense_ascend910_93_py_copy
+[ 48%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/chunk_gated_delta_rule_fwd_h_tiling.cpp.o
+[ 51%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/__/__/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp.o
+[ 55%] Built target ops_utils_inc_kernel_ascend910_93
+[ 62%] Built target op_host_aclnnInner
+[ 62%] Built target opbuild_gen_default
+[ 66%] Built target opbuild_gen_exc
+[ 70%] Generating binary/ascend910_93/src/chunk_kda_fwd_fused/chunk_kda_fwd_fused_ascend910_93_src_copy.done
+[ 70%] Built target opbuild_gen_inner
+[ 74%] Built target generate_ops_info_ascend910_93
+[ 74%] Built target chunk_kda_fwd_fused_ascend910_93_src_copy
+[ 74%] Built target generate_ops_info
+[ 77%] Generating binary/ascend910_93/src/kda_c32_h8_dense/kda_c32_h8_dense_ascend910_93_src_copy.done
+[ 77%] Built target kda_c32_h8_dense_ascend910_93_src_copy
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_gated_delta_rule_fwd_h/op_host/chunk_gated_delta_rule_fwd_h_tiling.cpp:16:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_gated_delta_rule_fwd_h/op_host/chunk_gated_delta_rule_fwd_h_tiling.cpp:16:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp:20:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp:20:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_base.h:24,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_templates_registry.h:23,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_gated_delta_rule_fwd_h/op_host/chunk_gated_delta_rule_fwd_h_tiling.cpp:18:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_base.h:24,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_templates_registry.h:23,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp:22:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+[ 96%] Built target ophost_transformer_tiling_obj
+[ 96%] Linking CXX shared library libcust_opmaster_rt2.0.so
+[ 96%] Built target cust_opmaster
+[ 96%] Generating compat/liboptiling.so
+[ 96%] Built target optiling_compat
+[100%] Generating binary/ascend910_93/gen/kda_c32_h8_dense_ascend910_93_0.done
+[ascend910_93] Generating KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25 ...
+Stop flag detected, exiting...
+gmake[3]: *** [CMakeFiles/kda_c32_h8_dense_ascend910_93_0.dir/build.make:73: binary/ascend910_93/gen/kda_c32_h8_dense_ascend910_93_0.done] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:3972: CMakeFiles/kda_c32_h8_dense_ascend910_93_0.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:3870: CMakeFiles/kda_c32_h8_dense_ascend910_93.dir/rule] Error 2
+gmake: *** [Makefile:1749: kda_c32_h8_dense_ascend910_93] Error 2

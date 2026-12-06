@@ -1,0 +1,104 @@
+{
+  "scope": "standard H8 B2 CubeCorr; six exact standard objects preserved; no NPU acceptance yet",
+  "run": "/data/codex-kda-c32-autonomous-a3-20261205/native-public-parent-build-v5c/fla_npu_linux-aarch64.run",
+  "sha256": "980913c01e1bbbce3fae63ed0491a3131275cbeb4dbe78900d69bf2cc4899f9e",
+  "bytes": 14867384,
+  "objects": [
+    {
+      "config": "h4-dense-short",
+      "operator": "KdaC32H4DenseShort",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h4_dense_short/KdaC32H4DenseShort_60bb2bf4e053b9c0262b547a43599e89.o",
+      "sha256": "cec028a173e224bf0ebe1616be8b3e3d8cf18689d825126dccfb0723f63d9edd",
+      "prior_sha256": "cec028a173e224bf0ebe1616be8b3e3d8cf18689d825126dccfb0723f63d9edd",
+      "changed": false
+    },
+    {
+      "config": "h4-dense-long",
+      "operator": "KdaC32H4DenseLong",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h4_dense_long/KdaC32H4DenseLong_8c165b23f70233488ef1c1539d9887f1.o",
+      "sha256": "93cdd921623b10d4f4ff062386f8b2599dd3db5b1300ca5a78d969bf636c5383",
+      "prior_sha256": "93cdd921623b10d4f4ff062386f8b2599dd3db5b1300ca5a78d969bf636c5383",
+      "changed": false
+    },
+    {
+      "config": "h4-cu-short",
+      "operator": "KdaC32H4CuShort",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h4_cu_short/KdaC32H4CuShort_bc3a73c7ee1e51692471f4441c1d58d8.o",
+      "sha256": "9bdebdc99b0c29b172fd44ea4cf157b31733724d84c4214e89c33bf39769d205",
+      "prior_sha256": "9bdebdc99b0c29b172fd44ea4cf157b31733724d84c4214e89c33bf39769d205",
+      "changed": false
+    },
+    {
+      "config": "h4-cu-long",
+      "operator": "KdaC32H4CuLong",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h4_cu_long/KdaC32H4CuLong_140dcd883cf738620eb0d8f7300592bc.o",
+      "sha256": "1b8794ddb37e08f988503078e924673d94d3dbf7e180ffd3fb3d465e3e5e2ff1",
+      "prior_sha256": "1b8794ddb37e08f988503078e924673d94d3dbf7e180ffd3fb3d465e3e5e2ff1",
+      "changed": false
+    },
+    {
+      "config": "h8-dense",
+      "operator": "KdaC32H8Dense",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h8_dense/KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25.o",
+      "sha256": "a1bde2fec955ba24fea5d4044c098a92ee57301b7f9bb4670f224e61bf84511a",
+      "prior_sha256": "4932383d454e0cc6871c90270c0685e2116cd2ad89e38d03b40feb5e51f7c7fb",
+      "changed": true
+    },
+    {
+      "config": "h8-cu-short",
+      "operator": "KdaC32H8CuShort",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h8_cu_short/KdaC32H8CuShort_b8eae1e13b7a888ec80e8d270facc8a4.o",
+      "sha256": "03f7dafb34fd4bc4f04288d764eaf98a30a970031297c1d0b6a24d1092929b27",
+      "prior_sha256": "03f7dafb34fd4bc4f04288d764eaf98a30a970031297c1d0b6a24d1092929b27",
+      "changed": false
+    },
+    {
+      "config": "h8-cu-long",
+      "operator": "KdaC32H8CuLong",
+      "binary": "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/bin/kda_c32_h8_cu_long/KdaC32H8CuLong_346fff70ba77ba2cf24e38ffc1d81b69.o",
+      "sha256": "3bcdc55a4c350ec172709cc68e311a8d4ea359c88bcb6ed96154b785e88194f6",
+      "prior_sha256": "3bcdc55a4c350ec172709cc68e311a8d4ea359c88bcb6ed96154b785e88194f6",
+      "changed": false
+    }
+  ],
+  "source_sha256": {
+    "fla/ops/ascendc/kda/kda_c32_h8_dense/op_kernel/kda_c32_h8_dense.cpp": "6e57589e84964028f9f6256993bf2ab3b2f76f044a2ed19a457168a91484e5f9",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h": "28b1e590ad21235908eab864dc1d78840b9b649a260377fb28bf82e3660aad5e",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_schedule.h": "ae528acb9f88de6a44f8bb03d9ca6cef578bda7094a3c97e3f57f702b1d5698c",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_slots8_layout.h": "af5d13b32c81e7ac31ebc7022ec6c6f294acd0a2e731cd7c5330c630c6a2a405",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_owner_head.h": "fb14c73b4e7cfed3c047f0a5fe415edab8ed3c2cb7441b1470ad0c12b75e2283",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_contract.h": "6782224a5ca40ce777b846c49080a400d2d6135770d2784b3177726a07d46b68",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_layout.h": "664a8ce2485c6912d97c885363a9e462568385a368db0713d5d4e22f9990f019",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_state_map.h": "bbf5454d6de93611d2513fe9e83d7381ea2111601f82dcfbeddbebc685b67898",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_delta.h": "96aef20c9280a8136a506dfe96d87a6df7d1f23f54e4608058bfe2f102b314a1",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_bulk_copy.h": "71877dc5e3a6940da5aa3f439eeb5ceae94aacb0d20cf437c5d4dd82df2c6353",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu.h": "bd09be5a81433ac7bfe624fcb86420ae15688175988575a8b2e49ba3e59c39ea",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32.h": "0edfdf1cc340d2e600e51bf1bc2e00378c70c7b2d925005bcb392bed6e365b7e",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y.h": "8947a2c7570f02f0635dce907c549c32c989557f6f408d940a77dcfff5c08b5a",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_update.h": "0b6201d3f8297a41a857f7f6aef8b1923a90cd9280c8d38c52195c425aa86534",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_projection.h": "4cb4552a0cc9b329c62951232be494013f03f8295b2fc349ac5df1842f9a91d2",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_solve.h": "e432d7b221f91bc4ea11ef010f07f85d24bb05dd43865296055124ca917b7320",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_inverse.h": "e8e4a32da8710e977bc1dd0f3043b3b0c49af419624c4d5197cb9e0527d4f39f",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_score.h": "dadd67792bbba26198318fd4376a5903989d175e3414231201da4bf3417d6aa9",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_prepare.h": "e2363b09574e584ae3f681ae99bd715595428630388247f8b12a9877472154c7",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_supply_trace.h": "8e5f2815761e4feb27c546dbba73c994b606edf46404d1a05a90f4a4a2886e5f",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_factors.h": "8b0f3dbb3b377c56c0079421d3dea83db0aa0c5bcb1023b5b292edcb980f5446",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h": "f52e0aff1f4778f926b973bc9d0e62a39a1a314870ea02f85cc5665ed7fcb5fb",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_norm.h": "a264318b4dab4d3292d9ecabb8e39d94521194bc0556dd2bf72f8aec7cf33b1a",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu_pool.h": "f00f8a004d99ebb9f151327ea7529fe99b9e61c72517ffed2b36194ef726bf1e",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu_pool_consumer.inc": "af24137313cda9f724af29f2051cf19581d32205d7adea1aabd38526d585d8a3",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_pc.h": "dc9b529e9d8aacb703ce64f714cf75b73c4601a82e38c17621c93ac865fb66d8",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g4_trace.h": "c9d0dd07e99332563630841eaeacce7437123338697ceca3f48fb9c62d7999c4",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_y_inputs_trace.h": "a44cbfa963605a8f181826881c58a5216b7c9503bbc35a1c25be4a16eebb3f9f",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_slots.h": "0b5f0577828215ffa432120c287681d987eb4d2785f2933239c3c02403a108df",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_g5_trace.h": "6bb843a5df51f15b2eb0322bb433188f909ad035b319a2258018674cb907c9be",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_replay_trace.h": "30bb3c89667383bea1baffe265e49e232628310ba0509165055c08240c0ff14b",
+    "fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_plan.h": "dcf06dbbfbc8a589e3dace751b4590611d65dcda8ee47e9584e4e0fe1f89226f"
+  },
+  "workspace_bytes": 14969856,
+  "peak_math_commit": "91be9f555703ef92c5e2c3fbb2322d43b3d39f97",
+  "six_other_objects_byte_equal": true,
+  "baseline_proof_sha256": "e73561438b97ab3df406761e64b2b49a3e96ff433e47ea19ad90b2d80a9a0d85",
+  "source_head": "a8e678388ee504b416cab2ebb86614a7da038928",
+  "source_status": " M fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/CMakeLists.txt\n M fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/op_api/chunk_kda_fwd_fused.cpp\n M fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_gate.h\n M fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_prepare.h\n M fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_slots.h\n M fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_solve.h\n M scripts/kda_c32_autonomous/build_selected.py\n M scripts/kda_c32_autonomous/selected_contract.py\n M scripts/kda_c32_autonomous/summarize_msprof.py\n M scripts/kda_c32_autonomous/validate.py\n M tests/c32_profile_guard.py\n?? docs/kda-c32-autonomous/evidence/\n?? docs/kda-c32-autonomous/final-candidate-builds.json\n?? fla/ops/ascendc/kda/chunk_kda_fwd_32_native_wu_resident.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/native/\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/op_api/chunk_kda_c32_native.cpp\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_host/op_api/chunk_kda_c32_native.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_contract.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_merge.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cp_segment.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_pair_schedule.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_schedule.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_cu_split_schedule.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_global_wu_ahead.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_full.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_pool.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_pool_contract.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_map_rank.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_ahead.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_early.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_av_roles.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_cube_corr.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_pair_parallel.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_cu_parallel.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_av_roles.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dense_cube_corr.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_dynamic.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h4_cube_corr.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h4_cube_schedule.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_schedule.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_owner_head.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_pair.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_resident.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_slots8.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_slots8_layout.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_wu_resident.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_contract.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_prepare.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_repair_segment.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_state_map.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu_pool.h\n?? fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_wu_pool_consumer.inc\n?? fla/ops/ascendc/kda/kda_c32_h4_cu_long/\n?? fla/ops/ascendc/kda/kda_c32_h4_cu_short/\n?? fla/ops/ascendc/kda/kda_c32_h4_dense_long/\n?? fla/ops/ascendc/kda/kda_c32_h4_dense_short/\n?? fla/ops/ascendc/kda/kda_c32_h8_cu_long/\n?? fla/ops/ascendc/kda/kda_c32_h8_cu_short/\n?? fla/ops/ascendc/kda/kda_c32_h8_dense/\n?? scripts/kda_c32_autonomous/analyze_cp.py\n?? scripts/kda_c32_autonomous/analyze_wu.py\n?? scripts/kda_c32_autonomous/audit_native_context.py\n?? scripts/kda_c32_autonomous/audit_state_map_context.py\n?? scripts/kda_c32_autonomous/build_cp.py\n?? scripts/kda_c32_autonomous/build_final_candidates.py\n?? scripts/kda_c32_autonomous/build_native_resident.py\n?? scripts/kda_c32_autonomous/build_public_h8_band2.py\n?? scripts/kda_c32_autonomous/build_repair.py\n?? scripts/kda_c32_autonomous/build_state_map.py\n?? scripts/kda_c32_autonomous/build_state_map_probe.py\n?? scripts/kda_c32_autonomous/build_wu_pool.py\n?? scripts/kda_c32_autonomous/build_wu_probe.py\n?? scripts/kda_c32_autonomous/check_state_map_probe.py\n?? scripts/kda_c32_autonomous/check_state_resident_probe.py\n?? scripts/kda_c32_autonomous/check_wu_probe.py\n?? scripts/kda_c32_autonomous/compact_state_map_context.py\n?? scripts/kda_c32_autonomous/generate_native_adapters.py\n?? scripts/kda_c32_autonomous/native_adapter_specs.json\n?? scripts/kda_c32_autonomous/profile_cp.py\n?? scripts/kda_c32_autonomous/profile_one.py\n?? scripts/kda_c32_autonomous/profile_state_map.py\n?? scripts/kda_c32_autonomous/run_public_eight.py\n?? scripts/kda_c32_autonomous/run_state_map_round.py\n?? scripts/kda_c32_autonomous/run_wu_round.py\n?? scripts/kda_c32_autonomous/validate_cp.py\n?? scripts/kda_c32_autonomous/validate_public_native.py\n?? scripts/kda_c32_autonomous/validate_repair.py\n?? scripts/kda_c32_autonomous/validate_state_map.py\n?? tests/compile/chunk_kda_c32_cp.cpp\n?? tests/compile/chunk_kda_c32_cu_pair_schedule_cpu.cpp\n?? tests/compile/chunk_kda_c32_cu_schedule_cpu.cpp\n?? tests/compile/chunk_kda_c32_cu_split_schedule_cpu.cpp\n?? tests/compile/chunk_kda_c32_global_wu.cpp\n?? tests/compile/chunk_kda_c32_global_wu_ahead.cpp\n?? tests/compile/chunk_kda_c32_native_cu_av_ahead.cpp\n?? tests/compile/chunk_kda_c32_native_cu_av_early.cpp\n?? tests/compile/chunk_kda_c32_native_cu_av_roles.cpp\n?? tests/compile/chunk_kda_c32_native_cu_cube_corr.cpp\n?? tests/compile/chunk_kda_c32_native_cu_pair_parallel.cpp\n?? tests/compile/chunk_kda_c32_native_cu_parallel.cpp\n?? tests/compile/chunk_kda_c32_native_dense_av_roles.cpp\n?? tests/compile/chunk_kda_c32_native_dense_cube_corr.cpp\n?? tests/compile/chunk_kda_c32_native_dynamic.cpp\n?? tests/compile/chunk_kda_c32_native_h4_cube_corr.cpp\n?? tests/compile/chunk_kda_c32_native_h4_cube_schedule_cpu.cpp\n?? tests/compile/chunk_kda_c32_native_owner_head_cpu.cpp\n?? tests/compile/chunk_kda_c32_native_pair.cpp\n?? tests/compile/chunk_kda_c32_native_plan_cpu.cpp\n?? tests/compile/chunk_kda_c32_native_resident.cpp\n?? tests/compile/chunk_kda_c32_native_slots8.cpp\n?? tests/compile/chunk_kda_c32_native_slots8_layout_cpu.cpp\n?? tests/compile/chunk_kda_c32_native_wu_resident.cpp\n?? tests/compile/chunk_kda_c32_repair.cpp\n?? tests/compile/chunk_kda_c32_state_map.cpp\n?? tests/compile/chunk_kda_c32_state_map_probe.cpp\n?? tests/compile/chunk_kda_c32_state_resident_probe.cpp\n?? tests/compile/chunk_kda_c32_wu_pool.cpp\n?? tests/compile/chunk_kda_c32_wu_probe.cpp\n"
+}

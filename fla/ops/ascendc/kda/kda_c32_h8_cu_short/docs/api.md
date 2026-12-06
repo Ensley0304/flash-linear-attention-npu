@@ -10,4 +10,4 @@
 
 ## 执行与状态
 
-使用仓库build.sh --pkg --soc=ascend910_93 --vendor_name=fla_npu --ops=chunk_kda_fwd构建父入口及依赖。通过原tests/atk/chunk_kda_fwd公开执行器验证；不直接单独安装无公开ABI的内部包。正式验收尚未完成。
+使用仓库build.sh --pkg --soc=ascend910_93 --vendor_name=fla_npu --ops=chunk_kda_fwd构建父入口及依赖。通过原tests/atk/chunk_kda_fwd公开执行器验证；不直接单独安装无公开ABI的内部包。原八模型公开链路精度与完整正反计时已跑；三种子ATK/MSS及全属性验收尚未完成。

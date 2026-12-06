@@ -1,0 +1,325 @@
+[  0%] Built target kda_c32_h8_dense_ascend910_93_mkdir
+[  3%] Built target op_host_aclnn
+[  7%] Built target optiling
+Consolidate compiler generated dependencies of target ophost_transformer_tiling_obj
+[ 11%] Built target common_transformer_obj
+[ 14%] Built target opbase_util_objs
+[ 25%] Built target opbase_tiling_objs
+[ 48%] Built target op_host_aclnnExc
+[ 55%] Built target op_host_aclnnInner
+[ 55%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/__/__/__/__/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_tiling.cpp.o
+[ 55%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/chunk_gated_delta_rule_fwd_h_tiling.cpp.o
+[ 55%] Built target opbuild_gen_default
+[ 55%] Built target kda_c32_h8_dense_ascend910_93_py_copy
+[ 59%] Built target ops_utils_inc_kernel_ascend910_93
+[ 62%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/__/__/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp.o
+[ 66%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/__/__/__/__/kda/kda_c32_h4_dense_long/op_host/kda_c32_h4_dense_long_tiling.cpp.o
+[ 70%] Built target opbuild_gen_exc
+[ 70%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/__/__/__/__/kda/kda_c32_h4_cu_short/op_host/kda_c32_h4_cu_short_tiling.cpp.o
+[ 74%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/__/__/__/__/kda/kda_c32_h4_cu_long/op_host/kda_c32_h4_cu_long_tiling.cpp.o
+[ 77%] Built target opbuild_gen_inner
+[ 77%] Built target chunk_kda_fwd_fused_ascend910_93_src_copy
+[ 77%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/__/__/__/__/kda/kda_c32_h8_dense/op_host/kda_c32_h8_dense_tiling.cpp.o
+[ 81%] Built target generate_ops_info_ascend910_93
+[ 85%] Generating binary/ascend910_93/src/kda_c32_h8_dense/kda_c32_h8_dense_ascend910_93_src_copy.done
+[ 85%] Built target kda_c32_h8_dense_ascend910_93_src_copy
+[ 85%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/__/__/__/__/kda/kda_c32_h8_cu_short/op_host/kda_c32_h8_cu_short_tiling.cpp.o
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_long/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_long/op_host/kda_c32_h4_dense_long_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_long/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_long/op_host/kda_c32_h4_dense_long_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_short/op_host/kda_c32_h4_cu_short_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_short/op_host/kda_c32_h4_cu_short_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_long/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_long/op_host/kda_c32_h4_cu_long_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_long/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_long/op_host/kda_c32_h4_cu_long_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_dense/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_dense/op_host/kda_c32_h8_dense_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_dense/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_dense/op_host/kda_c32_h8_dense_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_short/op_host/kda_c32_h8_cu_short_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_short/op_host/kda_c32_h8_cu_short_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:6,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_short/op_host/kda_c32_h4_dense_short_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_long/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:6,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_dense_long/op_host/kda_c32_h4_dense_long_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:6,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_short/op_host/kda_c32_h4_cu_short_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_long/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:6,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h4_cu_long/op_host/kda_c32_h4_cu_long_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_dense/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:6,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_dense/op_host/kda_c32_h8_dense_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_short/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:6,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_short/op_host/kda_c32_h8_cu_short_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_gated_delta_rule_fwd_h/op_host/chunk_gated_delta_rule_fwd_h_tiling.cpp:16:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_gated_delta_rule_fwd_h/op_host/chunk_gated_delta_rule_fwd_h_tiling.cpp:16:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp:20:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp:20:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_base.h:24,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_templates_registry.h:23,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_gated_delta_rule_fwd_h/op_host/chunk_gated_delta_rule_fwd_h_tiling.cpp:18:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_base.h:24,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/common/include/tiling_base/tiling_templates_registry.h:23,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/gdn/chunk_gdn_fwd/chunk_fwd_h/op_host/chunk_fwd_h_tiling.cpp:22:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+[ 88%] Building CXX object chunk_kda_fwd_deps/chunk_gated_delta_rule_fwd_h/CMakeFiles/ophost_transformer_tiling_obj.dir/__/__/__/__/kda/kda_c32_h8_cu_long/op_host/kda_c32_h8_cu_long_tiling.cpp.o
+[ 88%] Built target generate_ops_info
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_long/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_long/op_host/kda_c32_h8_cu_long_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+In file included from /usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/api_error_codes.h:17,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/continuous_vector.h:20,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/runtime_attrs.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/exe_graph/runtime/infer_shape_context.h:16,
+                 from /usr/local/Ascend/cann-9.3.0.P009/include/register/op_impl_registry.h:19,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_long/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:5,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_long/op_host/kda_c32_h8_cu_long_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/external/ge_common/ge_api_types.h:15:122: note: ‘#pragma message: Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include "ge_common_api_types.h" instead.’
+   15 |     "Warning: ge_api_types.h is deprecated and will be removed after 2027-06. Include \"ge_common_api_types.h\" instead.")
+      |                                                                                                                          ^
+In file included from /data/codex-kda-c32-autonomous-a3-20261205/source/third_party/opbase/include/op_common/log/log.h:25,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_long/op_host/../../chunk_kda_fwd_fused/op_host/native/chunk_kda_c32_tiling_processor.h:6,
+                 from /data/codex-kda-c32-autonomous-a3-20261205/source/fla/ops/ascendc/kda/kda_c32_h8_cu_long/op_host/kda_c32_h8_cu_long_tiling.cpp:4:
+/usr/local/Ascend/cann-9.3.0.P009/include/graph/ge_error_codes.h:15:122: note: ‘#pragma message: Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include "graph/error_codes.h" instead.’
+   15 |     "Warning: ge_error_codes.h is deprecated and will be removed after 2027-06. Include \"graph/error_codes.h\" instead.")
+      |                                                                                                                          ^
+[ 96%] Built target ophost_transformer_tiling_obj
+[ 96%] Linking CXX shared library libcust_opmaster_rt2.0.so
+[ 96%] Built target cust_opmaster
+[ 96%] Generating compat/liboptiling.so
+[ 96%] Built target optiling_compat
+[100%] Generating binary/ascend910_93/gen/kda_c32_h8_dense_ascend910_93_0.done
+[ascend910_93] Generating KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25 ...
+[ERROR] TBE(2393451,python3):2026-12-06-15:30:29.106.232 [log_utils.py:199][plog_print] [ascend910_93]  KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25 /data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h8_dense/op_kernel/kda_c32_h8_dense.cpp:29:10: fatal error: '../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h' file not found
+#include "../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+Opc tool start working now, please wait for a moment.
+[2026-12-06 15:30:29] [ERROR] [ascend910_93] KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25 /data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h8_dense/op_kernel/kda_c32_h8_dense.cpp:29:10: fatal error: '../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h' file not found
+#include "../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+
+[ERROR] TBE(2393451,python3):2026-12-06-15:30:29.106.565 [op_compilation.py:404][__single_op_compile] Exception occured, An error occurred during compile phases of CompileStage.PRECOMPILE, msg is /data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h8_dense/op_kernel/kda_c32_h8_dense.cpp:29:10: fatal error: '../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h' file not found
+#include "../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+[ERROR] TBE(2393451,python3):2026-12-06-15:30:29.109.240 [opc_common.py:261][_log_error] Traceback (most recent call last):
+  File "/usr/local/Ascend/cann-9.3.0.P009/python/site-packages/asc_opc_tool/op_compilation.py", line 389, in __single_op_compile
+    json_file_path = single_op_obj.op_compile()
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/cann-9.3.0.P009/python/site-packages/asc_opc_tool/single_op_compile.py", line 344, in op_compile
+    json_file_path = self.__call_op()
+                     ^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/cann-9.3.0.P009/python/site-packages/asc_opc_tool/single_op_compile.py", line 211, in __call_op
+    op_func(*inputs, *outputs, *new_attrs, self.__op_info.get(OpcOptions.KERNEL_NAME), **kwargs)
+[ERROR] TBE(2393451,python3):2026-12-06-15:30:29.109.261 [opc_common.py:261][_log_error]   File "/usr/local/Ascend/cann-9.3.0.P009/python/site-packages/asc_op_compile_base/common/register/operation_func_mgr.py", line 57, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/cann-9.3.0.P009/python/site-packages/asc_op_compile_base/common/utils/para_check.py", line 636, in _in_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h8_dense/KdaC32H8Dense.py", line 239, in kda_c32_h8_dense
+    compile_op(src, origin_func_name, op_info, options, code_channel, '{}', {'valueDepend': {7: 'optional'}})
+[ERROR] TBE(2393451,python3):2026-12-06-15:30:29.109.276 [opc_common.py:261][_log_error]   File "/usr/local/Ascend/cann-9.3.0.P009/python/site-packages/asc_op_compile_base/asc_op_compiler/compile_op.py", line 1310, in compile_op
+    infered_info_from_ifile = KernelInfoInfer.get_tiling_key_list_and_simple_infer_code_channel(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/cann-9.3.0.P009/python/site-packages/asc_op_compile_base/asc_op_compiler/kernel_info_infer.py", line 718, in get_tiling_key_list_and_simple_infer_code_channel
+    KernelInfoInfer._preprocess_source(cce_file, dst_i_file, compile_option_tuple, compile_log_path)
+[ERROR] TBE(2393451,python3):2026-12-06-15:30:29.109.290 [opc_common.py:261][_log_error]   File "/usr/local/Ascend/cann-9.3.0.P009/python/site-packages/asc_op_compile_base/asc_op_compiler/kernel_info_infer.py", line 669, in _preprocess_source
+    CommonUtility.run_cmd_inner(pre_compile_cmd, CompileStage.PRECOMPILE, compile_log_path)
+  File "/usr/local/Ascend/cann-9.3.0.P009/python/site-packages/asc_op_compile_base/asc_op_compiler/ascendc_common_utility.py", line 415, in run_cmd_inner
+    CommonUtility.dump_build_log(output.decode(), cmds, stage, ret_code)
+  File "/usr/local/Ascend/cann-9.3.0.P009/python/site-packages/asc_op_compile_base/asc_op_compiler/ascendc_common_utility.py", line 790, in dump_build_log
+    raise Exception("An error occurred during compile phases of {}, msg is {}".format(str(stage), output))
+[ERROR] TBE(2393451,python3):2026-12-06-15:30:29.109.304 [opc_common.py:261][_log_error] Exception: An error occurred during compile phases of CompileStage.PRECOMPILE, msg is /data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h8_dense/op_kernel/kda_c32_h8_dense.cpp:29:10: fatal error: '../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h' file not found
+#include "../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+
+[ERROR] TBE(2393451,python3):2026-12-06-15:30:29.109.321 [op_compilation.py:210][record_compile_error_info] Op[KdaC32H8Dense] of index[0] compile failed, kernelName: KdaC32H8Dense_faa9df4b1c267c42c5203d0373e43b25_level_discovery.
+[ERROR] TBE(2393451,python3):2026-12-06-15:30:29.109.405 [opc_common.py:564][opc_log_full] [op_compilation.py:216][record_compile_error_info] reason is:[An error occurred during compile phases of CompileStage.PRECOMPILE, msg is /data/codex-kda-c32-autonomous-a3-20261205/source/build/binary/ascend910_93/src/kda_c32_h8_dense/op_kernel/kda_c32_h8_dense.cpp:29:10: fatal error: '../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h' file not found
+#include "../../chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h"
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+].
+[ERROR] TBE(2393451,python3):2026-12-06-15:30:29.109.712 [opc.py:744][main] Opc tool compile failed.
+gmake[3]: *** [CMakeFiles/kda_c32_h8_dense_ascend910_93_0.dir/build.make:73: binary/ascend910_93/gen/kda_c32_h8_dense_ascend910_93_0.done] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:3972: CMakeFiles/kda_c32_h8_dense_ascend910_93_0.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:3870: CMakeFiles/kda_c32_h8_dense_ascend910_93.dir/rule] Error 2
+gmake: *** [Makefile:1749: kda_c32_h8_dense_ascend910_93] Error 2

@@ -35,3 +35,10 @@ fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native
 
 # Preserve SDK profiler README whitespace in the new compact raw directories.
 docs/kda-c32-autonomous/evidence/round-59-public-first/**/profile/raw/README.txt -whitespace
+# Frozen round61 compilation inputs and their old G5 control retain raw spacing.
+docs/kda-c32-autonomous/evidence/round-61-public-h8-band2/source/** -whitespace
+docs/kda-c32-autonomous/evidence/round-61-public-h8-band2/historical-G5/source/** -whitespace
+docs/kda-c32-autonomous/evidence/round-61-public-h8-band2/**/previous/** -whitespace
+# Preserve the exact already-measured peak H8 inputs, including CRLF.
+fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_corr.h -text whitespace=cr-at-eol
+fla/ops/ascendc/kda/chunk_kda_fwd_fused/op_kernel/arch22/chunk_kda_fwd_32_native_h8_cube_schedule.h -text whitespace=cr-at-eol

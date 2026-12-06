@@ -1,0 +1,264 @@
+{
+  "case": "h8-t16384-dense",
+  "route": "aclnnChunkKdaFwdV2_TryKdaChunkForwardNative_KdaC32H8Dense",
+  "physical_chip": 2,
+  "C32_us": 1376.762,
+  "C64_complete_us": 3122.388,
+  "ratios": [
+    2.267921398179206,
+    2.2728888507962886,
+    2.265960774545597,
+    2.2541777086585304
+  ],
+  "min_ratio": 2.2541777086585304,
+  "groups": [
+    {
+      "index": 0,
+      "chunk": 64,
+      "samples_us": [
+        3110.428,
+        3122.207,
+        3135.7870000000003,
+        3129.366,
+        3122.388
+      ],
+      "median_us": 3122.388,
+      "stage_medians_us": {
+        "ChunkKdaFwdPrepare": 941.925,
+        "ChunkFwdH": 1957.904,
+        "ChunkKdaFwdFinalize": 225.378
+      },
+      "host_wall_us": [
+        3290.0699879974127,
+        3640.750001068227,
+        3274.3100018706173,
+        3249.9699882464483,
+        3240.9400009782985
+      ]
+    },
+    {
+      "index": 1,
+      "chunk": 32,
+      "samples_us": [
+        1376.762,
+        1381.082,
+        1369.023,
+        1352.805,
+        1378.343
+      ],
+      "median_us": 1376.762,
+      "stage_medians_us": null,
+      "host_wall_us": [
+        1497.1100026741624,
+        1502.4400054244325,
+        1484.3700046185404,
+        1482.799998484552,
+        1499.3399963714182
+      ]
+    },
+    {
+      "index": 2,
+      "chunk": 64,
+      "samples_us": [
+        3132.486,
+        3119.247,
+        3129.227,
+        3134.766,
+        3105.149
+      ],
+      "median_us": 3129.227,
+      "stage_medians_us": {
+        "ChunkKdaFwdPrepare": 941.406,
+        "ChunkFwdH": 1960.624,
+        "ChunkKdaFwdFinalize": 226.497
+      },
+      "host_wall_us": [
+        3290.1399972615764,
+        3258.4199943812564,
+        3254.5199937885627,
+        3271.8699949327856,
+        3228.8000074913725
+      ]
+    },
+    {
+      "index": 3,
+      "chunk": 32,
+      "samples_us": [
+        1343.386,
+        1381.042,
+        1384.222,
+        1385.742,
+        1375.502
+      ],
+      "median_us": 1381.042,
+      "stage_medians_us": null,
+      "host_wall_us": [
+        1501.8499980214983,
+        1518.7200042419136,
+        1526.649997686036,
+        1520.7600081339478,
+        1511.2900000531226
+      ]
+    },
+    {
+      "index": 4,
+      "chunk": 64,
+      "samples_us": [
+        3131.406,
+        3129.387,
+        3127.526,
+        3133.367,
+        3103.29
+      ],
+      "median_us": 3129.387,
+      "stage_medians_us": {
+        "ChunkKdaFwdPrepare": 941.825,
+        "ChunkFwdH": 1962.624,
+        "ChunkKdaFwdFinalize": 223.258
+      },
+      "host_wall_us": [
+        3273.0700040701777,
+        3266.649990109727,
+        3261.8200057186186,
+        3277.9299945104867,
+        3239.350000512786
+      ]
+    },
+    {
+      "index": 5,
+      "chunk": 32,
+      "samples_us": [
+        1388.261,
+        1394.101,
+        1395.6,
+        1388.101,
+        1385.281
+      ],
+      "median_us": 1388.261,
+      "stage_medians_us": null,
+      "host_wall_us": [
+        1517.6599990809336,
+        1522.940001450479,
+        1539.539996883832,
+        1519.5699961623177,
+        1527.2799937520176
+      ]
+    }
+  ],
+  "raw_task_count": 108,
+  "whole_pass": true,
+  "head_passes": 8,
+  "boundary_passes": 32,
+  "output_nonfinite": 0,
+  "all_eight_input_storages_equal_accepted_baseline": true,
+  "seven_actual_device_inputs_copyback_equal": true,
+  "direct_uint8_equal": true,
+  "private_mapped_libraries": {
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/liboptiling.so": "86ea25aa950013ad2ad012cb80235c450f344938a601b1f9ebc7ff0c75b8fb6d",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/libfla_npu_stable.so": "0c3bb01894635ff271ad4a23e2d0d921321bff15a135272542f0f5423c944b63",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64/libcust_opmaster_rt2.0.so": "86ea25aa950013ad2ad012cb80235c450f344938a601b1f9ebc7ff0c75b8fb6d",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_proto/lib/linux/aarch64/libcust_opsproto_rt2.0.so": "4e96062cbbdeef0dc5f2302014ff112e791682370e041caf0fcd3d2a13c877f6",
+    "/data/codex-kda-c32-autonomous-a3-20261205/native-public-venv-v5/lib/python3.12/site-packages/fla_npu/opp/vendors/fla_npu_transformer/op_api/lib/libcust_opapi.so": "0c147e97618698fde39c776ed623bead23ec155ac6c7fd2713b66082bd59fcf5"
+  },
+  "guard_pass": true,
+  "source_sha256": "6537f50869d96b3ce146e70465e122ed37afdc9c21bcb233f54e19da3d8cf1fb",
+  "original_G5_bracket": true,
+  "ATK": false,
+  "public_memory": {
+    "scope": "torch NPU allocator around two normal public calls, includes previous result until assignment; excludes later G5/C64",
+    "resident_before_bytes": 168304128,
+    "peak_allocated_bytes": 267162112,
+    "peak_reserved_bytes": 283115520,
+    "allocated_after_bytes": 201859072
+  },
+  "first_second_public_wall_us": [
+    208102.36000397708,
+    1802.1900032181293
+  ],
+  "G5_identity": {
+    "build": "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build",
+    "entry": "chunk_kda_c32_g5_dgl_ab_off_o1_s1_p0_full",
+    "object": "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/dgl_ab_off_o1_s1_p0/full.o",
+    "object_sha256": "e6a98582cbd410beeeef1d234c65de5841a66c8237e75d1a571950fd96e70961",
+    "receipt_sha256": "802d8e6a9403a157ce7de8c9b4e63e082e1f75e89196809deae271cd7891da5d",
+    "shim": "/data/codex-kda-c32-autonomous-a3-20261205/baseline-build/libreplay_acl.so",
+    "shim_sha256": "652260dd12d6e270084b09c601887c280c6e0cc76189a842e54d8ac74d6bc25c",
+    "blocks": 16,
+    "mix_blocks": 32,
+    "workspace_bytes": 5989504,
+    "initial": false,
+    "export_state": false,
+    "hardware_sync_base": true,
+    "parameters": 14,
+    "input_pointers_shared_with_public_DUT": true,
+    "unused_factors_precomputed": false
+  },
+  "G5_groups": {
+    "before": {
+      "samples_us": [
+        2530.707,
+        2545.605,
+        2549.665,
+        2550.625,
+        2538.986
+      ],
+      "median_us": 2545.605,
+      "host_wall_us": [
+        2587.2199912555516,
+        2606.8199949804693,
+        2612.9000034416094,
+        2614.2499991692603,
+        2606.160007417202
+      ]
+    },
+    "after": {
+      "samples_us": [
+        2539.986,
+        2532.947,
+        2544.025,
+        2551.085,
+        2549.905
+      ],
+      "median_us": 2544.025,
+      "host_wall_us": [
+        2601.3299939222634,
+        2604.3100078823045,
+        2601.38999146875,
+        2615.8700056839734,
+        2606.6199934575707
+      ]
+    },
+    "middle": {
+      "samples_us": [
+        2544.026,
+        2540.986,
+        2549.625,
+        2537.166,
+        2536.926
+      ],
+      "median_us": 2540.986,
+      "host_wall_us": [
+        2605.3100009448826,
+        2596.960010123439,
+        2608.4200071636587,
+        2593.1800046237186,
+        2589.839990832843
+      ]
+    }
+  },
+  "G5_original_mixed": {
+    "filename": "historical_G5_attention",
+    "result": true,
+    "error_info": "",
+    "error_balance": -7.428554993360592e-10,
+    "max_abs_diff": 4.271091893315315e-05,
+    "max_abs_idx": 12543096,
+    "max_rel_diff": 0.0
+  },
+  "G5_over_C32": [
+    1.848979707458515,
+    1.847832087172656,
+    1.839904941341393,
+    1.8303373789222632
+  ]
+}

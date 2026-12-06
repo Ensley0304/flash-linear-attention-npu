@@ -12,7 +12,7 @@ raw q/k/v/g/beta/a_log/dt进入同一MIX。AIV在线norm、gate/beta及Prepare�
 | KdaC32H4DenseLong | 0 | 同family，保留本长case原编译参数 | 7502336 |
 | KdaC32H4CuShort | 0 | NativeCuParallel，三seq独立状态链 | 10453760 |
 | KdaC32H4CuLong | 0 | 同family，保留本长case原编译参数 | 10453760 |
-| KdaC32H8Dense | 0 | NativeResident single-Free/repeat/ginput/preindex | 7471616 |
+| KdaC32H8Dense | 0 | NativeH8CubeCorr B2，八共享槽，40S0，P4/C16 | 14969856 |
 | KdaC32H8CuShort | 0 | NativeCuCubeCorr，40S0，P4/C16 | 20880896 |
 | KdaC32H8CuLong | 0 | 同family，保留本长case原编译参数 | 20880896 |
 
@@ -30,6 +30,8 @@ kernel保持canonical family的record/metadata、slot epoch、最后读者、L1�
 
 ## 验证矩阵与状态
 
-共享plan CPU131项正常/异常检查通过；首个标准MIX及host编译通过，独立内部包由原ABI门禁正确拒绝（无公开导出），随后公开父包及原ABI门禁通过。正式配置有显式模板标识和经SDK计算的实际key0。公开设备精度、原八模型实际路由与完整C64性能、回退、workspace/setup、三种子ATK、确定性和内存范围尚需完成；不能把直调或协调端对直调的独立验收替代这些项目。
+共享plan CPU131项正常/异常检查通过；标准MIX/host与公开父包编译、原ABI门禁通过。正式配置有显式模板标识和经SDK计算的实际key0。round61已用新v5包完成原八模型的正常公开调用、原CPU FP64/原mixed、48head/384序列起始窗、实际七OpType路由、C64和原G5完整正反计时；没有以直调证据代替公开运行。新包28个.o只更换H8 dense一个，六个C64对象和其它六native对象逐字节相同。
 
-round59：七个入口改用GetUserWorkspace后全部实际重编；匹配canonical Python/Stable的新私有wheel已安装。H4/T16384 dense首次正常公开调用已原CPU FP64/mixed及attention逐位等直调，实际为一个20/40 task；代表warm2/repeat5也完成。其余七模型、最终A/B/A与ATK仍未验收，不能把该单case扩写为公开八项通过。详情见仓库docs/kda-c32-autonomous/evidence/round-59-public-first。
+全部C32为一次20/40 MIX，原八模型output_final_state=false；attention与已验峰值直调逐uint8相等，公开输出不可注入，因此未冒称public poison。每项独立同chip比较，warm2/repeat5，C64每call有序P/H/F先sum再median，原±2秒PID守卫通过。另记录两次正常native调用的torch allocator峰值和首/再次调用wall，排除后续G5/C64；用户workspace表不含CANN系统区或整进程HBM。完整数据见仓库docs/kda-c32-autonomous/PUBLIC-H8-B2-PERFORMANCE.md。
+
+v4和cd71被冻结作回退；env0原Fused的H4短dense回退已单测。其它属性回退、三种子ATK、完整确定性/MSS、整进程HBM及包括初始化的进程冷启动仍待验。辅助FP32末态strict仍8失败，不能把新native扩展到导出/非零初态接口。round59首次接入和round60原七数学公开基线均保留原件。

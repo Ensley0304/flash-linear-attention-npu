@@ -1,5 +1,17 @@
 # 正式链路当前检查点
 
+最新round61已完成：H8 dense升级为91be9f555同字节双V64数学头和schedule，host用户workspace改14969856。source-copy共享目录完成标记与失败compile_stop.flag按任务目录保存后，第三次标准构建成功；其它六native对象逐字节等v4，完整wheel28对象只变H8一个，C64六对象全等。新run native-public-parent-build-v5c（980913c0...）；新wheel native-wheel-dist-v5（fd1b88f2...，16568950bytes），782 RECORD条目和七实际安装对象通过；private venv为native-public-venv-v5，旧v4保留。
+
+native-public-eight-v5原八项全部通过原FP64/mixed、48head/384窗/NF0和peak直调attention uint8；原64输入SHA等独立验收原件，实际56份device输入另copyback核SHA。加入精确原G5 14参hardware-sync-base控制，同进程G5/C32/G5及反向，G5输出也过原mixed。864 raw tasks/168有序C64 call（120正式），C64/C32四对中位范围1.8788–2.9370×。前七项物理2，末项现场避开占用后用物理10；所有对照均case内同chip，原±2秒守卫通过。native allocator峰值在G5/C64前记录，首/再次调用wall也已保存；不是整进程峰值/完整进程冷启动。详细表PUBLIC-H8-B2-PERFORMANCE.md/JSON/CSV。
+
+本地完整增量包outputs/chunk-kda-c32-design/autonomous-public-20261206/round61/round61-public-h8-b2-evidence.tar.gz，3268068406bytes，SHA6c7541575c7ce169e6e7f27fcf7c4b4a7cfacd0614836373d7ac5280555ac5fc；892原文件逐member size/SHA和gzip尾读回通过。原输入context引用已封存round58完整包，未重复复制；在流式归档前逐context文件SHA再核。远端未创建新的多GiB归档，metadata825982bytes/SHA bc19fe47f41545dcec88d88b58f464bddf1abd2ce6762cf517e5484cc07a5842。
+
+用户新增动态T部署需求：首个H4/8192。当前公开C32会拒绝8K，尚无自动回退；下一步优先按DYNAMIC-LENGTH.md做完整私有精度/计时，再设计与实测公开路由和尾块/cu回退，不只继续固定八shape。该变化尚未实施，不声称8K已通过。三种子ATK/MSS与其它属性回退仍待验，goal保持active。
+
+本轮NPU、打包和流式归档均已正常退出。共享/data的普通可用块降到0，但当次root statvfs仍有148707021×4096bytes保留空闲块（约567GiB）且小metadata写入/读回成功，未改系统保留设置。后续按真实root可写容量记录并控制新增证据，不能仅凭df普通Available误判为物理盘已满；不删除他人文件或冻结证据。
+
+## 已保留的v4历史检查点
+
 此前正式分支112b66f8保留基线语义，93103e6f3修正GetUserWorkspace薄入口并做round59有限设备验证。round60现已完成同一公开包八项原FP64/mixed、实际路由和完整正反计时。峰值研究独立在codex/kda-c32-peak-a3 /91be9f555；正式包仍是cd71七数学配置，未升级peak的H8双band。
 
 本轮完成：私有CANN安装与原overlay管理器验证、正常root setup.py --opp-run重建canonical Python/Stable、原pip --python私有venv安装、780条RECORD和七标准对象逐字节核对、source-copy/binary缓存完成标记隔离重编、H4短dense公开调用原FP64/mixed/uint8控制、单20/40 task路由和原PID守卫、代表warm2/repeat5完整C64探针。证据入口evidence/round-59-public-first/README.md。
