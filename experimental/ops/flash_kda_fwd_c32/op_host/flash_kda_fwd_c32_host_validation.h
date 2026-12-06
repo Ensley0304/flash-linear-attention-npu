@@ -11,6 +11,10 @@ template<class Context> bool Attributes(Context* context) {
     if(attrs==nullptr) {
         OP_LOGE_WITH_INVALID_INPUT(context->GetNodeName(),"attributes");return false;
     }
+    const auto* policy=attrs->template GetAttrPointer<int64_t>(11);
+    if(policy==nullptr || *policy!=FlashKdaC32Contract::PolicyIdentity) {
+        OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(),"execution_policy","missing/unsupported","reserved compiled policy identity276");return false;
+    }
     const char* layout=attrs->GetStr(0);
     const float* scale=attrs->template GetAttrPointer<float>(1);
     const bool* safe=attrs->template GetAttrPointer<bool>(2);

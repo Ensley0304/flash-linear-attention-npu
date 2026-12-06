@@ -20,13 +20,14 @@ aclnnStatus FlashKdaFwdC32(const aclTensor* q,const aclTensor* k,const aclTensor
     auto* out=const_cast<aclTensor*>(output);
     constexpr float scale=FlashKdaC32Contract::Scale,lower=-5.0F,epsilon=1e-6F;
     const char* layout="BSND";
+    constexpr int64_t policy=FlashKdaC32Contract::PolicyIdentity;
     const aclTensor* initial=nullptr;
     auto status=INFER_SHAPE(FlashKdaFwdC32,
         OP_INPUT(q,k,v,g,beta,aLog,dt,initial,cuTensor,indexTensor),OP_OUTPUT(out),
-        OP_ATTR(layout,scale,true,lower,true,false,epsilon,true,true,false,true));
+        OP_ATTR(layout,scale,true,lower,true,false,epsilon,true,true,false,true,policy));
     if(status!=ACLNN_SUCCESS)return status;
     return ADD_TO_LAUNCHER_LIST_AICORE(FlashKdaFwdC32,
         OP_INPUT(q,k,v,g,beta,aLog,dt,initial,cuTensor,indexTensor),OP_OUTPUT(out),
-        OP_ATTR(layout,scale,true,lower,true,false,epsilon,true,true,false,true));
+        OP_ATTR(layout,scale,true,lower,true,false,epsilon,true,true,false,true,policy));
 }
 } // namespace l0op

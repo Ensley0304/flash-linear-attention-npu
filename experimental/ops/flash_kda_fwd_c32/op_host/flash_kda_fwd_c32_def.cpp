@@ -31,6 +31,8 @@ public:
         this->Attr("use_beta_sigmoid_in_kernel").AttrType(OPTIONAL).Bool(true);
         this->Attr("allow_neg_eigval").AttrType(OPTIONAL).Bool(false);
         this->Attr("use_exp2").AttrType(OPTIONAL).Bool(true);
+        // Reserved internal cache identity, not a customer core-count control.
+        this->Attr("execution_policy").AttrType(OPTIONAL).Int(276);
         OpAICoreConfig config;
         config.DynamicCompileStaticFlag(true).DynamicFormatFlag(true).DynamicRankSupportFlag(true)
             .DynamicShapeSupportFlag(true).NeedCheckSupportFlag(false).PrecisionReduceFlag(true)
