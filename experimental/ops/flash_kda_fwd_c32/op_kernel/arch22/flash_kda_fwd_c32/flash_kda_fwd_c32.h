@@ -331,7 +331,8 @@ __aicore__ inline void GeneralRun(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADD
         const auto* view=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(frame);
         const uint64_t begin=view->tokenBegin,length=uint64_t(view->cu[1]);
         const uint64_t bfOffset=begin*Heads*128*2;
-        GM_ADDR qi=q+bfOffset,ki=k+bfOffset,vi=v+bfOffset,gi=g+begin*Heads*128*4,bi=beta+begin*Heads*4,oi=output+bfOffset;
+        GM_ADDR qi=q+bfOffset;GM_ADDR ki=k+bfOffset;GM_ADDR vi=v+bfOffset;
+        GM_ADDR gi=g+begin*Heads*128*4;GM_ADDR bi=beta+begin*Heads*4;GM_ADDR oi=output+bfOffset;
         GM_ADDR seed=root->hasInitial ? initial+uint64_t(seq)*Heads*32768:initial;
         GM_ADDR state=root->exportState ? final+uint64_t(seq)*Heads*65536:final;
         // Tail-capable dense bodies also handle aligned lengths. Their beta

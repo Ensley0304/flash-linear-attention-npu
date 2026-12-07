@@ -18,7 +18,7 @@ __global__ __aicore__ void flash_kda_fwd_c32(
     (void)chunkIndices;
     GM_ADDR userWorkspace=AscendC::GetUserWorkspace(workspace);
     const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(tiling);
-    if(packet->state.version!=FlashKdaC32Core::StateIOVersion)return;
+    if(packet->state.version!=FlashKdaC32Core::StateIOVersion || packet->metadataVersion!=1)return;
     const float lower=*reinterpret_cast<const __gm__ float*>(tiling+200);
     const uint32_t states=uint32_t(packet->sequences*packet->heads);
     GM_ADDR seed=initial;

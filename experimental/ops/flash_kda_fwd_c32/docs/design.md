@@ -18,8 +18,8 @@ Prepare/score/solve/state/output/原生tail。旧正式包只作为外部对照�
 
 现有实验框架`experimental/scripts/experimental_manifest.py:create_manifest`
 要求每个算子一个OpDef文件、一个OP_ADD、同名kernel入口，并核对真实打包对象和
-源文件。采用单一公开OpType `FlashKdaFwdC32`、14个内部family模板值及20/24
-两个ACTIVE_AIC实例；共28个编译key，不要求28个运行可达key。
+源文件。采用单一公开OpType `FlashKdaFwdC32`、16个内部family模板值（14个原策略、2个通用控制）及20/24
+两个ACTIVE_AIC实例；共32个编译key，不要求32个运行可达key。
 
 七个主配置及其tail配置集中在`arch22/flash_kda_fwd_c32/flash_kda_fwd_c32.h`。
 主控按各策略的原编译常量实例化common/matmul/vec中的共享实现，实例化结束后清除
@@ -73,7 +73,7 @@ n=4096，逻辑head-chunk job32768。4个score各8192job；8个long state各2560
 Host实际查询arch/AIC/AIV/UB/L1/L0A/L0B/L0C；共享Select/Fits保留S2数学无关的
 能力判断。最低峰值UB192640B、L1200KiB、L0A64KiB、L0B56KiB、L0C128KiB，
 均来自已验分配；未知/不足拒绝。实际A3回执196352/524032/65536/65536/131072B
-不变。ABI packet200B，前80B及cu偏移48B不变，之后Plan88B及32B状态端点描述。状态描述独立版本化，不改变CorePlan版本。
+不变。ABI packet232B，前80B及cu偏移48B不变，之后Plan88B、State32B，以及lowerBits/roundsOffset/metadataVersion/tokenBegin各8B。StateIOVersion=2防止旧packet混装；CorePlan版本不变。
 
 ### 状态端点
 
@@ -164,7 +164,7 @@ consumer: 按原head/band/sequence顺序推进chunk：
 
 公开BSND B1描述符可以直接传给新Host；flat GM地址不需要数学适配。Host读取
 T/H位置并生成同一个packet，kernel始终处理原flat地址。cu/indices只规范为Host
-INT64信息；原生cu值进packet，kernel不读CPU地址。初态/额外输出在Python、L2
+INT64信息；专用路径cu值进入packet；通用路径通过executor的ConvertToTensor由SDK物化为GM metadata，kernel实际DMA cu，不读CPU地址。初态/额外输出在Python、L2
 分别拒绝；Host也复核形状/dtype/metadata/family/容量。
 
 L2与Host共享同一private shape/cu/variant选择头，避免分叉规则。Python只规范

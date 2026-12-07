@@ -66,7 +66,7 @@ run_npu_flash_kda_fwd_c32(
         int64_t sequences=1;
         if(cu_seqlens.has_value()) {
             const auto cm=meta_of(*cu_seqlens);
-            if(cm.sizes.size()==1 && cm.sizes[0]>=2 && qm.sizes.size()>1 && cm.sizes[0]<=qm.sizes[1]+1)sequences=cm.sizes[0]-1;
+            if(cm.sizes.size()==1 && cm.sizes[0]>=2 && qm.sizes.size()>1 && qm.sizes[1]>=1 && qm.sizes[1]<=131072 && cm.sizes[0]<=qm.sizes[1]+1)sequences=cm.sizes[0]-1;
         }
         final=allocate_sizes({sequences,heads,128,128},at_shim::kFloat,qm);
         finalMeta=meta_of(*final);

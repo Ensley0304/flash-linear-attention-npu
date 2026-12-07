@@ -7,7 +7,7 @@ A2/A3专用的完整C32 KDA推理前向。Prepare、递推和Finalize在一次MI
 
 支持`B=1`、`BSND`、`H=4/8`、`K=V=128`、`T=1..131072`，包含原生尾块。q/k/v为BF16；raw g/beta/A_log/dt_bias为FP32，连续且同设备。可选FP32初态和末态均为`[Nseq,H,128,128]`，`state_v_first`选择KV或VK布局。内部保持BF16递推：初态先舍入BF16，真实末态快照上转FP32。返回12槽：attention、可选末态、十个None。
 
-cu支持None、[0,T]，或三个正长度序列且`ceil(L0/32)+ceil(L1/32)<=ceil(L2/32)`。其它请求明确拒绝。没有公开chunk_size或核数参数。Host读取真实平台资源；已验证默认20/40，24/48只完成编译与资源检查，真实24核性能待补。
+cu支持None或Host INT64严格递增边界`[0,...,T]`，允许任意正长度分段，Nseq由metadata推导。原dense/三段快路径保留；其它分段在一个MIX内依次复用dense尾块流水，增加逐序列同步成本。safe gate实际执行有限lower_bound `[-5,0)`。没有公开chunk_size或核数参数。Host读取真实平台资源；已验证默认20/40，24/48只完成编译与资源检查，真实24核性能待补。
 
 ```bash
 # 初始化对应平台CANN和匹配的torch/torch_npu环境后构建独立实验wheel。

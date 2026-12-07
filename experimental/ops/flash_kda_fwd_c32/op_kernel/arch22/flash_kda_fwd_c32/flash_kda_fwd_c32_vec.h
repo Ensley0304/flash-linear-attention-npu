@@ -16,7 +16,7 @@ __aicore__ inline void PrepareRounds(GM_ADDR cu,GM_ADDR config,GM_ADDR frames,ui
     const uint32_t worker=AscendC::GetBlockIdx();
     if(worker>=sequences)return;
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> arena;pipe.InitBuffer(arena,512);
-    auto packet=arena.Get<uint64_t>(),pair=arena.GetWithOffset<int64_t>(4,256);
+    auto packet=arena.Get<uint64_t>();auto pair=arena.GetWithOffset<int64_t>(4,256);
     AscendC::GlobalTensor<uint64_t> source,destination;
     source.SetGlobalBuffer(reinterpret_cast<__gm__ uint64_t*>(config));
     AscendC::GlobalTensor<int64_t> boundaries;boundaries.SetGlobalBuffer(reinterpret_cast<__gm__ int64_t*>(cu));
