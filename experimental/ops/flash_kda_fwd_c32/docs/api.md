@@ -139,6 +139,8 @@ def flash_kda_fwd_c32(
 | A_log | 必选；签名保留None便于报错 | `[H]` | FP32 | 每head的gate参数 |
 | dt_bias | 首版必选；签名保留None便于报错 | `[H*128]` | FP32 | `dt_bias[h*128+d]`，逐K通道广播 |
 
+可选初态与末态均使用`[Nseq,H,128,128]` FP32连续张量，其中Nseq由实际cu确定为1或3。`state_v_first=False`解释为KV，True解释为VK。初态只读，末态独立分配；ACLNN直调要求末态指针与`output_final_state`一致，状态与数值IO/workspace不能重叠。状态导出不开放其它训练中间输出。
+
 数据张量全部同一NPU、ND连续；不自动把CPU数据传到NPU，不接受隐式dtype转换，不自动把不连续数据复制后当作“单kernel性能”。后续若增加连续化适配，需在接口和完整性能口径中同时登记。
 
 `A_log=None`或`dt_bias=None`首版明确报缺失。虽然旧通用C32分支曾有dt缺省补零语义，但当前A3快路径入口实际要求提供dt_bias；新算子先不把补零launch、缓存寿命和新属性组合隐藏进迁移。本设计将这一差异显式列入兼容表。

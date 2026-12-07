@@ -81,6 +81,8 @@ Host实际查询arch/AIC/AIV/UB/L1/L0A/L0B/L0C；共享Select/Fits保留S2数学
 
 末态从每个sequence最后chunk的真实BF16快照导出FP32。KV直接写输出；VK先写canonical FP32缓存，所有writer退休并统一SyncAll后由AIV转置到独立输出。初态只读，输入/输出/workspace范围相互校验。新增空间仅为初态缓存`Nseq*H*32768`字节及VK导出缓存`Nseq*H*65536`字节，端点独立UB峰值145KiB，小于原有192640字节峰值。S00跳过端点搬运与额外导出同步。FP32是接口dtype，不是FP32主状态精度保证。
 
+原生尾块把实际有效行数传入gate准备：在激活之后、prefix扫描之前将补齐行的log-decay置零。这样末态停在最后一个有效token，补齐行不会额外衰减状态。whole路径默认32行；无额外launch或workspace。该修订会改变部分尾块attention的舍入，必须使用原CPU FP64标杆复核，不能继承旧尾块的输出字节证明。
+
 ### 2.2 Stage总览及实现边界
 
 | Stage | 执行单元 | 既有功能 | 主要空间与后继 |
