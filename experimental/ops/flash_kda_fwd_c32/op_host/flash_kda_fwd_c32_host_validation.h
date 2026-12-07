@@ -5,7 +5,7 @@
 #include <cstring>
 
 namespace FlashKdaC32Host {
-inline constexpr const char* Names[]={"q","k","v","g","beta","a_log","dt_bias","attn_out"};
+inline constexpr const char* Names[]={"q","k","v","g","beta","a_log","dt_bias","attn_out","initial_state","final_state"};
 template<class Context> bool Attributes(Context* context) {
     const auto* attrs=context->GetAttrs();
     if(attrs==nullptr) {
@@ -32,7 +32,7 @@ template<class Context> bool Attributes(Context* context) {
         !FlashKdaC32Contract::PackedScalars(*scale,*lower,*epsilon) ||
         !FlashKdaC32Contract::Flags(*safe,*gate,*state,*norm,*beta,*negative,*exp2)) {
         OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(),"attributes","unsupported/missing",
-            "BSND; scale=128**-0.5,lower=-5,epsilon=1e-6; safe/gate/norm/beta/exp2=true,state_v_first/negative=false");
+            "BSND; scale=128**-0.5,lower=-5,epsilon=1e-6; safe/gate/norm/beta/exp2=true,state_v_first=KV/VK,negative=false");
         return false;
     }
     return true;

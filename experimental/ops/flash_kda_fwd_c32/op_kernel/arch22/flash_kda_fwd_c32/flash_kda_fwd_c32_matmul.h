@@ -1,3 +1,19 @@
+
+#ifndef FLASH_KDA_C32_STATE_CUBE_ENDPOINTS
+#define FLASH_KDA_C32_STATE_CUBE_ENDPOINTS
+#if defined(__DAV_C220_CUBE__)
+namespace FlashKdaC32StateIO {
+template<uint32_t Columns>
+__aicore__ inline void LoadSeedBand(AscendC::LocalTensor<bfloat16_t> output,GM_ADDR seed,
+    uint32_t sequence,uint32_t heads,uint32_t head,uint32_t band) {
+    AscendC::GlobalTensor<bfloat16_t> source;
+    source.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(seed)+(uint64_t(sequence)*heads+head)*16384+band*Columns);
+    AscendC::Nd2NzParams copy{};copy.ndNum=1;copy.nValue=128;copy.dValue=Columns;copy.srcDValue=128;
+    copy.dstNzNStride=1;copy.dstNzC0Stride=128;AscendC::DataCopy(output,source,copy);
+}
+} // namespace FlashKdaC32StateIO
+#endif
+#endif
 // Copyright (c) 2026. SPDX-License-Identifier: BSD-3-Clause
 // Cube products, data movement and L0 slot/event lifetimes.
 // Included once for each isolated configuration by flash_kda_fwd_c32.h.

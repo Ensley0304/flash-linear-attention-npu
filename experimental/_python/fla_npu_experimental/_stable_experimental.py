@@ -200,7 +200,9 @@ def flash_kda_fwd_c32(
 
     T is 1..131072. All inputs are raw; q/k/v are BF16 and gate/beta/A_log/
     dt_bias are FP32. See the packaged FlashKdaFwdC32 contract for supported cu.
-    Returns twelve slots: attention followed by eleven None values.
+    Optional FP32 initial/final state uses KV or VK layout. The internal
+    recurrent state remains BF16. Returns attention, optional final state,
+    and ten None values.
     """
     import torch
 

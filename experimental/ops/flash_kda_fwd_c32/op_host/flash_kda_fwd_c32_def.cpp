@@ -19,6 +19,8 @@ public:
                 .Format({ge::FORMAT_ND}).UnknownShapeFormat({ge::FORMAT_ND});
         this->Output("attn_out").ParamType(REQUIRED).DataType({ge::DT_BF16})
             .Format({ge::FORMAT_ND}).UnknownShapeFormat({ge::FORMAT_ND});
+        this->Output("final_state").ParamType(OPTIONAL).DataType({ge::DT_FLOAT})
+            .Format({ge::FORMAT_ND}).UnknownShapeFormat({ge::FORMAT_ND});
         // Keep this order identical to the public contract and shared Host validator.
         this->Attr("layout").AttrType(OPTIONAL).String("BSND");
         this->Attr("scale").AttrType(OPTIONAL).Float(0.08838834764831845F);
@@ -33,6 +35,7 @@ public:
         this->Attr("use_exp2").AttrType(OPTIONAL).Bool(true);
         // Reserved internal cache identity, not a customer core-count control.
         this->Attr("execution_policy").AttrType(OPTIONAL).Int(276);
+        this->Attr("output_final_state").AttrType(OPTIONAL).Bool(false);
         OpAICoreConfig config;
         config.DynamicCompileStaticFlag(true).DynamicFormatFlag(true).DynamicRankSupportFlag(true)
             .DynamicShapeSupportFlag(true).NeedCheckSupportFlag(false).PrecisionReduceFlag(true)

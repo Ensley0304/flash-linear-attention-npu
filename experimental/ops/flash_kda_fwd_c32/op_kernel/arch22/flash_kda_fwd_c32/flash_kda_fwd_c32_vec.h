@@ -2,6 +2,80 @@
 // Vector gate/normalization/factors, triangular solve and correction.
 // Included after common/matmul for each isolated configuration.
 
+// Interface state conversion is an endpoint only. The recurrent snapshot
+// remains BF16. All slices are disjoint, and empty workers still reach the
+// existing gang startup after returning from this helper.
+#ifndef FLASH_KDA_C32_STATE_VECTOR_ENDPOINTS
+#define FLASH_KDA_C32_STATE_VECTOR_ENDPOINTS
+#if defined(__DAV_C220_VEC__)
+namespace FlashKdaC32StateIO {
+template<uint32_t ActiveAic>
+__aicore__ inline void PrepareSeed(GM_ADDR initial,GM_ADDR cache,uint32_t states,bool valueFirst) {
+    const uint32_t worker=AscendC::GetBlockIdx();
+    if(worker>=2*states)return;
+    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> arena;pipe.InitBuffer(arena,145*1024);
+    auto input=arena.Get<float>(),packed=arena.GetWithOffset<float>(8192,64*1024);
+    auto indices=arena.GetWithOffset<int32_t>(8192,96*1024);
+    auto bf=arena.GetWithOffset<bfloat16_t>(8192,128*1024);
+    auto base=arena.GetWithOffset<int32_t>(128,144*1024);
+    for(uint32_t task=worker;task<2*states;task+=2*ActiveAic) {
+        const uint32_t state=task/2,lane=task%2;
+        AscendC::GlobalTensor<float> source;source.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(initial)+uint64_t(state)*16384);
+        AscendC::GlobalTensor<bfloat16_t> destination;destination.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(cache)+uint64_t(state)*16384+lane*8192);
+        if(valueFirst) {
+            AscendC::DataCopy(input,source,16384);
+            // Gather offsets are bytes, including the within-row column.
+            for(uint32_t i=0;i<128;++i)base.SetValue(i,int32_t(i*128*sizeof(float)));
+            AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+            for(uint32_t row=0;row<64;++row)AscendC::Adds(indices[row*128],base,int32_t((lane*64+row)*sizeof(float)),128);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+            AscendC::PipeBarrier<PIPE_V>();AscendC::Gather(packed,input,indices.ReinterpretCast<uint32_t>(),0,8192);
+            AscendC::PipeBarrier<PIPE_V>();AscendC::Cast(bf,packed,AscendC::RoundMode::CAST_RINT,8192);
+        } else {
+            AscendC::DataCopy(input,source[lane*8192],8192);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+            AscendC::Cast(bf,input,AscendC::RoundMode::CAST_RINT,8192);
+        }
+        AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+        AscendC::DataCopy(destination,bf,8192);
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    }
+}
+template<uint32_t Columns>
+__aicore__ inline void LoadSeedHalf(AscendC::LocalTensor<bfloat16_t> output,GM_ADDR seed,
+    uint32_t sequence,uint32_t heads,uint32_t head,uint32_t band,uint32_t lane) {
+    AscendC::GlobalTensor<bfloat16_t> source;
+    source.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(seed)+(uint64_t(sequence)*heads+head)*16384+lane*8192+band*Columns);
+    AscendC::DataCopyParams copy{64,uint16_t(Columns/16),uint16_t((128-Columns)/16),0};
+    AscendC::DataCopy(output,source,copy);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+}
+template<uint32_t ActiveAic>
+__aicore__ inline void TransposeFinal(GM_ADDR canonical,GM_ADDR final,uint32_t states) {
+    const uint32_t worker=AscendC::GetBlockIdx();if(worker>=2*states)return;
+    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> arena;pipe.InitBuffer(arena,129*1024);
+    auto input=arena.Get<float>(),output=arena.GetWithOffset<float>(8192,64*1024);
+    auto indices=arena.GetWithOffset<int32_t>(8192,96*1024),base=arena.GetWithOffset<int32_t>(128,128*1024);
+    for(uint32_t task=worker;task<2*states;task+=2*ActiveAic) {
+        const uint32_t state=task/2,lane=task%2;
+        AscendC::GlobalTensor<float> source,destination;
+        source.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(canonical)+uint64_t(state)*16384);
+        destination.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(final)+uint64_t(state)*16384+lane*8192);
+        AscendC::DataCopy(input,source,16384);
+        for(uint32_t i=0;i<128;++i)base.SetValue(i,int32_t(i*128*sizeof(float)));
+        AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+        for(uint32_t row=0;row<64;++row)AscendC::Adds(indices[row*128],base,int32_t((lane*64+row)*sizeof(float)),128);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+        AscendC::PipeBarrier<PIPE_V>();AscendC::Gather(output,input,indices.ReinterpretCast<uint32_t>(),0,8192);
+        AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+        AscendC::DataCopy(destination,output,8192);
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    }
+}
+} // namespace FlashKdaC32StateIO
+#endif
+#endif
+
 // ==========================================================================
 // Normalization
 // ==========================================================================
@@ -109,7 +183,7 @@ __aicore__ inline void ActivateSafeGatePrefix32(
     AscendC::LocalTensor<float> aLog,
     AscendC::LocalTensor<float> scratch,
     float lowerBound,
-    bool hasDtBias)
+    bool hasDtBias,uint32_t validRows=Chunk)
 {
     constexpr uint32_t count = Chunk * KeyDim;
     AscendC::Exp(aLog, aLog, 1);
@@ -139,6 +213,13 @@ __aicore__ inline void ActivateSafeGatePrefix32(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Div(gate, gate, scratch, count);
     AscendC::PipeBarrier<PIPE_V>();
+    // Padded rows are not tokens: zero log-decay before the prefix scan.
+    // Mask after activation so arbitrary finite A_log/dt_bias cannot turn
+    // a raw padding sentinel into a non-neutral state transition.
+    if(validRows<Chunk) {
+        AscendC::Duplicate(gate[validRows*KeyDim],0.0F,(Chunk-validRows)*KeyDim);
+        AscendC::PipeBarrier<PIPE_V>();
+    }
     if constexpr(KDA_C32_GATE_PREFIX_REPEAT_SCAN) {
         // Separate complete source/destination buffers at every level.
         // Each repeat covers 64 contiguous FP32 values (one half row).
@@ -1005,7 +1086,7 @@ __aicore__ inline void PrepareGatePrefix32Unaligned(
     AscendC::GlobalTensor<float> aLogInput,
     AscendC::GlobalTensor<float> dtBiasInput,
     uint32_t token, uint32_t head, uint32_t heads,
-    uint32_t bank, float lowerBound)
+    uint32_t bank, float lowerBound,uint32_t validRows=Chunk)
 {
     constexpr uint32_t W = WorkUb;
     auto gate = ub.GetWithOffset<float>(Chunk * KeyDim, W + 116 * KiB);
@@ -1051,7 +1132,7 @@ __aicore__ inline void PrepareGatePrefix32Unaligned(
         AscendC::PipeBarrier<PIPE_V>();
     }
     ActivateSafeGatePrefix32(gate, dtBias, aLog, gateScratch,
-                             lowerBound, true);
+                             lowerBound, true,validRows);
     BuildGateMetadata32(last, anchor, gamma, gate);
     ActivateBeta32(beta, betaScratch);
 }
@@ -1066,11 +1147,11 @@ __aicore__ inline void PcPrepareOwnedFactorsUnaligned(
     GM_ADDR flagBase,uint32_t aivCount,uint32_t producerIndex,
     uint32_t slot,uint32_t token,uint32_t head,uint32_t heads,
     uint32_t bank,uint32_t factorEpoch,uint32_t scoreReadyFlag,
-    float scale,float lowerBound
+    float scale,float lowerBound,uint32_t validRows=Chunk
     )
 {
     PrepareGatePrefix32Unaligned(ub,g,betaInput,aLogInput,dtBiasInput,
-                        token,head,heads,bank,lowerBound);
+                        token,head,heads,bank,lowerBound,validRows);
     if constexpr (KDA_C32_SCORE_ORDER!=0) {
         PrepareFactors32<true,true,false,1>(ub,q,k,g,betaInput,aLogInput,dtBiasInput,
             record,token,head,heads,0,bank,scale,lowerBound,scoreReadyFlag);

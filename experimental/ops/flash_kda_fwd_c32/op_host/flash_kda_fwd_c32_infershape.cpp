@@ -19,8 +19,24 @@ static ge::graphStatus InferShape(gert::InferShapeContext* context) {
             OP_LOGE_FOR_INVALID_SHAPE(context->GetNodeName(),FlashKdaC32Host::Names[i],"mismatch","contract BSND shape");return ge::GRAPH_FAILED;
         }
     }
-    if(context->GetOptionalInputShape(7)!=nullptr) {
-        OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(),"initial_state","present","absent");return ge::GRAPH_FAILED;
+    int64_t sequences=1;
+    if(const auto* cu=context->GetOptionalInputShape(8)) {
+        if(cu->GetDimNum()!=1 || (cu->GetDim(0)!=2 && cu->GetDim(0)!=4))return ge::GRAPH_FAILED;
+        sequences=cu->GetDim(0)-1;
+    }
+    const auto validState=[&](const gert::Shape* state) {
+        return state!=nullptr && state->GetDimNum()==4 && state->GetDim(0)==sequences &&
+            state->GetDim(1)==q->GetDim(2) && state->GetDim(2)==128 && state->GetDim(3)==128;
+    };
+    if(const auto* state=context->GetOptionalInputShape(7))if(!validState(state)) {
+        OP_LOGE_FOR_INVALID_SHAPE(context->GetNodeName(),"initial_state","mismatch","[Nseq,H,128,128]");return ge::GRAPH_FAILED;
+    }
+    const auto* exportState=context->GetAttrs()->GetAttrPointer<bool>(12);
+    if(exportState==nullptr)return ge::GRAPH_FAILED;
+    if(*exportState) {
+        auto* state=context->GetOutputShape(1);
+        if(state==nullptr)return ge::GRAPH_FAILED;
+        state->SetDimNum(4);state->SetDim(0,sequences);state->SetDim(1,q->GetDim(2));state->SetDim(2,128);state->SetDim(3,128);
     }
     *output=*q;return ge::GRAPH_SUCCESS;
 }
@@ -31,7 +47,7 @@ static ge::graphStatus InferType(gert::InferDataTypeContext* context) {
             OP_LOGE_FOR_INVALID_DTYPE(context->GetNodeName(),FlashKdaC32Host::Names[i],"unsupported",i<3 ? "BF16":"FP32");return ge::GRAPH_FAILED;
         }
     }
-    context->SetOutputDataType(0,ge::DT_BF16);return ge::GRAPH_SUCCESS;
+    context->SetOutputDataType(0,ge::DT_BF16);context->SetOutputDataType(1,ge::DT_FLOAT);return ge::GRAPH_SUCCESS;
 }
 IMPL_OP_INFERSHAPE(FlashKdaFwdC32).InferShape(InferShape).InferDataType(InferType);
 } // namespace ops

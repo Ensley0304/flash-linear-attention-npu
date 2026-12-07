@@ -57,6 +57,20 @@ run_npu_flash_kda_fwd_c32(
 
     const auto qm=meta_of(q);
     Tensor output=allocate_sizes(qm.sizes,at_shim::kBFloat16,qm);
+    std::optional<Tensor> final;
+    TensorMeta finalMeta;
+    if(output_final_state) {
+        // Bounded allocation candidates only. Invalid descriptors are still
+        // forwarded unchanged and rejected by ACLNN, never normalized here.
+        const int64_t heads=qm.sizes.size()>2 && (qm.sizes[2]==4 || qm.sizes[2]==8) ? qm.sizes[2]:1;
+        int64_t sequences=1;
+        if(cu_seqlens.has_value()) {
+            const auto cm=meta_of(*cu_seqlens);
+            if(cm.sizes.size()==1 && (cm.sizes[0]==2 || cm.sizes[0]==4))sequences=cm.sizes[0]-1;
+        }
+        final=allocate_sizes({sequences,heads,128,128},at_shim::kFloat,qm);
+        finalMeta=meta_of(*final);
+    }
     FLA_STABLE_EXEC("aclnnFlashKdaFwdC32",qm,stream,
         TensorArg(flash_kda_c32_descriptor(q)),TensorArg(flash_kda_c32_descriptor(k)),TensorArg(flash_kda_c32_descriptor(v)),
         TensorArg(flash_kda_c32_descriptor(g)),TensorArg(flash_kda_c32_descriptor(beta)),
@@ -66,12 +80,12 @@ run_npu_flash_kda_fwd_c32(
         scalar(state_v_first),scalar(epsilon),scalar(use_qk_l2norm_in_kernel),scalar(use_beta_sigmoid_in_kernel),
         scalar(allow_neg_eigval),scalar(use_exp2),scalar(output_final_state),
         scalar(disable_recompute),scalar(return_intermediate_states),nd_out_tensor(meta_of(output)),
-        out_tensor(TensorMeta()),out_tensor(TensorMeta()),out_tensor(TensorMeta()),out_tensor(TensorMeta()),
+        nd_out_tensor(finalMeta),out_tensor(TensorMeta()),out_tensor(TensorMeta()),out_tensor(TensorMeta()),
         out_tensor(TensorMeta()),out_tensor(TensorMeta()),out_tensor(TensorMeta()),out_tensor(TensorMeta()),
         out_tensor(TensorMeta()),out_tensor(TensorMeta()),TensorArg(flash_kda_c32_descriptor(q_hat_out)),
         TensorArg(flash_kda_c32_descriptor(k_hat_out)),TensorArg(flash_kda_c32_descriptor(q_rstd_out)),
         TensorArg(flash_kda_c32_descriptor(k_rstd_out)),TensorArg(flash_kda_c32_descriptor(beta_eff_out)));
     const std::optional<Tensor> none;
-    return std::make_tuple(output,none,none,none,none,none,none,none,none,none,none);
+    return std::make_tuple(output,final,none,none,none,none,none,none,none,none,none);
 }
 } // namespace

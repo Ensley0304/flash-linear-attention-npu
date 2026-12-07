@@ -656,7 +656,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
     auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
     auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
-    LoadProjectState128<Columns>(nz[80*KiB/2],state);
+    if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[80*KiB/2],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[80*KiB/2],state);
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
         AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(heads)));
         LoadProjectState128(nz[48*KiB/2],zero);
@@ -680,7 +680,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         else PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
         const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
-        if(reset)LoadProjectState128<Columns>(nz[oldH],state);
+        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[oldH],state);}
         LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
         BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
@@ -1047,10 +1047,7 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
     auto roundedState=ub.GetWithOffset<bfloat16_t>(64*Columns,64*KiB);
     AscendC::GlobalTensor<bfloat16_t> vg;vg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(v));
     if(cfg->hasInitial){
-        AscendC::GlobalTensor<float> ig;ig.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(initial+head*64*KiB));
-        AscendC::DataCopyParams copy{64,uint16_t(Columns/8),uint16_t((128-Columns)/8),0};AscendC::DataCopy(hh,ig[lane*8192+band*Columns],copy);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
-        AscendC::Cast(roundedState,hh,AscendC::RoundMode::CAST_RINT,64*Columns);
+        FlashKdaC32StateIO::LoadSeedHalf<Columns>(roundedState,initial,sequence,heads,head,band,lane);
     }else AscendC::Duplicate(roundedState,static_cast<bfloat16_t>(0),64*Columns);
     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::DataCopy(state[lane*64*Columns],roundedState,64*Columns);
@@ -1146,7 +1143,8 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
         if(reset){
             // Model varlen rows have independent zero initial states. Reset
             // is generated inside the FULL launch, after the prior sequence.
-            AscendC::Duplicate(roundedState,static_cast<bfloat16_t>(0),64*Columns);
+            if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedHalf<Columns>(roundedState,initial,sequence,heads,head,band,lane);
+            else AscendC::Duplicate(roundedState,static_cast<bfloat16_t>(0),64*Columns);
             AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
             AscendC::DataCopy(state[lane*64*Columns],roundedState,64*Columns);
             AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
@@ -1523,7 +1521,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
     auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
     auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
-    LoadProjectState128<Columns>(nz[80*KiB/2],state);
+    if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[80*KiB/2],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[80*KiB/2],state);
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
         AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(heads)));
         LoadProjectState128(nz[48*KiB/2],zero);
@@ -1547,7 +1545,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         else PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
         const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
-        if(reset)LoadProjectState128<Columns>(nz[oldH],state);
+        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[oldH],state);}
         LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
         BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
@@ -1923,7 +1921,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
     auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
     auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
-    LoadProjectState128<Columns>(nz[80*KiB/2],state);
+    if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[80*KiB/2],initial,sequence,heads,head,band);else LoadProjectState128<Columns>(nz[80*KiB/2],state);
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
         AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(heads)));
         LoadProjectState128(nz[48*KiB/2],zero);
@@ -1947,7 +1945,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         else PcWaitEpoch(PcFactorEpochPtr(flags,2*Tasks,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
         const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
-        if(reset)LoadProjectState128<Columns>(nz[oldH],state);
+        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,sequence,heads,head,band);else LoadProjectState128<Columns>(nz[oldH],state);}
         LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
         BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
@@ -2173,8 +2171,8 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local){
-    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,-5.0F);
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows){
+    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,-5.0F,validRows);
     if constexpr(KDA_C32_SCORE_ORDER==0){
         PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,-5.0F);
         PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,-5.0F);
@@ -2262,7 +2260,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+PcSlots*RecordBytes+slot*PcMetadataBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,token,bank,task,local);
+    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,token,bank,task,local,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32);
     ScaleCubeCorr(ub,vg,record,token,head,bank);
     AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     AscendC::WriteGmBypassDCache<int32_t>(GammaEpoch(workspace,Heads,task,slot),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
@@ -2393,7 +2391,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
     auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
     auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
-    LoadProjectState128<Columns>(nz[80*KiB/2],state);
+    if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[80*KiB/2],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[80*KiB/2],state);
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
         AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(heads)));
         LoadProjectState128(nz[48*KiB/2],zero);
@@ -2419,7 +2417,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         else PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
         const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
-        if(reset)LoadProjectState128<Columns>(nz[oldH],state);
+        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[oldH],state);}
         LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
         BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
@@ -2643,7 +2641,7 @@ __aicore__ inline uint64_t Prepare(AscendC::TBuf<AscendC::TPosition::VECCALC>& u
         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
     }
     NativeTail::PcPrepareOwnedFactorsUnaligned(ub,q,k,g,beta,alog,dt,p,meta,flags,2*Tasks,2*task+lane,slot,
-        token,head,Heads,ordinal&1U,local/PcSlots+1,VecReadyFlag(ordinal,0),0.08837890625F,-5.0F);
+        token,head,Heads,ordinal&1U,local/PcSlots+1,VecReadyFlag(ordinal,0),0.08837890625F,-5.0F,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32);
     if constexpr(KDA_C32_SCORE_ORDER==2)PcG4FinishPending(ub,p,flags,2*Tasks,slot,2*task+lane,ordinal&1U,local/PcSlots+1,0.08837890625F);
     // Diagonal Gamma is generated online, never uploaded by the host.
     auto raw=ub.GetWithOffset<bfloat16_t>(16384,StateUb);
@@ -2800,10 +2798,7 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
     auto roundedState=ub.GetWithOffset<bfloat16_t>(64*Columns,64*KiB);
     AscendC::GlobalTensor<bfloat16_t> vg;vg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(v));
     if(cfg->hasInitial){
-        AscendC::GlobalTensor<float> ig;ig.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(initial+head*64*KiB));
-        AscendC::DataCopyParams copy{64,uint16_t(Columns/8),uint16_t((128-Columns)/8),0};AscendC::DataCopy(hh,ig[lane*8192+band*Columns],copy);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
-        AscendC::Cast(roundedState,hh,AscendC::RoundMode::CAST_RINT,64*Columns);
+        FlashKdaC32StateIO::LoadSeedHalf<Columns>(roundedState,initial,sequence,heads,head,band,lane);
     }else AscendC::Duplicate(roundedState,static_cast<bfloat16_t>(0),64*Columns);
     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::DataCopy(state[lane*64*Columns],roundedState,64*Columns);
@@ -2905,7 +2900,8 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
         if(reset){
             // Model varlen rows have independent zero initial states. Reset
             // is generated inside the FULL launch, after the prior sequence.
-            AscendC::Duplicate(roundedState,static_cast<bfloat16_t>(0),64*Columns);
+            if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedHalf<Columns>(roundedState,initial,sequence,heads,head,band,lane);
+            else AscendC::Duplicate(roundedState,static_cast<bfloat16_t>(0),64*Columns);
             AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
             AscendC::DataCopy(state[lane*64*Columns],roundedState,64*Columns);
             AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
@@ -3075,8 +3071,8 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local){
-    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,-5.0F);
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows){
+    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,-5.0F,validRows);
     if constexpr(KDA_C32_SCORE_ORDER==0){
         PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,-5.0F);
         PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,-5.0F);
@@ -3164,7 +3160,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+PcSlots*RecordBytes+slot*PcMetadataBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,token,bank,task,local);
+    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,token,bank,task,local,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32);
     ScaleCubeCorr(ub,vg,record,token,head,bank);
     AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     AscendC::WriteGmBypassDCache<int32_t>(GammaEpoch(workspace,Heads,task,slot),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
@@ -3297,7 +3293,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
     auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
     auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
-    LoadProjectState128<Columns>(nz[80*KiB/2],state);
+    if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[80*KiB/2],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[80*KiB/2],state);
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
         AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(heads)));
         LoadProjectState128(nz[48*KiB/2],zero);
@@ -3323,7 +3319,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         else PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
         const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
-        if(reset)LoadProjectState128<Columns>(nz[oldH],state);
+        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[oldH],state);}
         LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
         BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
@@ -3498,8 +3494,8 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local){
-    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,-5.0F);
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows){
+    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,-5.0F,validRows);
     PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,-5.0F);
     PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,-5.0F);
     // Both actual score halves are retired; projection inputs are not ready yet.
@@ -3584,7 +3580,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+4*RecordBytes+slot*PcMetadataBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,8,head,token,bank,task,local);
+    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,8,head,token,bank,task,local,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32);
     ScaleCubeCorr(ub,vg,record,token,head,bank);
     AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*Tasks,slot,2*task),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     AscendC::WriteGmBypassDCache<int32_t>(GammaEpoch(workspace,8,task,slot),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
@@ -3714,7 +3710,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
     auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
     auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
-    LoadProjectState128<Columns>(nz[80*KiB/2],state);
+    if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[80*KiB/2],initial,sequence,heads,head,band);else LoadProjectState128<Columns>(nz[80*KiB/2],state);
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
         AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(heads)));
         LoadProjectState128(nz[48*KiB/2],zero);
@@ -3740,7 +3736,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         else PcWaitEpoch(PcFactorEpochPtr(flags,2*Tasks,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
         const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
-        if(reset)LoadProjectState128<Columns>(nz[oldH],state);
+        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,sequence,heads,head,band);else LoadProjectState128<Columns>(nz[oldH],state);}
         LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
         BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);

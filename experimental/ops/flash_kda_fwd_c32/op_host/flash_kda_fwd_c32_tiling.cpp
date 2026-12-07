@@ -29,6 +29,10 @@ TILING_DATA_FIELD_DEF(uint64_t,valueBands);
 TILING_DATA_FIELD_DEF(uint64_t,slots);
 TILING_DATA_FIELD_DEF(uint64_t,logicalTasks);
 TILING_DATA_FIELD_DEF(uint64_t,layoutId);
+TILING_DATA_FIELD_DEF(uint64_t,stateVersion);
+TILING_DATA_FIELD_DEF(uint64_t,stateVFirst);
+TILING_DATA_FIELD_DEF(uint64_t,stateSeedOffset);
+TILING_DATA_FIELD_DEF(uint64_t,stateFinalOffset);
 END_TILING_DATA_DEF;
 REGISTER_TILING_DATA_CLASS(FlashKdaFwdC32,FlashKdaFwdC32TilingData)
 struct FlashKdaFwdC32CompileInfo {};
@@ -38,10 +42,6 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
     using namespace FlashKdaFwdC32Sdk;
     if(context==nullptr)return ge::GRAPH_FAILED;
     if(!Attributes(context))return ge::GRAPH_FAILED;
-    if(context->GetOptionalInputDesc(7)!=nullptr) {
-        OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(),"initial_state","present","absent: zero-state attention only");
-        return ge::GRAPH_FAILED;
-    }
     for(size_t i=0;i<8;++i) {
         const auto* desc=i==7 ? context->GetOutputDesc(0):context->GetInputDesc(i);
         const auto* shape=i==7 ? context->GetOutputShape(0):context->GetInputShape(i);
@@ -114,14 +114,37 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
             "DAV_2201,actual>=20AIC/40AIV,UB>=192640,L1>=204800,L0A>=65536,L0B>=57344,L0C>=131072");
         return ge::GRAPH_FAILED;
     }
+    const auto* exportState=context->GetAttrs()->GetAttrPointer<bool>(12);
+    const auto* stateVFirst=context->GetAttrs()->GetAttrPointer<bool>(5);
+    if(exportState==nullptr || stateVFirst==nullptr)return ge::GRAPH_FAILED;
+    config.hasInitial=context->GetOptionalInputDesc(7)!=nullptr;
+    config.exportState=*exportState;
+    const uint64_t sequences=config.sequences;
+    for(size_t stateIndex=0;stateIndex<2;++stateIndex) {
+        const auto* desc=stateIndex==0 ? context->GetOptionalInputDesc(7):context->GetOutputDesc(1);
+        const auto* shape=stateIndex==0 ? context->GetOptionalInputShape(7):context->GetOutputShape(1);
+        if((stateIndex==0 && !config.hasInitial) || (stateIndex==1 && !config.exportState))continue;
+        if(desc==nullptr || shape==nullptr || desc->GetDataType()!=ge::DT_FLOAT || desc->GetStorageFormat()!=ge::FORMAT_ND) {
+            OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(),"state descriptor","unsupported","FP32 ND state");return ge::GRAPH_FAILED;
+        }
+        const auto& st=shape->GetOriginShape();
+        if(st.GetDimNum()!=4 || st.GetDim(0)!=int64_t(sequences) || st.GetDim(1)!=heads || st.GetDim(2)!=128 || st.GetDim(3)!=128) {
+            OP_LOGE_FOR_INVALID_SHAPE(context->GetNodeName(),"state","mismatch","[Nseq,H,128,128]");return ge::GRAPH_FAILED;
+        }
+    }
     std::memcpy(&packet,&config,sizeof(config));
+    uint64_t userBytes=FlashKdaC32Plan::WorkspaceBytes(variant);
+    packet.state={FlashKdaC32Core::StateIOVersion,uint64_t(*stateVFirst),0,0};
+    if(config.hasInitial){packet.state.seedOffset=userBytes;userBytes+=sequences*uint64_t(heads)*32768;}
+    if(config.exportState && *stateVFirst){packet.state.finalOffset=userBytes;userBytes+=sequences*uint64_t(heads)*65536;}
+
     auto* raw=context->GetRawTilingData();auto* workspace=context->GetWorkspaceSizes(1);
     if(raw==nullptr || raw->GetCapacity()<sizeof(packet) || workspace==nullptr) {
         OP_LOGE_WITH_INVALID_INPUT(context->GetNodeName(),"tiling/workspace capacity");return ge::GRAPH_FAILED;
     }
     const uint64_t key=GET_TPL_TILING_KEY(uint64_t(variant),packet.plan.activeAic);
     context->SetTilingKey(key);context->SetBlockDim(packet.plan.activeAic);
-    workspace[0]=platform.GetLibApiWorkSpaceSize()+FlashKdaC32Plan::WorkspaceBytes(variant);
+    workspace[0]=platform.GetLibApiWorkSpaceSize()+userBytes;
     std::memcpy(raw->GetData(),&packet,sizeof(packet));raw->SetDataSize(sizeof(packet));
     const char* audit=std::getenv("FLASH_KDA_C32_AUDIT");
     if(audit!=nullptr && std::strcmp(audit,"1")==0)

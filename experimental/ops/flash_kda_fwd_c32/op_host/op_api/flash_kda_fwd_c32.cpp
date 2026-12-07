@@ -10,8 +10,8 @@ using namespace op;
 namespace l0op {
 OP_TYPE_REGISTER(FlashKdaFwdC32);
 aclnnStatus FlashKdaFwdC32(const aclTensor* q,const aclTensor* k,const aclTensor* v,
-    const aclTensor* g,const aclTensor* beta,const aclTensor* aLog,const aclTensor* dt,
-    const aclIntArray* cu,const aclIntArray* indices,const aclTensor* output,aclOpExecutor* executor)
+    const aclTensor* g,const aclTensor* beta,const aclTensor* aLog,const aclTensor* dt,const aclTensor* initial,
+    const aclIntArray* cu,const aclIntArray* indices,const aclTensor* output,const aclTensor* final,bool stateVFirst,bool outputFinalState,aclOpExecutor* executor)
 {
     // Host-only metadata conversion is executor-owned; all numerical data stay on device.
     const auto* cuTensor=cu==nullptr ? nullptr:executor->ConvertToTensor(cu,DataType::DT_INT64);
@@ -19,10 +19,10 @@ aclnnStatus FlashKdaFwdC32(const aclTensor* q,const aclTensor* k,const aclTensor
     if((cu!=nullptr && cuTensor==nullptr) || (indices!=nullptr && indexTensor==nullptr))return ACLNN_ERR_INNER_NULLPTR;
     // Own descriptor views: do not normalize caller metadata in place. InferShape
     // consumes logical shapes; restore the true physical extent before launch.
-    const aclTensor* originals[]={q,k,v,g,beta,aLog,dt,output};
-    aclTensor* views[8]={};
-    for(size_t i=0;i<8;++i) {
-        const auto* source=originals[i];
+    const aclTensor* originals[]={q,k,v,g,beta,aLog,dt,output,initial,final};
+    aclTensor* views[10]={};
+    for(size_t i=0;i<10;++i) {
+        const auto* source=originals[i];if(source==nullptr)continue;
         views[i]=executor->CreateView(source,source->GetViewShape(),source->GetStorageShape(),
             source->GetViewStrides(),source->GetViewOffset());
         if(views[i]==nullptr)return ACLNN_ERR_INNER_NULLPTR;
@@ -41,13 +41,22 @@ aclnnStatus FlashKdaFwdC32(const aclTensor* q,const aclTensor* k,const aclTensor
     constexpr float scale=FlashKdaC32Contract::Scale,lower=-5.0F,epsilon=1e-6F;
     const char* layout="BSND";
     constexpr int64_t policy=FlashKdaC32Contract::PolicyIdentity;
-    const aclTensor* initial=nullptr;
+    initial=views[8];auto* finalView=views[9];
+    // SDK InferShape updates every declared output descriptor, including
+    // optional ones. Keep a real executor-owned empty descriptor when no
+    // final state is requested; this allocates no state buffer and the
+    // kernel's export flag remains false.
+    if(finalView==nullptr) {
+        op::Shape empty;empty.AppendDim(0);
+        finalView=executor->AllocTensor(empty,DataType::DT_FLOAT,Format::FORMAT_ND);
+        if(finalView==nullptr)return ACLNN_ERR_INNER_NULLPTR;
+    }
     auto status=INFER_SHAPE(FlashKdaFwdC32,
-        OP_INPUT(q,k,v,g,beta,aLog,dt,initial,cuTensor,indexTensor),OP_OUTPUT(out),
-        OP_ATTR(layout,scale,true,lower,true,false,epsilon,true,true,false,true,policy));
+        OP_INPUT(q,k,v,g,beta,aLog,dt,initial,cuTensor,indexTensor),OP_OUTPUT(out,finalView),
+        OP_ATTR(layout,scale,true,lower,true,stateVFirst,epsilon,true,true,false,true,policy,outputFinalState));
     if(status!=ACLNN_SUCCESS)return status;
-    for(size_t i=0;i<8;++i) {
-        const auto* source=originals[i];
+    for(size_t i=0;i<10;++i) {
+        const auto* source=originals[i];if(source==nullptr)continue;
         views[i]->SetViewShape(source->GetViewShape());
         views[i]->SetViewStrides(source->GetViewStrides());
         views[i]->SetViewOffset(source->GetViewOffset());
@@ -55,7 +64,7 @@ aclnnStatus FlashKdaFwdC32(const aclTensor* q,const aclTensor* k,const aclTensor
         views[i]->SetOriginalShape(source->GetViewShape());
     }
     return ADD_TO_LAUNCHER_LIST_AICORE(FlashKdaFwdC32,
-        OP_INPUT(q,k,v,g,beta,aLog,dt,initial,cuTensor,indexTensor),OP_OUTPUT(out),
-        OP_ATTR(layout,scale,true,lower,true,false,epsilon,true,true,false,true,policy));
+        OP_INPUT(q,k,v,g,beta,aLog,dt,initial,cuTensor,indexTensor),OP_OUTPUT(out,finalView),
+        OP_ATTR(layout,scale,true,lower,true,stateVFirst,epsilon,true,true,false,true,policy,outputFinalState));
 }
 } // namespace l0op

@@ -65,7 +65,7 @@ template<class Shape> inline bool DataShape(const Shape& s,size_t index,int64_t 
     return s.GetDimNum()==1 && s.GetDim(0)==(index==5 ? heads:heads*128);
 }
 inline bool Flags(bool safeGate,bool useGate,bool stateVFirst,bool qkNorm,bool betaSigmoid,bool negEig,bool exp2) {
-    return safeGate && useGate && !stateVFirst && qkNorm && betaSigmoid && !negEig && exp2;
+    (void)stateVFirst;return safeGate && useGate && qkNorm && betaSigmoid && !negEig && exp2;
 }
 inline bool Scalars(double scale,double lower,double epsilon) {
     // scale explicitly permits FP32-equivalent spellings. Other public scalars

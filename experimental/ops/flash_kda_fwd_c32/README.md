@@ -5,7 +5,7 @@ A2/A3专用的完整C32 KDA推理前向。Prepare、递推和Finalize在一次MI
 - [Python与两段式ACLNN接口](docs/api.md)
 - [流水、资源与调度设计](docs/design.md)
 
-支持`B=1`、`BSND`、`H=4/8`、`K=V=128`、`T=1..131072`，包含原生尾块。q/k/v为BF16；raw g/beta/A_log/dt_bias为FP32，连续且同设备。仅零初态和attention输出；返回12槽，后11槽为None。
+支持`B=1`、`BSND`、`H=4/8`、`K=V=128`、`T=1..131072`，包含原生尾块。q/k/v为BF16；raw g/beta/A_log/dt_bias为FP32，连续且同设备。可选FP32初态和末态均为`[Nseq,H,128,128]`，`state_v_first`选择KV或VK布局。内部保持BF16递推：初态先舍入BF16，真实末态快照上转FP32。返回12槽：attention、可选末态、十个None。
 
 cu支持None、[0,T]，或三个正长度序列且`ceil(L0/32)+ceil(L1/32)<=ceil(L2/32)`。其它请求明确拒绝。没有公开chunk_size或核数参数。Host读取真实平台资源；已验证默认20/40，24/48只完成编译与资源检查，真实24核性能待补。
 
@@ -26,7 +26,7 @@ attention, *unused = flash_kda_fwd_c32(
 )
 ```
 
-实验wheel、vendor、launcher与正式包隔离，可与正式C64并存。A2/A3各20项原FP64/mixed精度已通过；原八项完整NPU前向分别为C64的1.859–2.968×、1.879–2.935×。小T及同步Python wall不保证1.8×。验证脚本、原始CSV和完整结果单独归档，不随本目录交付。
+实验wheel、vendor、launcher与正式包隔离，可与正式C64并存。状态扩展前的冻结版本已通过A2/A3各20项原FP64/mixed精度；其原八项完整NPU前向分别为C64的1.859–2.968×、1.879–2.935×。这些是历史attention-only结果，不能作为状态扩展版本的验收。小T及同步Python wall不保证1.8×。本次状态精度、接续与性能验证材料单独归档，不随本目录交付。
 
 
 源码参照现有 fused KDA，集中为四个职责头文件：

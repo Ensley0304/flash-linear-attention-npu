@@ -48,13 +48,13 @@
 | q/k/v | BF16、ND、连续、同一NPU设备 |
 | g/beta | FP32、ND、连续、同设备；传入未激活的raw值 |
 | A_log / dt_bias | FP32、ND、连续、同设备；首版两者必须提供 |
-| 初态 / 状态导出 | 仅逻辑零初态、attention-only；`initial_state=None`、`output_final_state=False` |
+| 初态 / 状态导出 | 可选FP32初态及末态，KV/VK；内部BF16递推，默认零初态、不导出 |
 | 训练保存值 | 不导出，不提供反向支持 |
 | scale / lower_bound / epsilon | 固定到既有模型口径：`128**-0.5`、`-5.0`、`1e-6` |
 | norm / beta / gate | 核内Q/K L2 norm、beta sigmoid、safe gate；不接受预先激活后冒充raw输入 |
 | T目标 | `1 <= T <= 131072`，不要求客户按32补齐；以T泛化最终验收的C32范围为迁移底座 |
 
-首版不承诺FP32主状态的精度，也不把历史诊断导出的BF16状态上转FP32后称作FP32状态接口。此前辅助FP32末态strict比较失败仍然保留，不能借新算子名称把它写成通过。
+状态接口dtype为FP32，内部保持现有BF16递推：初态舍入BF16，真实末态BF16快照上转FP32。它不承诺FP32主状态精度；历史辅助FP32末态strict失败仍单列。
 
 T泛化、实验公开入口及真实20/40已分别完成验证；A2和A3各自执行20项完整矩阵。24/48尚未完成真实硬件性能验证，默认保留已测20核策略。
 
@@ -174,11 +174,11 @@ metadata由Python归一化为Host整数信息，再传ACLNN的 `aclIntArray`；�
 | use_beta_sigmoid_in_kernel | True | True | False拒绝 |
 | allow_neg_eigval | False | False | True拒绝 |
 | use_exp2 | True | True | False拒绝；这是继承的公开语义开关，内部等价natural-exp实现不要求所有指令都名为Exp2 |
-| initial_state | None | None | 非None拒绝，不修改传入张量 |
-| output_final_state | False | False | True拒绝 |
+| initial_state | None | None或FP32 `[Nseq,H,128,128]` | 只读；连续、同设备、独立范围，非None先舍入BF16 |
+| output_final_state | False | True/False | True返回独立FP32末态，False返回None |
 | disable_recompute | False | False | True拒绝，不提供反向保存值 |
 | return_intermediate_states | False | False | True拒绝 |
-| state_v_first | False | False | True拒绝，首版不提供state方向适配 |
+| state_v_first | False | True/False | False为KV，True为VK，转换在kernel端点内完成 |
 | q_hat_out / k_hat_out / q_rstd_out / k_rstd_out / beta_eff_out | None | 全部None | 任一非None拒绝，不写入其storage |
 
 所有标量必须类型可接受且有限；不接受NaN/Inf代替scale/lower_bound/epsilon。bool参数按明确的bool契约验证，不把任意非空对象解释成True。
@@ -197,7 +197,7 @@ scale固定不是KDA数学要求，而是当前内核的已验数值能力。保
 | 索引 | 名称 | 首版实际值 |
 | --- | --- | --- |
 | 0 | attn_out | `[1,T,H,128]` BF16、ND连续，新分配输出 |
-| 1 | final_state | None |
+| 1 | final_state | 导出时为独立FP32 `[Nseq,H,128,128]`，否则None |
 | 2 | gk | None |
 | 3 | Aqk | None |
 | 4 | Akk | None |
@@ -207,7 +207,7 @@ scale固定不是KDA数学要求，而是当前内核的已验数值能力。保
 | 8 | kg | None |
 | 9 | v_new | None |
 | 10 | h | None |
-| 11 | initial_state | None；保留原参数透传槽，但本版本输入只允许None |
+| 11 | initial_state | None；本推理接口不返回训练保存初态 |
 
 中间量在kernel内部可能存在，但不是可访问的返回值。不能用临时workspace地址或1元素占位tensor冒充这些输出。
 
@@ -215,7 +215,7 @@ scale固定不是KDA数学要求，而是当前内核的已验数值能力。保
 
 ## 4. Python调用示例
 
-以下示例在实现后使用；本轮未创建这些符号：
+公开入口示例：
 
 ```python
 # 独立实验环境：按experimental README先启用匹配的实验vendor；
@@ -357,7 +357,7 @@ fla_npu_experimental.flash_kda_fwd_c32
   → 完整C32前向
 ```
 
-与原Stable适配层一致，dispatcher可保留旧schema顺序，删掉 `int chunk_size`，返回前11槽；Python再补第12个 `initial_state` 透传槽。`stream`是适配层内部参数，不向客户公开。
+与原Stable适配层一致，dispatcher可保留旧schema顺序，删掉 `int chunk_size`，返回前11槽；Python再补第12个None槽。`stream`是适配层内部参数，不向客户公开。
 
 内部可将B1 BSND公开tensor变成TND视图，并构造必需的Host cu tensor；不能用“视图适配”名义在计时外执行norm、gate、inverse、Prepare或Finalize。所有算子参数检查统一放在ACLNN L2，在SDK缓存命中之前执行。Stable只构造真实descriptor、分配输出并转发请求；Python不重复shape/dtype/device/属性/metadata检查，也不隐式做D2H或连续化。列表/tuple仅转成CPU tensor表示，已有tensor原样传递。
 
@@ -406,12 +406,13 @@ S_start  = 0，且每条seq分别重置
 | 其它合法但未支持的cu结构 | 明确“不支持的C32序列组织” | `ACLNN_ERR_PARAM_INVALID`并附具体约束，不能悄悄退C64 |
 | g/beta dtype或shape错误、非ND/非连续、设备不一致 | 类型/参数错误 | `ACLNN_ERR_PARAM_INVALID` |
 | 缺少必需tensor/Host输出指针 | 缺失参数错误 | `ACLNN_ERR_PARAM_NULLPTR` |
-| 初态/末态/中间输出或非固定属性被请求 | 能力错误，launch前拒绝 | 同样拒绝，不忽略输出 |
+| 状态shape/dtype/设备/范围或导出指针与开关不符 | ACLNN参数错误，launch前拒绝 | 同样拒绝，不忽略输出 |
+| 训练中间输出或非固定属性被请求 | 能力错误，launch前拒绝 | 同样拒绝，不忽略输出 |
 | SDK/backend/package缺失、实际kernel不可用 | 明确装载/执行错误 | 传播实际CANN错误，不能伪造成功 |
 
 Python不作算子参数校验。可表示的请求统一交给ACLNN，其参数错误通过Stable执行框架传播；未知keyword、参数个数或无法表示的Python对象仍由Python/dispatcher绑定机制报错，装载错误仍由运行时报告。上述表中“Python行为”的参数/能力错误均指ACLNN错误的传播，不代表独立的Python预检。
 
-所有不支持功能都必须由ACLNN独立拒绝，包括H、平台、dtype/shape/device、cu/CI、初态、输出槽和三个输出/recompute开关。Host metadata必须在确认Host placement、INT64、rank1、连续及真实storage范围后才读取；NPU metadata不得隐式D2H。
+所有不支持功能都必须由ACLNN独立拒绝，包括H、平台、dtype/shape/device、cu/CI、状态及训练输出槽和recompute开关。Host metadata必须在确认Host placement、INT64、rank1、连续及真实storage范围后才读取；NPU metadata不得隐式D2H。
 
 ## 9. 与此前Python接口的兼容差异
 
@@ -420,7 +421,7 @@ Python不作算子参数校验。可表示的请求统一交给ACLNN，其参数
 | 入口 | 正式包原名称 | 独立experimental名称 |
 | q/k/v/g/beta/scale | 前6位置参数 | 名称与顺序保留 |
 | chunk_size | 公开32/64选择 | 删除，内部固定32 |
-| 返回顺序 | 固定12槽 | 保留12槽，首版仅attention非None |
+| 返回顺序 | 固定12槽 | 保留12槽，attention与可选末态；其余None |
 | 默认safe_gate/use_gate/norm/beta sigmoid | 通用接口默认False | 新专用接口默认True；显式False拒绝 |
 | H/平台 | 原通用范围及平台分发 | 仅H4/H8、A2/A3 |
 | layout/batch | 通用多layout及部分batch能力 | 首版BSND/B1 |
@@ -462,7 +463,7 @@ experimental/ops/flash_kda_fwd_c32/
 本轮按接口确认→原标杆绑定→设计→实现→测试推进，保留现有八项和T底座；下述结果须分别绑定实际证据。
 
 1. **接口一致性**：Python签名、别名、dispatcher、ACLNN声明/实现、OpDef、InferShape和共享tiling逐参数核对；所有公开层无chunk选择，未知chunk keyword不能被kwargs吞掉。
-2. **能力闭合**：Python和ACLNN直调分别验证H4/H8、A2/A3、固定标量、初态None/输出None、合法cu、尾块和unsupported拒绝；直接绕过Python不能进入C64或其它平台。
+2. **能力闭合**：Python和ACLNN直调分别验证H4/H8、A2/A3、固定标量、可选初末态/两布局、合法cu、尾块和unsupported拒绝；直接绕过Python不能进入C64或其它平台。
 3. **完整迁移身份**：原八项所选数学、实际对象与输入/CPU收据冻结；若改名/包装导致codegen变化，在同机做旧/新控制，不用新名字声称对象与旧版相同。
 4. **T完整性**：T泛化经协调验收后，继承其C32 whole/tail范围；8K、原16K/128K、短于流水深度、32边界两侧、各seq尾块都在新公开入口重验。没有generic C32后备时，对超出当前cu范围的请求做明确拒绝测试。
 5. **精度**：原八项及继承T矩阵按原CPU FP64/mixed比较whole/head/seq首尾、NF=0，检查output/workspace canary与重复调用。原FP32辅助末态strict失败继续单列，不包装为新功能通过。
