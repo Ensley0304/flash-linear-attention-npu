@@ -458,7 +458,7 @@ experimental/ops/flash_kda_fwd_c32/
 1. **接口一致性**：Python签名、别名、dispatcher、ACLNN声明/实现、OpDef、InferShape和共享tiling逐参数核对；所有公开层无chunk选择，未知chunk keyword不能被kwargs吞掉。
 2. **能力闭合**：Python和ACLNN直调分别验证H4/H8、A2/A3、固定标量、可选初末态/两布局、合法cu、尾块和unsupported拒绝；直接绕过Python不能进入C64或其它平台。
 3. **完整迁移身份**：原八项所选数学、实际对象与输入/CPU收据冻结；若改名/包装导致codegen变化，在同机做旧/新控制，不用新名字声称对象与旧版相同。
-4. **T完整性**：T泛化经协调验收后，继承其C32 whole/tail范围；8K、原16K/128K、短于流水深度、32边界两侧、各seq尾块都在新公开入口重验。没有generic C32后备时，对超出当前cu范围的请求做明确拒绝测试。
+4. **T完整性**：继承C32 whole/tail范围；8K、原16K/128K、短于流水深度、32边界两侧和各seq尾块均保留。通用C32控制处理其它正长度分段，非法边界与空段明确拒绝。
 5. **精度**：原八项及继承T矩阵按原CPU FP64/mixed比较whole/head/seq首尾、NF=0，检查output/workspace canary与重复调用。状态布局、BF16递推快照和真实recurrent接续独立验收；原FP32主状态strict误差只作辅助诊断，不声明FP32主状态精度。
 6. **完整性能**：A2/A3各自同机对完整C64作基准测量；使用C64只是测试对照，不能出现在新算子的实际调用窗口中。C64每call有序P/H/F先sum再median；C32记录未过滤全部任务、tail/适配开销、wall/setup/workspace，不跨平台拼倍率。
 7. **实际装载**：证明加载的是实验wheel/launcher/vendor和新ACLNN符号；同进程与正式C64并存且不冲突。新算子调用期没有正规C64Prepare/H/Finalize等附加数学task。

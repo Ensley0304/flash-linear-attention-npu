@@ -1,5 +1,13 @@
 # FlashKdaFwdC32：已验完整前向的独立实验接口迁移
 
+动态metadata扩展：L2接收有限double `lower_bound in [-5,0)`，转FP32后经L0属性、Host packet传入所有gate路径。实际零、正数、非有限或小于-5的double拒绝；极小负double可能按FP32语义舍入为负零。内部状态仍为BF16。
+
+除原14个专用配置外，增加H4/H8通用控制，接受Host INT64严格递增`[0,...,T]`的任意正长度分段。SDK将cu物化为GM输入；AIV在同一MIX内DMA相邻边界，生成每序列256B的不可变frame，位于NS1 dense-tail工作区之后，初末态缓存之前。额外空间为`Nseq*256`，最大32MiB。根packet保留实际Nseq；frame中的局部`[0,L]`只是复用现有数值body的视图，不限制公开cu段数。
+
+全gang先join seed/metadata写入，再按原序列顺序复用dense-tail完整Prepare/score/solve/state/output。所有actor读取frame前失效scalar数据缓存。每轮分别平移token和状态基址，最后统一SyncAll，之后才允许下一Initialize/slot复用；原FIX、LOAD、MTE3真等待及发布/FREE不变。dense-tail也处理整块，beta使用支持非对齐起点的DataCopyPad；末尾由TailMemory按真实rows搬运q/k/v/g/beta并补零，不越过真实输入范围。末态VK转置在所有序列结束后处理全Nseq。
+
+通用路径保持一个MIX，不在Python逐seq循环，不引入C64或额外数学launch。它按序列串行复用gang，大量短序列增加同步成本；原八项倍率不能外推至任意cu。原dense/满足并行比例的三段路线保持原选路。动态版本的实际验证范围及raw结果由对应交付记录给出，历史成绩不替代新packet验证。
+
 方案设计规则版本：V2。公开契约只在 [api.md](api.md) 定义；CPU标杆、输入工厂及精度规则沿已验版本，验证资产单独归档。本设计迁移已验的数学实现，
 不重新选择融合、数值断点、slot 或物理分工。
 
@@ -164,11 +172,10 @@ consumer: 按原head/band/sequence顺序推进chunk：
 
 公开BSND B1描述符可以直接传给新Host；flat GM地址不需要数学适配。Host读取
 T/H位置并生成同一个packet，kernel始终处理原flat地址。cu/indices只规范为Host
-INT64信息；专用路径cu值进入packet；通用路径通过executor的ConvertToTensor由SDK物化为GM metadata，kernel实际DMA cu，不读CPU地址。初态/额外输出在Python、L2
-分别拒绝；Host也复核形状/dtype/metadata/family/容量。
+INT64信息；专用路径cu值进入packet；通用路径通过executor的ConvertToTensor由SDK物化为GM metadata，kernel实际DMA cu，不读CPU地址。L2验证初末态和其它属性/输出开关；Host复核形状/dtype/metadata/family/容量。
 
-L2与Host共享同一private shape/cu/variant选择头，避免分叉规则。Python只规范
-输入并执行相同契约的预检。chunk_indices若非空须等canonical sequence-major
+L2与Host共享同一private shape/cu/variant选择头，避免分叉规则。Python仅规范
+默认值和metadata表示，不执行语义预检。chunk_indices若非空须等canonical sequence-major
 序列，不能忽略错误metadata。输出新分配且不别名输入；直接C API也校验已知
 input/output描述符及别名。workspace/executor按实际CANN两段协议执行；有效调用
 用poison/canary验证。具体pointer属性和错误码依据目标SDK头，不猜数值。
