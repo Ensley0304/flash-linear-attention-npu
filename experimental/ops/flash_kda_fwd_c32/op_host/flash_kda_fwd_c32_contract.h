@@ -16,7 +16,7 @@ inline const char* Reason(Error e) {
         case Error::None:return "valid";
         case Error::Tokens:return "T must be in [1,131072]";
         case Error::Heads:return "H must be4 or8, without grouped heads";
-        case Error::Cu:return "unsupported C32 sequence organization: none, [0,T], or positive three spans with ceil32(first)+ceil32(second)<=ceil32(last)";
+        case Error::Cu:return "cu must be Host INT64 [0,...,T], strictly increasing, with 1..T positive spans";
         case Error::IndicesWithoutCu:return "chunk_indices requires explicit cu_seqlens";
         case Error::Indices:return "chunk_indices must equal canonical sequence-major (seq,local_chunk) pairs";
     }
@@ -48,10 +48,10 @@ inline FlashKdaC32Core::Family Family(Variant v)
     using F=FlashKdaC32Core::Family;
     switch(v) {
         case Variant::H4DenseShort:case Variant::H4DenseLong:
-        case Variant::H4DenseTailShort:case Variant::H4DenseTailLong:return F::H4Dense;
+        case Variant::H4DenseTailShort:case Variant::H4DenseTailLong:case Variant::H4General:return F::H4Dense;
         case Variant::H4CuShort:case Variant::H4CuLong:
         case Variant::H4CuTailShort:case Variant::H4CuTailLong:return F::H4Cu;
-        case Variant::H8Dense:case Variant::H8DenseTail:return F::H8Dense;
+        case Variant::H8Dense:case Variant::H8DenseTail:case Variant::H8General:return F::H8Dense;
         default:return F::H8Cu;
     }
 }

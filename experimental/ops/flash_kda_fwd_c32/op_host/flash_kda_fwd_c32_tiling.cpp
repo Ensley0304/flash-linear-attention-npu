@@ -86,8 +86,8 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
             return ge::GRAPH_FAILED;
         }
         counts[j]=tensor->GetStorageShape().GetDim(0);values[j]=tensor->GetData<int64_t>();
-        if(j==0 && counts[j]!=2 && counts[j]!=4) {
-            OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(),"cu_seqlens size","unsupported","2 or4");return ge::GRAPH_FAILED;
+        if(j==0 && (counts[j]<2 || counts[j]>uint64_t(tokens)+1)) {
+            OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(),"cu_seqlens size","unsupported","2..T+1");return ge::GRAPH_FAILED;
         }
         if(values[j]==nullptr && counts[j]!=0) {
             OP_LOGE_WITH_INVALID_INPUT(context->GetNodeName(),"host metadata data");return ge::GRAPH_FAILED;
@@ -142,6 +142,10 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
     const float lower=*context->GetAttrs()->GetAttrPointer<float>(3);
     std::memcpy(&packet.lowerBits,&lower,sizeof(lower));
     packet.metadataVersion=1;
+    if(variant==FlashKdaC32Plan::Variant::H4General || variant==FlashKdaC32Plan::Variant::H8General) {
+        packet.roundsOffset=FlashKdaC32Tail::Align512(userBytes);
+        userBytes=packet.roundsOffset+sequences*256;
+    }
     if(config.hasInitial){packet.state.seedOffset=userBytes;userBytes+=sequences*uint64_t(heads)*32768;}
     if(config.exportState && *stateVFirst){packet.state.finalOffset=userBytes;userBytes+=sequences*uint64_t(heads)*65536;}
 

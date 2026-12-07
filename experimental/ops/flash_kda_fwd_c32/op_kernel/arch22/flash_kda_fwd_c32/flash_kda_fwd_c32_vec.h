@@ -9,6 +9,37 @@
 #define FLASH_KDA_C32_STATE_VECTOR_ENDPOINTS
 #if defined(__DAV_C220_VEC__)
 namespace FlashKdaC32StateIO {
+// Emit immutable one-sequence views from the real runtime GM cu tensor.
+// This is metadata DMA inside the same MIX, not a numerical preprocess launch.
+template<uint32_t ActiveAic>
+__aicore__ inline void PrepareRounds(GM_ADDR cu,GM_ADDR config,GM_ADDR frames,uint32_t sequences) {
+    const uint32_t worker=AscendC::GetBlockIdx();
+    if(worker>=sequences)return;
+    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> arena;pipe.InitBuffer(arena,512);
+    auto packet=arena.Get<uint64_t>(),pair=arena.GetWithOffset<int64_t>(4,256);
+    AscendC::GlobalTensor<uint64_t> source,destination;
+    source.SetGlobalBuffer(reinterpret_cast<__gm__ uint64_t*>(config));
+    AscendC::GlobalTensor<int64_t> boundaries;boundaries.SetGlobalBuffer(reinterpret_cast<__gm__ int64_t*>(cu));
+    AscendC::DataCopyExtParams packetCopy{1,232,0,0,0};
+    AscendC::DataCopyPadExtParams<uint64_t> packetPad{true,0,3,0};
+    AscendC::DataCopyPad(packet,source,packetCopy,packetPad);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+    for(uint32_t seq=worker;seq<sequences;seq+=2*ActiveAic) {
+        AscendC::DataCopyExtParams pairCopy{1,16,0,0,0};
+        AscendC::DataCopyPadExtParams<int64_t> pairPad{true,0,2,0};
+        AscendC::DataCopyPad(pair,boundaries[seq],pairCopy,pairPad);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+        const uint64_t begin=uint64_t(pair.GetValue(0)),length=uint64_t(pair.GetValue(1))-begin;
+        packet.SetValue(1,length/32+(length%32!=0));packet.SetValue(5,1);
+        packet.SetValue(6,0);packet.SetValue(7,length);packet.SetValue(8,0);packet.SetValue(9,0);
+        packet.SetValue(28,begin);
+        destination.SetGlobalBuffer(reinterpret_cast<__gm__ uint64_t*>(frames)+uint64_t(seq)*32);
+        AscendC::SetFlag<AscendC::HardEvent::S_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::S_MTE3>(0);
+        AscendC::DataCopy(destination,packet,32);
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    }
+}
+
 template<uint32_t ActiveAic>
 __aicore__ inline void PrepareSeed(GM_ADDR initial,GM_ADDR cache,uint32_t states,bool valueFirst) {
     const uint32_t worker=AscendC::GetBlockIdx();

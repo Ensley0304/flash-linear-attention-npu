@@ -21,7 +21,7 @@ static ge::graphStatus InferShape(gert::InferShapeContext* context) {
     }
     int64_t sequences=1;
     if(const auto* cu=context->GetOptionalInputShape(8)) {
-        if(cu->GetDimNum()!=1 || (cu->GetDim(0)!=2 && cu->GetDim(0)!=4))return ge::GRAPH_FAILED;
+        if(cu->GetDimNum()!=1 || (cu->GetDim(0)<2 || cu->GetDim(0)>q->GetDim(1)+1))return ge::GRAPH_FAILED;
         sequences=cu->GetDim(0)-1;
     }
     const auto validState=[&](const gert::Shape* state) {

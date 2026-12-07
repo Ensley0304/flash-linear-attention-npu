@@ -315,6 +315,39 @@ namespace H4VarlenLongTail = FLC32V11_KdaForward::FLC32V11_Arch22::FLC32V11_Chun
 namespace H8DenseTail = FLC32V12_KdaForward::FLC32V12_Arch22::FLC32V12_Chunk32::FLC32V12_CoreH8CubeCorrTail;
 namespace H8VarlenShortTail = FLC32V13_KdaForward::FLC32V13_Arch22::FLC32V13_Chunk32::FLC32V13_CoreCuCubeCorrTail;
 namespace H8VarlenLongTail = FLC32V14_KdaForward::FLC32V14_Arch22::FLC32V14_Chunk32::FLC32V14_CoreCuCubeCorrTail;
+// Generic positive segmentation: reuse the dense numerical pipelines with
+// local token/state slices. All actors execute the same ordered rounds.
+template<uint32_t Heads,uint32_t ActiveAic>
+__aicore__ inline void GeneralRun(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
+    GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,float lower) {
+    const auto* root=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
+    GM_ADDR frames=workspace+root->roundsOffset;
+    // AIV MTE3 generated these frames after launch. Invalidate scalar cache
+    // after the gang join, before any actor reads any newly emitted view.
+    AscendC::GlobalTensor<uint64_t> metadata;metadata.SetGlobalBuffer(reinterpret_cast<__gm__ uint64_t*>(frames));
+    AscendC::DataCacheCleanAndInvalid<uint64_t,AscendC::CacheLine::ENTIRE_DATA_CACHE,AscendC::DcciDst::CACHELINE_OUT>(metadata);
+    for(uint32_t seq=0;seq<uint32_t(root->sequences);++seq) {
+        GM_ADDR frame=frames+uint64_t(seq)*256;
+        const auto* view=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(frame);
+        const uint64_t begin=view->tokenBegin,length=uint64_t(view->cu[1]);
+        const uint64_t bfOffset=begin*Heads*128*2;
+        GM_ADDR qi=q+bfOffset,ki=k+bfOffset,vi=v+bfOffset,gi=g+begin*Heads*128*4,bi=beta+begin*Heads*4,oi=output+bfOffset;
+        GM_ADDR seed=root->hasInitial ? initial+uint64_t(seq)*Heads*32768:initial;
+        GM_ADDR state=root->exportState ? final+uint64_t(seq)*Heads*65536:final;
+        // Tail-capable dense bodies also handle aligned lengths. Their beta
+        // DMA accepts odd H4 token starts (16-byte shifted), unlike the legacy
+        // aligned-only dense loader. Keep legacy fast routes unchanged.
+        if constexpr(Heads==4) {
+            if(length<=16384)H4DenseShortTail::Run<ActiveAic>(qi,ki,vi,gi,bi,alog,dt,seed,workspace,oi,state,frame,frame+48,lower);
+            else H4DenseLongTail::Run<ActiveAic>(qi,ki,vi,gi,bi,alog,dt,seed,workspace,oi,state,frame,frame+48,lower);
+        } else {
+            H8DenseTail::Run<ActiveAic>(qi,ki,vi,gi,bi,alog,dt,seed,workspace,oi,state,frame,frame+48,lower);
+        }
+        // Retired numerical I/O precedes the next Initialize/slot reuse.
+        // Includes otherwise idle actors and the final round's writers.
+        AscendC::SyncAll<false>();
+    }
+}
 }
 #endif // FLASH_KDA_C32_PIPELINE_H
 #else // instantiate one configuration

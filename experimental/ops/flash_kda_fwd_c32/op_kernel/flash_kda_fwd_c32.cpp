@@ -12,10 +12,10 @@ __global__ __aicore__ void flash_kda_fwd_c32(
     GM_ADDR dt,GM_ADDR initial,GM_ADDR cu,GM_ADDR chunkIndices,GM_ADDR output,GM_ADDR final,GM_ADDR workspace,GM_ADDR tiling)
 {
     KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIC_1_2);
-    static_assert(NATIVE_VARIANT>=1 && NATIVE_VARIANT<=14);
+    static_assert(NATIVE_VARIANT>=1 && NATIVE_VARIANT<=16);
     static_assert(ACTIVE_AIC==20 || ACTIVE_AIC==24);
 #if defined(__NPU_ARCH__) && __NPU_ARCH__ == 2201
-    (void)cu;(void)chunkIndices;
+    (void)chunkIndices;
     GM_ADDR userWorkspace=AscendC::GetUserWorkspace(workspace);
     const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(tiling);
     if(packet->state.version!=FlashKdaC32Core::StateIOVersion)return;
@@ -30,7 +30,15 @@ __global__ __aicore__ void flash_kda_fwd_c32(
     }
     GM_ADDR stateOutput=packet->exportState && packet->state.valueFirst ? userWorkspace+packet->state.finalOffset:final;
 
-    if constexpr(NATIVE_VARIANT==1) {
+    if constexpr(NATIVE_VARIANT>=15) {
+#if defined(__DAV_C220_VEC__)
+        FlashKdaC32StateIO::PrepareRounds<ACTIVE_AIC>(cu,tiling,userWorkspace+packet->roundsOffset,uint32_t(packet->sequences));
+#endif
+        AscendC::SyncAll<false>();
+        FlashKdaC32::GeneralRun<NATIVE_VARIANT==15 ? 4:8,ACTIVE_AIC>(
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,lower);
+    }
+    else if constexpr(NATIVE_VARIANT==1) {
         FlashKdaC32::H4DenseShort::Run<ACTIVE_AIC>(
             q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }

@@ -113,7 +113,7 @@ enum class Variant : uint32_t {
     None=0, H4DenseShort, H4DenseLong, H4CuShort, H4CuLong,
     H8Dense, H8CuShort, H8CuLong,
     H4DenseTailShort, H4DenseTailLong, H4CuTailShort, H4CuTailLong,
-    H8DenseTail, H8CuTailShort, H8CuTailLong
+    H8DenseTail, H8CuTailShort, H8CuTailLong, H4General, H8General
 };
 
 // Only raw shape/sequence metadata; the kernel produces all mathematical data.
@@ -133,6 +133,12 @@ constexpr uint64_t MinTokens=1,MaxTokens=131072,ShortMaxTokens=16384;
 inline Variant Select(uint64_t tokens,uint64_t heads,const int64_t* cu,size_t size)
 {
     if (tokens<MinTokens || tokens>MaxTokens || (heads!=4 && heads!=8)) return Variant::None;
+    // Capability validation is independent of the specialized three-stream
+    // optimization. Every sequence is nonempty; total ceil chunks <= T.
+    if(size!=0) {
+        if(cu==nullptr || size<2 || size>tokens+1 || cu[0]!=0 || cu[size-1]!=int64_t(tokens))return Variant::None;
+        for(size_t i=1;i<size;++i)if(cu[i]<=cu[i-1])return Variant::None;
+    } else if(cu!=nullptr)return Variant::None;
     bool dense=size==0 && cu==nullptr;
     if (size==2 && cu!=nullptr && cu[0]==0 && cu[1]==static_cast<int64_t>(tokens)) dense=true;
     // CuSchedule/CuSplitSchedule map four/eight long streams and the two short
@@ -143,7 +149,7 @@ inline Variant Select(uint64_t tokens,uint64_t heads,const int64_t* cu,size_t si
         cu[1]>0 && cu[1]<cu[2] && cu[2]<static_cast<int64_t>(tokens) &&
         cu[3]==static_cast<int64_t>(tokens);
     const bool varlen=three && FlashKdaC32Tail::Ceil32(cu[1])+FlashKdaC32Tail::Ceil32(cu[2]-cu[1])<=FlashKdaC32Tail::Ceil32(tokens-cu[2]);
-    if (!dense && !varlen) return Variant::None;
+    if (!dense && !varlen) return heads==4 ? Variant::H4General:Variant::H8General;
     const bool tail=tokens%32!=0 || (varlen && (cu[1]%32!=0 || cu[2]%32!=0));
     if (heads==4) {
         if (tail) {
@@ -165,8 +171,10 @@ inline uint64_t WorkspaceBytes(Variant variant)
         case Variant::H4CuShort: case Variant::H4CuLong: return 10453760;
         case Variant::H8Dense: return 14969856;
         case Variant::H8CuShort: case Variant::H8CuLong: return 20880896;
+        case Variant::H4General:
         case Variant::H4DenseTailShort: case Variant::H4DenseTailLong: return FlashKdaC32Tail::Layout<4,1,7502336>::Bytes;
         case Variant::H4CuTailShort: case Variant::H4CuTailLong: return FlashKdaC32Tail::Layout<4,3,10453760>::Bytes;
+        case Variant::H8General:
         case Variant::H8DenseTail: return FlashKdaC32Tail::Layout<8,1,14969856>::Bytes;
         case Variant::H8CuTailShort: case Variant::H8CuTailLong: return FlashKdaC32Tail::Layout<8,3,20880896>::Bytes;
         default: return 0;
@@ -177,11 +185,12 @@ inline bool MakeConfig(Variant variant,uint64_t tokens,uint64_t heads,
     const int64_t* cu,size_t size,Config& config)
 {
     if (variant==Variant::None || Select(tokens,heads,cu,size)!=variant) return false;
-    config={heads,FlashKdaC32Tail::Ceil32(tokens),0,0,0,size==4 ? 3U : 1U,{0,static_cast<int64_t>(tokens),0,0}};
-    if (size==4) {
+    config={heads,FlashKdaC32Tail::Ceil32(tokens),0,0,0,size ? size-1:1,{0,static_cast<int64_t>(tokens),0,0}};
+    if(size) {
         config.chunks=0;
-        for(size_t i=0;i<4;++i) config.cu[i]=cu[i];
-        for(size_t i=0;i<3;++i) config.chunks+=FlashKdaC32Tail::Ceil32(cu[i+1]-cu[i]);
+        for(size_t i=0;i+1<size;++i)config.chunks+=FlashKdaC32Tail::Ceil32(uint64_t(cu[i+1]-cu[i]));
+        if(size==4 && variant!=Variant::H4General && variant!=Variant::H8General)
+            for(size_t i=0;i<4;++i)config.cu[i]=cu[i];
     }
     return true;
 }

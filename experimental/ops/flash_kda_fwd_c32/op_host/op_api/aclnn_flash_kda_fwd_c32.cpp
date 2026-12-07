@@ -67,7 +67,7 @@ aclnnStatus CheckData(const std::array<const aclTensor*,10>& data,uint32_t& devi
             OP_LOGE_FOR_INVALID_DTYPE(Api,Names[i],"unsupported",i<3 || i==7 ? "BF16":"FP32");return ACLNN_ERR_PARAM_INVALID;
         }
         if((i<8 && !FlashKdaC32Contract::DataShape(t->GetViewShape(),i,q.GetDim(1),q.GetDim(2))) ||
-            (i>=8 && (t->GetViewShape().GetDimNum()!=4 || (t->GetViewShape().GetDim(0)!=1 && t->GetViewShape().GetDim(0)!=3) ||
+            (i>=8 && (t->GetViewShape().GetDimNum()!=4 || (t->GetViewShape().GetDim(0)<1 || t->GetViewShape().GetDim(0)>q.GetDim(1)) ||
                 t->GetViewShape().GetDim(1)!=q.GetDim(2) || t->GetViewShape().GetDim(2)!=128 || t->GetViewShape().GetDim(3)!=128))) {
             OP_LOGE_FOR_INVALID_SHAPE(Api,Names[i],"mismatch","BSND;beta[1,T,H],a_log[H],dt_bias[H*128]");return ACLNN_ERR_PARAM_INVALID;
         }
@@ -117,12 +117,12 @@ using OwnedIntArray=std::unique_ptr<aclIntArray,IntArrayDeleter>;
 aclnnStatus CheckMetadata(const aclTensor* q,const aclIntArray* cu,const aclIntArray* indices) {
     std::vector<int64_t> c,ci;
     if(cu!=nullptr) {
-        if(cu->Size()!=2 && cu->Size()!=4)return Invalid("cu_seqlens size","unsupported","2 or4");
+        if(cu->Size()<2 || cu->Size()>uint64_t(q->GetViewShape().GetDim(1))+1)return Invalid("cu_seqlens size","unsupported","2..T+1");
         for(size_t i=0;i<cu->Size();++i)c.push_back((*cu)[i]);
     }
     if(indices!=nullptr) {
-        // Maximum: three ceil-rounded sequences over <=131072 tokens.
-        if(indices->Size()>2*(131072/32+2))return Invalid("chunk_indices size","too large","canonical C32 sequence-major pairs");
+        // Positive spans imply sum(ceil(span/32)) <= T.
+        if(indices->Size()>2*uint64_t(q->GetViewShape().GetDim(1)))return Invalid("chunk_indices size","too large","canonical C32 sequence-major pairs");
         for(size_t i=0;i<indices->Size();++i)ci.push_back((*indices)[i]);
     }
     FlashKdaC32Contract::Variant variant;
@@ -221,8 +221,8 @@ aclnnStatus aclnnFlashKdaFwdC32GetWorkspaceSize(
     uint32_t device=0;
     auto status=CheckData(data,device);if(status!=ACLNN_SUCCESS)return status;
     std::vector<int64_t> cuValues,indexValues;
-    status=ReadMetadata(cuSeqlensOptional,"cu_seqlens",4,cuValues);if(status!=ACLNN_SUCCESS)return status;
-    status=ReadMetadata(chunkIndicesOptional,"chunk_indices",2*(131072/32+2),indexValues);if(status!=ACLNN_SUCCESS)return status;
+    status=ReadMetadata(cuSeqlensOptional,"cu_seqlens",uint64_t(q->GetViewShape().GetDim(1))+1,cuValues);if(status!=ACLNN_SUCCESS)return status;
+    status=ReadMetadata(chunkIndicesOptional,"chunk_indices",2*uint64_t(q->GetViewShape().GetDim(1)),indexValues);if(status!=ACLNN_SUCCESS)return status;
     OwnedIntArray cuArray(cuSeqlensOptional==nullptr ? nullptr:aclCreateIntArray(cuValues.data(),cuValues.size()));
     OwnedIntArray indexArray(chunkIndicesOptional==nullptr ? nullptr:aclCreateIntArray(indexValues.data(),indexValues.size()));
     if((cuSeqlensOptional!=nullptr && !cuArray) || (chunkIndicesOptional!=nullptr && !indexArray))return ACLNN_ERR_INNER_NULLPTR;
