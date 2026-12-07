@@ -50,7 +50,7 @@
 | A_log / dt_bias | FP32、ND、连续、同设备；首版两者必须提供 |
 | 初态 / 状态导出 | 可选FP32初态及末态，KV/VK；内部BF16递推，默认零初态、不导出 |
 | 训练保存值 | 不导出，不提供反向支持 |
-| scale / lower_bound / epsilon | 固定到既有模型口径：`128**-0.5`、`-5.0`、`1e-6` |
+| scale / lower_bound / epsilon | scale/epsilon保持`128**-0.5`/`1e-6`；lower_bound实际执行有限值`[-5,0)` |
 | norm / beta / gate | 核内Q/K L2 norm、beta sigmoid、safe gate；不接受预先激活后冒充raw输入 |
 | T目标 | `1 <= T <= 131072`，不要求客户按32补齐；以T泛化最终验收的C32范围为迁移底座 |
 
@@ -169,7 +169,7 @@ metadata由Python表示为Host INT64 tensor descriptor并原样传ACLNN；ACLNN�
 | --- | --- | --- | --- |
 | scale | 必传float | 转为FP32后等于 `float32(128**-0.5)` | 明确报错，不忽略，也不偷偷换C64 |
 | safe_gate | True | True | False拒绝 |
-| lower_bound | None归一为-5.0 | -5.0 | 其它值拒绝 |
+| lower_bound | None归一为-5.0 | 有限值`[-5,0)` | 实际传入gate；FP32算术，0/正数/小于-5/非有限拒绝 |
 | use_gate_in_kernel | True | True | False拒绝 |
 | epsilon | 1e-6；None按旧习惯归一为1e-6 | 1e-6 | 其它值拒绝 |
 | use_qk_l2norm_in_kernel | True | True | False拒绝 |

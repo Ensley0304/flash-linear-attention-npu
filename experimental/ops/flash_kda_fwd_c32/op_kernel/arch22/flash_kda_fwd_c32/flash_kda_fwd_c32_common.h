@@ -50,15 +50,17 @@ struct Plan {
         consumerAiv,valueBands,slots,logicalTasks,layoutId;
 };
 struct StateIO {uint64_t version,valueFirst,seedOffset,finalOffset;};
-constexpr uint64_t StateIOVersion=1;
+// Endpoint + packet ABI revision; the persistent numerical state is still BF16.
+constexpr uint64_t StateIOVersion=2;
 struct Packet {
     uint64_t heads,chunks,dual,hasInitial,exportState,sequences;
     int64_t cu[4];
     Plan plan;
     FlashKdaC32Core::StateIO state;
+    uint64_t lowerBits,roundsOffset,metadataVersion,tokenBegin;
 };
-static_assert(sizeof(Plan)==88 && sizeof(Packet)==200 &&
-    offsetof(Packet,cu)==48 && offsetof(Packet,plan)==80 && offsetof(Packet,state)==168);
+static_assert(sizeof(Plan)==88 && sizeof(Packet)==232 &&
+    offsetof(Packet,cu)==48 && offsetof(Packet,plan)==80 && offsetof(Packet,state)==168 && offsetof(Packet,lowerBits)==200);
 
 constexpr Plan Geometry(Family family,uint64_t active)
 {
@@ -292,9 +294,10 @@ struct Packet {
     int64_t cu[4];
     Plan plan;
     FlashKdaC32Core::StateIO state;
+    uint64_t lowerBits,roundsOffset,metadataVersion,tokenBegin;
 };
-static_assert(sizeof(Plan)==88 && sizeof(Packet)==200 &&
-    offsetof(Packet,cu)==48 && offsetof(Packet,plan)==80 && offsetof(Packet,state)==168);
+static_assert(sizeof(Plan)==88 && sizeof(Packet)==232 &&
+    offsetof(Packet,cu)==48 && offsetof(Packet,plan)==80 && offsetof(Packet,state)==168 && offsetof(Packet,lowerBits)==200);
 
 constexpr Plan Geometry(Family family,uint64_t active)
 {

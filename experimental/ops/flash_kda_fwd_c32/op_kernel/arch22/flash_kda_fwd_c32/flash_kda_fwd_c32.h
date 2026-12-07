@@ -441,14 +441,14 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t chunk,uint32_t bank,uint32_t task,uint32_t local){
-    PrepareGatePrefix32(ub,g,beta,alog,dt,chunk*32,head,heads,bank,-5.0F);
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t chunk,uint32_t bank,uint32_t task,uint32_t local,float lower){
+    PrepareGatePrefix32(ub,g,beta,alog,dt,chunk*32,head,heads,bank,lower);
     if constexpr(KDA_C32_SCORE_ORDER==0){
-        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,0,bank,0.08837890625F,-5.0F);
-        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,1,bank,0.08837890625F,-5.0F);
+        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,0,bank,0.08837890625F,lower);
+        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,1,bank,0.08837890625F,lower);
     }else{
-        PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,0,bank,0.08837890625F,-5.0F);
-        PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,1,bank,0.08837890625F,-5.0F);
+        PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,0,bank,0.08837890625F,lower);
+        PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,1,bank,0.08837890625F,lower);
         G4ProjectHalf<true>(ub,p,0,bank,0.08837890625F);G4ProjectHalf<false>(ub,p,1,bank,0.08837890625F);
     }
     auto betaLocal=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
@@ -517,7 +517,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     AscendC::GlobalTensor<bfloat16_t> qg,AscendC::GlobalTensor<bfloat16_t> kg,AscendC::GlobalTensor<bfloat16_t> vg,
     AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
     AscendC::GlobalTensor<float> ag,AscendC::GlobalTensor<float> dg,
-    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank){
+    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,float lower){
     const auto j=NativeH4CubeSchedule::Decode(f);
     const uint32_t head=j.head,chunk=j.chunk,task=j.task,local=j.local,slot=local%PcSlots,epoch=local/PcSlots+1;
     AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> meta,score;
@@ -525,7 +525,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+PcSlots*RecordBytes+slot*PcMetadataBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,chunk,bank,task,local);
+    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,chunk,bank,task,local,lower);
     ScaleCubeCorr(ub,vg,record,chunk,head,bank);
     AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     AscendC::WriteGmBypassDCache<int32_t>(GammaEpoch(workspace,Heads,task,slot),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
@@ -555,7 +555,7 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
-    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker){
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H4Dense,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -577,7 +577,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     for(uint32_t f=worker,n=0;f<Heads*chunks;f+=SupplyCount,++n){
         const auto j=NativeH4CubeSchedule::Decode(f);const uint32_t bank=n&1U;
         if(j.local>=PcSlots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%PcSlots,2*(j.head*Bands+b)),j.local/PcSlots);
-        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank);
+        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,lower);
         SolveOne(ub,workspace,firstCut,shortChunks,f,bank);
     }
     AscendC::PipeBarrier<PIPE_ALL>();
@@ -765,7 +765,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
 }
 #endif
 template<uint32_t ActiveAic>
-__aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu){
+__aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H4Dense,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -775,7 +775,7 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #if defined(__DAV_C220_CUBE__)
     if(group<ProducerCount)ProduceScoreCube<ActiveAic>(workspace,chunks,0,0);else ConsumeCube<ActiveAic>(v,initial,workspace,output,final,config,cu);
 #elif defined(__DAV_C220_VEC__)
-    ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,0,0,2*group+AscendC::GetSubBlockIdx());
+    ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,0,0,2*group+AscendC::GetSubBlockIdx(),lower);
 #endif
     if(cfg->exportState){
         AscendC::SyncAll<false>();
@@ -868,7 +868,7 @@ __aicore__ inline uint64_t Prepare(AscendC::TBuf<AscendC::TPosition::VECCALC>& u
     AscendC::GlobalTensor<bfloat16_t> q,AscendC::GlobalTensor<bfloat16_t> k,AscendC::GlobalTensor<bfloat16_t> v,
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t group,uint32_t lane,uint32_t ordinal,uint32_t firstCut,uint32_t shortChunks)
+    GM_ADDR workspace,GM_ADDR flags,uint32_t group,uint32_t lane,uint32_t ordinal,uint32_t firstCut,uint32_t shortChunks,float lower)
 {
     const uint32_t job=group+Producers*ordinal;const auto mapped=CuSchedule::Decode(job,firstCut,shortChunks);
     const uint32_t head=mapped.head,chunk=mapped.chunk,task=mapped.task,local=mapped.local,slot=local%PcSlots;
@@ -890,7 +890,7 @@ __aicore__ inline uint64_t Prepare(AscendC::TBuf<AscendC::TPosition::VECCALC>& u
         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
     }
     PcPrepareOwnedFactors(ub,q,k,g,beta,alog,dt,p,meta,flags,2*Tasks,2*task+lane,slot,
-        chunk*32,head,Heads,ordinal&1U,local/PcSlots+1,VecReadyFlag(ordinal,0),0.08837890625F,-5.0F);
+        chunk*32,head,Heads,ordinal&1U,local/PcSlots+1,VecReadyFlag(ordinal,0),0.08837890625F,lower);
     if constexpr(KDA_C32_SCORE_ORDER==2)PcG4FinishPending(ub,p,flags,2*Tasks,slot,2*task+lane,ordinal&1U,local/PcSlots+1,0.08837890625F);
     // Diagonal Gamma is generated online, never uploaded by the host.
     auto raw=ub.GetWithOffset<bfloat16_t>(16384,StateUb);
@@ -926,7 +926,7 @@ __aicore__ inline uint64_t Prepare(AscendC::TBuf<AscendC::TPosition::VECCALC>& u
 #endif
 template<uint32_t Heads,uint32_t Producers,uint32_t Consumers=ConsumerCount>
 __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
-    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks)
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,float lower)
 {
     static_assert(Consumers+Producers==20 || Consumers+Producers==24);
     const uint32_t group=Repair::Group(),total=Heads*chunks,jobs=(total+Producers-1-group)/Producers;
@@ -966,10 +966,10 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
         AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(n,0));
 #elif defined(__DAV_C220_VEC__)
         const bool owner=lane==bank;
-        if(n==0) {if(owner)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,vg,gg,bg,ag,dg,workspace,flags,group,lane,0,firstCut,shortChunks);else AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(0,0));}
+        if(n==0) {if(owner)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,vg,gg,bg,ag,dg,workspace,flags,group,lane,0,firstCut,shortChunks,lower);else AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(0,0));}
         // The peer's score token precedes any potentially blocking future lease.
         if(owner && n+1<jobs)AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(n+1,0));
-        if(!owner && n+1<jobs)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,vg,gg,bg,ag,dg,workspace,flags,group,lane,n+1,firstCut,shortChunks);
+        if(!owner && n+1<jobs)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,vg,gg,bg,ag,dg,workspace,flags,group,lane,n+1,firstCut,shortChunks,lower);
         AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(n,0));
         if(owner) {
             constexpr uint32_t x=WorkUb;
@@ -1192,7 +1192,7 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
-    GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu){
+    GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H4Cu,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -1201,7 +1201,7 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
     const uint32_t chunks=uint32_t(cfg->chunks),firstCut=uint32_t(bounds[1]/32),shortChunks=uint32_t(bounds[2]/32);
     if(bounds[0]!=0 || bounds[3]!=uint64_t(chunks)*32 || bounds[1]%32 || bounds[2]%32 || !CuSchedule::Supported(firstCut,shortChunks,chunks))return;
     Initialize<ActiveAic>(workspace,4);AscendC::SyncAll<false>();
-    if(Repair::Group()<ProducerCount)Produce<4,ProducerCount,ConsumerCount>(q,k,v,g,beta,alog,dt,workspace,chunks,firstCut,shortChunks);
+    if(Repair::Group()<ProducerCount)Produce<4,ProducerCount,ConsumerCount>(q,k,v,g,beta,alog,dt,workspace,chunks,firstCut,shortChunks,lower);
     else Consume<ActiveAic>(v,initial,workspace,output,final,config,cu);
 }
 }
@@ -1304,14 +1304,14 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t chunk,uint32_t bank,uint32_t task,uint32_t local){
-    PrepareGatePrefix32(ub,g,beta,alog,dt,chunk*32,head,heads,bank,-5.0F);
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t chunk,uint32_t bank,uint32_t task,uint32_t local,float lower){
+    PrepareGatePrefix32(ub,g,beta,alog,dt,chunk*32,head,heads,bank,lower);
     if constexpr(KDA_C32_SCORE_ORDER==0){
-        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,0,bank,0.08837890625F,-5.0F);
-        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,1,bank,0.08837890625F,-5.0F);
+        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,0,bank,0.08837890625F,lower);
+        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,1,bank,0.08837890625F,lower);
     }else{
-        PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,0,bank,0.08837890625F,-5.0F);
-        PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,1,bank,0.08837890625F,-5.0F);
+        PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,0,bank,0.08837890625F,lower);
+        PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,1,bank,0.08837890625F,lower);
         G4ProjectHalf<true>(ub,p,0,bank,0.08837890625F);G4ProjectHalf<false>(ub,p,1,bank,0.08837890625F);
     }
     auto betaLocal=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
@@ -1380,7 +1380,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     AscendC::GlobalTensor<bfloat16_t> qg,AscendC::GlobalTensor<bfloat16_t> kg,AscendC::GlobalTensor<bfloat16_t> vg,
     AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
     AscendC::GlobalTensor<float> ag,AscendC::GlobalTensor<float> dg,
-    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank){
+    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,float lower){
     const auto j=NativeH8CubeSchedule::Decode(f);
     const uint32_t head=j.head,chunk=j.chunk,task=j.task,local=j.local,slot=local%PcSlots,epoch=local/PcSlots+1;
     AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> meta,score;
@@ -1388,7 +1388,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+PcSlots*RecordBytes+slot*PcMetadataBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,chunk,bank,task,local);
+    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,chunk,bank,task,local,lower);
     ScaleCubeCorr(ub,vg,record,chunk,head,bank);
     AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     AscendC::WriteGmBypassDCache<int32_t>(GammaEpoch(workspace,Heads,task,slot),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
@@ -1418,7 +1418,7 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
-    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker){
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Dense,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -1442,7 +1442,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     for(uint32_t f=worker,n=0;f<Heads*chunks;f+=SupplyCount,++n){
         const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t bank=n&1U;
         if(j.local>=PcSlots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%PcSlots,2*(j.head*Bands+b)),j.local/PcSlots);
-        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank);
+        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,lower);
         SolveOne(ub,workspace,firstCut,shortChunks,f,bank);
     }
     AscendC::PipeBarrier<PIPE_ALL>();
@@ -1630,7 +1630,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
 }
 #endif
 template<uint32_t ActiveAic>
-__aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu){
+__aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Dense,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -1640,7 +1640,7 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #if defined(__DAV_C220_CUBE__)
     if(group<ProducerCount)ProduceScoreCube<ActiveAic>(workspace,chunks,0,0);else ConsumeCube<ActiveAic>(v,initial,workspace,output,final,config,cu);
 #elif defined(__DAV_C220_VEC__)
-    ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,0,0,2*group+AscendC::GetSubBlockIdx());
+    ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,0,0,2*group+AscendC::GetSubBlockIdx(),lower);
 #endif
     if(cfg->exportState){
         AscendC::SyncAll<false>();
@@ -1710,10 +1710,10 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t chunk,uint32_t bank,uint32_t task,uint32_t local){
-    PrepareGatePrefix32(ub,g,beta,alog,dt,chunk*32,head,heads,bank,-5.0F);
-    PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,0,bank,0.08837890625F,-5.0F);
-    PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,1,bank,0.08837890625F,-5.0F);
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t chunk,uint32_t bank,uint32_t task,uint32_t local,float lower){
+    PrepareGatePrefix32(ub,g,beta,alog,dt,chunk*32,head,heads,bank,lower);
+    PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,0,bank,0.08837890625F,lower);
+    PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,chunk*32,head,heads,1,bank,0.08837890625F,lower);
     // Both actual score halves are retired; projection inputs are not ready yet.
     AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*Tasks,local%4,2*task+1),int32_t(local/4+1));
     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
@@ -1783,7 +1783,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     AscendC::GlobalTensor<bfloat16_t> qg,AscendC::GlobalTensor<bfloat16_t> kg,AscendC::GlobalTensor<bfloat16_t> vg,
     AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
     AscendC::GlobalTensor<float> ag,AscendC::GlobalTensor<float> dg,
-    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank){
+    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,float lower){
     const auto j=CuSplitSchedule::Decode(f,firstCut,shortChunks);
     const uint32_t head=j.head,chunk=j.chunk,task=j.task,local=j.local,slot=local%4,epoch=local/4+1;
     AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> meta,score;
@@ -1791,7 +1791,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+4*RecordBytes+slot*PcMetadataBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,8,head,chunk,bank,task,local);
+    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,8,head,chunk,bank,task,local,lower);
     ScaleCubeCorr(ub,vg,record,chunk,head,bank);
     AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*Tasks,slot,2*task),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     AscendC::WriteGmBypassDCache<int32_t>(GammaEpoch(workspace,8,task,slot),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
@@ -1821,7 +1821,7 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
-    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker){
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Cu,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -1841,7 +1841,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
         const uint32_t bank=n&1U;
         if(!prepared){
             if(j.local>=4)for(uint32_t lane=0;lane<2;++lane)PcWaitEpoch(PcFreeEpochPtr(flags,2*Tasks,j.local%4,2*j.task+lane),j.local/4);
-            PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank);
+            PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,lower);
         }
         bool nextPrepared=false;
         const uint32_t next=f+SupplyCount;
@@ -1851,7 +1851,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
             if(future.local>=4)for(uint32_t lane=0;lane<2;++lane)
                 free=free && AscendC::ReadGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*Tasks,future.local%4,2*future.task+lane))>=int32_t(future.local/4);
             // Never block a current Solve on a future record lease.
-            if(free){PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,next,bank^1U);nextPrepared=true;}
+            if(free){PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,next,bank^1U,lower);nextPrepared=true;}
         }
         SolveOne(ub,workspace,firstCut,shortChunks,f,bank);
         prepared=nextPrepared;
@@ -2030,7 +2030,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
 #endif
 template<uint32_t ActiveAic>
 __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
-    GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu){
+    GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Cu,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -2063,7 +2063,7 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
     if(group<ProducerCount)CoreCuCubeCorr::ProduceScoreCube<ActiveAic>(workspace,chunks,firstCut,shortChunks);else CoreCuCubeCorr::ConsumeCube<ActiveAic>(v,initial,workspace,output,final,config,cu);
 #elif defined(__DAV_C220_VEC__)
     const uint32_t worker=2*group+AscendC::GetSubBlockIdx();
-    CoreCuCubeCorr::ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,firstCut,shortChunks,worker);
+    CoreCuCubeCorr::ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,firstCut,shortChunks,worker,lower);
 #endif
     if(cfg->exportState){
         AscendC::SyncAll<false>();
@@ -2171,14 +2171,14 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows){
-    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,-5.0F,validRows);
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows,float lower){
+    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,lower,validRows);
     if constexpr(KDA_C32_SCORE_ORDER==0){
-        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,-5.0F);
-        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,-5.0F);
+        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,lower);
+        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,lower);
     }else{
-        PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,-5.0F);
-        PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,-5.0F);
+        PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,lower);
+        PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,lower);
         G4ProjectHalf<true>(ub,p,0,bank,0.08837890625F);G4ProjectHalf<false>(ub,p,1,bank,0.08837890625F);
     }
     auto betaLocal=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
@@ -2247,7 +2247,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     AscendC::GlobalTensor<bfloat16_t> qg,AscendC::GlobalTensor<bfloat16_t> kg,AscendC::GlobalTensor<bfloat16_t> vg,
     AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
     AscendC::GlobalTensor<float> ag,AscendC::GlobalTensor<float> dg,
-    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,GM_ADDR config){
+    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,GM_ADDR config,float lower){
     const auto j=NativeH4CubeSchedule::Decode(f);
     const uint32_t head=j.head,chunk=j.chunk,task=j.task,local=j.local,slot=local%PcSlots,epoch=local/PcSlots+1;
 
@@ -2260,7 +2260,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+PcSlots*RecordBytes+slot*PcMetadataBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,token,bank,task,local,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32);
+    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,token,bank,task,local,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32,lower);
     ScaleCubeCorr(ub,vg,record,token,head,bank);
     AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     AscendC::WriteGmBypassDCache<int32_t>(GammaEpoch(workspace,Heads,task,slot),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
@@ -2290,7 +2290,7 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
-    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker,GM_ADDR config){
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker,GM_ADDR config,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H4Dense,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -2312,7 +2312,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     for(uint32_t f=worker,n=0;f<Heads*chunks;f+=SupplyCount,++n){
         const auto j=NativeH4CubeSchedule::Decode(f);const uint32_t bank=n&1U;
         if(j.local>=PcSlots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%PcSlots,2*(j.head*Bands+b)),j.local/PcSlots);
-        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,config);
+        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,config,lower);
         SolveOne(ub,workspace,firstCut,shortChunks,f,bank);
     }
     AscendC::PipeBarrier<PIPE_ALL>();
@@ -2502,7 +2502,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
 }
 #endif
 template<uint32_t ActiveAic>
-__aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu){
+__aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H4Dense,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -2516,7 +2516,7 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #if defined(__DAV_C220_CUBE__)
     if(group<ProducerCount)ProduceScoreCube<ActiveAic>(workspace,chunks,0,0);else ConsumeCube<ActiveAic>(v,initial,workspace,output,final,config,workspace+TailLayout::Meta);
 #elif defined(__DAV_C220_VEC__)
-    ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,0,0,2*group+AscendC::GetSubBlockIdx(),config);
+    ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,0,0,2*group+AscendC::GetSubBlockIdx(),config,lower);
 #endif
     AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)
@@ -2615,7 +2615,7 @@ __aicore__ inline uint64_t Prepare(AscendC::TBuf<AscendC::TPosition::VECCALC>& u
     AscendC::GlobalTensor<bfloat16_t> q,AscendC::GlobalTensor<bfloat16_t> k,AscendC::GlobalTensor<bfloat16_t> v,
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t group,uint32_t lane,uint32_t ordinal,uint32_t firstCut,uint32_t shortChunks,GM_ADDR config)
+    GM_ADDR workspace,GM_ADDR flags,uint32_t group,uint32_t lane,uint32_t ordinal,uint32_t firstCut,uint32_t shortChunks,GM_ADDR config,float lower)
 {
     const uint32_t job=group+Producers*ordinal;const auto mapped=CuSchedule::Decode(job,firstCut,shortChunks);
     const uint32_t head=mapped.head,chunk=mapped.chunk,task=mapped.task,local=mapped.local,slot=local%PcSlots;
@@ -2641,7 +2641,7 @@ __aicore__ inline uint64_t Prepare(AscendC::TBuf<AscendC::TPosition::VECCALC>& u
         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
     }
     NativeTail::PcPrepareOwnedFactorsUnaligned(ub,q,k,g,beta,alog,dt,p,meta,flags,2*Tasks,2*task+lane,slot,
-        token,head,Heads,ordinal&1U,local/PcSlots+1,VecReadyFlag(ordinal,0),0.08837890625F,-5.0F,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32);
+        token,head,Heads,ordinal&1U,local/PcSlots+1,VecReadyFlag(ordinal,0),0.08837890625F,lower,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32);
     if constexpr(KDA_C32_SCORE_ORDER==2)PcG4FinishPending(ub,p,flags,2*Tasks,slot,2*task+lane,ordinal&1U,local/PcSlots+1,0.08837890625F);
     // Diagonal Gamma is generated online, never uploaded by the host.
     auto raw=ub.GetWithOffset<bfloat16_t>(16384,StateUb);
@@ -2677,7 +2677,7 @@ __aicore__ inline uint64_t Prepare(AscendC::TBuf<AscendC::TPosition::VECCALC>& u
 #endif
 template<uint32_t Heads,uint32_t Producers,uint32_t Consumers=ConsumerCount>
 __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
-    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,GM_ADDR config)
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,GM_ADDR config,float lower)
 {
     static_assert(Consumers+Producers==20 || Consumers+Producers==24);
     const uint32_t group=Repair::Group(),total=Heads*chunks,jobs=(total+Producers-1-group)/Producers;
@@ -2717,10 +2717,10 @@ __aicore__ inline void Produce(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR b
         AscendC::CrossCoreSetFlag<0x2,PIPE_FIX>(CubeReadyFlag(n,0));
 #elif defined(__DAV_C220_VEC__)
         const bool owner=lane==bank;
-        if(n==0) {if(owner)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,vg,gg,bg,ag,dg,workspace,flags,group,lane,0,firstCut,shortChunks,config);else AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(0,0));}
+        if(n==0) {if(owner)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,vg,gg,bg,ag,dg,workspace,flags,group,lane,0,firstCut,shortChunks,config,lower);else AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(0,0));}
         // The peer's score token precedes any potentially blocking future lease.
         if(owner && n+1<jobs)AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(VecReadyFlag(n+1,0));
-        if(!owner && n+1<jobs)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,vg,gg,bg,ag,dg,workspace,flags,group,lane,n+1,firstCut,shortChunks,config);
+        if(!owner && n+1<jobs)freeWait+=Prepare<Heads,Producers>(ub,qg,kg,vg,gg,bg,ag,dg,workspace,flags,group,lane,n+1,firstCut,shortChunks,config,lower);
         AscendC::CrossCoreWaitFlag<0x2,PIPE_MTE2>(CubeReadyFlag(n,0));
         if(owner) {
             constexpr uint32_t x=WorkUb;
@@ -2949,7 +2949,7 @@ __aicore__ inline void Consume(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_AD
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
-    GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu){
+    GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H4Cu,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -2962,7 +2962,7 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
     TailMemory::Pack(q,k,v,g,beta,workspace,config,2*Repair::Group()+AscendC::GetSubBlockIdx());
 #endif
     AscendC::SyncAll<false>();
-    if(Repair::Group()<ProducerCount)Produce<4,ProducerCount,ConsumerCount>(q,k,v,g,beta,alog,dt,workspace,chunks,firstCut,shortChunks,config);
+    if(Repair::Group()<ProducerCount)Produce<4,ProducerCount,ConsumerCount>(q,k,v,g,beta,alog,dt,workspace,chunks,firstCut,shortChunks,config,lower);
     else Consume<ActiveAic>(v,initial,workspace,output,final,config,workspace+TailLayout::Meta);
     AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)
@@ -3071,14 +3071,14 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows){
-    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,-5.0F,validRows);
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows,float lower){
+    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,lower,validRows);
     if constexpr(KDA_C32_SCORE_ORDER==0){
-        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,-5.0F);
-        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,-5.0F);
+        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,lower);
+        PrepareFactors32<true,true,false>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,lower);
     }else{
-        PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,-5.0F);
-        PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,-5.0F);
+        PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,lower);
+        PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,lower);
         G4ProjectHalf<true>(ub,p,0,bank,0.08837890625F);G4ProjectHalf<false>(ub,p,1,bank,0.08837890625F);
     }
     auto betaLocal=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
@@ -3147,7 +3147,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     AscendC::GlobalTensor<bfloat16_t> qg,AscendC::GlobalTensor<bfloat16_t> kg,AscendC::GlobalTensor<bfloat16_t> vg,
     AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
     AscendC::GlobalTensor<float> ag,AscendC::GlobalTensor<float> dg,
-    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,GM_ADDR config){
+    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,GM_ADDR config,float lower){
     const auto j=NativeH8CubeSchedule::Decode(f);
     const uint32_t head=j.head,chunk=j.chunk,task=j.task,local=j.local,slot=local%PcSlots,epoch=local/PcSlots+1;
 
@@ -3160,7 +3160,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+PcSlots*RecordBytes+slot*PcMetadataBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,token,bank,task,local,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32);
+    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,token,bank,task,local,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32,lower);
     ScaleCubeCorr(ub,vg,record,token,head,bank);
     AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     AscendC::WriteGmBypassDCache<int32_t>(GammaEpoch(workspace,Heads,task,slot),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
@@ -3190,7 +3190,7 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
-    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker,GM_ADDR config){
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker,GM_ADDR config,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Dense,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -3214,7 +3214,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     for(uint32_t f=worker,n=0;f<Heads*chunks;f+=SupplyCount,++n){
         const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t bank=n&1U;
         if(j.local>=PcSlots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%PcSlots,2*(j.head*Bands+b)),j.local/PcSlots);
-        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,config);
+        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,config,lower);
         SolveOne(ub,workspace,firstCut,shortChunks,f,bank);
     }
     AscendC::PipeBarrier<PIPE_ALL>();
@@ -3404,7 +3404,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
 }
 #endif
 template<uint32_t ActiveAic>
-__aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu){
+__aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Dense,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -3418,7 +3418,7 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #if defined(__DAV_C220_CUBE__)
     if(group<ProducerCount)ProduceScoreCube<ActiveAic>(workspace,chunks,0,0);else ConsumeCube<ActiveAic>(v,initial,workspace,output,final,config,workspace+TailLayout::Meta);
 #elif defined(__DAV_C220_VEC__)
-    ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,0,0,2*group+AscendC::GetSubBlockIdx(),config);
+    ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,0,0,2*group+AscendC::GetSubBlockIdx(),config,lower);
 #endif
     AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)
@@ -3494,10 +3494,10 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows){
-    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,-5.0F,validRows);
-    PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,-5.0F);
-    PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,-5.0F);
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows,float lower){
+    NativeTail::PrepareGatePrefix32Unaligned(ub,g,beta,alog,dt,token,head,heads,bank,lower,validRows);
+    PrepareFactors32<true,true,false,1>(ub,q,k,g,beta,alog,dt,p,token,head,heads,0,bank,0.08837890625F,lower);
+    PrepareFactors32<true,true,false,2>(ub,q,k,g,beta,alog,dt,p,token,head,heads,1,bank,0.08837890625F,lower);
     // Both actual score halves are retired; projection inputs are not ready yet.
     AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*Tasks,local%4,2*task+1),int32_t(local/4+1));
     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
@@ -3567,7 +3567,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     AscendC::GlobalTensor<bfloat16_t> qg,AscendC::GlobalTensor<bfloat16_t> kg,AscendC::GlobalTensor<bfloat16_t> vg,
     AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
     AscendC::GlobalTensor<float> ag,AscendC::GlobalTensor<float> dg,
-    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,GM_ADDR config){
+    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,GM_ADDR config,float lower){
     const auto j=CuSplitSchedule::Decode(f,firstCut,shortChunks);
     const uint32_t head=j.head,chunk=j.chunk,task=j.task,local=j.local,slot=local%4,epoch=local/4+1;
 
@@ -3580,7 +3580,7 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+4*RecordBytes+slot*PcMetadataBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,8,head,token,bank,task,local,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32);
+    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,8,head,token,bank,task,local,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32,lower);
     ScaleCubeCorr(ub,vg,record,token,head,bank);
     AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*Tasks,slot,2*task),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     AscendC::WriteGmBypassDCache<int32_t>(GammaEpoch(workspace,8,task,slot),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
@@ -3610,7 +3610,7 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
-    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker,GM_ADDR config){
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR workspace,uint32_t chunks,uint32_t firstCut,uint32_t shortChunks,uint32_t worker,GM_ADDR config,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Cu,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -3630,7 +3630,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
         const uint32_t bank=n&1U;
         if(!prepared){
             if(j.local>=4)for(uint32_t lane=0;lane<2;++lane)PcWaitEpoch(PcFreeEpochPtr(flags,2*Tasks,j.local%4,2*j.task+lane),j.local/4);
-            PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,config);
+            PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,config,lower);
         }
         bool nextPrepared=false;
         const uint32_t next=f+SupplyCount;
@@ -3640,7 +3640,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
             if(future.local>=4)for(uint32_t lane=0;lane<2;++lane)
                 free=free && AscendC::ReadGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*Tasks,future.local%4,2*future.task+lane))>=int32_t(future.local/4);
             // Never block a current Solve on a future record lease.
-            if(free){PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,next,bank^1U,config);nextPrepared=true;}
+            if(free){PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,next,bank^1U,config,lower);nextPrepared=true;}
         }
         SolveOne(ub,workspace,firstCut,shortChunks,f,bank);
         prepared=nextPrepared;
@@ -3821,7 +3821,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
 #endif
 template<uint32_t ActiveAic>
 __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
-    GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu){
+    GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,float lower){
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Cu,ActiveAic>;
     constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -3857,7 +3857,7 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
     if(group<ProducerCount)CoreCuCubeCorrTail::ProduceScoreCube<ActiveAic>(workspace,chunks,firstCut,shortChunks);else CoreCuCubeCorrTail::ConsumeCube<ActiveAic>(v,initial,workspace,output,final,config,workspace+TailLayout::Meta);
 #elif defined(__DAV_C220_VEC__)
     const uint32_t worker=2*group+AscendC::GetSubBlockIdx();
-    CoreCuCubeCorrTail::ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,firstCut,shortChunks,worker,config);
+    CoreCuCubeCorrTail::ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,firstCut,shortChunks,worker,config,lower);
 #endif
     AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)

@@ -11,7 +11,7 @@ namespace l0op {
 OP_TYPE_REGISTER(FlashKdaFwdC32);
 aclnnStatus FlashKdaFwdC32(const aclTensor* q,const aclTensor* k,const aclTensor* v,
     const aclTensor* g,const aclTensor* beta,const aclTensor* aLog,const aclTensor* dt,const aclTensor* initial,
-    const aclIntArray* cu,const aclIntArray* indices,const aclTensor* output,const aclTensor* final,bool stateVFirst,bool outputFinalState,aclOpExecutor* executor)
+    const aclIntArray* cu,const aclIntArray* indices,const aclTensor* output,const aclTensor* final,bool stateVFirst,bool outputFinalState,float lower,aclOpExecutor* executor)
 {
     // Host-only metadata conversion is executor-owned; all numerical data stay on device.
     const auto* cuTensor=cu==nullptr ? nullptr:executor->ConvertToTensor(cu,DataType::DT_INT64);
@@ -38,7 +38,7 @@ aclnnStatus FlashKdaFwdC32(const aclTensor* q,const aclTensor* k,const aclTensor
     }
     q=views[0];k=views[1];v=views[2];g=views[3];beta=views[4];aLog=views[5];dt=views[6];
     auto* out=views[7];
-    constexpr float scale=FlashKdaC32Contract::Scale,lower=-5.0F,epsilon=1e-6F;
+    constexpr float scale=FlashKdaC32Contract::Scale,epsilon=1e-6F;
     const char* layout="BSND";
     constexpr int64_t policy=FlashKdaC32Contract::PolicyIdentity;
     initial=views[8];auto* finalView=views[9];

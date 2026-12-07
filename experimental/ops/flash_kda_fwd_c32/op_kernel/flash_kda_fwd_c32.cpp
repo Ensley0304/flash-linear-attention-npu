@@ -19,6 +19,7 @@ __global__ __aicore__ void flash_kda_fwd_c32(
     GM_ADDR userWorkspace=AscendC::GetUserWorkspace(workspace);
     const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(tiling);
     if(packet->state.version!=FlashKdaC32Core::StateIOVersion)return;
+    const float lower=*reinterpret_cast<const __gm__ float*>(tiling+200);
     const uint32_t states=uint32_t(packet->sequences*packet->heads);
     GM_ADDR seed=initial;
     if(packet->hasInitial) {
@@ -31,59 +32,59 @@ __global__ __aicore__ void flash_kda_fwd_c32(
 
     if constexpr(NATIVE_VARIANT==1) {
         FlashKdaC32::H4DenseShort::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==2) {
         FlashKdaC32::H4DenseLong::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==3) {
         FlashKdaC32::H4VarlenShort::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==4) {
         FlashKdaC32::H4VarlenLong::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==5) {
         FlashKdaC32::H8Dense::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==6) {
         FlashKdaC32::H8VarlenShort::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==7) {
         FlashKdaC32::H8VarlenLong::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==8) {
         FlashKdaC32::H4DenseShortTail::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==9) {
         FlashKdaC32::H4DenseLongTail::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==10) {
         FlashKdaC32::H4VarlenShortTail::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==11) {
         FlashKdaC32::H4VarlenLongTail::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==12) {
         FlashKdaC32::H8DenseTail::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==13) {
         FlashKdaC32::H8VarlenShortTail::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     else if constexpr(NATIVE_VARIANT==14) {
         FlashKdaC32::H8VarlenLongTail::Run<ACTIVE_AIC>(
-            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48);
+            q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
     if(packet->exportState && packet->state.valueFirst) {
         // Run's endpoint writers have retired MTE3. Join the entire gang

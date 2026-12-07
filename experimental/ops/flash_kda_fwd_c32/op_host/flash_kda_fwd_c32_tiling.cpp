@@ -33,6 +33,10 @@ TILING_DATA_FIELD_DEF(uint64_t,stateVersion);
 TILING_DATA_FIELD_DEF(uint64_t,stateVFirst);
 TILING_DATA_FIELD_DEF(uint64_t,stateSeedOffset);
 TILING_DATA_FIELD_DEF(uint64_t,stateFinalOffset);
+TILING_DATA_FIELD_DEF(uint64_t,lowerBits);
+TILING_DATA_FIELD_DEF(uint64_t,roundsOffset);
+TILING_DATA_FIELD_DEF(uint64_t,metadataVersion);
+TILING_DATA_FIELD_DEF(uint64_t,tokenBegin);
 END_TILING_DATA_DEF;
 REGISTER_TILING_DATA_CLASS(FlashKdaFwdC32,FlashKdaFwdC32TilingData)
 struct FlashKdaFwdC32CompileInfo {};
@@ -135,6 +139,9 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
     std::memcpy(&packet,&config,sizeof(config));
     uint64_t userBytes=FlashKdaC32Plan::WorkspaceBytes(variant);
     packet.state={FlashKdaC32Core::StateIOVersion,uint64_t(*stateVFirst),0,0};
+    const float lower=*context->GetAttrs()->GetAttrPointer<float>(3);
+    std::memcpy(&packet.lowerBits,&lower,sizeof(lower));
+    packet.metadataVersion=1;
     if(config.hasInitial){packet.state.seedOffset=userBytes;userBytes+=sequences*uint64_t(heads)*32768;}
     if(config.exportState && *stateVFirst){packet.state.finalOffset=userBytes;userBytes+=sequences*uint64_t(heads)*65536;}
 

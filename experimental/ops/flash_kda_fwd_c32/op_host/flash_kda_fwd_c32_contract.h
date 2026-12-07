@@ -69,11 +69,12 @@ inline bool Flags(bool safeGate,bool useGate,bool stateVFirst,bool qkNorm,bool b
 }
 inline bool Scalars(double scale,double lower,double epsilon) {
     // scale explicitly permits FP32-equivalent spellings. Other public scalars
-    // keep the exact accepted semantic values; packed Host attrs are checked below.
+    // retain their public semantic ranges; packed lower may round to -0 for
+    // a negative double smaller than the FP32 subnormal range.
     return std::isfinite(scale) && std::isfinite(lower) && std::isfinite(epsilon) &&
-        std::isfinite(static_cast<float>(scale)) && static_cast<float>(scale)==Scale && lower==-5.0 && epsilon==1e-6;
+        std::isfinite(static_cast<float>(scale)) && static_cast<float>(scale)==Scale && lower>=-5.0 && lower<0.0 && epsilon==1e-6;
 }
 inline bool PackedScalars(float scale,float lower,float epsilon) {
-    return std::isfinite(scale) && std::isfinite(lower) && std::isfinite(epsilon) && scale==Scale && lower==Lower && epsilon==Epsilon;
+    return std::isfinite(scale) && std::isfinite(lower) && std::isfinite(epsilon) && scale==Scale && lower>=Lower && lower<=0.0F && epsilon==Epsilon;
 }
 } // namespace FlashKdaC32Contract

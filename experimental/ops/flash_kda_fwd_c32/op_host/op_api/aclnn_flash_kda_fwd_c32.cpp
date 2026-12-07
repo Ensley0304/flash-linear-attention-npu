@@ -216,7 +216,7 @@ aclnnStatus aclnnFlashKdaFwdC32GetWorkspaceSize(
     if(outputFinalState!=(finalStateOut!=nullptr))return Invalid("final_state/output_final_state","pointer/flag mismatch","valid final_state iff output_final_state=true");
     if(std::strcmp(layout,"BSND")!=0 || !FlashKdaC32Contract::Scalars(scale,lowerBound,epsilon) ||
         !FlashKdaC32Contract::Flags(safeGate,useGateInKernel,stateVFirst,useQkL2normInKernel,useBetaSigmoidInKernel,allowNegEigval,useExp2))
-        return Invalid("attributes","unsupported","BSND and exact FlashKdaFwdC32 attention-only fixed attributes");
+        return Invalid("attributes","unsupported","BSND; fixed scale/epsilon/flags; finite lower_bound in [-5,0)");
     const std::array<const aclTensor*,10> data={q,k,v,g,beta,aLogOptional,dtBiasOptional,attnOut,initialStateOptional,finalStateOut};
     uint32_t device=0;
     auto status=CheckData(data,device);if(status!=ACLNN_SUCCESS)return status;
@@ -253,7 +253,7 @@ aclnnStatus aclnnFlashKdaFwdC32GetWorkspaceSize(
         if(!prepared->cacheHit) {
             auto unique=CREATE_EXECUTOR();
             if(unique.get()==nullptr)return ACLNN_ERR_INNER_CREATE_EXECUTOR;
-            status=l0op::FlashKdaFwdC32(q,k,v,g,beta,aLogOptional,dtBiasOptional,initialStateOptional,cu,indices,attnOut,finalStateOut,stateVFirst,outputFinalState,unique.get());
+            status=l0op::FlashKdaFwdC32(q,k,v,g,beta,aLogOptional,dtBiasOptional,initialStateOptional,cu,indices,attnOut,finalStateOut,stateVFirst,outputFinalState,static_cast<float>(lowerBound),unique.get());
             if(status!=ACLNN_SUCCESS)return status;
             *workspaceSize=unique->GetWorkspaceSize();unique.ReleaseTo(executor);
         }
