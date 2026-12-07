@@ -1,0 +1,45 @@
+# FlashKdaFwdC32
+
+A2/A3专用的完整C32 KDA推理前向。Prepare、递推和Finalize在一次MIX kernel中执行；不依赖正式KDA运行时，不调用C64后备。
+
+- [Python与两段式ACLNN接口](docs/api.md)
+- [流水、资源与调度设计](docs/design.md)
+
+支持`B=1`、`BSND`、`H=4/8`、`K=V=128`、`T=1..131072`，包含原生尾块。q/k/v为BF16；raw g/beta/A_log/dt_bias为FP32，连续且同设备。仅零初态和attention输出；返回12槽，后11槽为None。
+
+cu支持None、[0,T]，或三个正长度序列且`ceil(L0/32)+ceil(L1/32)<=ceil(L2/32)`。其它请求明确拒绝。没有公开chunk_size或核数参数。Host读取真实平台资源；已验证默认20/40，24/48只完成编译与资源检查，真实24核性能待补。
+
+```bash
+# 初始化对应平台CANN和匹配的torch/torch_npu环境后构建独立实验wheel。
+export FLA_NPU_DISABLE_PTH=1
+FLA_NPU_SOC=ascend910_93 FLA_NPU_OPS=flash_kda_fwd_c32 \
+  python scripts/build_wheel.py --experimental --build-args=-j8
+# A2将FLA_NPU_SOC改为ascend910b。
+```
+
+```python
+from fla_npu_experimental import flash_kda_fwd_c32  # 先于NPU初始化
+
+attention, *unused = flash_kda_fwd_c32(
+    q, k, v, g, beta, 128 ** -0.5,
+    A_log=A_log, dt_bias=dt_bias, cu_seqlens=None,
+)
+```
+
+实验wheel、vendor、launcher与正式包隔离，可与正式C64并存。A2/A3各20项原FP64/mixed精度已通过；原八项完整NPU前向分别为C64的1.859–2.968×、1.879–2.935×。小T及同步Python wall不保证1.8×。验证脚本、原始CSV和完整结果单独归档，不随本目录交付。
+
+
+源码参照现有 fused KDA，集中为四个职责头文件：
+
+```text
+op_kernel/
+├── flash_kda_fwd_c32.cpp                 # 薄入口
+├── flash_kda_fwd_c32_tiling_key.h        # SDK 模板注册
+└── arch22/flash_kda_fwd_c32/
+    ├── flash_kda_fwd_c32.h               # 配置与完整调度
+    ├── flash_kda_fwd_c32_common.h        # Host/Kernel 契约、布局、同步和尾块地址
+    ├── flash_kda_fwd_c32_matmul.h        # Cube 计算、搬运、槽位与事件
+    └── flash_kda_fwd_c32_vec.h           # Prepare、Solve、Vector 修正
+```
+
+14 个策略集中在主控文件中配置，共用其余实现。Host直接引用common中的纯C++契约；不再保留独立的config/shared目录。历史串行、W/U、CP和私有诊断控制器不随算子交付。
