@@ -44,6 +44,8 @@ op_kernel/
     └── flash_kda_fwd_c32_vec.h           # Prepare、Solve、Vector 修正
 ```
 
-14 个专用策略及H4/H8两个通用控制集中在主控文件中，共用其余实现。Host直接引用common中的纯C++契约；不再保留独立的config/shared目录。历史串行、W/U、CP和私有诊断控制器不随算子交付。
+14 个专用策略、H4/H8两个常驻通用策略及两个保留串行控制集中在主控文件中，共用其余实现。Host直接引用common中的纯C++契约；不再保留独立的config/shared目录。早期W/U、CP等独立试验控制器及原始诊断资产不随算子交付。
 
-动态lower/cu版本在A2验证108项配置，覆盖lower=-5/-4/-2/-1/-.001及1/2/3/4/16/64段；184项attention输出通过原CPU FP64与原case508 mixed，另有长分支与真实recurrent接续验证。原20项S00/S01/S11共60份attention及40份末态与此前状态版本逐字节一致。原八项逐组完整NPU耗时最大回退分别为S00 0.94%、S01 1.45%、S11 1.14%。新增H8/T32771/七段随机cu、lower=-2的同功能C64/C32加速约为S00 1.45×、S11 1.41×，不外推任意cu统一提速。A3、真实24/48、CANN9.2及完整模型本轮未验证。
+本轮在真实A2 Ascend910B3V1、20AIC/40AIV、CANN9.2验证常驻通用流水。20项S00/S11的完整attention和FP32接口末态逐字节等PR底座；KV/VK、独立初末态、零seed/None、tail、slot wrap及owner复用另有248次真实端点回归和独立CPU回读。原FP64/case508 mixed阈值与BF16主状态精度未变。当前A3和真实24/48未上板，历史平台数据不替代本轮验证。
+
+同卡原输入正反顺序warm2/repeat5，PR/上一最佳/常驻候选/C64完整前向共1600正式样本；C64每call的Prepare/H/Finalize先sum再median。新增通用8项S11相对PR改善12.59%–32.82%，原8项S11最大回退0.353%；20项S00/S11最差NPU回退为T33/S00的4.172%。短T仍可能慢于C64，S11也不是原8项统一1.8倍；同步API wall另列，不能把NPU倍率当wall倍率。完整逐case表、实际wheel/加载身份、原始msprof CSV及失败实验外置于交付报告`persistent-r1-final-report.md`，不以组件时间替代完整前向。

@@ -2,14 +2,14 @@
 
 动态metadata扩展：L2接收有限double `lower_bound in [-5,0)`，转FP32后经L0属性、Host packet传入所有gate路径。实际零、正数、非有限或小于-5的double拒绝；极小负double可能按FP32语义舍入为负零。内部状态仍为BF16。
 
-除原14个专用配置外，增加H4/H8通用控制，接受Host INT64严格递增`[0,...,T]`的任意正长度分段。SDK将cu物化为GM输入；AIV在同一MIX内DMA相邻边界，生成每序列256B的不可变frame，位于NS1 dense-tail工作区之后，初末态缓存之前。额外空间为`Nseq*256`，最大32MiB。根packet保留实际Nseq；frame中的局部`[0,L]`只是复用现有数值body的视图，不限制公开cu段数。
+保留原14个专用配置，并为其它合法lower/cu请求选择H4/H8常驻通用策略17/18。公开cu仍为Host INT64严格递增`[0,...,T]`的任意正长度分段；实际cu由SDK物化为只读GM输入。每个owner保留连续的slot代际，在真实序列边界重置数学状态；不在序列之间重新初始化整个gang。原串行通用控制15/16仅保留编译回退，不是默认生产选路。
 
-全gang先join seed/metadata写入，再按原序列顺序复用dense-tail完整Prepare/score/solve/state/output。所有actor读取frame前失效scalar数据缓存。每轮分别平移token和状态基址，最后统一SyncAll，之后才允许下一Initialize/slot复用；原FIX、LOAD、MTE3真等待及发布/FREE不变。dense-tail也处理整块，beta使用支持非对齐起点的DataCopyPad；末尾由TailMemory按真实rows搬运q/k/v/g/beta并补零，不越过真实输入范围。末态VK转置在所有序列结束后处理全Nseq。
+常驻通用路径始终一个完整MIX。8个逻辑owner分别维护8个slot、两个V64 state band；H4按真实sequence奇偶分成两条stripe，H8一条stripe。AIV从GM边界生成真实seq/head/local/validRows，因子、score、solve、状态和attention全部在线计算。tail按真实有效行打包q/k/v/g/beta并补0，奇数token起点的beta使用DataCopyPad。原FIX、LOAD、MTE3真退休及两band最后读/FREE保护保留。
 
-通用路径保持一个MIX，不在Python逐seq循环，不引入C64或额外数学launch。它按序列串行复用gang，大量短序列增加同步成本；原八项倍率不能外推至任意cu。原dense/满足并行比例的三段路线保持原选路。动态版本的实际验证范围及raw结果由对应交付记录给出，历史成绩不替代新packet验证。
+专用路线、C32数学顺序及BF16递推不变。S00不执行状态端点；S01/S10/S11使用真实canonical BF16 seed/final表，最终在单次全局join之后写独立FP32 KV/VK末态。没有CPU数学因子、逐序列Python循环、C64后备或额外数学launch。支持不等于任意cu统一提速，完整性能必须逐shape列出。
 
 方案设计规则版本：V2。公开契约只在 [api.md](api.md) 定义；CPU标杆、输入工厂及精度规则沿已验版本，验证资产单独归档。本设计迁移已验的数学实现，
-不重新选择融合、数值断点、slot 或物理分工。
+数值断点保持继承；新增常驻通用调度的owner/slot/物理角色及生命周期见后文。
 
 ## 1. 目标
 
@@ -26,8 +26,8 @@ Prepare/score/solve/state/output/原生tail。旧正式包只作为外部对照�
 
 现有实验框架`experimental/scripts/experimental_manifest.py:create_manifest`
 要求每个算子一个OpDef文件、一个OP_ADD、同名kernel入口，并核对真实打包对象和
-源文件。采用单一公开OpType `FlashKdaFwdC32`、16个内部family模板值（14个原策略、2个通用控制）及20/24
-两个ACTIVE_AIC实例；共32个编译key，不要求32个运行可达key。
+源文件。采用单一公开OpType `FlashKdaFwdC32`、18个内部family模板值（14个专用策略、2个保留通用控制、2个常驻通用策略）及20/24
+两个ACTIVE_AIC实例；共36个编译key，不要求36个运行可达key。
 
 七个主配置及其tail配置集中在`arch22/flash_kda_fwd_c32/flash_kda_fwd_c32.h`。
 主控按各策略的原编译常量实例化common/matmul/vec中的共享实现，实例化结束后清除
@@ -45,7 +45,7 @@ SHA相同；必须做旧S2/新实验实际输出字节及完整性能控制。
 
 ### 1.2 阶段与规则适用范围
 
-本轮是已验实现的接口迁移，Stage数学、内存、同步和任务域继承S2独立接纳。
+接口迁移部分的Stage数学、内存、同步和任务域继承S2独立接纳；本轮内部性能优化遵循03设计、04实现、05实机测试。
 按01确认新接口、02绑定原CPU参考、03记录迁移设计、04迁移/接入、05验证实际
 公开入口。用户已明确授权自审和执行，无额外逐helper确认步骤。
 
@@ -71,6 +71,7 @@ tail的虚拟块不会拼接相邻sequence，输出只写有效行。
 | H8 dense |20/24|4/8|16|40/48|0|8|8|2|
 | H4 cu |20/24|12/16|8|24/32|16|12|4|1|
 | H8 cu |20/24|4/8|16|40/48|0|24|4|1|
+| H4/H8 persistent generic |20/24|4/8|16|40/48|0|8|8|2|
 
 例：H8/T131072、cu=[0,16384,49152,131072]，n_s=[512,1024,2560]，
 n=4096，逻辑head-chunk job32768。4个score各8192job；8个long state各2560、
@@ -81,13 +82,13 @@ n=4096，逻辑head-chunk job32768。4个score各8192job；8个long state各2560
 Host实际查询arch/AIC/AIV/UB/L1/L0A/L0B/L0C；共享Select/Fits保留S2数学无关的
 能力判断。最低峰值UB192640B、L1200KiB、L0A64KiB、L0B56KiB、L0C128KiB，
 均来自已验分配；未知/不足拒绝。实际A3回执196352/524032/65536/65536/131072B
-不变。ABI packet232B，前80B及cu偏移48B不变，之后Plan88B、State32B，以及lowerBits/roundsOffset/metadataVersion/tokenBegin各8B。StateIOVersion=2防止旧packet混装；CorePlan版本不变。
+不变。私有ABI packet240B，cu/plan/state/lowerBits/countsOffset偏移分别为48/80/168/200/232B；StateIOVersion=3、常驻metadataVersion=2及execution_policy=532防止旧packet/cache混装。公开42/4参数未变。常驻两条chunk计数各占独立128B缓存行，位于512B预留区。
 
 ### 状态端点
 
 可选初态为FP32接口。启动时AIV将KV/VK初态转换到workspace中的canonical KV BF16缓存，全部MTE3退休后参加原有初始化SyncAll；Cube按seq/head/V band加载真实seed，三段切换重载对应seq。H4 cu原有Vector状态通路也按seq/head/band/lane读取该缓存。没有新增数学launch或更改热循环递推精度。
 
-末态从每个sequence最后chunk的真实BF16快照导出FP32。KV直接写输出；VK先写canonical FP32缓存，所有writer退休并统一SyncAll后由AIV转置到独立输出。初态只读，输入/输出/workspace范围相互校验。新增空间仅为初态缓存`Nseq*H*32768`字节及VK导出缓存`Nseq*H*65536`字节，端点独立UB峰值145KiB，小于原有192640字节峰值。S00跳过端点搬运与额外导出同步。FP32是接口dtype，不是FP32主状态精度保证。
+末态从每个sequence最后chunk的真实BF16快照导出FP32。专用路线的KV直接写输出，VK通过canonical FP32缓存转置；常驻通用路线先把真实末态写canonical BF16表，最终AIV一次Cast/可选Gather写独立FP32 KV/VK输出。S11仅在本band初态读已退休后复用自己的BF16 seed表，S01单独分配BF16表；不覆盖只读的公开FP32初态。输入/输出/workspace范围相互校验。每份BF16表为`Nseq*H*32768`字节；专用VK额外FP32缓存为`Nseq*H*65536`字节，常驻路线不需要该FP32中间表。常驻端点UB峰值161KiB，低于原192640字节上限。S00跳过端点搬运与额外导出同步。FP32是接口dtype，不是FP32主状态精度保证。
 
 原生尾块把实际有效行数传入gate准备：在激活之后、prefix扫描之前将补齐行的log-decay置零。这样末态停在最后一个有效token，补齐行不会额外衰减状态。whole路径默认32行；无额外launch或workspace。该修订会改变部分尾块attention的舍入，必须使用原CPU FP64标杆复核，不能继承旧尾块的输出字节证明。
 
@@ -206,7 +207,7 @@ C64每call先sum连续三task；新调用全部task计入，不扣tail/初始化
 各FINAL20已验；状态版本A2完成20项输出覆盖、48项原mixed及真实recurrent接续，A3本轮因公钥认证失败未验。真实A2/A3范围分别记录，24/48、ATK/MSS和额外wait因果
 诊断不冒充通过。失败保留精确版本与原始材料；旧S2工作树/包/输入/黄金不覆盖。
 
-内部SDK属性`execution_policy=276`为唯一定值的保留缓存身份，L0只传编译期常量，Host独立拒绝其他值。
+内部SDK属性`execution_policy=532`为唯一定值的保留缓存身份，L0只传编译期常量，Host独立拒绝其他值。
 它进入INFER_SHAPE/launcher OP_ATTR以及原有L2 DFX身份，Python/dispatcher/42参数ACLNN均不暴露它，也不能用它选择24核。
 这使固定策略版本在两层缓存中显式可见；24编译实例仍不可经公开请求自动选中。
 
@@ -273,85 +274,16 @@ results; it is not a new algorithm or performance optimization.
 
 Python只解析默认值、将列表metadata转为Host tensor表示并路由；已有tensor不转换dtype、不连续化、不D2H。Stable只分配attention、查询真实格式及组装descriptor/stream，所有请求完整传给ACLNN。ACLNN第一段统一校验42参数、metadata真实placement/offset与固定能力；校验完成后才探测SDK缓存。三个输出/recompute bool均在L2显式拒绝非默认值。数值内核、CorePlan、槽位与同步协议未改。
 
-### H8 tail direct-store experiment (2026-12-09, not promoted)
+### 常驻通用流水的租约和状态边界
 
-This independent trial starts from PR `3c6079b5`, without the score-order trial.
-Only the H8 dense-tail body (also used by general H8 sequence rounds) changes its
-attention output path. The complete 32-row MMAD and all BF16 rounding remain.
-FIX writes `validRows` directly to the public output with source NZ stride 32,
-N=64 per value band and destination stride H*128. Whole chunks still store 32
-rows. The final partial chunk stores only 1..31 rows at `begin+32*local`.
+常驻17/18复用已验Prepare、score、Solve及V64 CubeCorr数值body。H4的short/long数学标志按真实span选取，H8保持原标志；不会按整个T错误选择某条短序列的计算顺序。每个head/chunk只生产一次factor和score，由两个V64 band共享。两band都完成实际GM最后读之后才归还FREE，保留完整L1 FIX_MTE1/FIX_MTE2和L0退休保护。
 
-The two value bands own disjoint 64-column intervals; heads, tokens and general
-rounds own disjoint public output intervals. Original FIX_MTE1/FIX_MTE2/FIX_M
-retirement and the post-consumer gang join remain. The AIV tail-output copy is removed only
-for this body. Tail input padding, state recurrence/export, all flags, workspace
-sizes and other routes are unchanged. No new launch or buffer is introduced.
+H4的`owner=stripe*4+head`，真实seq按奇偶属于stripe；H8的owner就是head。AIV按两条总chunk计数平衡枚举job；查找真实cu时只维护自己的单调游标。owner-local chunk/slot/epoch不断续，真实`local==0`时加载对应seq/head/band初态，末chunk存对应真实seq的BF16快照。输出使用原BSND stride和真实有效行数；不能把不同sequence拼到一个数学chunk。初始化及最终全局join包含全部actor，空job actor也参加。
 
-The current A2 CANN 9.2 dav_c220 Fixpipe implementation passes mSize separately
-from srcStride to NZ2ND; valid-row output must retain the original full source
-stride. The SDK implementation and official parameter references are retained
-in the external task evidence. This is an output-traffic hypothesis, not a claim
-that Vector or FIX is saturated: the current C20 Ns64 path repeats the tail-output
-copy once per sequence, while C10 T33 is sensitive to a few microseconds.
+record仍180KiB，raw tail借用原Delta中的84..124.125KiB，不覆盖148KiB起的Gamma/state区；beta/gamma metadata在独立1KiB区。GM raw lease受原slot的FREE保护，不分配Nseq大小的尾块表。调试journal和workspace marker在测量对象中编译关闭，FULL验收检查整个workspace中不存在marker。
 
-First verify T1/T33 and short/long/odd-start/many-sequence tails against PR output
-and state bytes, repeated/poison outputs, then original mixed/FP64 on the exact
-same inputs. Measure full warm2/repeat5 A/B in both orders, retain every raw CSV,
-and run all general20 before any adoption. No precision threshold or interface
-changes are permitted; unsupported results or regressions remain unpromoted.
+### 性能验证范围
 
-V1 (`eddac2ef`) passed C10/C14/C20 output and state byte checks, but same-input
-ABBA showed no robust S11 gain (-1.43%/-0.72%/-0.11%). It remains unpromoted.
-V2 changes only the now-redundant export join: after direct FIX output there is
-no work between the unconditional post-consumer SyncAll and the conditional
-export SyncAll. The first join already follows all consumer FIX retirement and
-is sufficient for ExportVector's auxiliary-state reads. Remove only the second
-join. GeneralRun's join before the next round and the root KV/VK transpose join
-remain. Both S00/S11 and poison/offset/canary tests must be repeated; gain from
-this complete endpoint design is still a measurement hypothesis.
+当前可用实测为A2 Ascend910B3V1、真实20AIC/40AIV、CANN9.2。24/48仅模板编译/CPU协议模型，A3本轮未测。原20项同时覆盖S00和非零FP32 VK S11，完整公共入口O/state字节绑定当前PR，沿原FP64/case508 mixed精度；未改原阈值、dtype、舍入或数学顺序。原KV/VK、独立初/末态、owner切换、tail、slot wrap、poison和输入只读另做实际端点回归。
 
-### Combined endpoint / supply trial (2026-12-10, not promoted)
-
-Tail V2 (`9c43fbdc`) passed identical-output/state smoke, 20 synchronized direct
-ACLNN KV/VK poison/offset/canary requests and same-input warm2/repeat5 ABBA.
-Representative S11 gains were C10 +4.99%, C14 +1.66%, C20 +1.20%; untouched
-C08 control -0.06%. The failed earlier poison scripts lacked the required
-Torch-task-queue synchronization before a foreign ACL launch (and initially
-reused a consumed public executor). Those failures remain diagnostic evidence,
-not precision results. Requery per invocation and synchronize fills before ACL.
-
-This integration adds the independently tested current-score-ready eligibility
-to H8 legacy-three-sequence policies 6/7 and 14. Only when current score is not
-ready may the original optional future Prepare run; policy 13 keeps its original
-short-tail lookahead. Real Solve joins, FREE, DSB, slots and math do not change.
-The eligible-score trial `858af7c0` was byte-equal to frozen PR across all20 and
-showed C08 S11 +3.64% in full-matrix forward/reverse controls. Its T33 full-matrix
-timing regression was not reproduced in same-prefix ABBA; all raw are kept.
-
-The two changes affect disjoint pipeline bodies. Their isolated timings are not
-added or used as combined results. Build the complete combined package and run
-all20 S00/S11 against same-session PR and C64 full P/H/F, both orders; enforce
-unchanged precision, actual library/source identity and per-case regression
-limits before adoption. Evidence is external in performance-roofline-20261209.
-
-
-### Persistent generic R1 (unpromoted, design V2)
-
-New internal17/18 target previously generic H4/H8 requests, preserving original8
-native paths and BF16 recurrence. Eight virtual owner-heads/two V64 bands use
-16state+4score AIC/40AIV on measured20/40. H4 even/odd sequence stripes and H8's
-single stripe retain owner-local epochs across real sequence reset.
-
-Complete design/source evidence: external PERSISTENT_GENERAL_R1_IMPLEMENTATION.md.
-Packet240/countsOffset232 retains old offsets, StateIO3/privatepolicy532; real cu
-is immutable GM. Preserve two-band last-reader credits, per-record unused Delta
-raw-tail bounded by State, H4 short/long and H8 arithmetic flags, BF16 seed/final
-alias after seed retirement, and one final KV/VK conversion. First build is a
-metadata/raw-pack diagnostic, not complete forward or performance. Pending all
-hardware gates; no speedup,24 board validation or90% Vector claim.
-
-
-### Development candidate: persistent generic owners (not promoted)
-
-The measured17618 full fallback remains frozen. D0 and D1 validated private240-byte Packet, two counts in512-byte workspace, eight owner-head chains, two V64 bands and eight leased slots; genericH4 uses even/odd sequence stripes, genericH8 one stripe. Original native routes remain. D1 preserves all Prepare/score/Solve arithmetic and passed actual component byte comparisons including wrap and per-span H4 short/long choice. Next full consumer reuses the existing V64 CubeCorr arithmetic/events, resets numeric seed at true sequence starts while keeping owner-local epoch/parity, writes real valid rows with actualH stride, snapshots BF16 last state to canonical KV table and converts once to FP32 KV/VK after one final gang join. No per-sequence launch/join, no changed math/dtype. S11 final aliases only its own retired BF16 seed band. Diagnostic journal in unused ring D and optional counts marker are temporary, disabled before performance; no diagnostic output header in full execution. Local design/acceptance details are archived externally in PERSISTENT_D2_FULL_CONSUMER.md. Whole attention/state precision, original20 and full performance are not yet proven for this candidate.
+正式耗时只用trace-off/ai-core-off，warm2/repeat5，PR/上一最佳/候选/C64正反顺序；C64每call连续Prepare/H/Finalize先sum再median。Python同步wall、setup、workspace分别记录。PMU独立采集，保留op_summary CSV和SDK原始逐核字节；AIC仅context aggregate时不能伪造score/state物理核映射，也不能把Vector忙碌率当峰值算力或唯一bound。全部逐case数值、失败候选和证据索引外置于performance-roofline-20261209，本文件不以历史局部倍率代替完整验收。
