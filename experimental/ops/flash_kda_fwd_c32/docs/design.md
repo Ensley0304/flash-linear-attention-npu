@@ -310,3 +310,27 @@ is sufficient for ExportVector's auxiliary-state reads. Remove only the second
 join. GeneralRun's join before the next round and the root KV/VK transpose join
 remain. Both S00/S11 and poison/offset/canary tests must be repeated; gain from
 this complete endpoint design is still a measurement hypothesis.
+
+### Combined endpoint / supply trial (2026-12-10, not promoted)
+
+Tail V2 (`9c43fbdc`) passed identical-output/state smoke, 20 synchronized direct
+ACLNN KV/VK poison/offset/canary requests and same-input warm2/repeat5 ABBA.
+Representative S11 gains were C10 +4.99%, C14 +1.66%, C20 +1.20%; untouched
+C08 control -0.06%. The failed earlier poison scripts lacked the required
+Torch-task-queue synchronization before a foreign ACL launch (and initially
+reused a consumed public executor). Those failures remain diagnostic evidence,
+not precision results. Requery per invocation and synchronize fills before ACL.
+
+This integration adds the independently tested current-score-ready eligibility
+to H8 legacy-three-sequence policies 6/7 and 14. Only when current score is not
+ready may the original optional future Prepare run; policy 13 keeps its original
+short-tail lookahead. Real Solve joins, FREE, DSB, slots and math do not change.
+The eligible-score trial `858af7c0` was byte-equal to frozen PR across all20 and
+showed C08 S11 +3.64% in full-matrix forward/reverse controls. Its T33 full-matrix
+timing regression was not reproduced in same-prefix ABBA; all raw are kept.
+
+The two changes affect disjoint pipeline bodies. Their isolated timings are not
+added or used as combined results. Build the complete combined package and run
+all20 S00/S11 against same-session PR and C64 full P/H/F, both orders; enforce
+unchanged precision, actual library/source identity and per-case regression
+limits before adoption. Evidence is external in performance-roofline-20261209.

@@ -1879,7 +1879,11 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
         }
         bool nextPrepared=false;
         const uint32_t next=f+SupplyCount;
-        if(next<8*chunks){
+        // A ready current score can release its consumer before another full
+        // Prepare. Keep lookahead only while that score is still pending.
+        // This is a nonblocking observation; SolveOne retains the real join.
+        if(next<8*chunks && AscendC::ReadGmBypassDCache<int32_t>(
+            PcSolveEpochPtr(flags,2*Tasks,j.local%4,2*j.task+1))<int32_t(j.local/4+1)){
             const auto future=CuSplitSchedule::Decode(next,firstCut,shortChunks);
             bool free=true;
             if(future.local>=4)for(uint32_t lane=0;lane<2;++lane)
@@ -3671,7 +3675,11 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
         }
         bool nextPrepared=false;
         const uint32_t next=f+SupplyCount;
-        if(next<8*chunks){
+        // Short-tail policy keeps its measured legacy lookahead. Long-tail
+        // releases a ready current Solve before another full Prepare.
+        // This is a nonblocking observation; SolveOne retains the real join.
+        if(next<8*chunks && (FLASH_KDA_C32_ROUTE==13 || AscendC::ReadGmBypassDCache<int32_t>(
+            PcSolveEpochPtr(flags,2*Tasks,j.local%4,2*j.task+1))<int32_t(j.local/4+1))){
             const auto future=CuSplitSchedule::Decode(next,firstCut,shortChunks);
             bool free=true;
             if(future.local>=4)for(uint32_t lane=0;lane<2;++lane)
