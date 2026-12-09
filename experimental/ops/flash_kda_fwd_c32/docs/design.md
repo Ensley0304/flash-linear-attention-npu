@@ -350,3 +350,8 @@ raw-tail bounded by State, H4 short/long and H8 arithmetic flags, BF16 seed/fina
 alias after seed retirement, and one final KV/VK conversion. First build is a
 metadata/raw-pack diagnostic, not complete forward or performance. Pending all
 hardware gates; no speedup,24 board validation or90% Vector claim.
+
+
+### Development candidate: persistent generic owners (not promoted)
+
+The measured17618 full fallback remains frozen. D0 and D1 validated private240-byte Packet, two counts in512-byte workspace, eight owner-head chains, two V64 bands and eight leased slots; genericH4 uses even/odd sequence stripes, genericH8 one stripe. Original native routes remain. D1 preserves all Prepare/score/Solve arithmetic and passed actual component byte comparisons including wrap and per-span H4 short/long choice. Next full consumer reuses the existing V64 CubeCorr arithmetic/events, resets numeric seed at true sequence starts while keeping owner-local epoch/parity, writes real valid rows with actualH stride, snapshots BF16 last state to canonical KV table and converts once to FP32 KV/VK after one final gang join. No per-sequence launch/join, no changed math/dtype. S11 final aliases only its own retired BF16 seed band. Diagnostic journal in unused ring D and optional counts marker are temporary, disabled before performance; no diagnostic output header in full execution. Local design/acceptance details are archived externally in PERSISTENT_D2_FULL_CONSUMER.md. Whole attention/state precision, original20 and full performance are not yet proven for this candidate.
