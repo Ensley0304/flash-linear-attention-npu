@@ -20,8 +20,8 @@ __aicore__ inline void PrepareRounds(GM_ADDR cu,GM_ADDR config,GM_ADDR frames,ui
     AscendC::GlobalTensor<uint64_t> source,destination;
     source.SetGlobalBuffer(reinterpret_cast<__gm__ uint64_t*>(config));
     AscendC::GlobalTensor<int64_t> boundaries;boundaries.SetGlobalBuffer(reinterpret_cast<__gm__ int64_t*>(cu));
-    AscendC::DataCopyExtParams packetCopy{1,232,0,0,0};
-    AscendC::DataCopyPadExtParams<uint64_t> packetPad{true,0,3,0};
+    AscendC::DataCopyExtParams packetCopy{1,240,0,0,0};
+    AscendC::DataCopyPadExtParams<uint64_t> packetPad{true,0,2,0};
     AscendC::DataCopyPad(packet,source,packetCopy,packetPad);
     AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
     for(uint32_t seq=worker;seq<sequences;seq+=2*ActiveAic) {
@@ -1290,4 +1290,50 @@ __aicore__ inline void ExportVector(GM_ADDR workspace,GM_ADDR final,uint32_t hea
 #endif
 }
 
+#endif
+
+
+#if (FLASH_KDA_C32_ROUTE==17 || FLASH_KDA_C32_ROUTE==18) && defined(__DAV_C220_VEC__)
+namespace KdaForward::Arch22::Chunk32::Persistent {
+// Only data movement: the numerical pipeline reads this leased one-head view.
+template<class T>
+__aicore__ inline void PackRows(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    GM_ADDR input,GM_ADDR destination,const Job& job) {
+    auto tile=ub.GetWithOffset<T>(32*128,WorkUb);
+    AscendC::GlobalTensor<T> source,target;
+    source.SetGlobalBuffer(reinterpret_cast<__gm__ T*>(input));
+    target.SetGlobalBuffer(reinterpret_cast<__gm__ T*>(destination));
+    AscendC::Duplicate(tile,static_cast<T>(0),32*128);
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(0);
+    AscendC::DataCopyExtParams copy{uint16_t(job.rows),uint32_t(128*sizeof(T)),uint32_t((RealHeads-1)*128*sizeof(T)),0,0};
+    AscendC::DataCopyPadExtParams<T> pad{false,0,0,static_cast<T>(0)};
+    AscendC::DataCopyPad(tile,source[(uint64_t(job.token)*RealHeads+job.head)*128],copy,pad);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE3>(0);
+    AscendC::DataCopy(target,tile,32*128);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
+}
+__aicore__ inline void PackRawTail(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR record,const Job& job) {
+    PackRows<bfloat16_t>(ub,q,record+RawQ,job);PackRows<bfloat16_t>(ub,k,record+RawK,job);
+    PackRows<bfloat16_t>(ub,v,record+RawV,job);PackRows<float>(ub,g,record+RawG,job);
+    auto raw=ub.GetWithOffset<float>(32*RealHeads,WorkUb+16*KiB);
+    auto index=ub.GetWithOffset<uint32_t>(32,WorkUb+18*KiB);
+    auto packed=ub.GetWithOffset<float>(32,WorkUb+20*KiB);
+    AscendC::Duplicate(raw,0.0F,32*RealHeads);
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(0);
+    AscendC::GlobalTensor<float> source,target;
+    source.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(beta));target.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(record+RawBeta));
+    AscendC::DataCopyExtParams copy{1,uint32_t(job.rows*RealHeads*sizeof(float)),0,0,0};
+    AscendC::DataCopyPadExtParams<float> pad{true,0,uint8_t((8-(job.rows*RealHeads)%8)%8),0.0F};
+    AscendC::DataCopyPad(raw,source[uint64_t(job.token)*RealHeads],copy,pad);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    for(uint32_t row=0;row<32;++row)index.SetValue(row,(row*RealHeads+job.head)*sizeof(float));
+    AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+    AscendC::Gather(packed,raw,index,0,32);
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::DataCopy(target,packed,32);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+}
+} // namespace KdaForward::Arch22::Chunk32::Persistent
 #endif

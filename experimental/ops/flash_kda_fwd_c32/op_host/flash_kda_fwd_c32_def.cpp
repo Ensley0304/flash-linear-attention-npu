@@ -1,3 +1,4 @@
+#include "flash_kda_fwd_c32_contract.h"
 // Copyright (c) 2026. SPDX-License-Identifier: BSD-3-Clause
 #include "register/op_def_registry.h"
 
@@ -34,7 +35,7 @@ public:
         this->Attr("allow_neg_eigval").AttrType(OPTIONAL).Bool(false);
         this->Attr("use_exp2").AttrType(OPTIONAL).Bool(true);
         // Reserved internal cache identity, not a customer core-count control.
-        this->Attr("execution_policy").AttrType(OPTIONAL).Int(276);
+        this->Attr("execution_policy").AttrType(OPTIONAL).Int(FlashKdaC32Contract::PolicyIdentity);
         this->Attr("output_final_state").AttrType(OPTIONAL).Bool(false);
         OpAICoreConfig config;
         config.DynamicCompileStaticFlag(true).DynamicFormatFlag(true).DynamicRankSupportFlag(true)

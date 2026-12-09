@@ -37,6 +37,7 @@ TILING_DATA_FIELD_DEF(uint64_t,lowerBits);
 TILING_DATA_FIELD_DEF(uint64_t,roundsOffset);
 TILING_DATA_FIELD_DEF(uint64_t,metadataVersion);
 TILING_DATA_FIELD_DEF(uint64_t,tokenBegin);
+TILING_DATA_FIELD_DEF(uint64_t,countsOffset);
 END_TILING_DATA_DEF;
 REGISTER_TILING_DATA_CLASS(FlashKdaFwdC32,FlashKdaFwdC32TilingData)
 struct FlashKdaFwdC32CompileInfo {};
@@ -146,8 +147,18 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
         packet.roundsOffset=FlashKdaC32Tail::Align512(userBytes);
         userBytes=packet.roundsOffset+sequences*256;
     }
+    const bool persistent=variant==FlashKdaC32Plan::Variant::H4Persistent || variant==FlashKdaC32Plan::Variant::H8Persistent;
+    if(persistent) {
+        packet.metadataVersion=2;
+        packet.countsOffset=FlashKdaC32Plan::WorkspaceBytes(variant)-512;
+    }
     if(config.hasInitial){packet.state.seedOffset=userBytes;userBytes+=sequences*uint64_t(heads)*32768;}
-    if(config.exportState && *stateVFirst){packet.state.finalOffset=userBytes;userBytes+=sequences*uint64_t(heads)*65536;}
+    if(config.exportState && persistent) {
+        // Snapshot canonical BF16; each band's seed read has retired before
+        // its own final overwrite. Public initial FP32 is a separate buffer.
+        packet.state.finalOffset=config.hasInitial ? packet.state.seedOffset:userBytes;
+        if(!config.hasInitial)userBytes+=sequences*uint64_t(heads)*32768;
+    } else if(config.exportState && *stateVFirst){packet.state.finalOffset=userBytes;userBytes+=sequences*uint64_t(heads)*65536;}
 
     auto* raw=context->GetRawTilingData();auto* workspace=context->GetWorkspaceSizes(1);
     if(raw==nullptr || raw->GetCapacity()<sizeof(packet) || workspace==nullptr) {

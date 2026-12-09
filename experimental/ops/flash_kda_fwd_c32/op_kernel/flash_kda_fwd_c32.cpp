@@ -12,13 +12,13 @@ __global__ __aicore__ void flash_kda_fwd_c32(
     GM_ADDR dt,GM_ADDR initial,GM_ADDR cu,GM_ADDR chunkIndices,GM_ADDR output,GM_ADDR final,GM_ADDR workspace,GM_ADDR tiling)
 {
     KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIC_1_2);
-    static_assert(NATIVE_VARIANT>=1 && NATIVE_VARIANT<=16);
+    static_assert(NATIVE_VARIANT>=1 && NATIVE_VARIANT<=18);
     static_assert(ACTIVE_AIC==20 || ACTIVE_AIC==24);
 #if defined(__NPU_ARCH__) && __NPU_ARCH__ == 2201
     (void)chunkIndices;
     GM_ADDR userWorkspace=AscendC::GetUserWorkspace(workspace);
     const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(tiling);
-    if(packet->state.version!=FlashKdaC32Core::StateIOVersion || packet->metadataVersion!=1)return;
+    if(packet->state.version!=FlashKdaC32Core::StateIOVersion || packet->metadataVersion!=(NATIVE_VARIANT>=17 ? 2:1))return;
     const float lower=*reinterpret_cast<const __gm__ float*>(tiling+200);
     const uint32_t states=uint32_t(packet->sequences*packet->heads);
     GM_ADDR seed=initial;
@@ -30,7 +30,12 @@ __global__ __aicore__ void flash_kda_fwd_c32(
     }
     GM_ADDR stateOutput=packet->exportState && packet->state.valueFirst ? userWorkspace+packet->state.finalOffset:final;
 
-    if constexpr(NATIVE_VARIANT>=15) {
+    if constexpr(NATIVE_VARIANT>=17) {
+        // Private D0 diagnostic: full numerical pipeline is not enabled.
+        if constexpr(NATIVE_VARIANT==17)FlashKdaC32::H4Persistent::Probe<ACTIVE_AIC>(q,k,v,g,beta,cu,userWorkspace,output,tiling);
+        else FlashKdaC32::H8Persistent::Probe<ACTIVE_AIC>(q,k,v,g,beta,cu,userWorkspace,output,tiling);
+    }
+    else if constexpr(NATIVE_VARIANT>=15) {
 #if defined(__DAV_C220_VEC__)
         FlashKdaC32StateIO::PrepareRounds<ACTIVE_AIC>(cu,tiling,userWorkspace+packet->roundsOffset,uint32_t(packet->sequences));
 #endif
@@ -94,7 +99,7 @@ __global__ __aicore__ void flash_kda_fwd_c32(
         FlashKdaC32::H8VarlenLongTail::Run<ACTIVE_AIC>(
             q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
     }
-    if(packet->exportState && packet->state.valueFirst) {
+    if constexpr(NATIVE_VARIANT<=16) if(packet->exportState && packet->state.valueFirst) {
         // Run's endpoint writers have retired MTE3. Join the entire gang
         // before any worker transposes a different head's final matrix.
         AscendC::SyncAll<false>();

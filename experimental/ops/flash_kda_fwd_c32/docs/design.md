@@ -334,3 +334,19 @@ added or used as combined results. Build the complete combined package and run
 all20 S00/S11 against same-session PR and C64 full P/H/F, both orders; enforce
 unchanged precision, actual library/source identity and per-case regression
 limits before adoption. Evidence is external in performance-roofline-20261209.
+
+
+### Persistent generic R1 (unpromoted, design V2)
+
+New internal17/18 target previously generic H4/H8 requests, preserving original8
+native paths and BF16 recurrence. Eight virtual owner-heads/two V64 bands use
+16state+4score AIC/40AIV on measured20/40. H4 even/odd sequence stripes and H8's
+single stripe retain owner-local epochs across real sequence reset.
+
+Complete design/source evidence: external PERSISTENT_GENERAL_R1_IMPLEMENTATION.md.
+Packet240/countsOffset232 retains old offsets, StateIO3/privatepolicy532; real cu
+is immutable GM. Preserve two-band last-reader credits, per-record unused Delta
+raw-tail bounded by State, H4 short/long and H8 arithmetic flags, BF16 seed/final
+alias after seed retirement, and one final KV/VK conversion. First build is a
+metadata/raw-pack diagnostic, not complete forward or performance. Pending all
+hardware gates; no speedup,24 board validation or90% Vector claim.

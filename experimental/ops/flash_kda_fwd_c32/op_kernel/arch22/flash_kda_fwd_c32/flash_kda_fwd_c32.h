@@ -1,7 +1,7 @@
 // Copyright (c) 2026. SPDX-License-Identifier: BSD-3-Clause
 // Complete C32 pipeline. Configurations instantiate shared bodies without
 // duplicating source files; the private prefix retains stable symbols for codegen comparison.
-// Re-entrant includes below are bounded to the fourteen supported policies.
+// Re-entrant includes below are bounded to the named numerical policies.
 #if !defined(FLASH_KDA_C32_ROUTE)
 #ifndef FLASH_KDA_C32_PIPELINE_H
 #define FLASH_KDA_C32_PIPELINE_H
@@ -350,6 +350,57 @@ __aicore__ inline void GeneralRun(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADD
     }
 }
 }
+// persistent-generic-h4 (D0 metadata probe only)
+#define FLASH_KDA_C32_ROUTE 17
+#define FLASH_KDA_C32_PREFIX FLC32V17_
+#define KDA_C32_PREPARE_QK_BATCH true
+#define KDA_C32_FACTOR_SUB_BATCH true
+#define KDA_C32_INDEPENDENT_Y_INPUTS true
+#define KDA_C32_SCORE_ORDER 1
+#define KDA_C32_NEXT_INPUT_POLICY 0
+#define KDA_D_BRIDGE_BF16 true
+#define KDA_NATIVE_VALUE_BANDS 2
+#define KDA_C32_Y_FULL_FIX true
+#define KDA_NATIVE_TRACE false
+#define KDA_NATIVE_PACKED_GAMMA true
+#define KDA_NATIVE_V_BATCH false
+#define KDA_NATIVE_MERGED_READY false
+#define KDA_NATIVE_PACK_V false
+#define KDA_NATIVE_SINGLE_FREE false
+#define KDA_C32_GATE_INPUT_BATCH true
+#define KDA_NATIVE_GATE_PREINDEX false
+#define KDA_C32_GATE_PREFIX_REPEAT_SCAN false
+#include "flash_kda_fwd_c32.h"
+#undef FLASH_KDA_C32_ROUTE
+
+// persistent-generic-h8 (D0 metadata probe only)
+#define FLASH_KDA_C32_ROUTE 18
+#define FLASH_KDA_C32_PREFIX FLC32V18_
+#define KDA_C32_PREPARE_QK_BATCH true
+#define KDA_C32_FACTOR_SUB_BATCH true
+#define KDA_C32_INDEPENDENT_Y_INPUTS false
+#define KDA_C32_SCORE_ORDER 1
+#define KDA_C32_NEXT_INPUT_POLICY 0
+#define KDA_D_BRIDGE_BF16 true
+#define KDA_NATIVE_VALUE_BANDS 2
+#define KDA_C32_Y_FULL_FIX true
+#define KDA_NATIVE_TRACE false
+#define KDA_NATIVE_PACKED_GAMMA true
+#define KDA_NATIVE_V_BATCH false
+#define KDA_NATIVE_MERGED_READY false
+#define KDA_NATIVE_PACK_V false
+#define KDA_NATIVE_SINGLE_FREE false
+#define KDA_C32_GATE_INPUT_BATCH true
+#define KDA_NATIVE_GATE_PREINDEX false
+#define KDA_C32_GATE_PREFIX_REPEAT_SCAN true
+#include "flash_kda_fwd_c32.h"
+#undef FLASH_KDA_C32_ROUTE
+
+namespace FlashKdaC32 {
+namespace H4Persistent=FLC32V17_KdaForward::FLC32V17_Arch22::FLC32V17_Chunk32::Persistent;
+namespace H8Persistent=FLC32V18_KdaForward::FLC32V18_Arch22::FLC32V18_Chunk32::Persistent;
+}
+
 #endif // FLASH_KDA_C32_PIPELINE_H
 #else // instantiate one configuration
 // Instantiate shared headers under the selected configuration namespace.
@@ -3920,6 +3971,54 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #endif
 
 // Every include guard and configuration flag is local to one instantiation.
+
+#if FLASH_KDA_C32_ROUTE==17 || FLASH_KDA_C32_ROUTE==18
+namespace KdaForward::Arch22::Chunk32::Persistent {
+// D0 only. Bounded metadata/raw-pack proof, never complete attention timing.
+template<uint32_t ActiveAic>
+__aicore__ inline void Probe(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
+    GM_ADDR cu,GM_ADDR workspace,GM_ADDR output,GM_ADDR config) {
+    static_assert(FlashKdaC32Core::PersistentMetadataProbe);
+    const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
+    FlashKdaC32::H8DenseTail::Initialize<ActiveAic>(workspace,Owners);
+#if defined(__DAV_C220_VEC__)
+    CountSequences(workspace,config,cu);
+#endif
+    AscendC::SyncAll<false>();
+    const Counts counts=ReadCounts(workspace,config);
+    const bool valid=packet->heads==RealHeads && packet->sequences>0 && cu!=nullptr &&
+        counts.first+counts.second>0 && counts.first<=Slots && counts.second<=Slots;
+#if defined(__DAV_C220_VEC__)
+    const uint32_t worker=AscendC::GetBlockIdx();
+    if(valid) {
+        AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,68*KiB);
+        Cursor cursors[2]={{0,0},{1,0}};
+        for(uint32_t f=worker;f<RealHeads*(counts.first+counts.second);f+=2*ActiveAic) {
+            Job job=Decode(f,counts);job=Locate(job,cu,uint32_t(packet->sequences),cursors[job.stripe]);
+            GM_ADDR record=Record(workspace,job);
+            if(job.rows>0 && job.rows<32)PackRawTail(ub,q,k,v,g,beta,record,job);
+            const uint64_t fields[8]={f,job.owner,job.local,job.sequence,job.realLocal,job.token,job.rows,job.local/Slots+1};
+            for(uint32_t i=0;i<8;++i)AscendC::WriteGmBypassDCache<uint64_t>(reinterpret_cast<__gm__ uint64_t*>(record+D)+i,fields[i]);
+            AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        }
+    }
+#endif
+    AscendC::SyncAll<false>();
+#if defined(__DAV_C220_VEC__)
+    if(worker==0) {
+        const uint64_t header[16]={0x4b444150524f4245ULL,sizeof(FlashKdaC32Core::Packet),RealHeads,
+            counts.first,counts.second,packet->sequences,reinterpret_cast<uint64_t>(workspace),packet->countsOffset,
+            packet->state.seedOffset,packet->hasInitial,packet->exportState,packet->state.finalOffset,
+            RealHeads*(counts.first+counts.second),valid?0ULL:1ULL,532,packet->metadataVersion};
+        for(uint32_t i=0;i<16;++i)AscendC::WriteGmBypassDCache<uint64_t>(reinterpret_cast<__gm__ uint64_t*>(output)+i,header[i]);
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+    }
+#endif
+}
+} // namespace KdaForward::Arch22::Chunk32::Persistent
+#endif
+
+
 #undef KDA_BRIDGE_STATE_TRACE
 #undef KDA_C32_BULK_COPY
 #undef KDA_C32_FACTOR_SUB_BATCH

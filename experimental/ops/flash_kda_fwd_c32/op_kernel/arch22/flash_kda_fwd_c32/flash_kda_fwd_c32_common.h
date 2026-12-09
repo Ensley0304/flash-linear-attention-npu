@@ -51,16 +51,18 @@ struct Plan {
 };
 struct StateIO {uint64_t version,valueFirst,seedOffset,finalOffset;};
 // Endpoint + packet ABI revision; the persistent numerical state is still BF16.
-constexpr uint64_t StateIOVersion=2;
+constexpr uint64_t StateIOVersion=3;
+// Private D0 build only: no attention/performance acceptance is implied.
+constexpr bool PersistentMetadataProbe=true;
 struct Packet {
     uint64_t heads,chunks,dual,hasInitial,exportState,sequences;
     int64_t cu[4];
     Plan plan;
     FlashKdaC32Core::StateIO state;
-    uint64_t lowerBits,roundsOffset,metadataVersion,tokenBegin;
+    uint64_t lowerBits,roundsOffset,metadataVersion,tokenBegin,countsOffset;
 };
-static_assert(sizeof(Plan)==88 && sizeof(Packet)==232 &&
-    offsetof(Packet,cu)==48 && offsetof(Packet,plan)==80 && offsetof(Packet,state)==168 && offsetof(Packet,lowerBits)==200);
+static_assert(sizeof(Plan)==88 && sizeof(Packet)==240 &&
+    offsetof(Packet,cu)==48 && offsetof(Packet,plan)==80 && offsetof(Packet,state)==168 && offsetof(Packet,lowerBits)==200 && offsetof(Packet,countsOffset)==232);
 
 constexpr Plan Geometry(Family family,uint64_t active)
 {
@@ -113,7 +115,8 @@ enum class Variant : uint32_t {
     None=0, H4DenseShort, H4DenseLong, H4CuShort, H4CuLong,
     H8Dense, H8CuShort, H8CuLong,
     H4DenseTailShort, H4DenseTailLong, H4CuTailShort, H4CuTailLong,
-    H8DenseTail, H8CuTailShort, H8CuTailLong, H4General, H8General
+    H8DenseTail, H8CuTailShort, H8CuTailLong, H4General, H8General,
+    H4Persistent, H8Persistent
 };
 
 // Only raw shape/sequence metadata; the kernel produces all mathematical data.
@@ -149,7 +152,7 @@ inline Variant Select(uint64_t tokens,uint64_t heads,const int64_t* cu,size_t si
         cu[1]>0 && cu[1]<cu[2] && cu[2]<static_cast<int64_t>(tokens) &&
         cu[3]==static_cast<int64_t>(tokens);
     const bool varlen=three && FlashKdaC32Tail::Ceil32(cu[1])+FlashKdaC32Tail::Ceil32(cu[2]-cu[1])<=FlashKdaC32Tail::Ceil32(tokens-cu[2]);
-    if (!dense && !varlen) return heads==4 ? Variant::H4General:Variant::H8General;
+    if (!dense && !varlen) return heads==4 ? Variant::H4Persistent:Variant::H8Persistent;
     const bool tail=tokens%32!=0 || (varlen && (cu[1]%32!=0 || cu[2]%32!=0));
     if (heads==4) {
         if (tail) {
@@ -174,6 +177,7 @@ inline uint64_t WorkspaceBytes(Variant variant)
         case Variant::H4General:
         case Variant::H4DenseTailShort: case Variant::H4DenseTailLong: return FlashKdaC32Tail::Layout<4,1,7502336>::Bytes;
         case Variant::H4CuTailShort: case Variant::H4CuTailLong: return FlashKdaC32Tail::Layout<4,3,10453760>::Bytes;
+        case Variant::H4Persistent:case Variant::H8Persistent:return 14969856+512;
         case Variant::H8General:
         case Variant::H8DenseTail: return FlashKdaC32Tail::Layout<8,1,14969856>::Bytes;
         case Variant::H8CuTailShort: case Variant::H8CuTailLong: return FlashKdaC32Tail::Layout<8,3,20880896>::Bytes;
@@ -189,7 +193,8 @@ inline bool MakeConfig(Variant variant,uint64_t tokens,uint64_t heads,
     if(size) {
         config.chunks=0;
         for(size_t i=0;i+1<size;++i)config.chunks+=FlashKdaC32Tail::Ceil32(uint64_t(cu[i+1]-cu[i]));
-        if(size==4 && variant!=Variant::H4General && variant!=Variant::H8General)
+        if(size==4 && variant!=Variant::H4General && variant!=Variant::H8General &&
+           variant!=Variant::H4Persistent && variant!=Variant::H8Persistent)
             for(size_t i=0;i<4;++i)config.cu[i]=cu[i];
     }
     return true;
@@ -303,10 +308,10 @@ struct Packet {
     int64_t cu[4];
     Plan plan;
     FlashKdaC32Core::StateIO state;
-    uint64_t lowerBits,roundsOffset,metadataVersion,tokenBegin;
+    uint64_t lowerBits,roundsOffset,metadataVersion,tokenBegin,countsOffset;
 };
-static_assert(sizeof(Plan)==88 && sizeof(Packet)==232 &&
-    offsetof(Packet,cu)==48 && offsetof(Packet,plan)==80 && offsetof(Packet,state)==168 && offsetof(Packet,lowerBits)==200);
+static_assert(sizeof(Plan)==88 && sizeof(Packet)==240 &&
+    offsetof(Packet,cu)==48 && offsetof(Packet,plan)==80 && offsetof(Packet,state)==168 && offsetof(Packet,lowerBits)==200 && offsetof(Packet,countsOffset)==232);
 
 constexpr Plan Geometry(Family family,uint64_t active)
 {
@@ -669,3 +674,64 @@ template<class L> struct Memory {
 } // namespace KdaForward::Arch22::Chunk32::NativeTail
 
 #endif // per-configuration device declarations
+
+
+#if FLASH_KDA_C32_ROUTE==17 || FLASH_KDA_C32_ROUTE==18
+namespace KdaForward::Arch22::Chunk32::Persistent {
+constexpr uint32_t RealHeads=FLASH_KDA_C32_ROUTE==17 ? 4:8;
+constexpr uint32_t Stripes=8/RealHeads,Owners=8,Slots=8,Bands=2,Columns=64;
+constexpr uint32_t MetadataBytes=1024,HeadBytes=Slots*(RecordBytes+MetadataBytes);
+constexpr uint32_t RawQ=Delta,RawK=RawQ+8*KiB,RawV=RawK+8*KiB;
+constexpr uint32_t RawG=RawV+8*KiB,RawBeta=RawG+16*KiB,RawEnd=RawBeta+128;
+static_assert(RawEnd<=State && Slots==NativeSlots8Layout::Slots && Owners==NativeH8CubeSchedule::Heads);
+struct Counts {uint32_t first,second;};
+struct Job {uint32_t head,stripe,owner,local,sequence,realLocal,token,rows;};
+struct Cursor {uint32_t sequence,prefix;};
+__aicore__ inline Counts ReadCounts(GM_ADDR workspace,GM_ADDR config) {
+    const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
+    GM_ADDR p=workspace+packet->countsOffset;
+    return {uint32_t(AscendC::ReadGmBypassDCache<int32_t>(reinterpret_cast<__gm__ int32_t*>(p))),
+        uint32_t(AscendC::ReadGmBypassDCache<int32_t>(reinterpret_cast<__gm__ int32_t*>(p+128)))};
+}
+__aicore__ inline Job Decode(uint32_t f,Counts counts) {
+    const uint32_t ordinal=f/RealHeads,head=f%RealHeads;
+    const uint32_t m=counts.first<counts.second ? counts.first:counts.second;
+    const uint32_t stripe=ordinal<2*m ? ordinal%2:uint32_t(counts.second>counts.first);
+    const uint32_t local=ordinal<2*m ? ordinal/2:ordinal-m;
+    return {head,stripe,stripe*RealHeads+head,local,0,0,0,0};
+}
+__aicore__ inline Job Locate(Job job,GM_ADDR cu,uint32_t sequences,Cursor& cursor) {
+    const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
+    for(;cursor.sequence<sequences;cursor.sequence+=Stripes) {
+        const uint32_t begin=uint32_t(boundaries[cursor.sequence]),end=uint32_t(boundaries[cursor.sequence+1]);
+        const uint32_t chunks=(end-begin)/32+((end-begin)%32!=0);
+        if(job.local<cursor.prefix+chunks) {
+            job.sequence=cursor.sequence;job.realLocal=job.local-cursor.prefix;
+            job.token=begin+32*job.realLocal;const uint32_t remaining=end-job.token;
+            job.rows=remaining<32 ? remaining:32;return job;
+        }
+        cursor.prefix+=chunks;
+    }
+    job.sequence=sequences;return job; // diagnostic detects impossible mapping
+}
+__aicore__ inline GM_ADDR Record(GM_ADDR workspace,const Job& job) {
+    return workspace+uint64_t(job.owner)*HeadBytes+uint64_t(job.local%Slots)*RecordBytes;
+}
+#if defined(__DAV_C220_VEC__)
+__aicore__ inline void CountSequences(GM_ADDR workspace,GM_ADDR config,GM_ADDR cu) {
+    if(AscendC::GetBlockIdx()!=0)return;
+    const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
+    const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
+    uint32_t counts[2]={0,0};
+    if(cu!=nullptr)for(uint32_t seq=0;seq<uint32_t(packet->sequences);++seq) {
+        const uint32_t n=uint32_t(boundaries[seq+1]-boundaries[seq]);
+        counts[Stripes==2 ? seq%2:0]+=n/32+(n%32!=0);
+    }
+    GM_ADDR p=workspace+packet->countsOffset;
+    AscendC::WriteGmBypassDCache<int32_t>(reinterpret_cast<__gm__ int32_t*>(p),int32_t(counts[0]));
+    AscendC::WriteGmBypassDCache<int32_t>(reinterpret_cast<__gm__ int32_t*>(p+128),int32_t(counts[1]));
+    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+}
+#endif
+} // namespace KdaForward::Arch22::Chunk32::Persistent
+#endif
