@@ -54,7 +54,7 @@ struct StateIO {uint64_t version,valueFirst,seedOffset,finalOffset;};
 constexpr uint64_t StateIOVersion=3;
 // Private D0 build only: no attention/performance acceptance is implied.
 constexpr uint32_t PersistentDevelopmentStage=2;
-constexpr bool PersistentDiagnosticTrace=true;
+constexpr bool PersistentDiagnosticTrace=false;
 struct Packet {
     uint64_t heads,chunks,dual,hasInitial,exportState,sequences;
     int64_t cu[4];
