@@ -53,7 +53,8 @@ struct StateIO {uint64_t version,valueFirst,seedOffset,finalOffset;};
 // Endpoint + packet ABI revision; the persistent numerical state is still BF16.
 constexpr uint64_t StateIOVersion=3;
 // Private D0 build only: no attention/performance acceptance is implied.
-constexpr uint32_t PersistentDevelopmentStage=1;
+constexpr uint32_t PersistentDevelopmentStage=2;
+constexpr bool PersistentDiagnosticTrace=true;
 struct Packet {
     uint64_t heads,chunks,dual,hasInitial,exportState,sequences;
     int64_t cu[4];
@@ -128,7 +129,7 @@ static_assert(offsetof(Config,cu)==48 && sizeof(Config)==80);
 
 // The first generalized range includes partial chunks. Actual token/byte
 // indices stay below signed32; virtual cu chunks add at most two ceil blocks.
-// Every epoch remains at most1024. T=0 is handled before native dispatch.
+// Persistent per-owner epochs are at most16384. T=0 is rejected before native dispatch.
 // Short/long policy starts at the preserved eight-model boundary; new-length
 // measurements, not an additional shape whitelist, determine later changes.
 constexpr uint64_t MinTokens=1,MaxTokens=131072,ShortMaxTokens=16384;
@@ -730,6 +731,10 @@ __aicore__ inline void CountSequences(GM_ADDR workspace,GM_ADDR config,GM_ADDR c
     GM_ADDR p=workspace+packet->countsOffset;
     AscendC::WriteGmBypassDCache<int32_t>(reinterpret_cast<__gm__ int32_t*>(p),int32_t(counts[0]));
     AscendC::WriteGmBypassDCache<int32_t>(reinterpret_cast<__gm__ int32_t*>(p+128),int32_t(counts[1]));
+    if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace) {
+        const uint64_t marker[4]={0x4b444146554c4c32ULL,reinterpret_cast<uint64_t>(workspace),RealHeads,packet->sequences};
+        for(uint32_t j=0;j<4;++j)AscendC::WriteGmBypassDCache<uint64_t>(reinterpret_cast<__gm__ uint64_t*>(p+256)+j,marker[j]);
+    }
     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
 }
 #endif

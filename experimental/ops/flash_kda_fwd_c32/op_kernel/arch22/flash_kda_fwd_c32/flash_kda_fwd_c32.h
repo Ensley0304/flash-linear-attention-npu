@@ -315,18 +315,6 @@ namespace H4VarlenLongTail = FLC32V11_KdaForward::FLC32V11_Arch22::FLC32V11_Chun
 namespace H8DenseTail = FLC32V12_KdaForward::FLC32V12_Arch22::FLC32V12_Chunk32::FLC32V12_CoreH8CubeCorrTail;
 namespace H8VarlenShortTail = FLC32V13_KdaForward::FLC32V13_Arch22::FLC32V13_Chunk32::FLC32V13_CoreCuCubeCorrTail;
 namespace H8VarlenLongTail = FLC32V14_KdaForward::FLC32V14_Arch22::FLC32V14_Chunk32::FLC32V14_CoreCuCubeCorrTail;
-#if defined(__DAV_C220_VEC__)
-// Private component captures only. No attention/performance interpretation.
-__aicore__ inline void DevelopmentHeader(uint64_t magic,GM_ADDR output,GM_ADDR workspace,GM_ADDR config,
-    uint32_t first,uint32_t second,uint64_t status) {
-    const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
-    const uint64_t header[16]={magic,sizeof(FlashKdaC32Core::Packet),packet->heads,first,second,packet->sequences,
-        reinterpret_cast<uint64_t>(workspace),packet->countsOffset,packet->state.seedOffset,packet->hasInitial,
-        packet->exportState,packet->state.finalOffset,packet->heads*(first+second),status,532,packet->metadataVersion};
-    for(uint32_t i=0;i<16;++i)AscendC::WriteGmBypassDCache<uint64_t>(reinterpret_cast<__gm__ uint64_t*>(output+(i/4)*128)+(i%4),header[i]);
-    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-}
-#endif
 // Generic positive segmentation: reuse the dense numerical pipelines with
 // local token/state slices. All actors execute the same ordered rounds.
 template<uint32_t Heads,uint32_t ActiveAic>
@@ -362,7 +350,7 @@ __aicore__ inline void GeneralRun(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADD
     }
 }
 }
-// persistent-generic-h4 (D1 Prepare/score/Solve component probe)
+// persistent-generic-h4 (full persistent numerical candidate)
 #define FLASH_KDA_C32_ROUTE 17
 #define FLASH_KDA_C32_PREFIX FLC32V17_
 #define KDA_C32_PREPARE_QK_BATCH true
@@ -385,7 +373,7 @@ __aicore__ inline void GeneralRun(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADD
 #include "flash_kda_fwd_c32.h"
 #undef FLASH_KDA_C32_ROUTE
 
-// persistent-generic-h8 (D1 Prepare/score/Solve component probe)
+// persistent-generic-h8 (full persistent numerical candidate)
 #define FLASH_KDA_C32_ROUTE 18
 #define FLASH_KDA_C32_PREFIX FLC32V18_
 #define KDA_C32_PREPARE_QK_BATCH true
@@ -3991,6 +3979,8 @@ using FlashKdaC32::H8DenseTail::PcFreeEpochPtr;
 using FlashKdaC32::H8DenseTail::PcFactorEpochPtr;
 using FlashKdaC32::H8DenseTail::PcSolveEpochPtr;
 using FlashKdaC32::H8DenseTail::Flags;
+using FlashKdaC32::H8DenseTail::Scratch;
+using Config=FlashKdaC32Core::Packet;
 using FlashKdaC32::H8DenseTail::Identity;
 using FlashKdaC32::H8DenseTail::GammaEpoch;
 using FlashKdaC32::H8DenseTail::Trace;
@@ -4137,9 +4127,11 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     for(uint32_t f=AscendC::GetBlockIdx(),n=0;f<RealHeads*(counts.first+counts.second);f+=CorePlan::Supply,++n) {
         Job j=Decode(f,counts);j=Locate(j,cu,uint32_t(packet->sequences),cursors[j.stripe]);
         if(j.local>=Slots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%Slots,2*(j.owner*Bands+b)),j.local/Slots);
-        // Journal precedes publications and therefore the next generation lease.
-        const uint64_t fields[8]={f,j.owner,j.local,j.sequence,j.realLocal,j.token,j.rows,j.local/Slots+1};
-        for(uint32_t i=0;i<8;++i)AscendC::WriteGmBypassDCache<uint64_t>(reinterpret_cast<__gm__ uint64_t*>(Record(workspace,j)+D+(i/4)*128)+(i%4),fields[i]);
+        if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace) {
+            // Journal precedes publications and therefore the next generation lease.
+            const uint64_t fields[8]={f,j.owner,j.local,j.sequence,j.realLocal,j.token,j.rows,j.local/Slots+1};
+            for(uint32_t i=0;i<8;++i)AscendC::WriteGmBypassDCache<uint64_t>(reinterpret_cast<__gm__ uint64_t*>(Record(workspace,j)+D+(i/4)*128)+(i%4),fields[i]);
+        }
         const uint32_t bank=n&1U;
         if constexpr(RealHeads==4) {
             const bool shortSequence=uint32_t(boundaries[j.sequence+1]-boundaries[j.sequence])<=16384;
@@ -4187,25 +4179,154 @@ __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,Counts counts){
     if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
     pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(publish);
 }
-// D1 component probe only: no state/output readers exist in this build.
 template<uint32_t ActiveAic>
-__aicore__ inline void DrainCredits(GM_ADDR workspace,Counts counts) {
+__aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,Counts counts)
+{
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Dense,ActiveAic>;
-    const uint32_t consumer=Repair::Group()-CorePlan::Producers,owner=consumer/Bands;
-    const uint32_t count=owner/RealHeads==0 ? counts.first:counts.second;
-    GM_ADDR flags=workspace+Flags(Owners);
-    for(uint32_t local=0;local<count;++local) {
-        const uint32_t slot=local%Slots,epoch=local/Slots+1;
-        PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*owner),epoch);
-        PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*owner),epoch);
-        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*consumer),int32_t(epoch));
-        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+    constexpr uint32_t ProducerCount=CorePlan::Producers,SupplyCount=CorePlan::Supply;
+    static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
+
+    const auto* cfg=reinterpret_cast<const __gm__ Config*>(config);
+    const uint32_t heads=Owners,ordinal=Repair::Group()-ProducerCount,owner=ordinal/Bands;
+    const uint32_t head=owner%RealHeads,band=ordinal%Bands;
+    const uint32_t ownerChunks=owner/RealHeads==0 ? counts.first:counts.second;
+    const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
+    const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
+    Cursor cursor{owner/RealHeads,0};
+    GM_ADDR scratch=workspace+Scratch(heads)+ordinal*RecordBytes;
+    GM_ADDR flags=workspace+Flags(heads);
+    AscendC::TPipe pipe;
+    uint64_t begin=0,at=0,wf=0,wg=0,ws=0,wc=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
+    AscendC::GlobalTensor<bfloat16_t> state,corr,dbf,record,out;
+    AscendC::GlobalTensor<float> df;
+    state.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(scratch+State));
+    corr.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(scratch+Ccorr));
+    dbf.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(scratch+Score));
+    df.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(scratch+D));
+    out.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(output));
+    AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;
+    AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
+    pipe.InitBuffer(l1,144*KiB);pipe.InitBuffer(l0a,64*KiB);pipe.InitBuffer(l0b,56*KiB);pipe.InitBuffer(l0c,128*KiB);
+    auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
+    MapEvents e;e.Init(pipe);
+    auto localRead=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE1>();
+    auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
+    auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
+    auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
+    AscendC::GlobalTensor<bfloat16_t> zeroSeed;
+    zeroSeed.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(Owners)));
+    if constexpr(KDA_NATIVE_PACKED_GAMMA){
+        AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(heads)));
+        LoadProjectState128(nz[48*KiB/2],zero);
     }
+    AscendC::GlobalTensor<bfloat16_t> identity;identity.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(Heads)+32*KiB));
+    LoadProjectFactor32<32>(nz[28*KiB/2],identity);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+    BulkLeft<32,32>(aa[28*KiB/2],nz[28*KiB/2]);
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+    for(uint32_t local=0;local<ownerChunks;++local){
+        Job job{head,owner/RealHeads,owner,local,0,0,0,0};
+        job=Locate(job,cu,uint32_t(packet->sequences),cursor);
+        const bool reset=job.realLocal==0;
+        const bool sequenceEnd=job.token+job.rows==uint32_t(boundaries[job.sequence+1]);
+        const uint32_t step=local,task=owner;
+        const uint32_t slot=local%PcSlots,epoch=local/PcSlots+1;
+        const uint32_t outputRows=job.rows,outputToken=job.token;
+        auto currentOut=out;
+        GM_ADDR rec=workspace+uint64_t(task)*HeadBytes+slot*RecordBytes;
+        record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
+        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
+        if constexpr(KDA_NATIVE_MERGED_READY)PcWaitEpoch(GammaEpoch(workspace,heads,task,slot),epoch);
+        else PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
+        const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
+        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,job.sequence,RealHeads,head,band);else LoadProjectState128<Columns>(nz[oldH],zeroSeed);}
+        LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+        BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
+        // Accumulate raw online BV into the negative beta-scaled projection.
+        AscendC::Nd2NzParams bv{};bv.ndNum=1;bv.nValue=32;bv.dValue=Columns;bv.srcDValue=128;bv.dstNzNStride=1;bv.dstNzC0Stride=32;
+        AscendC::DataCopy(nz[32*KiB/2],record[Ccorr/2+band*Columns],bv);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[32*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
+        auto cp=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cp.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cp);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
+        mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
+        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
+        // FactorEven already dominates the actual Gamma DMA retirement.
+        if constexpr(KDA_NATIVE_TRACE)wg+=AscendC::GetSystemCycle()-at;
+        if constexpr(KDA_NATIVE_PACKED_GAMMA){
+            // Eight 16x16 diagonal NZ fractals; off-diagonal L1 initialized once.
+            AscendC::DataCopyParams diag{8,16,0,128};AscendC::DataCopy(nz[48*KiB/2],record[State/2],diag);
+        }else LoadProjectState128(nz[48*KiB/2],record[State/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+        BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
+        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
+        PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        if constexpr(KDA_NATIVE_TRACE)ws+=AscendC::GetSystemCycle()-at;
+        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
+        AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
+        AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
+        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        // No Corr AIV readers exist in this complete path. All AIC record
+        // reads precede this MTE2_S; the remaining recurrence uses only L0/L1.
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));
+        // This AIC is the sole final reader/releaser of the complete record.
+        // Every value band releases its own final-reader epoch.
+        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        // D FIX must retire before its C storage is reused by Y.
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
+        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[32*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));
+        if constexpr(KDA_C32_Y_FULL_FIX){
+            auto y=AscendC::FixpipeParamsV220(Columns,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;
+            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[32*KiB/4],y);
+        }else for(uint32_t col=0;col<Columns/16;++col){auto y=AscendC::FixpipeParamsV220(16,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2+col*512],cc[32*KiB/4+col*512],y);}
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
+        BulkRight<32,Columns>(bb[40*KiB/2],nz[40*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        mm.m=128;mm.cmatrixInitVal=false;AscendC::Mmad(cc[64*KiB/4],aa[16*KiB/2],bb[40*KiB/2],mm);
+        mm.m=32;AscendC::Mmad(cc,aa[26*KiB/2],bb[40*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
+        auto h=AscendC::FixpipeParamsV220(Columns,128,128,128,false);h.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,AscendC::CFG_NZ>(nz[newH],cc[64*KiB/4],h);
+        if(cfg->exportState && sequenceEnd){
+            AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(final+((uint64_t(job.sequence)*RealHeads+head)*16384+band*Columns)*sizeof(bfloat16_t)));
+            auto hg=h;hg.dstStride=128;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
+        }
+        auto o=AscendC::FixpipeParamsV220(Columns,outputRows,32,RealHeads*128,false);o.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(currentOut[(uint64_t(outputToken)*RealHeads+head)*128+band*Columns],cc,o);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));
+    }
+    AscendC::PipeBarrier<PIPE_ALL>();
+    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
+    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(dRetired);e.Release(pipe);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE1>(localRead);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE2>(localWrite);pipe.ReleaseEventID<AscendC::HardEvent::MTE2_S>(readsRetired);
 }
 #endif
 template<uint32_t ActiveAic>
-__aicore__ inline void Probe(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
-    GM_ADDR cu,GM_ADDR workspace,GM_ADDR output,GM_ADDR config,float lower) {
+__aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
+    GM_ADDR initial,GM_ADDR cu,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR publicFinal,GM_ADDR config,float lower) {
     const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
     FlashKdaC32::H8DenseTail::Initialize<ActiveAic>(workspace,Owners);
 #if defined(__DAV_C220_VEC__)
@@ -4220,12 +4341,12 @@ __aicore__ inline void Probe(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR bet
 #elif defined(__DAV_C220_CUBE__)
         using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Dense,ActiveAic>;
         if(Repair::Group()<CorePlan::Producers)ProduceScoreCube<ActiveAic>(workspace,counts);
-        else DrainCredits<ActiveAic>(workspace,counts);
+        else ConsumeCube<ActiveAic>(v,initial,workspace,output,final,config,cu,counts);
 #endif
     }
     AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)
-    if(AscendC::GetBlockIdx()==0)FlashKdaC32::DevelopmentHeader(0x4b44415052455031ULL,output,workspace,config,counts.first,counts.second,valid?0:1);
+    if(valid && packet->exportState)ExportCanonical<ActiveAic>(final,publicFinal,config);
 #endif
 }
 } // namespace KdaForward::Arch22::Chunk32::Persistent

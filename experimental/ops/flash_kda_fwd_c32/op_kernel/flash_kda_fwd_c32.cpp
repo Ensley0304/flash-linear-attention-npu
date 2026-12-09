@@ -28,12 +28,12 @@ __global__ __aicore__ void flash_kda_fwd_c32(
         FlashKdaC32StateIO::PrepareSeed<ACTIVE_AIC>(initial,seed,states,packet->state.valueFirst!=0);
 #endif
     }
-    GM_ADDR stateOutput=packet->exportState && packet->state.valueFirst ? userWorkspace+packet->state.finalOffset:final;
+    GM_ADDR stateOutput=packet->exportState && (NATIVE_VARIANT>=17 || packet->state.valueFirst) ? userWorkspace+packet->state.finalOffset:final;
 
     if constexpr(NATIVE_VARIANT>=17) {
-        // Private D1 components only: state/output consumers are not enabled.
-        if constexpr(NATIVE_VARIANT==17)FlashKdaC32::H4Persistent::Probe<ACTIVE_AIC>(q,k,v,g,beta,alog,dt,cu,userWorkspace,output,tiling,lower);
-        else FlashKdaC32::H8Persistent::Probe<ACTIVE_AIC>(q,k,v,g,beta,alog,dt,cu,userWorkspace,output,tiling,lower);
+        // Persistent single-gang pipeline: actual seed/reset/output and BF16 snapshots.
+        if constexpr(NATIVE_VARIANT==17)FlashKdaC32::H4Persistent::Run<ACTIVE_AIC>(q,k,v,g,beta,alog,dt,seed,cu,userWorkspace,output,stateOutput,final,tiling,lower);
+        else FlashKdaC32::H8Persistent::Run<ACTIVE_AIC>(q,k,v,g,beta,alog,dt,seed,cu,userWorkspace,output,stateOutput,final,tiling,lower);
     }
     else if constexpr(NATIVE_VARIANT>=15) {
 #if defined(__DAV_C220_VEC__)
@@ -107,12 +107,6 @@ __global__ __aicore__ void flash_kda_fwd_c32(
         FlashKdaC32StateIO::TransposeFinal<ACTIVE_AIC>(stateOutput,final,states);
 #endif
     }
-    // Reference header must follow tail output writers on every actor.
-    if constexpr(NATIVE_VARIANT<=14)AscendC::SyncAll<false>();
-#if defined(__DAV_C220_VEC__)
-    if constexpr(NATIVE_VARIANT<=14)if(AscendC::GetBlockIdx()==0)
-        FlashKdaC32::DevelopmentHeader(0x4b44415245463031ULL,output,userWorkspace,tiling,uint32_t(packet->chunks),0,0);
-#endif
 
 #endif
 }

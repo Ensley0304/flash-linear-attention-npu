@@ -1335,5 +1335,36 @@ __aicore__ inline void PackRawTail(AscendC::TBuf<AscendC::TPosition::VECCALC>& u
     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
 }
+template<uint32_t ActiveAic>
+__aicore__ inline void ExportCanonical(GM_ADDR canonical,GM_ADDR final,GM_ADDR config) {
+    const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
+    const uint32_t states=uint32_t(packet->sequences)*RealHeads,worker=AscendC::GetBlockIdx();
+    if(worker>=2*states)return;
+    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> arena;pipe.InitBuffer(arena,161*KiB);
+    auto bf=arena.Get<bfloat16_t>();auto fp=arena.GetWithOffset<float>(16384,32*KiB);
+    auto output=arena.GetWithOffset<float>(8192,96*KiB);auto indices=arena.GetWithOffset<int32_t>(8192,128*KiB);
+    auto base=arena.GetWithOffset<int32_t>(128,160*KiB);
+    for(uint32_t task=worker;task<2*states;task+=2*ActiveAic) {
+        const uint32_t state=task/2,lane=task%2;
+        AscendC::GlobalTensor<bfloat16_t> source;source.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(canonical)+uint64_t(state)*16384);
+        AscendC::GlobalTensor<float> destination;destination.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(final)+uint64_t(state)*16384+lane*8192);
+        AscendC::DataCopy(bf,source,16384);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+        AscendC::Cast(fp,bf,AscendC::RoundMode::CAST_NONE,8192);
+        AscendC::Cast(fp[8192],bf[8192],AscendC::RoundMode::CAST_NONE,8192);
+        if(packet->state.valueFirst) {
+            for(uint32_t i=0;i<128;++i)base.SetValue(i,int32_t(i*128*sizeof(float)));
+            AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+            for(uint32_t row=0;row<64;++row)AscendC::Adds(indices[row*128],base,int32_t((lane*64+row)*sizeof(float)),128);
+            AscendC::PipeBarrier<PIPE_V>();AscendC::Gather(output,fp,indices.ReinterpretCast<uint32_t>(),0,8192);
+            AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+            AscendC::DataCopy(destination,output,8192);
+        } else {
+            AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+            AscendC::DataCopy(destination,fp[lane*8192],8192);
+        }
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    }
+}
 } // namespace KdaForward::Arch22::Chunk32::Persistent
 #endif
