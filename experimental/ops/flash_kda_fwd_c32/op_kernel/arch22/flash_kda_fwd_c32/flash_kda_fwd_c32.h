@@ -4100,7 +4100,7 @@ template<bool Partial,uint32_t ScoreOrder>
 __aicore__ inline void PrepareJob(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
     GM_ADDR workspace,const Job& job,uint32_t bank,float lower) {
-    GM_ADDR rec=Record(workspace,job),flags=workspace+Flags(Owners);
+    GM_ADDR rec=Record(workspace,job);GM_ADDR flags=workspace+Flags(Owners);
     constexpr uint32_t InputHeads=Partial ? 1:RealHeads;
     uint32_t token=job.token,head=job.head;
     if constexpr(Partial) {
