@@ -284,7 +284,7 @@ rows. The final partial chunk stores only 1..31 rows at `begin+32*local`.
 
 The two value bands own disjoint 64-column intervals; heads, tokens and general
 rounds own disjoint public output intervals. Original FIX_MTE1/FIX_MTE2/FIX_M
-retirement and the gang joins remain. The AIV tail-output copy is removed only
+retirement and the post-consumer gang join remain. The AIV tail-output copy is removed only
 for this body. Tail input padding, state recurrence/export, all flags, workspace
 sizes and other routes are unchanged. No new launch or buffer is introduced.
 
@@ -300,3 +300,13 @@ and state bytes, repeated/poison outputs, then original mixed/FP64 on the exact
 same inputs. Measure full warm2/repeat5 A/B in both orders, retain every raw CSV,
 and run all general20 before any adoption. No precision threshold or interface
 changes are permitted; unsupported results or regressions remain unpromoted.
+
+V1 (`eddac2ef`) passed C10/C14/C20 output and state byte checks, but same-input
+ABBA showed no robust S11 gain (-1.43%/-0.72%/-0.11%). It remains unpromoted.
+V2 changes only the now-redundant export join: after direct FIX output there is
+no work between the unconditional post-consumer SyncAll and the conditional
+export SyncAll. The first join already follows all consumer FIX retirement and
+is sufficient for ExportVector's auxiliary-state reads. Remove only the second
+join. GeneralRun's join before the next round and the root KV/VK transpose join
+remain. Both S00/S11 and poison/offset/canary tests must be repeated; gain from
+this complete endpoint design is still a measurement hypothesis.

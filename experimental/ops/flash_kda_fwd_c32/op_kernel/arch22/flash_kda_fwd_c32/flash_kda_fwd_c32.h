@@ -3459,9 +3459,10 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #endif
     AscendC::SyncAll<false>();
     // Attention, including valid tail rows, was written directly by FIX.
-    // Keep the original gang and state-export joins unchanged in this trial.
+    // This gang join also covers every auxiliary state FIX write.
     if(cfg->exportState){
-        AscendC::SyncAll<false>();
+        // The preceding full-gang join already retires Cube output/state.
+        // Direct FIX output leaves no intervening tail-copy work to join.
 #if defined(__DAV_C220_VEC__)
         if(group>=ProducerCount && AscendC::GetSubBlockIdx()==1){const uint32_t consumer=group-ProducerCount;if(NativeH8CubeSchedule::Band(consumer,Bands)==0)ExportVector(workspace,final,NativeH8CubeSchedule::Head(consumer,Bands));}
 #endif
