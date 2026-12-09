@@ -3344,8 +3344,11 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         const uint32_t step=chunk,task=head;
         const uint32_t local=chunk;
         const uint32_t slot=local%PcSlots,epoch=local/PcSlots+1;
-        const uint32_t outputToken=TailMemory::OutputToken(config,0,local);
-        auto currentOut=out;TailMemory::Output(currentOut,workspace,config,0,local);
+        // MMAD keeps the padded 32-row NZ tile. FIX writes only public rows;
+        // its source stride must remain 32 even when the final mSize is smaller.
+        const uint32_t outputRows=TailMemory::Partial(config,0,local)?TailMemory::Rows(config,0):32;
+        const uint32_t outputToken=TailMemory::Begin(config,0)+32*local;
+        auto currentOut=out;
         GM_ADDR rec=workspace+uint64_t(task)*HeadBytes+slot*RecordBytes;
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
@@ -3425,7 +3428,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
             AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(scratch+sequence*32*KiB));
             auto hg=h;hg.dstStride=Columns;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
         }
-        auto o=AscendC::FixpipeParamsV220(Columns,32,32,heads*128,false);o.quantPre=QuantMode_t::F322BF16;
+        auto o=AscendC::FixpipeParamsV220(Columns,outputRows,32,heads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(currentOut[(uint64_t(outputToken)*heads+head)*128+band*Columns],cc,o);
         AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
         AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
@@ -3455,9 +3458,8 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
     ProduceVector<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,chunks,0,0,2*group+AscendC::GetSubBlockIdx(),config,lower);
 #endif
     AscendC::SyncAll<false>();
-#if defined(__DAV_C220_VEC__)
-    TailMemory::Finish(workspace,output,config,2*Repair::Group()+AscendC::GetSubBlockIdx());
-#endif
+    // Attention, including valid tail rows, was written directly by FIX.
+    // Keep the original gang and state-export joins unchanged in this trial.
     if(cfg->exportState){
         AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)

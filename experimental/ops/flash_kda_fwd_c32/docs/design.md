@@ -272,3 +272,31 @@ results; it is not a new algorithm or performance optimization.
 ### 参数校验归属
 
 Python只解析默认值、将列表metadata转为Host tensor表示并路由；已有tensor不转换dtype、不连续化、不D2H。Stable只分配attention、查询真实格式及组装descriptor/stream，所有请求完整传给ACLNN。ACLNN第一段统一校验42参数、metadata真实placement/offset与固定能力；校验完成后才探测SDK缓存。三个输出/recompute bool均在L2显式拒绝非默认值。数值内核、CorePlan、槽位与同步协议未改。
+
+### H8 tail direct-store experiment (2026-12-09, not promoted)
+
+This independent trial starts from PR `3c6079b5`, without the score-order trial.
+Only the H8 dense-tail body (also used by general H8 sequence rounds) changes its
+attention output path. The complete 32-row MMAD and all BF16 rounding remain.
+FIX writes `validRows` directly to the public output with source NZ stride 32,
+N=64 per value band and destination stride H*128. Whole chunks still store 32
+rows. The final partial chunk stores only 1..31 rows at `begin+32*local`.
+
+The two value bands own disjoint 64-column intervals; heads, tokens and general
+rounds own disjoint public output intervals. Original FIX_MTE1/FIX_MTE2/FIX_M
+retirement and the gang joins remain. The AIV tail-output copy is removed only
+for this body. Tail input padding, state recurrence/export, all flags, workspace
+sizes and other routes are unchanged. No new launch or buffer is introduced.
+
+The current A2 CANN 9.2 dav_c220 Fixpipe implementation passes mSize separately
+from srcStride to NZ2ND; valid-row output must retain the original full source
+stride. The SDK implementation and official parameter references are retained
+in the external task evidence. This is an output-traffic hypothesis, not a claim
+that Vector or FIX is saturated: the current C20 Ns64 path repeats the tail-output
+copy once per sequence, while C10 T33 is sensitive to a few microseconds.
+
+First verify T1/T33 and short/long/odd-start/many-sequence tails against PR output
+and state bytes, repeated/poison outputs, then original mixed/FP64 on the exact
+same inputs. Measure full warm2/repeat5 A/B in both orders, retain every raw CSV,
+and run all general20 before any adoption. No precision threshold or interface
+changes are permitted; unsupported results or regressions remain unpromoted.
