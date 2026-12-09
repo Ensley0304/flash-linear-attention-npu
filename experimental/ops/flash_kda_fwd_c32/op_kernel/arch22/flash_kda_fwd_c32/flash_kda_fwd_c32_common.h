@@ -53,7 +53,7 @@ struct StateIO {uint64_t version,valueFirst,seedOffset,finalOffset;};
 // Endpoint + packet ABI revision; the persistent numerical state is still BF16.
 constexpr uint64_t StateIOVersion=3;
 // Private D0 build only: no attention/performance acceptance is implied.
-constexpr bool PersistentMetadataProbe=true;
+constexpr uint32_t PersistentDevelopmentStage=1;
 struct Packet {
     uint64_t heads,chunks,dual,hasInitial,exportState,sequences;
     int64_t cu[4];

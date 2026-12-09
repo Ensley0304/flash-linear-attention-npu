@@ -31,9 +31,9 @@ __global__ __aicore__ void flash_kda_fwd_c32(
     GM_ADDR stateOutput=packet->exportState && packet->state.valueFirst ? userWorkspace+packet->state.finalOffset:final;
 
     if constexpr(NATIVE_VARIANT>=17) {
-        // Private D0 diagnostic: full numerical pipeline is not enabled.
-        if constexpr(NATIVE_VARIANT==17)FlashKdaC32::H4Persistent::Probe<ACTIVE_AIC>(q,k,v,g,beta,cu,userWorkspace,output,tiling);
-        else FlashKdaC32::H8Persistent::Probe<ACTIVE_AIC>(q,k,v,g,beta,cu,userWorkspace,output,tiling);
+        // Private D1 components only: state/output consumers are not enabled.
+        if constexpr(NATIVE_VARIANT==17)FlashKdaC32::H4Persistent::Probe<ACTIVE_AIC>(q,k,v,g,beta,alog,dt,cu,userWorkspace,output,tiling,lower);
+        else FlashKdaC32::H8Persistent::Probe<ACTIVE_AIC>(q,k,v,g,beta,alog,dt,cu,userWorkspace,output,tiling,lower);
     }
     else if constexpr(NATIVE_VARIANT>=15) {
 #if defined(__DAV_C220_VEC__)
@@ -107,5 +107,10 @@ __global__ __aicore__ void flash_kda_fwd_c32(
         FlashKdaC32StateIO::TransposeFinal<ACTIVE_AIC>(stateOutput,final,states);
 #endif
     }
+#if defined(__DAV_C220_VEC__)
+    if constexpr(NATIVE_VARIANT<=14)if(AscendC::GetBlockIdx()==0)
+        FlashKdaC32::DevelopmentHeader(0x4b44415245463031ULL,output,userWorkspace,tiling,uint32_t(packet->chunks),0,0);
+#endif
+
 #endif
 }

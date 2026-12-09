@@ -23,3 +23,23 @@ The diagnostic header/journal incorrectly used contiguous bypass stores.
 Counts at separate128B addresses and inherited ring flags already obey this.
 D0v2 changes only header/journal to four uint64 words per128B line; numerical
 implementation still absent. Rebuild/retest required, no D0 pass claimed.
+
+
+D0v2 0515ffba/9eecb2e85542 passed35 guarded requests,1316 actual jobs,
+1028 raw tails,32 canonical BF16 seed tables,12 requests with one logical AIV
+processing multiple true sequences. Separate CPU process re-read all35 actual
+PT containers, inverse-encoded metadata, packed original bytes, before/after
+inputs, KV/VK seed conversion and workspace canaries: PASS, noNPU module.
+This closes metadata/raw-load scope only; no FULL numerical/performance claim.
+
+Next D1 tests reused Prepare+score+Solve before recurrent consumers. State cores
+will act only as diagnostic credit drainers after factor/M/A ready; no state
+math or attention output is claimed. This allows true slot wrap and long-span
+H4 short/long arithmetic branches before new consumers are introduced. Capture
+last8 real jobs per owner. Original unchanged native numerical bodies provide
+per-sequence component references, with a diagnostic header written after their
+normal execution. Reference slicing/launch loops are test-only, never candidate
+production or performance. Compare six BF16 P fields, full M/A and BV, valid
+three FP32 score tiles, metadata beta/gamma, packed Gamma and mapped epochs.
+
+D1 source implemented: unchanged Prepare/score/Solve arithmetic copied from17618, compact owner mapping and per-span H4 ScoreOrder, raw partial one-head view, sparse pre-publication journal, two-band diagnostic FREE drainers. Native bodies append test-only workspace header; outputs are diagnostic, not attention evidence. Package build and component actual byte comparison pending.
