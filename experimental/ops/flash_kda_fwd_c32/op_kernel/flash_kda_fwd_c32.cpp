@@ -107,6 +107,8 @@ __global__ __aicore__ void flash_kda_fwd_c32(
         FlashKdaC32StateIO::TransposeFinal<ACTIVE_AIC>(stateOutput,final,states);
 #endif
     }
+    // Reference header must follow tail output writers on every actor.
+    if constexpr(NATIVE_VARIANT<=14)AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)
     if constexpr(NATIVE_VARIANT<=14)if(AscendC::GetBlockIdx()==0)
         FlashKdaC32::DevelopmentHeader(0x4b44415245463031ULL,output,userWorkspace,tiling,uint32_t(packet->chunks),0,0);

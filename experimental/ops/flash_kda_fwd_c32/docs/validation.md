@@ -43,3 +43,5 @@ production or performance. Compare six BF16 P fields, full M/A and BV, valid
 three FP32 score tiles, metadata beta/gamma, packed Gamma and mapped epochs.
 
 D1 source implemented: unchanged Prepare/score/Solve arithmetic copied from17618, compact owner mapping and per-span H4 ScoreOrder, raw partial one-head view, sparse pre-publication journal, two-band diagnostic FREE drainers. Native bodies append test-only workspace header; outputs are diagnostic, not attention evidence. Package build and component actual byte comparison pending.
+
+D1 preflight identified a diagnostic-only output overlap: native Run can finish tail MTE3 after its last internal gang join, so workspace header into o must have its own post-Run gang join. Add only to native reference capture, never to candidate flow or measured production. v1 not run on NPU; corrected source requires rebuild.
