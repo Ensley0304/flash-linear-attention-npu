@@ -3997,8 +3997,9 @@ __aicore__ inline void Probe(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR bet
             Job job=Decode(f,counts);job=Locate(job,cu,uint32_t(packet->sequences),cursors[job.stripe]);
             GM_ADDR record=Record(workspace,job);
             if(job.rows>0 && job.rows<32)PackRawTail(ub,q,k,v,g,beta,record,job);
+            // DAV_2201 bypass stores affect only offsets[0,32) of each128B line.
             const uint64_t fields[8]={f,job.owner,job.local,job.sequence,job.realLocal,job.token,job.rows,job.local/Slots+1};
-            for(uint32_t i=0;i<8;++i)AscendC::WriteGmBypassDCache<uint64_t>(reinterpret_cast<__gm__ uint64_t*>(record+D)+i,fields[i]);
+            for(uint32_t i=0;i<8;++i)AscendC::WriteGmBypassDCache<uint64_t>(reinterpret_cast<__gm__ uint64_t*>(record+D+(i/4)*128)+(i%4),fields[i]);
             AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
         }
     }
@@ -4010,7 +4011,7 @@ __aicore__ inline void Probe(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR bet
             counts.first,counts.second,packet->sequences,reinterpret_cast<uint64_t>(workspace),packet->countsOffset,
             packet->state.seedOffset,packet->hasInitial,packet->exportState,packet->state.finalOffset,
             RealHeads*(counts.first+counts.second),valid?0ULL:1ULL,532,packet->metadataVersion};
-        for(uint32_t i=0;i<16;++i)AscendC::WriteGmBypassDCache<uint64_t>(reinterpret_cast<__gm__ uint64_t*>(output)+i,header[i]);
+        for(uint32_t i=0;i<16;++i)AscendC::WriteGmBypassDCache<uint64_t>(reinterpret_cast<__gm__ uint64_t*>(output+(i/4)*128)+(i%4),header[i]);
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
 #endif
