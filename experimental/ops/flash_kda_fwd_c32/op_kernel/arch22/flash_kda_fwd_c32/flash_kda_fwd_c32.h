@@ -4235,7 +4235,7 @@ __aicore__ inline void ProduceVectorUnified(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADD
 template<uint32_t ActiveAic>
 __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
     GM_ADDR alog,GM_ADDR dt,GM_ADDR cu,GM_ADDR workspace,GM_ADDR config,Counts counts,float lower) {
-    if(FlashKdaC32Core::UseSplitPersistentSupply(uint64_t(RealHeads)*(counts.first+counts.second)))
+    if(uint64_t(RealHeads)*(counts.first+counts.second)>=FlashKdaC32Core::PersistentSupplyCrossoverJobs)
         ProduceVectorSplit<ActiveAic>(q,k,v,g,beta,alog,dt,cu,workspace,config,counts,lower);
     else ProduceVectorUnified<ActiveAic>(q,k,v,g,beta,alog,dt,cu,workspace,config,counts,lower);
 }

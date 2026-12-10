@@ -59,7 +59,8 @@ struct PersistentSupplyRoles {uint32_t prepare,solve;};
 constexpr PersistentSupplyRoles SplitPersistentSupply(uint32_t supply,uint32_t) {
     return {supply*3/4,supply-supply*3/4};
 }
-constexpr bool UseSplitPersistentSupply(uint64_t jobs) {return jobs>=4096;}
+constexpr uint64_t PersistentSupplyCrossoverJobs=4096;
+constexpr bool UseSplitPersistentSupply(uint64_t jobs) {return jobs>=PersistentSupplyCrossoverJobs;}
 struct Packet {
     uint64_t heads,chunks,dual,hasInitial,exportState,sequences;
     int64_t cu[4];
