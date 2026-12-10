@@ -1,3 +1,3 @@
-# Corr E issue overlap gates
+# Gamma preload development gates
 
-FrozenR1 source94c/delivery2d17/wheel3fb, fork checkpoint pushed; PR3c unchanged. Only persistent17/18 independent L0 E Mmad moves before Corr FIX waits. Both whole-L1 protections remain before Gamma DMA/LOAD. Math/ABI/layout/flags/roles/slots unchanged. Compile, actual ISA, smoke12/critical52/current20 exact40 precede ABBA7case. Pending; no precision/performance/Vec90 claim. CUcacheacaf correct but unpromoted; lookahead model passed but hardware not tested.
+BaseEae375/73a4 byte-exact20+52endpoints; E ABBA mostlysubpercent exceptC20S00+2.81/S11+.695, unpromoted. Complete Gamma stage relocation is one primary variable. Gamma GM/L1 operands retire before Corr FIX; both global-L1 protections remain. New earlier BV MTE2/MTE1 waits dominate relocated Gamma transfers, replacing only redundant late pairs. All math/dtype/order per result, flags/leases/ABI/roles/workspace unchanged. Compile+ISA, smoke12/critical52+independentCPU/current20exact40 before paired R1/E/full candidate off. No performance or Vec90 claim. CUcache remains unpromoted, lookahead onlymodeled.

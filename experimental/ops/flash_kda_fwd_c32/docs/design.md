@@ -292,3 +292,8 @@ record仍180KiB，raw tail借用原Delta中的84..124.125KiB，不覆盖148KiB�
 ### Scalar issue candidate: E MMAD over Corr FIX retirement
 
 Persistent17/18 already keep Q/H in L0 before Corr FIX. Their E result uses C0, independent of Corr C32KiB and its L1 output. Move only E Mmad before the existing FIX_MTE1/FIX_MTE2 waits; keep both protections before every subsequent Gamma GM/L1 DMA/Load, and do not move GammaH. All numerical operations/order per result and every lease/last-read event remain. Native routes are unchanged. This source-backed overlap is unpromoted until real full-output/current20 and ABBA off/PMU evidence; see external CORR_E_OVERLAP_PLAN.md.
+
+
+### Complete Gamma preload candidate
+
+In persistent17/18, issue the same packed Gamma GM-to-L1 transfer just after D MMAD and before its original M_FIX wait. The following original BV MTE2_MTE1 barrier retires both Gamma and BV. Load full Gamma L0A32..64KiB alongside BV L0B32..36KiB before the original BV MTE1_M barrier; both are now truly ready before Corr FIX. Issue the unchanged GammaH C64 MMAD after E C0 and before both unchanged global-L1 FIX_MTE1/FIX_MTE2 waits. Later MA DMA/LOAD stays after those protections. Late Gamma-only MTE2/MTE1 event pairs are redundant under the new dominating BV retirement pairs and removed; no true dependency is removed. Per-result FP32 math and final BF16 rounding, packet/workspace, roles and all leases are unchanged. Full source interval/event proof and actual ISA/precision/performance gates remain pending; external GAMMA_PRELOAD_PLAN.md records the full lifetime.

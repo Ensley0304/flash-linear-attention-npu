@@ -4247,12 +4247,20 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
         AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
         AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
+        // FactorEven already retired Gamma. Stage it before any Corr FIX,
+        // while D runs; the following BV MTE2 barrier retires both transfers.
+        if constexpr(KDA_NATIVE_PACKED_GAMMA){
+            // Eight 16x16 diagonal NZ fractals; off-diagonal L1 initialized once.
+            AscendC::DataCopyParams diag{8,16,0,128};AscendC::DataCopy(nz[48*KiB/2],record[State/2],diag);
+        }else LoadProjectState128(nz[48*KiB/2],record[State/2]);
         AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
         // Accumulate raw online BV into the negative beta-scaled projection.
         AscendC::Nd2NzParams bv{};bv.ndNum=1;bv.nValue=32;bv.dValue=Columns;bv.srcDValue=128;bv.dstNzNStride=1;bv.dstNzC0Stride=32;
         AscendC::DataCopy(nz[32*KiB/2],record[Ccorr/2+band*Columns],bv);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
         BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
+        BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
+        // Both BV and Gamma L0 operands are ready before Corr FIX starts.
         AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
         mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[32*KiB/2],mm);
         AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
@@ -4263,19 +4271,12 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         // before any following Gamma GM/L1 DMA or operand Load.
         mm.k=128;mm.cmatrixInitVal=true;
         AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
+        mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
         AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
         AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
         // FactorEven already dominates the actual Gamma DMA retirement.
         if constexpr(KDA_NATIVE_TRACE)wg+=AscendC::GetSystemCycle()-at;
-        if constexpr(KDA_NATIVE_PACKED_GAMMA){
-            // Eight 16x16 diagonal NZ fractals; off-diagonal L1 initialized once.
-            AscendC::DataCopyParams diag{8,16,0,128};AscendC::DataCopy(nz[48*KiB/2],record[State/2],diag);
-        }else LoadProjectState128(nz[48*KiB/2],record[State/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
         PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)ws+=AscendC::GetSystemCycle()-at;
