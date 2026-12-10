@@ -287,3 +287,10 @@ record仍180KiB，raw tail借用原Delta中的84..124.125KiB，不覆盖148KiB�
 当前可用实测为A2 Ascend910B3V1、真实20AIC/40AIV、CANN9.2。24/48仅模板编译/CPU协议模型，A3本轮未测。原20项同时覆盖S00和非零FP32 VK S11，完整公共入口O/state字节绑定当前PR，沿原FP64/case508 mixed精度；未改原阈值、dtype、舍入或数学顺序。原KV/VK、独立初/末态、owner切换、tail、slot wrap、poison和输入只读另做实际端点回归。
 
 正式耗时只用trace-off/ai-core-off，warm2/repeat5，PR/上一最佳/候选/C64正反顺序；C64每call连续Prepare/H/Finalize先sum再median。Python同步wall、setup、workspace分别记录。PMU独立采集，保留op_summary CSV和SDK原始逐核字节；AIC仅context aggregate时不能伪造score/state物理核映射，也不能把Vector忙碌率当峰值算力或唯一bound。全部逐case数值、失败候选和证据索引外置于performance-roofline-20261209，本文件不以历史局部倍率代替完整验收。
+
+
+### Separate persistent Prepare/Solve service pools (development candidate)
+
+Use the existing total2*Active AIV domain with a shared derived3/4 Prepare and1/4 Solve split. Prepare progression is worker+n*PrepareCount; Solve is (worker-PrepareCount)+n*SolveCount. Both exactly partition the same true global job domain. Prepare retains both band FREE acquisitions, actual CU/sequence/tail mapping and original numerical body/publications. Solver acquires score-odd and factor-even, reads32 original FP32 beta from the already-retired1KiB per-slot GM metadata, and executes unchanged SolveScore32/M-A store/publication. Score can precede factor-even, so neither acquire is omitted. No new launches/workspace, per-result math/dtype, AIC roles or native routes change. UB188KiB remains within actual196352B. The128B/job additional beta read must repay itself in complete public latency.
+
+Diagnostic-only per-worker counters occupy record0 D+4KiB+128*worker, at most6KiB for48workers, disjoint from journalD[0,160) and raw tail at84KiB. They record role/first/stride/count/sum/xor/raw-local-duration after the loop, with one diagnostic final DDR retirement. No new in-loop fence. All source/protocol model, actual role/job-journal checks, literal full-output/state gates and off ABBA must pass before promotion; external SUPPLY_SPLIT_PLAN.md defines the complete proposal. R1 remains the validated fallback; no ratio improvement by itself is adoption evidence.

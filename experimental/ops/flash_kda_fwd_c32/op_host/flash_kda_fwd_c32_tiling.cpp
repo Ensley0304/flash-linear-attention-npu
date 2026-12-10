@@ -181,6 +181,12 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
             (unsigned long long)packet.plan.prepareAiv,(unsigned long long)packet.plan.consumerAiv,
             (unsigned long long)packet.plan.valueBands,(unsigned long long)packet.plan.slots,
             (unsigned long long)packet.plan.logicalTasks,(unsigned long long)workspace[0],sizeof(packet));
+    if(audit!=nullptr && std::strcmp(audit,"1")==0 &&
+        (variant==FlashKdaC32Plan::Variant::H4Persistent || variant==FlashKdaC32Plan::Variant::H8Persistent)) {
+        const auto roles=FlashKdaC32Core::SplitPersistentSupply(uint32_t(2*packet.plan.activeAic));
+        std::fprintf(stderr,"FLASH_KDA_C32_SUPPLY prepare=%u solve=%u total=%llu\n",
+            roles.prepare,roles.solve,(unsigned long long)(2*packet.plan.activeAic));
+    }
     return ge::GRAPH_SUCCESS;
 }
 static ge::graphStatus Parse(gert::TilingParseContext*) {return ge::GRAPH_SUCCESS;}
