@@ -4072,9 +4072,10 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
     PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task+1),epoch);
-    // Prepare's even publication retires the complete FP32 beta GM metadata.
-    // Score may be ready earlier; neither signal substitutes for the other.
-    PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+    // Factor-odd publishes beta metadata after its MTE3 retirement, before
+    // independent Gamma/BV work. Acquire that real input, not the later even
+    // completion: state consumers still retain their own even/Gamma waits.
+    PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task+1),epoch);
     constexpr uint32_t x=WorkUb;
     auto betas=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
     auto scores=ub.GetWithOffset<float>(2048,x),inverse=ub.GetWithOffset<float>(1024,x+8*KiB),lower=ub.GetWithOffset<float>(1024,x+12*KiB);
