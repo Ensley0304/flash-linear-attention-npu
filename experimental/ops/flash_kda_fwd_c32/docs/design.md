@@ -287,3 +287,8 @@ record仍180KiB，raw tail借用原Delta中的84..124.125KiB，不覆盖148KiB�
 当前可用实测为A2 Ascend910B3V1、真实20AIC/40AIV、CANN9.2。24/48仅模板编译/CPU协议模型，A3本轮未测。原20项同时覆盖S00和非零FP32 VK S11，完整公共入口O/state字节绑定当前PR，沿原FP64/case508 mixed精度；未改原阈值、dtype、舍入或数学顺序。原KV/VK、独立初/末态、owner切换、tail、slot wrap、poison和输入只读另做实际端点回归。
 
 正式耗时只用trace-off/ai-core-off，warm2/repeat5，PR/上一最佳/候选/C64正反顺序；C64每call连续Prepare/H/Finalize先sum再median。Python同步wall、setup、workspace分别记录。PMU独立采集，保留op_summary CSV和SDK原始逐核字节；AIC仅context aggregate时不能伪造score/state物理核映射，也不能把Vector忙碌率当峰值算力或唯一bound。全部逐case数值、失败候选和证据索引外置于performance-roofline-20261209，本文件不以历史局部倍率代替完整验收。
+
+
+### Scalar issue candidate: E MMAD over Corr FIX retirement
+
+Persistent17/18 already keep Q/H in L0 before Corr FIX. Their E result uses C0, independent of Corr C32KiB and its L1 output. Move only E Mmad before the existing FIX_MTE1/FIX_MTE2 waits; keep both protections before every subsequent Gamma GM/L1 DMA/Load, and do not move GammaH. All numerical operations/order per result and every lease/last-read event remain. Native routes are unchanged. This source-backed overlap is unpromoted until real full-output/current20 and ABBA off/PMU evidence; see external CORR_E_OVERLAP_PLAN.md.
