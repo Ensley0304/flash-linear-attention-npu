@@ -4063,6 +4063,7 @@ __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>&
         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
     }
 }
+template<bool ReloadBeta>
 __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     GM_ADDR workspace,Counts counts,uint32_t f,uint32_t bank){
     const auto j=Decode(f,counts);
@@ -4072,10 +4073,10 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
     PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task+1),epoch);
-    // Factor-odd publishes beta metadata after its MTE3 retirement, before
-    // independent Gamma/BV work. Acquire that real input, not the later even
-    // completion: state consumers still retain their own even/Gamma waits.
-    PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task+1),epoch);
+    if constexpr(ReloadBeta) {
+        // Split solvers acquire the actual early beta-metadata publication.
+        PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task+1),epoch);
+    }
     constexpr uint32_t x=WorkUb;
     auto betas=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
     auto scores=ub.GetWithOffset<float>(2048,x),inverse=ub.GetWithOffset<float>(1024,x+8*KiB),lower=ub.GetWithOffset<float>(1024,x+12*KiB);
@@ -4083,10 +4084,11 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     auto index=ub.GetWithOffset<int32_t>(32,x+16*KiB+256),indices=ub.GetWithOffset<int32_t>(1024,x+20*KiB);
     auto gathered=ub.GetWithOffset<float>(1024,x+24*KiB),coeff=ub.GetWithOffset<float>(7936,x+28*KiB);
     auto mo=ub.GetWithOffset<bfloat16_t>(1024,x+60*KiB),ao=ub.GetWithOffset<bfloat16_t>(1024,x+62*KiB);
-    AscendC::GlobalTensor<float> metadata;
-    metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+Slots*RecordBytes+uint64_t(slot)*MetadataBytes));
-    // This bit-preserving read and score share SolveScore32's original MTE2_S/V retirement.
-    AscendC::DataCopy(betas,metadata,32);
+    if constexpr(ReloadBeta) {
+        AscendC::GlobalTensor<float> metadata;
+        metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+Slots*RecordBytes+uint64_t(slot)*MetadataBytes));
+        AscendC::DataCopy(betas,metadata,32);
+    }
     AscendC::DataCopy(scores,score,2048);SolveScore32(scores,betas,inverse,lower,coeff,row,index,indices,gathered,neg,mo,ao);
     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::DataCopy(record[MA/2],mo,1024);AscendC::DataCopy(record[MA/2+1024],ao,1024);
@@ -4120,7 +4122,7 @@ __aicore__ inline void PrepareJob(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     AscendC::WriteGmBypassDCache<int32_t>(GammaEpoch(workspace,Owners,job.owner,job.local%Slots),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
 }
 template<uint32_t ActiveAic>
-__aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
+__aicore__ inline void ProduceVectorSplit(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
     GM_ADDR alog,GM_ADDR dt,GM_ADDR cu,GM_ADDR workspace,GM_ADDR config,Counts counts,float lower) {
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Dense,ActiveAic>;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
@@ -4164,7 +4166,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
         }
     } else {
         for(uint32_t f=worker-roles.prepare,n=0;f<total;f+=roles.solve,++n) {
-            SolveOne(ub,workspace,counts,f,n&1U);
+            SolveOne<true>(ub,workspace,counts,f,n&1U);
             if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace){++jobs;sumF+=f;xorF^=f;}
         }
     }
@@ -4180,6 +4182,64 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     }
     AscendC::PipeBarrier<PIPE_ALL>();
 }
+template<uint32_t ActiveAic>
+__aicore__ inline void ProduceVectorUnified(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR cu,GM_ADDR workspace,GM_ADDR config,Counts counts,float lower) {
+    using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Dense,ActiveAic>;
+    static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
+    uint64_t jobs=0,sumF=0,xorF=0,begin=0;
+    if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace)begin=AscendC::GetSystemCycle();
+    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,UbBytes+8*KiB);
+    auto indices=ub.GetWithOffset<uint32_t>(2048,UbBytes);AscendC::Duplicate(indices,uint32_t(512),2048);
+    AscendC::SetFlag<AscendC::HardEvent::V_S>(0);AscendC::WaitFlag<AscendC::HardEvent::V_S>(0);
+    for(uint32_t b=0;b<8;++b)for(uint32_t r=0;r<16;++r)indices.SetValue(b*256+r*17,(b*16+r)*4);
+    AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+    const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
+    const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
+    GM_ADDR flags=workspace+Flags(Owners);Cursor cursors[2]={{0,0},{1,0}};
+    for(uint32_t f=AscendC::GetBlockIdx(),n=0;f<RealHeads*(counts.first+counts.second);f+=CorePlan::Supply,++n) {
+        Job j=Decode(f,counts);j=Locate(j,cu,uint32_t(packet->sequences),cursors[j.stripe]);
+        if(j.local>=Slots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%Slots,2*(j.owner*Bands+b)),j.local/Slots);
+        if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace) {
+            // Journal precedes publications and therefore the next generation lease.
+            const uint64_t fields[8]={f,j.owner,j.local,j.sequence,j.realLocal,j.token,j.rows,j.local/Slots+1};
+            for(uint32_t i=0;i<8;++i)AscendC::WriteGmBypassDCache<uint64_t>(reinterpret_cast<__gm__ uint64_t*>(Record(workspace,j)+D+(i/4)*128)+(i%4),fields[i]);
+        }
+        const uint32_t bank=n&1U;
+        if constexpr(RealHeads==4) {
+            const bool shortSequence=uint32_t(boundaries[j.sequence+1]-boundaries[j.sequence])<=16384;
+            if(shortSequence) {
+                if(j.rows<32)PrepareJob<true,0>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower);
+                else PrepareJob<false,0>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower);
+            } else {
+                if(j.rows<32)PrepareJob<true,1>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower);
+                else PrepareJob<false,1>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower);
+            }
+        } else {
+            if(j.rows<32)PrepareJob<true,1>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower);
+            else PrepareJob<false,1>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower);
+        }
+        SolveOne<false>(ub,workspace,counts,f,bank);
+        if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace){++jobs;sumF+=f;xorF^=f;}
+    }
+    if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace) {
+        const uint32_t worker=AscendC::GetBlockIdx();
+        const uint64_t fields[8]={0x53504c4954564543ULL,2,worker,CorePlan::Supply,
+            jobs,sumF,xorF,AscendC::GetSystemCycle()-begin};
+        auto* dst=reinterpret_cast<__gm__ uint64_t*>(workspace+D+4*KiB+uint64_t(worker)*256);
+        for(uint32_t i=0;i<8;++i)AscendC::WriteGmBypassDCache<uint64_t>(dst+(i/4)*16+i%4,fields[i]);
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+    }
+    AscendC::PipeBarrier<PIPE_ALL>();
+}
+template<uint32_t ActiveAic>
+__aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR cu,GM_ADDR workspace,GM_ADDR config,Counts counts,float lower) {
+    if(FlashKdaC32Core::UseSplitPersistentSupply(uint64_t(RealHeads)*(counts.first+counts.second)))
+        ProduceVectorSplit<ActiveAic>(q,k,v,g,beta,alog,dt,cu,workspace,config,counts,lower);
+    else ProduceVectorUnified<ActiveAic>(q,k,v,g,beta,alog,dt,cu,workspace,config,counts,lower);
+}
+
 #endif
 #if defined(__DAV_C220_CUBE__)
 template<uint32_t ActiveAic>

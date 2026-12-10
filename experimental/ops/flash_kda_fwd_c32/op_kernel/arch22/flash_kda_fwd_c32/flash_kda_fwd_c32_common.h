@@ -54,12 +54,12 @@ struct StateIO {uint64_t version,valueFirst,seedOffset,finalOffset;};
 constexpr uint64_t StateIOVersion=3;
 // Private D0 build only: no attention/performance acceptance is implied.
 constexpr uint32_t PersistentDevelopmentStage=2;
-constexpr bool PersistentDiagnosticTrace=false;
+constexpr bool PersistentDiagnosticTrace=true;
 struct PersistentSupplyRoles {uint32_t prepare,solve;};
-constexpr PersistentSupplyRoles SplitPersistentSupply(uint32_t supply,uint32_t owners) {
-    // Two Solve lanes per logical state owner; preserve head/stripe affinity.
-    return {supply-2*owners,2*owners};
+constexpr PersistentSupplyRoles SplitPersistentSupply(uint32_t supply,uint32_t) {
+    return {supply*3/4,supply-supply*3/4};
 }
+constexpr bool UseSplitPersistentSupply(uint64_t jobs) {return jobs>=4096;}
 struct Packet {
     uint64_t heads,chunks,dual,hasInitial,exportState,sequences;
     int64_t cu[4];

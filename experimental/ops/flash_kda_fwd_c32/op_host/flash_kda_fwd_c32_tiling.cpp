@@ -183,9 +183,17 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
             (unsigned long long)packet.plan.logicalTasks,(unsigned long long)workspace[0],sizeof(packet));
     if(audit!=nullptr && std::strcmp(audit,"1")==0 &&
         (variant==FlashKdaC32Plan::Variant::H4Persistent || variant==FlashKdaC32Plan::Variant::H8Persistent)) {
-        const auto roles=FlashKdaC32Core::SplitPersistentSupply(uint32_t(2*packet.plan.activeAic),uint32_t(packet.plan.logicalTasks));
-        std::fprintf(stderr,"FLASH_KDA_C32_SUPPLY prepare=%u solve=%u total=%llu\n",
-            roles.prepare,roles.solve,(unsigned long long)(2*packet.plan.activeAic));
+        uint64_t jobs=uint64_t(heads)*FlashKdaC32Tail::Ceil32(uint64_t(tokens));
+        if(values[0]!=nullptr && counts[0]>=2) {
+            jobs=0;for(size_t i=0;i+1<counts[0];++i)
+                jobs+=uint64_t(heads)*FlashKdaC32Tail::Ceil32(uint64_t(values[0][i+1]-values[0][i]));
+        }
+        if(FlashKdaC32Core::UseSplitPersistentSupply(jobs)) {
+            const auto roles=FlashKdaC32Core::SplitPersistentSupply(uint32_t(2*packet.plan.activeAic),uint32_t(packet.plan.logicalTasks));
+            std::fprintf(stderr,"FLASH_KDA_C32_SUPPLY mode=split prepare=%u solve=%u total=%llu jobs=%llu\n",
+                roles.prepare,roles.solve,(unsigned long long)(2*packet.plan.activeAic),(unsigned long long)jobs);
+        } else std::fprintf(stderr,"FLASH_KDA_C32_SUPPLY mode=unified mixed=%llu jobs=%llu\n",
+            (unsigned long long)(2*packet.plan.activeAic),(unsigned long long)jobs);
     }
     return ge::GRAPH_SUCCESS;
 }
