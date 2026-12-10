@@ -54,7 +54,7 @@ struct StateIO {uint64_t version,valueFirst,seedOffset,finalOffset;};
 constexpr uint64_t StateIOVersion=3;
 // Private D0 build only: no attention/performance acceptance is implied.
 constexpr uint32_t PersistentDevelopmentStage=2;
-constexpr bool PersistentDiagnosticTrace=true;
+constexpr bool PersistentDiagnosticTrace=false;
 struct PersistentSupplyRoles {uint32_t prepare,solve;};
 constexpr PersistentSupplyRoles SplitPersistentSupply(uint32_t supply,uint32_t) {
     return {supply*3/4,supply-supply*3/4};
