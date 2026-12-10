@@ -4063,38 +4063,54 @@ __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>&
         AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
     }
 }
-template<bool ReloadBeta>
+template<bool ReloadBeta,bool InputJoined=false>
 __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
-    GM_ADDR workspace,Counts counts,uint32_t f,uint32_t bank){
+    GM_ADDR workspace,Counts counts,uint32_t f,uint32_t bank,uint32_t scoreOffset=WorkUb){
+    static_assert(!InputJoined || ReloadBeta);
     const auto j=Decode(f,counts);
     const uint32_t task=j.owner,local=j.local,slot=local%PcSlots,epoch=local/PcSlots+1;
     GM_ADDR flags=workspace+Flags(Heads);GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task+1),epoch);
-    if constexpr(ReloadBeta) {
-        // Split solvers acquire the actual early beta-metadata publication.
-        PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task+1),epoch);
+    if constexpr(!InputJoined) {
+        PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task+1),epoch);
+        if constexpr(ReloadBeta) {
+            PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task+1),epoch);
+        }
     }
     constexpr uint32_t x=WorkUb;
     auto betas=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
-    auto scores=ub.GetWithOffset<float>(2048,x),inverse=ub.GetWithOffset<float>(1024,x+8*KiB),lower=ub.GetWithOffset<float>(1024,x+12*KiB);
+    auto scores=ub.GetWithOffset<float>(2048,scoreOffset),inverse=ub.GetWithOffset<float>(1024,x+8*KiB),lower=ub.GetWithOffset<float>(1024,x+12*KiB);
     auto neg=ub.GetWithOffset<float>(32,x+16*KiB),row=ub.GetWithOffset<float>(32,x+16*KiB+128);
     auto index=ub.GetWithOffset<int32_t>(32,x+16*KiB+256),indices=ub.GetWithOffset<int32_t>(1024,x+20*KiB);
     auto gathered=ub.GetWithOffset<float>(1024,x+24*KiB),coeff=ub.GetWithOffset<float>(7936,x+28*KiB);
     auto mo=ub.GetWithOffset<bfloat16_t>(1024,x+60*KiB),ao=ub.GetWithOffset<bfloat16_t>(1024,x+62*KiB);
-    if constexpr(ReloadBeta) {
+    if constexpr(ReloadBeta && !InputJoined) {
         AscendC::GlobalTensor<float> metadata;
         metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+Slots*RecordBytes+uint64_t(slot)*MetadataBytes));
         AscendC::DataCopy(betas,metadata,32);
     }
-    AscendC::DataCopy(scores,score,2048);SolveScore32(scores,betas,inverse,lower,coeff,row,index,indices,gathered,neg,mo,ao);
+    if constexpr(!InputJoined)AscendC::DataCopy(scores,score,2048);
+    SolveScore32<InputJoined>(scores,betas,inverse,lower,coeff,row,index,indices,gathered,neg,mo,ao);
     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::DataCopy(record[MA/2],mo,1024);AscendC::DataCopy(record[MA/2+1024],ao,1024);
     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
 
     AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+}
+
+// Only dedicated solvers use these low UB banks; their PrepareJob is absent.
+// Neither bank aliases metadata[40,44)KiB or Solve scratch at/above44KiB.
+__aicore__ inline void LoadSolveInput(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    GM_ADDR workspace,Counts counts,uint32_t f,uint32_t bank) {
+    const auto j=Decode(f,counts);const uint32_t slot=j.local%Slots;
+    GM_ADDR base=workspace+uint64_t(j.owner)*HeadBytes;
+    AscendC::GlobalTensor<float> scores,metadata;
+    scores.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
+    metadata.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+Slots*RecordBytes+uint64_t(slot)*MetadataBytes));
+    AscendC::DataCopy(ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB),metadata,32);
+    AscendC::DataCopy(ub.GetWithOffset<float>(2048,bank*16*KiB),scores,2048);
 }
 template<bool Partial,uint32_t ScoreOrder>
 __aicore__ inline void PrepareJob(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
@@ -4131,6 +4147,7 @@ __aicore__ inline void ProduceVectorSplit(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR 
     static_assert(roles.prepare>0 && roles.solve>0 && roles.prepare+roles.solve==CorePlan::Supply);
     const uint32_t worker=AscendC::GetBlockIdx();
     uint64_t jobs=0,sumF=0,xorF=0,begin=0;
+    uint64_t issued=0,consumed=0,ordinary=0;
     if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace)begin=AscendC::GetSystemCycle();
     const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
     const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
@@ -4165,8 +4182,31 @@ __aicore__ inline void ProduceVectorSplit(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR 
             if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace){++jobs;sumF+=f;xorF^=f;}
         }
     } else {
+        GM_ADDR flags=workspace+Flags(Owners);bool prefetched=false;
         for(uint32_t f=worker-roles.prepare,n=0;f<total;f+=roles.solve,++n) {
-            SolveOne<true>(ub,workspace,counts,f,n&1U);
+            const uint32_t bank=n&1U;
+            if(!prefetched) {
+                const auto j=Decode(f,counts);const uint32_t slot=j.local%Slots,epoch=j.local/Slots+1;
+                PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1),epoch);
+                PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1),epoch);
+                LoadSolveInput(ub,workspace,counts,f,bank);
+                if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace)++ordinary;
+            } else if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace)++consumed;
+            // Join current input before submitting next DMA. SolveScore32<true>
+            // then performs the original arithmetic without waiting for next.
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+            AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+            bool queued=false;const uint32_t next=f+roles.solve;
+            if(next<total) {
+                const auto j=Decode(next,counts);const uint32_t slot=j.local%Slots,epoch=j.local/Slots+1;
+                if(AscendC::ReadGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1))>=int32_t(epoch) &&
+                   AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1))>=int32_t(epoch)) {
+                    LoadSolveInput(ub,workspace,counts,next,bank^1U);queued=true;
+                    if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace)++issued;
+                }
+            }
+            SolveOne<true,true>(ub,workspace,counts,f,bank,bank*16*KiB);
+            prefetched=queued;
             if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace){++jobs;sumF+=f;xorF^=f;}
         }
     }
@@ -4178,6 +4218,13 @@ __aicore__ inline void ProduceVectorSplit(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR 
             worker<roles.prepare?roles.prepare:roles.solve,jobs,sumF,xorF,AscendC::GetSystemCycle()-begin};
         auto* dst=reinterpret_cast<__gm__ uint64_t*>(workspace+D+4*KiB+uint64_t(worker)*256);
         for(uint32_t i=0;i<8;++i)AscendC::WriteGmBypassDCache<uint64_t>(dst+(i/4)*16+i%4,fields[i]);
+        if(worker>=roles.prepare) {
+            // Separate record1 D region; first32B per128B is the C220 store rule.
+            static_assert(4*KiB+CorePlan::Supply*128<=16*KiB);
+            auto* stats=reinterpret_cast<__gm__ uint64_t*>(workspace+RecordBytes+D+4*KiB+uint64_t(worker)*128);
+            const uint64_t values[4]={0x5052464554434831ULL,issued,consumed,ordinary};
+            for(uint32_t i=0;i<4;++i)AscendC::WriteGmBypassDCache<uint64_t>(stats+i,values[i]);
+        }
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
     AscendC::PipeBarrier<PIPE_ALL>();

@@ -770,6 +770,7 @@ namespace KdaForward::Arch22::Chunk32 {
 // the identity without an external initialization launch, and casts M/A to
 // BF16 only after the FP32 inverse is complete. The caller owns all DMA and
 // the one-owner READY protocol; tensors must have disjoint physical storage.
+template<bool InputJoined=false>
 __aicore__ inline void SolveScore32(
     AscendC::LocalTensor<float> score,
     AscendC::LocalTensor<float> beta,
@@ -784,11 +785,14 @@ __aicore__ inline void SolveScore32(
     AscendC::LocalTensor<bfloat16_t> mOut,
     AscendC::LocalTensor<bfloat16_t> aOut)
 {
-    // S1's GM writes and both GM->UB reads must retire before scalar reads.
-    AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);
-    AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
-    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
-    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    // Dedicated lookahead callers retire current input before issuing next DMA.
+    // Other callers retain the original join at this consumption point.
+    if constexpr(!InputJoined) {
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    }
     AscendC::Duplicate(inverse,0.0F,Chunk*Chunk);
     AscendC::Muls(negativeBeta,beta,-1.0F,Chunk);
     for (uint32_t row=0;row+1<Chunk;++row) {
