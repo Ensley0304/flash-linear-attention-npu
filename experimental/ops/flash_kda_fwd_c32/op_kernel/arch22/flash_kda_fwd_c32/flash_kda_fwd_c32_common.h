@@ -56,8 +56,9 @@ constexpr uint64_t StateIOVersion=3;
 constexpr uint32_t PersistentDevelopmentStage=2;
 constexpr bool PersistentDiagnosticTrace=false;
 struct PersistentSupplyRoles {uint32_t prepare,solve;};
-constexpr PersistentSupplyRoles SplitPersistentSupply(uint32_t supply) {
-    return {supply*3/4,supply-supply*3/4};
+constexpr PersistentSupplyRoles SplitPersistentSupply(uint32_t supply,uint32_t owners) {
+    // Two Solve lanes per logical state owner; preserve head/stripe affinity.
+    return {supply-2*owners,2*owners};
 }
 struct Packet {
     uint64_t heads,chunks,dual,hasInitial,exportState,sequences;

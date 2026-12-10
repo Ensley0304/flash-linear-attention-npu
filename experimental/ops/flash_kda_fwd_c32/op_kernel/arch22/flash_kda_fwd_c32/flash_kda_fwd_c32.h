@@ -4125,7 +4125,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     using CorePlan=KdaC32Core::StaticPlan<KdaC32Core::Family::H8Dense,ActiveAic>;
     static_assert(CorePlan::Consumers==ConsumerCount && CorePlan::Tasks==Tasks);
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,UbBytes+8*KiB);
-    constexpr auto roles=FlashKdaC32Core::SplitPersistentSupply(CorePlan::Supply);
+    constexpr auto roles=FlashKdaC32Core::SplitPersistentSupply(CorePlan::Supply,CorePlan::Tasks);
     static_assert(roles.prepare>0 && roles.solve>0 && roles.prepare+roles.solve==CorePlan::Supply);
     const uint32_t worker=AscendC::GetBlockIdx();
     uint64_t jobs=0,sumF=0,xorF=0,begin=0;
