@@ -4169,13 +4169,13 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
         }
     }
     if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace) {
-        static_assert(4*KiB+CorePlan::Supply*128<=16*KiB);
-        // Per-actor cache lines in unused record0 D, disjoint from job journals/tails.
+        static_assert(4*KiB+CorePlan::Supply*256<=16*KiB);
+        // Two per-actor cache lines in unused record0 D, disjoint from job journals/tails.
         const uint64_t fields[8]={0x53504c4954564543ULL,worker>=roles.prepare,
             worker<roles.prepare?worker:worker-roles.prepare,
             worker<roles.prepare?roles.prepare:roles.solve,jobs,sumF,xorF,AscendC::GetSystemCycle()-begin};
-        auto* dst=reinterpret_cast<__gm__ uint64_t*>(workspace+D+4*KiB+uint64_t(worker)*128);
-        for(uint32_t i=0;i<8;++i)AscendC::WriteGmBypassDCache<uint64_t>(dst+i,fields[i]);
+        auto* dst=reinterpret_cast<__gm__ uint64_t*>(workspace+D+4*KiB+uint64_t(worker)*256);
+        for(uint32_t i=0;i<8;++i)AscendC::WriteGmBypassDCache<uint64_t>(dst+(i/4)*16+i%4,fields[i]);
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
     AscendC::PipeBarrier<PIPE_ALL>();
