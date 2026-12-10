@@ -1,21 +1,104 @@
-# Supply-pool split development gates
+# Fork-only supply and solver-prefetch experiments
 
-Baseline2d17/94c, no prior failed candidates stacked. Shared role formula gives30Prepare/10Solve on real20/40,36/12 only modeled on24/48. Randomized protocol model76cases/152traces/15,701,268steps/801,488prepared+solved jobs passes lease/beta-factor-odd epoch/score/Solve/two-band final-reader causality; not hardware or numerical proof. Diagnostic build first, then real role and last-slot journals plus smoke12/selected52 full output/state byte comparisons. Trace-off build differs only compile-time diagnostic constant. All20 S00/S11 literal output/state equality and selected52 independent CPU reader precede paired off full-call ABBA. Positive result expands currentPR/C64 full20 and necessary profiling; otherwise retain R1. Native1..14 unchanged. Exact code/package/raw/actual identities and failures are external, no PR update.
+Frozen measured production source: `806455d42554868ea08d1126ee69584d29a904fd`.
+Branch: `codex/flash-kda-general20-solver-prefetch-20261210`.
+This is an experimental checkpoint, not a replacement for R1 and not a PR update.
 
-Diagnostic-v2 smoke was stopped at field5 before output acceptance: C220 WriteGmBypassDCache only writes the first32B of each128B range (actual CANN9.2 kernel_scalar.h:127..134). The first4 fields passed, last4 remained poison. One diagnostic-only correction uses two128B ranges per worker (256B stride); maximum48workers fills D[72,84)KiB exactly, still disjoint from raw tail[84,...). Original v2 object and logs retained; no numerical/performance failure or pass is inferred.
+The parent hybrid30 source is `5b53de62c1b98dc7c3e552af5d63a7ff9cadaf9d`.
+It uses 30 Prepare / 10 Solve workers when the actual chunk/head job count reaches
+4096, retaining R1 unified40 below that count. The new variable is a ready-only
+one-job score/beta prefetch in dedicated solvers. Current MTE2 input joins precede
+the next DMA issue. Alternate score UB banks are [0,8) and [16,24) KiB; beta banks
+are 40/42 KiB. Original scratch starts at44 KiB. Default/unified Solve callers keep
+their original join and numerical body. Current M/A publication, MTE3 retirement,
+two-band consumer FREE, last readers and all Cube/FIX guards remain unchanged.
+No mathematical/dtype change, extra launch, workspace or customer parameter.
 
-Diagnostic-v3 private wheel d3a207cb4828 / sourceb6bfc59a passed actual smoke12 and selected52 critical calls, including all40 logical AIV role/count/sum/xor/stride records and last8 slot/epoch journals. Independent CPU byte/actor review is finishing before off build launch. Current source differs only diagnostic constexprfalse and this record; no numerical or pool change. Off/current20/performance gates remain pending.
+## Actual correctness and provenance
 
-Owner-aligned parameter trial:30/10 sourcea600 / wheel9bca has complete smoke/critical52/current20exact40, source/build/wheel/mapped+actual packed-open identity and seven-case ABBA392raw/280formal. C19S00+4.9429/S11+4.787%,C20S00+4.5611/S11+4.5174%,butC14S00-6.5577/S11-6.3201%; retained as checkpoint, not adopted. New24/16 onlychanges shared role count function and its two callers; all job/math/lease code same. New full-output/current20/off controls and parameter-specific role evidence pending. Original R1 is still the best validated complete fallback.
+Trace source09a455eb / wheel33aecd01086d passed smoke12, critical52 and crossover36.
+Independent CPU readers checked actual O/state/workspace bytes, both layouts,
+nonzero initial state, tails, poison/canaries, actor/slot/epoch journals and both
+consumer final readers. Critical52:312heads/3840boundary windows/32states;
+crossover36:216heads/864windows/24states. Actual solver records contain48847
+issued=consumed prefetches. This proves use/drain, not instruction-level overlap.
+The bounded 76case/152trace model is protocol evidence only.
 
-Hybrid development source: threshold4096 actual jobs, small cases exactR1 unified, large cases verified30/10. Only mode selection is new; no arithmetic change. New actual hybrid role/journal/boundary/full-output gates, off build and full20/PR/R1/C64 results are pending. Old30and24 sources/objects and complete raw controls remain frozen.
+Off806455d differs only by diagnostic constexprfalse and documentation. Fresh
+smoke/critical and all20 S00/S11 passed literal O/state equality to the accepted
+current PR outputs. Original FP64/case508 mixed goldens were reused with identical
+inputs/thresholds; no fresh full golden generation is claimed. The existing BF16
+recurrence / FP32 state-interface precision boundary is unchanged.
 
-Hybrid trace-v2 source5917719b / wheel332a5d82b09c passed smoke12, critical52 and crossover36. CPU-only actual-byte readers independently passed critical52whole/312head/3840boundary windows/32states/2080actor records/400raw workspace actor blocks, plus crossover36whole/216head/864windows/24states/1440actor records/240raw workspace blocks. Both KV/VK and two workspace poisons retain exact R1 output/state. Shared4096-job threshold selected actual unified40 or split30/10 across H4 jobs4092/4096/4100 and H8 jobs4088/4096/4104. No extra launch or workspace. Native cache reuse initially missed Abseil extraction, then v1 device link exposed an unannotated Host helper; failures preserved. V2 uses the same shared threshold constant directly in device code, fresh operator objects and canonical loaded-object checks pass. Task-private protobuf25.1/static libs and patched Abseil headers are unchanged build dependencies, not reused operator kernels.
+2286 Git blobs,22production source files,6compiled kernel copies,513RECORD rows
+(512hashed),5actual mapped libraries and the successfully opened packed kernel
+bind to the fresh wheel. Cached dependencies are exact pinned opbase/Catlass
+sources plus task-private protobuf/Abseil; operator objects were freshly built.
+Wheel e20610dd5427 SHA256:
+`7216a1c27c891e9edf1b3de6710c38b7b376a15c81bdc6d41fef4a02f45bb8f2`.
+Packed ELF SHA256:
+`84cfef9e58becf3bb47d6bc55175b60a0b06531f834a9d542bc6401b8753abb3`.
 
-This off source changes only diagnostic constexprfalse and this record. Fresh off precision/full20/currentPR/R1/C64 performance and PMU remain pending; no hybrid performance or promotion claim yet. Owner-aligned24/16 completed588calls/420formal and was rejected for long-case11..19% slowdown; its valid raw data remains intact. Original R1 remains the validated fallback.
+## Complete operator performance
 
-Dedicated-solver lookahead development starts from5b53 hybrid30, preserving30/10 and4096-job policy. A2 full supply experiments are frozen at bd4bfa466 on the separate supply-overlap fork branch:32/8 was correct but lost19..21% on long cases;30/10 has fast/slow modes and is not promoted over R1. This candidate only submits a ready next job's beta/score DMA into alternate low-UB banks while current solve arithmetic runs. Current inputs join before next issue, default/unified callers retain old join, and current M/A publication plus both consumer FREE paths remain intact. Diagnostic issued/consumed/ordinary counters in unused record1 D must prove actual use and drain. Fresh actual precision/provenance/full-call gates remain pending. No performance or overlap claim from source structure alone; PR unchanged.
+A2 chenlinxin@179.166.1.3, actual Ascend910B3V1 20AIC/40AIV, CANN9.2.
+Fresh final eight cohorts and PMU all used physical1. Public full calls, same
+inputs, warm2/repeat5, PR/R1/candidate/C64 then reverse. C64 P/H/F tasks are summed
+per call before medians. All samples, including slow modes, remain retained.
+Independent raw audit:3360tasks/2240calls/560ordered C64 triples/1600formal samples.
+All320 actual O/state comparison groups passed. Scalar API wall remains separate.
 
-Prefetch trace09a455eb / wheel33aecd01086d passed smoke12, critical52 and crossover36, exact O/state/canaries/poisons and independent CPU actual tensor/workspace readers. Critical has26230issued=consumed and72170ordinary inputs; crossover22617issued=consumed and75759ordinary. Raw captured counters independently re-read40solver blocks in each batch, alongside old actor and8-slot journals. These prove actual use/drain, not instruction-level overlap or latency improvement. Source2286files/22production/6compiled kernel copies/wheel513RECORD rows512hashes/5actual mapped libraries all bind. Dependency network clones were stopped only in verified own build groups; exact pinned opbase c8cfc45e and Catlass3a6b6697 were exported from private cached Git sources, plus unchanged SHA-checked source archives. Operator objects were freshly compiled. One prelaunch guard saw a transient process and exited before child launch; healthy empty recheck resumed, failed guard retained.
+|Scope|Result|
+|---|---|
+|Original8 vs PR|maximum NPU regression0.3734%; C06/C08 improve about2–3%|
+|Multi-sequence C13–C20 vs PR|roughly5–36% NPU reduction depending case/state; much includes R1's prior gain|
+|Candidate vs R1|maximum reduction3.6831% C15/S00; maximum regression1.4142% C14/S11|
+|C10/S00 vs PR|34.721us vs33.011us,5.1817% regression; exceeds5% gate, candidate not default-promoted|
+|Original8 attention-only C64 ratio|min1.834x; S11 C02 is1.7605x, no uniform stateful1.8x claim|
+|Python wall|max regression16.46% C09/S11, reported separately|
 
-This off source differs only diagnostic constexprfalse and this record. Fresh off precision/current20/actual packed-object open and full R1/Hybrid30/prefetch paired controls remain pending; original R1 stays fallback, no PR update.
+C15/C17/C20 beat R1 in both forward/reverse medians; C19/S00 has one slightly
+negative round, so it is not a stable universal gain. A separate parent30/prefetch
+six-cohort control shows several equal cases and parent fast/slow modes. Do not
+attribute the complete candidate-versus-R1 gain to prefetch alone.
+
+## Current PMU, not an old-version ratio
+
+Separate PipeUtilization diagnostics,6888 C32 and2324 C64 packed records,
+198869numeric fields independently decoded using real freq.db and SDK formats.
+At C20/S11, full40AIV capacity Vec is R1 49.774%, candidate51.147%, C64 47.077%.
+Candidate Scalar absolute busy falls150461 to146726 core-us, while its capacity
+ratio slightly rises34.474% to34.613%. Ratios are not the optimization objective.
+Candidate AIC context aggregate MAC14.619%/Scalar71.645% is not a per-role physical
+core measurement, proof of unique Scalar bound, or theoretical FLOPS utilization.
+C64 Prepare alone is about67.86% Vec; full P/H/F uses the complete denominator.
+Finalize has zero Mix blocks/AIV cycles. Pipes overlap and must not be added.
+No90% Vec or hardware-limit claim. Main speed uses only trace-off samples.
+
+## Preserved negatives and recovery
+
+- uniform30/10 improves long cases4–5% but loses C14 by6.3–6.6%.
+- uniform24/16 loses long cases11–19%; hybrid32/8 loses19–21%.
+- Diagnostic-v2 C220 bypass-store only wrote first32B per128B. The corrected
+  diagnostic uses two128B ranges; failed object/logs remain archived.
+- Source cache extraction/link failures and prelaunch interference guards are
+  retained and excluded from accepted timings. No service/card reset or shared
+  install. All finite NPU runs exited.
+- Validated R1 rollback: fork branch
+  `codex/flash-kda-general20-persistent-r1-final-20261210`, commit
+  `2d17f4c6a84a36736fc5b41d5387401a49e3643e`.
+- Rejected pool trials: fork branch
+  `codex/flash-kda-general20-supply-overlap-20261210` atbd4bfa466.
+- Transposed state / diagonal Gamma column-block MMAD is only an unimplemented
+  future proposal, requiring complete layout/lifetime/precision proof. Other
+  chunk sizes remain allowed; none were silently substituted in this experiment.
+
+Full20 table, raw op_summary, current PMU, source/build/wheel/open proofs and
+reproduction tools are external at:
+`C:/Users/w00929470/Documents/ChatGPT/flan/outputs/chunk-kda-c32-design/performance-supply-split-20261210`.
+Read `flash_kda_full_operator_prefetch_20261210.md` and
+`supply-hybrid-prefetch-full-v1-comparison.csv`.
+Raw archive6158members SHA256:
+`38ab934bc2d7749659999322107f22ea0dad1ee9fb2a04800c61cc35f2b32bdc`.
+Actual tensor containers stay at the recorded private remote paths, not copied
+into this production repository. A3 and physical24/48 remain untested this round.
