@@ -4115,9 +4115,17 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
     const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
     const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
-    GM_ADDR flags=workspace+Flags(Owners);Cursor cursors[2]={{0,0},{1,0}};
+    GM_ADDR flags=workspace+Flags(Owners);Cursor cursors[2]={{0,0},{Stripes==2 ? 0U:1U,0}};
+    __gm__ uint32_t* stripeBits=nullptr;
+    uint32_t stripeMask[4];
+    if constexpr(Stripes==2) {
+        stripeBits=StripeBitsPtr(workspace,config);
+        LoadStripeMask(workspace,config,uint32_t(packet->sequences),stripeMask);
+    }
     for(uint32_t f=AscendC::GetBlockIdx(),n=0;f<RealHeads*(counts.first+counts.second);f+=CorePlan::Supply,++n) {
-        Job j=Decode(f,counts);j=Locate(j,cu,uint32_t(packet->sequences),cursors[j.stripe]);
+        Job j=Decode(f,counts);
+        if constexpr(Stripes==2) j=LocateStriped(j,cu,uint32_t(packet->sequences),cursors[j.stripe],stripeBits,stripeMask);
+        else j=Locate(j,cu,uint32_t(packet->sequences),cursors[j.stripe]);
         if(j.local>=Slots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%Slots,2*(j.owner*Bands+b)),j.local/Slots);
         if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace) {
             // Journal precedes publications and therefore the next generation lease.
@@ -4184,7 +4192,13 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     const uint32_t ownerChunks=owner/RealHeads==0 ? counts.first:counts.second;
     const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
     const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
-    Cursor cursor{owner/RealHeads,0};
+    Cursor cursor{Stripes==2 ? 0U : owner/RealHeads,0};
+    __gm__ uint32_t* stripeBits=nullptr;
+    uint32_t stripeMask[4];
+    if constexpr(Stripes==2) {
+        stripeBits=StripeBitsPtr(workspace,config);
+        LoadStripeMask(workspace,config,uint32_t(packet->sequences),stripeMask);
+    }
     GM_ADDR scratch=workspace+Scratch(heads)+ordinal*RecordBytes;
     GM_ADDR flags=workspace+Flags(heads);
     AscendC::TPipe pipe;
@@ -4218,7 +4232,8 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
     for(uint32_t local=0;local<ownerChunks;++local){
         Job job{head,owner/RealHeads,owner,local,0,0,0,0};
-        job=Locate(job,cu,uint32_t(packet->sequences),cursor);
+        if constexpr(Stripes==2) job=LocateStriped(job,cu,uint32_t(packet->sequences),cursor,stripeBits,stripeMask);
+        else job=Locate(job,cu,uint32_t(packet->sequences),cursor);
         const bool reset=job.realLocal==0;
         const bool sequenceEnd=job.token+job.rows==uint32_t(boundaries[job.sequence+1]);
         const uint32_t step=local,task=owner;

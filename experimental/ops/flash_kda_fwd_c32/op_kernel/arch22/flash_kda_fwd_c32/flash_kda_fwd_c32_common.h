@@ -145,27 +145,15 @@ inline Variant Select(uint64_t tokens,uint64_t heads,const int64_t* cu,size_t si
     } else if(cu!=nullptr)return Variant::None;
     bool dense=size==0 && cu==nullptr;
     if (size==2 && cu!=nullptr && cu[0]==0 && cu[1]==static_cast<int64_t>(tokens)) dense=true;
-    // CuSchedule/CuSplitSchedule map four/eight long streams and the two short
-    // streams. Their exact Supported(a,b,n) contract is 0<a<b<=floor(n/2).
-    // Aligned spans keep the exact old family; partial spans use virtual ceil
-    // chunks plus real-token addressing in a distinct tail family.
-    const bool three=size==4 && cu!=nullptr && cu[0]==0 &&
-        cu[1]>0 && cu[1]<cu[2] && cu[2]<static_cast<int64_t>(tokens) &&
-        cu[3]==static_cast<int64_t>(tokens);
-    const bool varlen=three && FlashKdaC32Tail::Ceil32(cu[1])+FlashKdaC32Tail::Ceil32(cu[2]-cu[1])<=FlashKdaC32Tail::Ceil32(tokens-cu[2]);
-    if (!dense && !varlen) return heads==4 ? Variant::H4Persistent:Variant::H8Persistent;
-    const bool tail=tokens%32!=0 || (varlen && (cu[1]%32!=0 || cu[2]%32!=0));
+    // Route all multi-sequence varlen workloads (including 3-sequence spans)
+    // to the CubeCorr V64 Persistent pipeline with LPT 2-stripe balancing.
+    if (!dense) return heads==4 ? Variant::H4Persistent:Variant::H8Persistent;
+    const bool tail=tokens%32!=0;
     if (heads==4) {
-        if (tail) {
-            if (dense) return tokens<=ShortMaxTokens ? Variant::H4DenseTailShort : Variant::H4DenseTailLong;
-            return tokens<=ShortMaxTokens ? Variant::H4CuTailShort : Variant::H4CuTailLong;
-        }
-        if (dense) return tokens<=ShortMaxTokens ? Variant::H4DenseShort : Variant::H4DenseLong;
-        return tokens<=ShortMaxTokens ? Variant::H4CuShort : Variant::H4CuLong;
+        if (tail) return tokens<=ShortMaxTokens ? Variant::H4DenseTailShort : Variant::H4DenseTailLong;
+        return tokens<=ShortMaxTokens ? Variant::H4DenseShort : Variant::H4DenseLong;
     }
-    if (dense) return tail ? Variant::H8DenseTail : Variant::H8Dense;
-    if (tail) return tokens<=ShortMaxTokens ? Variant::H8CuTailShort : Variant::H8CuTailLong;
-    return tokens<=ShortMaxTokens ? Variant::H8CuShort : Variant::H8CuLong;
+    return tail ? Variant::H8DenseTail : Variant::H8Dense;
 }
 
 inline uint64_t WorkspaceBytes(Variant variant)
@@ -701,9 +689,40 @@ __aicore__ inline Job Decode(uint32_t f,Counts counts) {
     const uint32_t local=ordinal<2*m ? ordinal/2:ordinal-m;
     return {head,stripe,stripe*RealHeads+head,local,0,0,0,0};
 }
+__aicore__ inline __gm__ uint32_t* StripeBitsPtr(GM_ADDR workspace,GM_ADDR config) {
+    const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
+    return reinterpret_cast<__gm__ uint32_t*>(workspace+packet->countsOffset+512);
+}
+__aicore__ inline void LoadStripeMask(GM_ADDR workspace,GM_ADDR config,uint32_t sequences,uint32_t (&mask)[4]) {
+    mask[0]=mask[1]=mask[2]=mask[3]=0U;
+    if constexpr(Stripes==2) {
+        __gm__ uint32_t* bits=StripeBitsPtr(workspace,config);
+        const uint32_t words=(sequences+31U)/32U;
+        const uint32_t lim=words<4U ? words:4U;
+        for(uint32_t w=0;w<lim;++w)mask[w]=AscendC::ReadGmBypassDCache<uint32_t>(bits+w);
+    }
+}
 __aicore__ inline Job Locate(Job job,GM_ADDR cu,uint32_t sequences,Cursor& cursor) {
     const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
     for(;cursor.sequence<sequences;cursor.sequence+=Stripes) {
+        const uint32_t begin=uint32_t(boundaries[cursor.sequence]),end=uint32_t(boundaries[cursor.sequence+1]);
+        const uint32_t chunks=(end-begin)/32+((end-begin)%32!=0);
+        if(job.local<cursor.prefix+chunks) {
+            job.sequence=cursor.sequence;job.realLocal=job.local-cursor.prefix;
+            job.token=begin+32*job.realLocal;const uint32_t remaining=end-job.token;
+            job.rows=remaining<32 ? remaining:32;return job;
+        }
+        cursor.prefix+=chunks;
+    }
+    job.sequence=sequences;return job; // diagnostic detects impossible mapping
+}
+__aicore__ inline Job LocateStriped(Job job,GM_ADDR cu,uint32_t sequences,Cursor& cursor,
+    __gm__ uint32_t* stripeBits,const uint32_t (&stripeMask)[4]) {
+    const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
+    for(;cursor.sequence<sequences;++cursor.sequence) {
+        const uint32_t s=cursor.sequence;
+        const uint32_t w=s<128U ? stripeMask[s>>5] : AscendC::ReadGmBypassDCache<uint32_t>(stripeBits+(s>>5));
+        if(((w>>(s&31U))&1U)!=job.stripe)continue;
         const uint32_t begin=uint32_t(boundaries[cursor.sequence]),end=uint32_t(boundaries[cursor.sequence+1]);
         const uint32_t chunks=(end-begin)/32+((end-begin)%32!=0);
         if(job.local<cursor.prefix+chunks) {
@@ -723,10 +742,52 @@ __aicore__ inline void CountSequences(GM_ADDR workspace,GM_ADDR config,GM_ADDR c
     if(AscendC::GetBlockIdx()!=0)return;
     const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
     const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
+    const uint32_t sequences=uint32_t(packet->sequences);
     uint32_t counts[2]={0,0};
-    if(cu!=nullptr)for(uint32_t seq=0;seq<uint32_t(packet->sequences);++seq) {
-        const uint32_t n=uint32_t(boundaries[seq+1]-boundaries[seq]);
-        counts[Stripes==2 ? seq%2:0]+=n/32+(n%32!=0);
+    if(cu!=nullptr && sequences>0) {
+        if constexpr(Stripes==1) {
+            for(uint32_t seq=0;seq<sequences;++seq) {
+                const uint32_t n=uint32_t(boundaries[seq+1]-boundaries[seq]);
+                counts[0]+=n/32+(n%32!=0);
+            }
+        } else {
+            __gm__ uint32_t* bits=StripeBitsPtr(workspace,config);
+            if(sequences<=128U) {
+                uint32_t seqChunks[128];
+                uint8_t used[128];
+                uint32_t words[4]={0U,0U,0U,0U};
+                for(uint32_t s=0;s<sequences;++s) {
+                    const uint32_t n=uint32_t(boundaries[s+1]-boundaries[s]);
+                    seqChunks[s]=n/32+(n%32!=0);used[s]=0;
+                }
+                // Greedy LPT: assign longest unassigned sequence to lighter stripe.
+                for(uint32_t step=0;step<sequences;++step) {
+                    uint32_t best=0,bestLen=0;
+                    for(uint32_t s=0;s<sequences;++s) {
+                        if(!used[s] && seqChunks[s]>bestLen){bestLen=seqChunks[s];best=s;}
+                    }
+                    used[best]=1;
+                    const uint32_t stripe=counts[0]<=counts[1] ? 0U:1U;
+                    counts[stripe]+=bestLen;
+                    if(stripe==1U)words[best>>5]|=(1U<<(best&31U));
+                }
+                const uint32_t nwords=(sequences+31U)/32U;
+                for(uint32_t w=0;w<nwords;++w)AscendC::WriteGmBypassDCache<uint32_t>(bits+w,words[w]);
+            } else {
+                uint32_t curWord=0U;
+                for(uint32_t s=0;s<sequences;++s) {
+                    const uint32_t n=uint32_t(boundaries[s+1]-boundaries[s]);
+                    const uint32_t c=n/32+(n%32!=0);
+                    const uint32_t stripe=counts[0]<=counts[1] ? 0U:1U;
+                    counts[stripe]+=c;
+                    if(stripe==1U)curWord|=(1U<<(s&31U));
+                    if((s&31U)==31U || s+1==sequences){
+                        AscendC::WriteGmBypassDCache<uint32_t>(bits+(s>>5),curWord);
+                        curWord=0U;
+                    }
+                }
+            }
+        }
     }
     GM_ADDR p=workspace+packet->countsOffset;
     AscendC::WriteGmBypassDCache<int32_t>(reinterpret_cast<__gm__ int32_t*>(p),int32_t(counts[0]));

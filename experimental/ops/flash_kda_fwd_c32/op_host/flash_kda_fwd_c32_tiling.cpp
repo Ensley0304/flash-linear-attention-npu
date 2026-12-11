@@ -151,6 +151,10 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
     if(persistent) {
         packet.metadataVersion=2;
         packet.countsOffset=FlashKdaC32Plan::WorkspaceBytes(variant)-512;
+        if(variant==FlashKdaC32Plan::Variant::H4Persistent) {
+            const uint64_t maskBytes=FlashKdaC32Tail::Align512((sequences+7)/8);
+            userBytes=packet.countsOffset+512+maskBytes;
+        }
     }
     if(config.hasInitial){packet.state.seedOffset=userBytes;userBytes+=sequences*uint64_t(heads)*32768;}
     if(config.exportState && persistent) {
