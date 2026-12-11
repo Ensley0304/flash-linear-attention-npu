@@ -737,6 +737,252 @@ __aicore__ inline void G4ProjectHalf(
     AscendC::DataCopy(record[KresP/2+half*2048],f.kResidual,2048);
     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
 }
+
+// Phase 2c: per-worker constant head cache in unused VUb [37 KiB, 38 KiB).
+// Caches dtBias (512B), beta gather indices (128B), and returns -exp(aLog[head])
+// so every chunk avoids dtBias/aLog GM loads, Exp(aLog), V_S/S_V, and beta index builds.
+__aicore__ inline float InitHeadGateCache(
+    AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    GM_ADDR alogAddr, GM_ADDR dtAddr, uint32_t head, uint32_t heads)
+{
+    auto dtCached = ub.GetWithOffset<float>(KeyDim, VUb + 5 * KiB);
+    auto betaIdxCached = ub.GetWithOffset<uint32_t>(Chunk, VUb + 5 * KiB + 512);
+    auto aLogTmp = ub.GetWithOffset<float>(8, WorkUb + 1 * KiB);
+    AscendC::GlobalTensor<float> ag, dg;
+    ag.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(alogAddr));
+    dg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(dtAddr));
+    AscendC::DataCopy(dtCached, dg[head * KeyDim], KeyDim);
+    AscendC::DataCopyExtParams logCopy{1, sizeof(float), 0, 0, 0};
+    AscendC::DataCopyPadExtParams<float> logPad{true, 0, 7, 0.0F};
+    AscendC::DataCopyPad(aLogTmp, ag[head], logCopy, logPad);
+    for (uint32_t row = 0; row < Chunk; ++row) {
+        betaIdxCached.SetValue(row, (row * heads + head) * sizeof(float));
+    }
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::Exp(aLogTmp, aLogTmp, 1);
+    AscendC::SetFlag<AscendC::HardEvent::V_S>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::V_S>(0);
+    const float negEig = -aLogTmp.GetValue(0);
+    AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+    return negEig;
+}
+
+template <bool Unaligned = false>
+__aicore__ inline void PrepareGatePrefix32Fast(
+    AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    AscendC::GlobalTensor<float> g,
+    AscendC::GlobalTensor<float> betaInput,
+    uint32_t token, uint32_t head, uint32_t heads,
+    uint32_t bank, float lowerBound, float negEig, uint32_t validRows = Chunk)
+{
+    constexpr uint32_t W = WorkUb;
+    constexpr uint32_t count = Chunk * KeyDim;
+    auto gate = ub.GetWithOffset<float>(count, W + 116 * KiB);
+    auto scratch = ub.GetWithOffset<float>(count, W + 16 * KiB);
+    auto dtBias = ub.GetWithOffset<float>(KeyDim, VUb + 5 * KiB);
+    auto betaIdx = ub.GetWithOffset<uint32_t>(Chunk, VUb + 5 * KiB + 512);
+    auto betaScratch = ub.GetWithOffset<float>(Chunk, W + 101 * KiB + 544);
+    auto betaRaw = ub.GetWithOffset<float>(Chunk * 8, W + 102 * KiB);
+    auto expAnchor = ub.GetWithOffset<float>(KeyDim, W + 106 * KiB);
+    const uint32_t metaOffset = MetadataUb + bank * 2 * KiB;
+    auto beta = ub.GetWithOffset<float>(Chunk, metaOffset);
+    auto gamma = ub.GetWithOffset<float>(KeyDim, metaOffset + 128);
+    auto anchor = ub.GetWithOffset<float>(KeyDim, metaOffset + 1152);
+
+    if (heads == 1) {
+        AscendC::DataCopy(beta, betaInput[token], Chunk);
+    } else if constexpr (Unaligned) {
+        AscendC::DataCopyExtParams betaCopy{1, uint32_t(Chunk * heads * sizeof(float)), 0, 0, 0};
+        AscendC::DataCopyPadExtParams<float> betaPad{false, 0, 0, 0.0F};
+        AscendC::DataCopyPad(betaRaw, betaInput[uint64_t(token) * heads], betaCopy, betaPad);
+    } else {
+        AscendC::DataCopy(betaRaw, betaInput[uint64_t(token) * heads], Chunk * heads);
+    }
+    AscendC::DataCopyParams gateRows{
+        static_cast<uint16_t>(Chunk), 16,
+        static_cast<uint16_t>((heads - 1) * 16), 0};
+    AscendC::DataCopy(gate, g[(uint64_t(token) * heads + head) * KeyDim], gateRows);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+
+    if (heads != 1) {
+        AscendC::Gather(beta, betaRaw, betaIdx, 0, Chunk);
+    }
+    AscendC::Add(gate, gate, dtBias, 64, Chunk, {1, 1, 1, 16, 16, 0});
+    AscendC::Add(gate[64], gate[64], dtBias[64], 64, Chunk, {1, 1, 1, 16, 16, 0});
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Muls(scratch, gate, negEig, count);
+    AscendC::Muls(betaScratch, beta, -1.0F, Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Exp(scratch, scratch, count);
+    AscendC::Exp(betaScratch, betaScratch, Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Adds(scratch, scratch, 1.0F, count);
+    AscendC::Duplicate(gate, lowerBound, count);
+    AscendC::Adds(betaScratch, betaScratch, 1.0F, Chunk);
+    AscendC::Duplicate(beta, 1.0F, Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Div(gate, gate, scratch, count);
+    AscendC::Div(beta, beta, betaScratch, Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+    if (validRows < Chunk) {
+        AscendC::Duplicate(gate[validRows * KeyDim], 0.0F, (Chunk - validRows) * KeyDim);
+        AscendC::PipeBarrier<PIPE_V>();
+    }
+    // Hillis-Steele 5-level parallel prefix scan (5 barriers vs 31 serial barriers).
+    for (uint32_t level = 0; level < 5; ++level) {
+        const uint32_t step = 1U << level;
+        auto src = (level & 1U) ? scratch : gate;
+        auto dst = (level & 1U) ? gate : scratch;
+        AscendC::Copy(dst.ReinterpretCast<uint32_t>(), src.ReinterpretCast<uint32_t>(), uint64_t(64), uint8_t(2 * step), {1, 1, 8, 8});
+        AscendC::Add(dst[step * KeyDim], src[step * KeyDim], src, uint64_t(64), uint8_t(2 * (Chunk - step)), {1, 1, 1, 8, 8, 8});
+        AscendC::PipeBarrier<PIPE_V>();
+    }
+    // level 4 wrote into scratch; copy back to gate while computing anchor/gamma/negBeta!
+    AscendC::Copy(gate.ReinterpretCast<uint32_t>(), scratch.ReinterpretCast<uint32_t>(), uint64_t(64), uint8_t(64), {1, 1, 8, 8});
+    AscendC::Muls(anchor, scratch[(Chunk - 1) * KeyDim], 0.5F, KeyDim);
+    AscendC::Exp(gamma, scratch[(Chunk - 1) * KeyDim], KeyDim);
+    auto nb = ub.GetWithOffset<float>(32, W + 104 * KiB);
+    auto nbr = ub.GetWithOffset<float>(256, W + 105 * KiB);
+    AscendC::Muls(nb, beta, -1.0F, 32);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Exp(expAnchor, anchor, KeyDim);
+    AscendC::Brcb(nbr, nb, 4, {1, 8});
+    AscendC::PipeBarrier<PIPE_V>();
+}
+
+template <bool ScaleKPlusNegBeta = true>
+__aicore__ inline void BuildFactorsExpReuse16(
+    const AscendC::LocalTensor<float> q,
+    const AscendC::LocalTensor<float> k,
+    const AscendC::LocalTensor<float> prefix,
+    const AscendC::LocalTensor<float> anchor,
+    const AscendC::LocalTensor<float> expAnchor,
+    const ScoreFactors16& out,
+    const AscendC::LocalTensor<float> exponent,
+    const AscendC::LocalTensor<float> product,
+    float scale,
+    const AscendC::LocalTensor<float> negBetaRows = {})
+{
+    constexpr uint32_t rows = Chunk / 2;
+    constexpr uint32_t elems = rows * KeyDim;
+    const AscendC::BinaryRepeatParams bcastRow{1, 1, 1, 16, 16, 0};
+    // E_+ = exp(prefix - anchor). Reuse exp(anchor) so exp(prefix) = E_+ * exp(anchor).
+    RowVectorSub16<false>(exponent, prefix, anchor);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Exp(exponent, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(product, q, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Muls(product, product, scale, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    // q is dead after Mul(product, q, exponent); reuse q buffer for scaled qPlus.
+    AscendC::Cast(out.qScore, product, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::Mul(q, product, expAnchor, 64, rows, bcastRow);
+    AscendC::Mul(q[64], product[64], expAnchor[64], 64, rows, bcastRow);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(out.qPlus, q, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::Mul(product, k, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(out.kScorePlus, product, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::Mul(q, product, expAnchor, 64, rows, bcastRow);
+    AscendC::Mul(q[64], product[64], expAnchor[64], 64, rows, bcastRow);
+    RowVectorSub16<true>(exponent, prefix, anchor);
+    AscendC::PipeBarrier<PIPE_V>();
+    // E_- = exp(anchor - prefix). Overlap -beta scaling of kPlus with VEXP!
+    AscendC::Exp(exponent, exponent, elems);
+    if constexpr (ScaleKPlusNegBeta) {
+        AscendC::Mul(q, q, negBetaRows, 64, rows, {1, 1, 0, 16, 16, 1});
+        AscendC::Mul(q[64], q[64], negBetaRows, 64, rows, {1, 1, 0, 16, 16, 1});
+    } else {
+        AscendC::Cast(out.kPlus, q, AscendC::RoundMode::CAST_RINT, elems);
+    }
+    AscendC::PipeBarrier<PIPE_V>();
+    if constexpr (ScaleKPlusNegBeta) {
+        AscendC::Cast(out.kPlus, q, AscendC::RoundMode::CAST_RINT, elems);
+    }
+    AscendC::Mul(product, k, exponent, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+    // exp(lastPrefix - prefix) = exp(anchor - prefix) * exp(anchor) = E_- * exp(anchor).
+    AscendC::Cast(out.kScoreMinus, product, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::Mul(q, product, expAnchor, 64, rows, bcastRow);
+    AscendC::Mul(q[64], product[64], expAnchor[64], 64, rows, bcastRow);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(out.kResidual, q, AscendC::RoundMode::CAST_RINT, elems);
+    AscendC::PipeBarrier<PIPE_V>();
+}
+
+template <bool ScaleKPlusNegBeta = true>
+__aicore__ inline void PrepareFactors32Fast(
+    AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    AscendC::GlobalTensor<bfloat16_t> q,
+    AscendC::GlobalTensor<bfloat16_t> k,
+    AscendC::GlobalTensor<bfloat16_t> record,
+    uint32_t token, uint32_t head, uint32_t heads,
+    uint32_t lane, uint32_t bank, float scale,
+    __gm__ int32_t* scoreEpochPtr = nullptr, int32_t scoreEpoch = 0)
+{
+    constexpr uint32_t W = WorkUb;
+    auto gate = ub.GetWithOffset<float>(Chunk * KeyDim, W + 116 * KiB);
+    auto qNorm = ub.GetWithOffset<float>(Chunk * KeyDim, W + 32 * KiB);
+    auto kNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 40 * KiB);
+    ScoreFactors16 factors{
+        ub.GetWithOffset<bfloat16_t>(2048, W + 48 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 52 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 56 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 60 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 64 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 68 * KiB),
+    };
+    auto exponent = ub.GetWithOffset<float>(2048, W + 72 * KiB);
+    auto product = ub.GetWithOffset<float>(2048, W + 80 * KiB);
+    auto raw = ub.GetWithOffset<bfloat16_t>(4096, W + 88 * KiB);
+    auto rawK = ub.GetWithOffset<bfloat16_t>(2048, W + 92 * KiB);
+    auto squares = ub.GetWithOffset<float>(4096, W);
+    auto rstd = ub.GetWithOffset<float>(64, W + 100 * KiB);
+    auto ones = ub.GetWithOffset<float>(64, W + 100 * KiB + 256);
+    auto blocks = ub.GetWithOffset<float>(256, W + 100 * KiB + 512);
+    auto expAnchor = ub.GetWithOffset<float>(KeyDim, W + 106 * KiB);
+    auto anchor = ub.GetWithOffset<float>(KeyDim, MetadataUb + bank * 2 * KiB + 1152);
+
+    AscendC::DataCopyParams qkRows{
+        static_cast<uint16_t>(Chunk / 2), 8,
+        static_cast<uint16_t>((heads - 1) * 8), 0};
+    const uint64_t qkOffset = (uint64_t(token + lane * 16) * heads + head) * KeyDim;
+    AscendC::DataCopy(raw, q[qkOffset], qkRows);
+    AscendC::DataCopy(rawK, k[qkOffset], qkRows);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    NormalizeQkRows32(qNorm, raw, squares, rstd, ones, blocks, 1.0e-6F);
+
+    if constexpr (ScaleKPlusNegBeta) {
+        auto negBetaRows = ub.GetWithOffset<float>(128, W + 105 * KiB + lane * 512);
+        BuildFactorsExpReuse16<true>(qNorm, kNorm, gate[lane * 16 * KeyDim],
+            anchor, expAnchor, factors, exponent, product, scale, negBetaRows);
+    } else {
+        BuildFactorsExpReuse16<false>(qNorm, kNorm, gate[lane * 16 * KeyDim],
+            anchor, expAnchor, factors, exponent, product, scale);
+    }
+    constexpr uint32_t half = PHalfBytes / sizeof(bfloat16_t);
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::DataCopy(record[(QscoreP / 2) + lane * half], factors.qScore, half);
+    AscendC::DataCopy(record[(KscorePlusP / 2) + lane * half], factors.kScorePlus, half);
+    AscendC::DataCopy(record[(KscoreMinusP / 2) + lane * half], factors.kScoreMinus, half);
+    if (scoreEpochPtr != nullptr) {
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+        AscendC::WriteGmBypassDCache<int32_t>(scoreEpochPtr, scoreEpoch);
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+    }
+    AscendC::DataCopy(record[(QplusP / 2) + lane * half], factors.qPlus, half);
+    AscendC::DataCopy(record[(KplusP / 2) + lane * half], factors.kPlus, half);
+    AscendC::DataCopy(record[(KresP / 2) + lane * half], factors.kResidual, half);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+}
 #endif
 
 } // namespace KdaForward::Arch22::Chunk32
