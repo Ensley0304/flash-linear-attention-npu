@@ -692,23 +692,33 @@ __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,uint32_t chunks,uint32
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,L1Bytes);pipe.InitBuffer(l0a,32*KiB);pipe.InitBuffer(l0b,32*KiB);pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    auto publish=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();GM_ADDR flags=workspace+Flags(Heads);
-    AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
+    ScorePipeFused64 sp;sp.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(Heads);
+    AscendC::GlobalTensor<bfloat16_t> record,nextRec;AscendC::GlobalTensor<float> score;
     uint64_t begin=0,at=0,factorWait=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
-    for(uint32_t f=Repair::Group(),n=0;f<Heads*chunks;f+=ProducerCount,++n){
-        const auto j=NativeH4CubeSchedule::Decode(f);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,pb=(n&1U)*PFieldBytes/2;
+    const uint32_t total=Heads*chunks;bool prefetched=false;
+    for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
+        const auto j=NativeH4CubeSchedule::Decode(f);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.task)*HeadBytes+slot*RecordBytes;record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),epoch);
-        if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
-        LoadScoreFactor32(nz[QscoreL1/2+pb],record[QscoreP/2]);LoadScoreFactor32(nz[KscorePlusL1/2+pb],record[KscorePlusP/2]);LoadScoreFactor32(nz[KscoreMinusL1/2+pb],record[KscoreMinusP/2]);
-        ComputeScoreTriangular32(nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));
+        if(!prefetched){
+            if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
+            PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),epoch);
+            if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
+            sp.LoadToBank(b,record);
+        }
+        prefetched=false;
+        sp.IssueCompute(b,score);
+        if(f+ProducerCount<total){
+            const auto nj=NativeH4CubeSchedule::Decode(f+ProducerCount);const uint32_t nslot=nj.local%PcSlots,nepoch=nj.local/PcSlots+1;
+            if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,nslot,2*nj.task+1))>=int32_t(nepoch)){
+                GM_ADDR nrec=workspace+uint64_t(nj.task)*HeadBytes+nslot*RecordBytes;nextRec.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(nrec));
+                sp.LoadToBank(b^1U,nextRec);prefetched=true;
+            }
+        }
+        sp.WaitStore(b);
         AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(publish);
+    sp.Finish(pipe);
+    if constexpr(KDA_NATIVE_TRACE){Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu)
@@ -1557,23 +1567,33 @@ __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,uint32_t chunks,uint32
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,L1Bytes);pipe.InitBuffer(l0a,32*KiB);pipe.InitBuffer(l0b,32*KiB);pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    auto publish=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();GM_ADDR flags=workspace+Flags(Heads);
-    AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
+    ScorePipeFused64 sp;sp.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(Heads);
+    AscendC::GlobalTensor<bfloat16_t> record,nextRec;AscendC::GlobalTensor<float> score;
     uint64_t begin=0,at=0,factorWait=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
-    for(uint32_t f=Repair::Group(),n=0;f<Heads*chunks;f+=ProducerCount,++n){
-        const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,pb=(n&1U)*PFieldBytes/2;
+    const uint32_t total=Heads*chunks;bool prefetched=false;
+    for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
+        const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.task)*HeadBytes+slot*RecordBytes;record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),epoch);
-        if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
-        LoadScoreFactor32(nz[QscoreL1/2+pb],record[QscoreP/2]);LoadScoreFactor32(nz[KscorePlusL1/2+pb],record[KscorePlusP/2]);LoadScoreFactor32(nz[KscoreMinusL1/2+pb],record[KscoreMinusP/2]);
-        ComputeScoreTriangular32(nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));
+        if(!prefetched){
+            if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
+            PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),epoch);
+            if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
+            sp.LoadToBank(b,record);
+        }
+        prefetched=false;
+        sp.IssueCompute(b,score);
+        if(f+ProducerCount<total){
+            const auto nj=NativeH8CubeSchedule::Decode(f+ProducerCount);const uint32_t nslot=nj.local%PcSlots,nepoch=nj.local/PcSlots+1;
+            if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,nslot,2*nj.task+1))>=int32_t(nepoch)){
+                GM_ADDR nrec=workspace+uint64_t(nj.task)*HeadBytes+nslot*RecordBytes;nextRec.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(nrec));
+                sp.LoadToBank(b^1U,nextRec);prefetched=true;
+            }
+        }
+        sp.WaitStore(b);
         AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(publish);
+    sp.Finish(pipe);
+    if constexpr(KDA_NATIVE_TRACE){Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu)
@@ -1958,23 +1978,33 @@ __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,uint32_t chunks,uint32
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,L1Bytes);pipe.InitBuffer(l0a,32*KiB);pipe.InitBuffer(l0b,32*KiB);pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    auto publish=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();GM_ADDR flags=workspace+Flags(8);
-    AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
+    ScorePipeFused64 sp;sp.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(8);
+    AscendC::GlobalTensor<bfloat16_t> record,nextRec;AscendC::GlobalTensor<float> score;
     uint64_t begin=0,at=0,factorWait=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
-    for(uint32_t f=Repair::Group(),n=0;f<8*chunks;f+=ProducerCount,++n){
-        const auto j=CuSplitSchedule::Decode(f,firstCut,shortChunks);const uint32_t slot=j.local%4,epoch=j.local/4+1,pb=(n&1U)*PFieldBytes/2;
+    const uint32_t total=8*chunks;bool prefetched=false;
+    for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
+        const auto j=CuSplitSchedule::Decode(f,firstCut,shortChunks);const uint32_t slot=j.local%4,epoch=j.local/4+1,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.task)*HeadBytes+slot*RecordBytes;record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcFactorEpochPtr(flags,2*Tasks,slot,2*j.task+1),epoch);
-        if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
-        LoadScoreFactor32(nz[QscoreL1/2+pb],record[QscoreP/2]);LoadScoreFactor32(nz[KscorePlusL1/2+pb],record[KscorePlusP/2]);LoadScoreFactor32(nz[KscoreMinusL1/2+pb],record[KscoreMinusP/2]);
-        ComputeScoreTriangular32(nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));
+        if(!prefetched){
+            if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
+            PcWaitEpoch(PcFactorEpochPtr(flags,2*Tasks,slot,2*j.task+1),epoch);
+            if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
+            sp.LoadToBank(b,record);
+        }
+        prefetched=false;
+        sp.IssueCompute(b,score);
+        if(f+ProducerCount<total){
+            const auto nj=CuSplitSchedule::Decode(f+ProducerCount,firstCut,shortChunks);const uint32_t nslot=nj.local%4,nepoch=nj.local/4+1;
+            if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*Tasks,nslot,2*nj.task+1))>=int32_t(nepoch)){
+                GM_ADDR nrec=workspace+uint64_t(nj.task)*HeadBytes+nslot*RecordBytes;nextRec.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(nrec));
+                sp.LoadToBank(b^1U,nextRec);prefetched=true;
+            }
+        }
+        sp.WaitStore(b);
         AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*Tasks,slot,2*j.task+1),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));Trace(workspace,8,0,AscendC::GetSystemCycle()-begin);Trace(workspace,8,1,factorWait);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(publish);
+    sp.Finish(pipe);
+    if constexpr(KDA_NATIVE_TRACE){Trace(workspace,8,0,AscendC::GetSystemCycle()-begin);Trace(workspace,8,1,factorWait);}
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu)
@@ -2431,23 +2461,33 @@ __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,uint32_t chunks,uint32
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,L1Bytes);pipe.InitBuffer(l0a,32*KiB);pipe.InitBuffer(l0b,32*KiB);pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    auto publish=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();GM_ADDR flags=workspace+Flags(Heads);
-    AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
+    ScorePipeFused64 sp;sp.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(Heads);
+    AscendC::GlobalTensor<bfloat16_t> record,nextRec;AscendC::GlobalTensor<float> score;
     uint64_t begin=0,at=0,factorWait=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
-    for(uint32_t f=Repair::Group(),n=0;f<Heads*chunks;f+=ProducerCount,++n){
-        const auto j=NativeH4CubeSchedule::Decode(f);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,pb=(n&1U)*PFieldBytes/2;
+    const uint32_t total=Heads*chunks;bool prefetched=false;
+    for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
+        const auto j=NativeH4CubeSchedule::Decode(f);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.task)*HeadBytes+slot*RecordBytes;record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),epoch);
-        if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
-        LoadScoreFactor32(nz[QscoreL1/2+pb],record[QscoreP/2]);LoadScoreFactor32(nz[KscorePlusL1/2+pb],record[KscorePlusP/2]);LoadScoreFactor32(nz[KscoreMinusL1/2+pb],record[KscoreMinusP/2]);
-        ComputeScoreTriangular32(nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));
+        if(!prefetched){
+            if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
+            PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),epoch);
+            if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
+            sp.LoadToBank(b,record);
+        }
+        prefetched=false;
+        sp.IssueCompute(b,score);
+        if(f+ProducerCount<total){
+            const auto nj=NativeH4CubeSchedule::Decode(f+ProducerCount);const uint32_t nslot=nj.local%PcSlots,nepoch=nj.local/PcSlots+1;
+            if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,nslot,2*nj.task+1))>=int32_t(nepoch)){
+                GM_ADDR nrec=workspace+uint64_t(nj.task)*HeadBytes+nslot*RecordBytes;nextRec.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(nrec));
+                sp.LoadToBank(b^1U,nextRec);prefetched=true;
+            }
+        }
+        sp.WaitStore(b);
         AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(publish);
+    sp.Finish(pipe);
+    if constexpr(KDA_NATIVE_TRACE){Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu)
@@ -3333,23 +3373,33 @@ __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,uint32_t chunks,uint32
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,L1Bytes);pipe.InitBuffer(l0a,32*KiB);pipe.InitBuffer(l0b,32*KiB);pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    auto publish=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();GM_ADDR flags=workspace+Flags(Heads);
-    AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
+    ScorePipeFused64 sp;sp.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(Heads);
+    AscendC::GlobalTensor<bfloat16_t> record,nextRec;AscendC::GlobalTensor<float> score;
     uint64_t begin=0,at=0,factorWait=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
-    for(uint32_t f=Repair::Group(),n=0;f<Heads*chunks;f+=ProducerCount,++n){
-        const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,pb=(n&1U)*PFieldBytes/2;
+    const uint32_t total=Heads*chunks;bool prefetched=false;
+    for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
+        const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.task)*HeadBytes+slot*RecordBytes;record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),epoch);
-        if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
-        LoadScoreFactor32(nz[QscoreL1/2+pb],record[QscoreP/2]);LoadScoreFactor32(nz[KscorePlusL1/2+pb],record[KscorePlusP/2]);LoadScoreFactor32(nz[KscoreMinusL1/2+pb],record[KscoreMinusP/2]);
-        ComputeScoreTriangular32(nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));
+        if(!prefetched){
+            if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
+            PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),epoch);
+            if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
+            sp.LoadToBank(b,record);
+        }
+        prefetched=false;
+        sp.IssueCompute(b,score);
+        if(f+ProducerCount<total){
+            const auto nj=NativeH8CubeSchedule::Decode(f+ProducerCount);const uint32_t nslot=nj.local%PcSlots,nepoch=nj.local/PcSlots+1;
+            if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,nslot,2*nj.task+1))>=int32_t(nepoch)){
+                GM_ADDR nrec=workspace+uint64_t(nj.task)*HeadBytes+nslot*RecordBytes;nextRec.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(nrec));
+                sp.LoadToBank(b^1U,nextRec);prefetched=true;
+            }
+        }
+        sp.WaitStore(b);
         AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(publish);
+    sp.Finish(pipe);
+    if constexpr(KDA_NATIVE_TRACE){Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu)
@@ -3754,23 +3804,33 @@ __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,uint32_t chunks,uint32
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,L1Bytes);pipe.InitBuffer(l0a,32*KiB);pipe.InitBuffer(l0b,32*KiB);pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    auto publish=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();GM_ADDR flags=workspace+Flags(8);
-    AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
+    ScorePipeFused64 sp;sp.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(8);
+    AscendC::GlobalTensor<bfloat16_t> record,nextRec;AscendC::GlobalTensor<float> score;
     uint64_t begin=0,at=0,factorWait=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
-    for(uint32_t f=Repair::Group(),n=0;f<8*chunks;f+=ProducerCount,++n){
-        const auto j=CuSplitSchedule::Decode(f,firstCut,shortChunks);const uint32_t slot=j.local%4,epoch=j.local/4+1,pb=(n&1U)*PFieldBytes/2;
+    const uint32_t total=8*chunks;bool prefetched=false;
+    for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
+        const auto j=CuSplitSchedule::Decode(f,firstCut,shortChunks);const uint32_t slot=j.local%4,epoch=j.local/4+1,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.task)*HeadBytes+slot*RecordBytes;record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcFactorEpochPtr(flags,2*Tasks,slot,2*j.task+1),epoch);
-        if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
-        LoadScoreFactor32(nz[QscoreL1/2+pb],record[QscoreP/2]);LoadScoreFactor32(nz[KscorePlusL1/2+pb],record[KscorePlusP/2]);LoadScoreFactor32(nz[KscoreMinusL1/2+pb],record[KscoreMinusP/2]);
-        ComputeScoreTriangular32(nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));
+        if(!prefetched){
+            if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
+            PcWaitEpoch(PcFactorEpochPtr(flags,2*Tasks,slot,2*j.task+1),epoch);
+            if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
+            sp.LoadToBank(b,record);
+        }
+        prefetched=false;
+        sp.IssueCompute(b,score);
+        if(f+ProducerCount<total){
+            const auto nj=CuSplitSchedule::Decode(f+ProducerCount,firstCut,shortChunks);const uint32_t nslot=nj.local%4,nepoch=nj.local/4+1;
+            if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*Tasks,nslot,2*nj.task+1))>=int32_t(nepoch)){
+                GM_ADDR nrec=workspace+uint64_t(nj.task)*HeadBytes+nslot*RecordBytes;nextRec.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(nrec));
+                sp.LoadToBank(b^1U,nextRec);prefetched=true;
+            }
+        }
+        sp.WaitStore(b);
         AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*Tasks,slot,2*j.task+1),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));Trace(workspace,8,0,AscendC::GetSystemCycle()-begin);Trace(workspace,8,1,factorWait);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(publish);
+    sp.Finish(pipe);
+    if constexpr(KDA_NATIVE_TRACE){Trace(workspace,8,0,AscendC::GetSystemCycle()-begin);Trace(workspace,8,1,factorWait);}
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu)
@@ -4161,23 +4221,33 @@ __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,Counts counts){
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,L1Bytes);pipe.InitBuffer(l0a,32*KiB);pipe.InitBuffer(l0b,32*KiB);pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    auto publish=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();GM_ADDR flags=workspace+Flags(Heads);
-    AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
+    ScorePipeFused64 sp;sp.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(Heads);
+    AscendC::GlobalTensor<bfloat16_t> record,nextRec;AscendC::GlobalTensor<float> score;
     uint64_t begin=0,at=0,factorWait=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
-    for(uint32_t f=Repair::Group(),n=0;f<RealHeads*(counts.first+counts.second);f+=ProducerCount,++n){
-        const auto j=Decode(f,counts);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,pb=(n&1U)*PFieldBytes/2;
+    const uint32_t total=RealHeads*(counts.first+counts.second);bool prefetched=false;
+    for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
+        const auto j=Decode(f,counts);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.owner)*HeadBytes+slot*RecordBytes;record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1),epoch);
-        if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
-        LoadScoreFactor32(nz[QscoreL1/2+pb],record[QscoreP/2]);LoadScoreFactor32(nz[KscorePlusL1/2+pb],record[KscorePlusP/2]);LoadScoreFactor32(nz[KscoreMinusL1/2+pb],record[KscoreMinusP/2]);
-        ComputeScoreTriangular32(nz[QscoreL1/2+pb],nz[KscorePlusL1/2+pb],nz[KscoreMinusL1/2+pb],aa,bb,cc[Short0L0C/4],score);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));
+        if(!prefetched){
+            if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
+            PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1),epoch);
+            if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
+            sp.LoadToBank(b,record);
+        }
+        prefetched=false;
+        sp.IssueCompute(b,score);
+        if(f+ProducerCount<total){
+            const auto nj=Decode(f+ProducerCount,counts);const uint32_t nslot=nj.local%PcSlots,nepoch=nj.local/PcSlots+1;
+            if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,nslot,2*nj.owner+1))>=int32_t(nepoch)){
+                GM_ADDR nrec=workspace+uint64_t(nj.owner)*HeadBytes+nslot*RecordBytes;nextRec.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(nrec));
+                sp.LoadToBank(b^1U,nextRec);prefetched=true;
+            }
+        }
+        sp.WaitStore(b);
         AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(publish));Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(publish);
+    sp.Finish(pipe);
+    if constexpr(KDA_NATIVE_TRACE){Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,Counts counts)

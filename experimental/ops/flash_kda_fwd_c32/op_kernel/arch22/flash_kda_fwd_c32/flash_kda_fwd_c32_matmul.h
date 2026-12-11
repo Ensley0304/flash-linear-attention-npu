@@ -108,9 +108,8 @@ __aicore__ inline void LoadScoreRight16(
 }
 
 // Caller owns L1/L0 lifetimes and starts the three GM->L1 copies before this
-// call. l0c must
-// remain free until its final Fixpipe completes. The serial event schedule is
-// intentionally conservative; the complete fused kernel will pipeline it.
+// call. Fuses [KscorePlus; Qscore] (64x128) @ KscoreMinus^T (128x32) into one
+// 64x32x128 MMAD and one 64x32 FP32 Fixpipe, eliminating per-score PIPE_ALL.
 __aicore__ inline void ComputeScoreTriangular32(
     AscendC::LocalTensor<bfloat16_t> l1QScore,
     AscendC::LocalTensor<bfloat16_t> l1KScorePlus,
@@ -123,42 +122,124 @@ __aicore__ inline void ComputeScoreTriangular32(
 {
     AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(0);
-    // The upper triangle is masked by S2 before any scalar or vector read.
-    // For extreme negative gates its unused values may overflow FP32; each
-    // output MAC is independent, so the finite lower triangle is unchanged.
-    // One 32x32 MMAD per score removes four tiny MMAD/Fixpipe pairs and
-    // repeatedly loading the same K blocks into L0A/B.
     AscendC::LoadData2DParams right{};
-    right.repeatTimes = 1;
+    right.repeatTimes = (KeyDim / 16) * (Chunk / 16);
     right.srcStride = 1;
-    for (uint32_t kBlock = 0; kBlock < KeyDim / 16; ++kBlock)
-        for (uint32_t colBand = 0; colBand < Chunk / 16; ++colBand)
-            AscendC::LoadData(
-                l0b[kBlock * Chunk * 16 + colBand * 16 * 16],
-                l1KScoreMinus[kBlock * Chunk * 16 + colBand * 16 * 16], right);
-    for (uint32_t scoreKind = 0; scoreKind < 2; ++scoreKind) {
-        auto left = scoreKind == 0 ? l1KScorePlus : l1QScore;
-        for (uint32_t rowBand = 0; rowBand < Chunk / 16; ++rowBand)
-            LoadScoreLeft16(l0a[rowBand * KeyDim * 16], left, rowBand);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
-        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::LoadData(l0b, l1KScoreMinus, right);
+    LoadScoreLeft16(l0a[0 * KeyDim * 16], l1KScorePlus, 0);
+    LoadScoreLeft16(l0a[1 * KeyDim * 16], l1KScorePlus, 1);
+    LoadScoreLeft16(l0a[2 * KeyDim * 16], l1QScore, 0);
+    LoadScoreLeft16(l0a[3 * KeyDim * 16], l1QScore, 1);
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(0);
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(0);
+    AscendC::MmadParams mm{};
+    mm.m = 2 * Chunk;
+    mm.n = Chunk;
+    mm.k = KeyDim;
+    mm.cmatrixInitVal = true;
+    AscendC::Mmad(l0c, l0a, l0b, mm);
+    AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(0);
+    AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
+    auto store = AscendC::FixpipeParamsV220(Chunk, 2 * Chunk, 2 * Chunk, Chunk, false);
+    store.quantPre = QuantMode_t::NoQuant;
+    AscendC::Fixpipe<float, float, ScoreNdOutput>(score, l0c, store);
+    AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
+}
+
+#if defined(__DAV_C220_CUBE__)
+class ScorePipeFused64 {
+    AscendC::LocalTensor<bfloat16_t> nz_, aa_, bb_;
+    AscendC::LocalTensor<float> cc_;
+    AscendC::TEventID gmReady_[2]{}, l1Free_[2]{}, l0Ready_[2]{}, l0Free_[2]{};
+    AscendC::TEventID mmReady_[2]{}, cFree_[2]{}, fixDone_[2]{};
+public:
+    __aicore__ inline void Init(AscendC::TPipe& pipe,
+        AscendC::LocalTensor<bfloat16_t> nz, AscendC::LocalTensor<bfloat16_t> aa,
+        AscendC::LocalTensor<bfloat16_t> bb, AscendC::LocalTensor<float> cc) {
+        nz_ = nz; aa_ = aa; bb_ = bb; cc_ = cc;
+        for (uint32_t b = 0; b < 2; ++b) {
+            gmReady_[b] = pipe.AllocEventID<AscendC::HardEvent::MTE2_MTE1>();
+            l1Free_[b]  = pipe.AllocEventID<AscendC::HardEvent::MTE1_MTE2>();
+            l0Ready_[b] = pipe.AllocEventID<AscendC::HardEvent::MTE1_M>();
+            l0Free_[b]  = pipe.AllocEventID<AscendC::HardEvent::M_MTE1>();
+            mmReady_[b] = pipe.AllocEventID<AscendC::HardEvent::M_FIX>();
+            cFree_[b]   = pipe.AllocEventID<AscendC::HardEvent::FIX_M>();
+            fixDone_[b] = pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
+            AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(l1Free_[b]));
+            AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(l0Free_[b]));
+            AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(cFree_[b]));
+        }
+    }
+    __aicore__ inline void LoadToBank(uint32_t b, AscendC::GlobalTensor<bfloat16_t> record) {
+        const uint32_t pb = b * (PFieldBytes / 2);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(l1Free_[b]));
+        LoadScoreFactor32(nz_[QscoreL1 / 2 + pb], record[QscoreP / 2]);
+        LoadScoreFactor32(nz_[KscorePlusL1 / 2 + pb], record[KscorePlusP / 2]);
+        LoadScoreFactor32(nz_[KscoreMinusL1 / 2 + pb], record[KscoreMinusP / 2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(gmReady_[b]));
+    }
+    __aicore__ inline void IssueCompute(uint32_t b, AscendC::GlobalTensor<float> score) {
+        const uint32_t pb = b * (PFieldBytes / 2);
+        auto l1Q = nz_[QscoreL1 / 2 + pb];
+        auto l1Kp = nz_[KscorePlusL1 / 2 + pb];
+        auto l1Km = nz_[KscoreMinusL1 / 2 + pb];
+        auto l0a = aa_[b * (16 * KiB / 2)];
+        auto l0b = bb_[b * (8 * KiB / 2)];
+        auto l0c = cc_[(Short0L0C + b * 8 * KiB) / 4];
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(gmReady_[b]));
+        AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(l0Free_[b]));
+        AscendC::LoadData2DParams right{};
+        right.repeatTimes = (KeyDim / 16) * (Chunk / 16);
+        right.srcStride = 1;
+        AscendC::LoadData(l0b, l1Km, right);
+        LoadScoreLeft16(l0a[0 * KeyDim * 16], l1Kp, 0);
+        LoadScoreLeft16(l0a[1 * KeyDim * 16], l1Kp, 1);
+        LoadScoreLeft16(l0a[2 * KeyDim * 16], l1Q, 0);
+        LoadScoreLeft16(l0a[3 * KeyDim * 16], l1Q, 1);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(l1Free_[b]));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(l0Ready_[b]));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(l0Ready_[b]));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(cFree_[b]));
         AscendC::MmadParams mm{};
-        mm.m = Chunk;
+        mm.m = 2 * Chunk;
         mm.n = Chunk;
         mm.k = KeyDim;
         mm.cmatrixInitVal = true;
         AscendC::Mmad(l0c, l0a, l0b, mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(0);
-        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(0);
-        auto store = AscendC::FixpipeParamsV220(Chunk, Chunk, Chunk, Chunk, false);
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(l0Free_[b]));
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(mmReady_[b]));
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(mmReady_[b]));
+        auto store = AscendC::FixpipeParamsV220(Chunk, 2 * Chunk, 2 * Chunk, Chunk, false);
         store.quantPre = QuantMode_t::NoQuant;
-        AscendC::Fixpipe<float, float, ScoreNdOutput>(
-            score[scoreKind * Chunk * Chunk], l0c, store);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(0);
-        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(0);
+        AscendC::Fixpipe<float, float, ScoreNdOutput>(score, l0c, store);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(cFree_[b]));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(fixDone_[b]));
+    }
+    __aicore__ inline void WaitStore(uint32_t b) {
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(fixDone_[b]));
+    }
+    __aicore__ inline void Finish(AscendC::TPipe& pipe) {
+        for (uint32_t b = 0; b < 2; ++b) {
+            AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(l1Free_[b]));
+            AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(l0Free_[b]));
+            AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(cFree_[b]));
+            pipe.ReleaseEventID<AscendC::HardEvent::MTE2_MTE1>(gmReady_[b]);
+            pipe.ReleaseEventID<AscendC::HardEvent::MTE1_MTE2>(l1Free_[b]);
+            pipe.ReleaseEventID<AscendC::HardEvent::MTE1_M>(l0Ready_[b]);
+            pipe.ReleaseEventID<AscendC::HardEvent::M_MTE1>(l0Free_[b]);
+            pipe.ReleaseEventID<AscendC::HardEvent::M_FIX>(mmReady_[b]);
+            pipe.ReleaseEventID<AscendC::HardEvent::FIX_M>(cFree_[b]);
+            pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(fixDone_[b]);
+        }
         AscendC::PipeBarrier<PIPE_ALL>();
     }
-}
+};
+#endif
 
 } // namespace KdaForward::Arch22::Chunk32
 
