@@ -869,6 +869,93 @@ __aicore__ inline void SolveScore32(
     AscendC::PipeBarrier<PIPE_V>();
 }
 
+#if defined(__DAV_C220_VEC__)
+// Prebuild constant 32x32 transpose indices, Select bitmasks, and CMPMASK
+// scalars once per AIV inside unused VUb [32 KiB, 36.5 KiB). Avoids AscendC
+// Level-2 Select's TMP_UB_OFFSET (184 KiB), which aliases UbBytes+4 KiB
+// (packed Gamma gather indices).
+__aicore__ inline void InitSolveTables(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub)
+{
+    auto gatherIdx = ub.GetWithOffset<int32_t>(Chunk * Chunk, VUb);
+    auto lowerTri = ub.GetWithOffset<uint32_t>(Chunk, VUb + 4 * KiB);
+    auto strictLowerCol = ub.GetWithOffset<uint32_t>(Chunk, VUb + 4 * KiB + 128);
+    auto nonDiag = ub.GetWithOffset<uint32_t>(Chunk, VUb + 4 * KiB + 256);
+    auto zeros8 = ub.GetWithOffset<float>(8, VUb + 4 * KiB + 384);
+    auto ones8 = ub.GetWithOffset<float>(8, VUb + 4 * KiB + 416);
+    auto base = ub.GetWithOffset<int32_t>(Chunk, WorkUb);
+    for (uint32_t i = 0; i < Chunk; ++i) {
+        base.SetValue(i, static_cast<int32_t>(i * Chunk * sizeof(float)));
+        lowerTri.SetValue(i, i + 1 == Chunk ? 0xffffffffU : ((1U << (i + 1)) - 1U));
+        strictLowerCol.SetValue(i, i + 1 == Chunk ? 0U : ~((1U << (i + 1)) - 1U));
+        nonDiag.SetValue(i, ~(1U << i));
+    }
+    AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+    for (uint32_t col = 0; col < Chunk; ++col) {
+        AscendC::Adds(gatherIdx[col * Chunk], base, static_cast<int32_t>(col * sizeof(float)), Chunk);
+    }
+    AscendC::Duplicate(zeros8, 0.0F, 8);
+    AscendC::Duplicate(ones8, 1.0F, 8);
+    AscendC::PipeBarrier<PIPE_V>();
+}
+
+__aicore__ inline void SolveScore32Fast(
+    AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    AscendC::LocalTensor<float> score,
+    AscendC::LocalTensor<float> beta,
+    AscendC::LocalTensor<float> inverse,
+    AscendC::LocalTensor<float> negativeLowerByColumn,
+    AscendC::LocalTensor<float> coefficients,
+    AscendC::LocalTensor<float> rowCopy,
+    AscendC::LocalTensor<float> tmpA,
+    AscendC::LocalTensor<float> gathered,
+    AscendC::LocalTensor<float> negativeBeta,
+    AscendC::LocalTensor<bfloat16_t> mOut,
+    AscendC::LocalTensor<bfloat16_t> aOut)
+{
+    auto gatherIdx = ub.GetWithOffset<uint32_t>(Chunk * Chunk, VUb);
+    auto lowerTri = ub.GetWithOffset<uint8_t>(128, VUb + 4 * KiB);
+    auto strictLowerCol = ub.GetWithOffset<uint8_t>(128, VUb + 4 * KiB + 128);
+    auto nonDiag = ub.GetWithOffset<uint8_t>(128, VUb + 4 * KiB + 256);
+    auto zeros8 = ub.GetWithOffset<float>(8, VUb + 4 * KiB + 384);
+    auto ones8 = ub.GetWithOffset<float>(8, VUb + 4 * KiB + 416);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    // Overlap -beta and 32x32 Identity construction with scores GM->UB DMA.
+    AscendC::Muls(negativeBeta, beta, -1.0F, Chunk);
+    AscendC::Duplicate(negativeLowerByColumn, 0.0F, Chunk * Chunk);
+    AscendC::SetCmpMask(ones8);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::SetMaskCount();
+    AscendC::SetVectorMask<uint8_t, AscendC::MaskMode::COUNTER>(0, Chunk * Chunk);
+    AscendC::Select(inverse, nonDiag, negativeLowerByColumn, uint8_t(1), AscendC::BinaryRepeatParams{});
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::SetCmpMask(zeros8);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Select(tmpA, lowerTri, score[Chunk * Chunk], uint8_t(1), AscendC::BinaryRepeatParams{});
+    AscendC::Select(coefficients, lowerTri, score, uint8_t(1), AscendC::BinaryRepeatParams{});
+    AscendC::ResetMask();
+    AscendC::SetMaskNorm();
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Cast(aOut, tmpA, AscendC::RoundMode::CAST_RINT, Chunk * Chunk);
+    AscendC::Gather(gathered, coefficients, gatherIdx, 0, Chunk * Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Mul(tmpA, gathered, negativeBeta, Chunk, Chunk, {1, 1, 1, 4, 4, 0});
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::SetMaskCount();
+    AscendC::SetVectorMask<uint8_t, AscendC::MaskMode::COUNTER>(0, Chunk * Chunk);
+    AscendC::Select(negativeLowerByColumn, strictLowerCol, tmpA, uint8_t(1), AscendC::BinaryRepeatParams{});
+    AscendC::ResetMask();
+    AscendC::SetMaskNorm();
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Brcb(coefficients, negativeLowerByColumn, 4 * (Chunk - 1), {1, 8});
+    AscendC::PipeBarrier<PIPE_V>();
+    InvertUnitLower32(inverse, negativeLowerByColumn, coefficients, rowCopy);
+    AscendC::Cast(mOut, inverse, AscendC::RoundMode::CAST_RINT, Chunk * Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+}
+#endif
+
 } // namespace KdaForward::Arch22::Chunk32
 
 
