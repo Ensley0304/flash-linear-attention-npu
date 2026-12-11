@@ -570,6 +570,16 @@ __aicore__ inline void PcWaitEpoch(__gm__ int32_t *epoch,uint32_t expected)
         while(AscendC::GetSystemCycle()<retry) {}
     }
 }
+template<uint64_t InitDelay=16,uint64_t MaxDelay=64>
+__aicore__ inline void PcWaitEpochBackoff(__gm__ int32_t *epoch,uint32_t expected)
+{
+    uint64_t delay=InitDelay;
+    while(AscendC::ReadGmBypassDCache<int32_t>(epoch)<int32_t(expected)) {
+        const uint64_t retry=AscendC::GetSystemCycle()+delay;
+        while(AscendC::GetSystemCycle()<retry) {}
+        if(delay<MaxDelay)delay=delay*2;
+    }
+}
 
 }
 

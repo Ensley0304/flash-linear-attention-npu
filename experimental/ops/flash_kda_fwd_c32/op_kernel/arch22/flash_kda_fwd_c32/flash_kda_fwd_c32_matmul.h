@@ -577,6 +577,76 @@ struct MapEvents {
         p.ReleaseEventID<AscendC::HardEvent::FIX_M>(free);p.ReleaseEventID<AscendC::HardEvent::MTE1_MTE2>(l1);
     }
 };
+struct ConsumeCubePipeEvents {
+    AscendC::TEventID gm1,gmQG,gm2;
+    AscendC::TEventID l1Free1,l1Free2;
+    AscendC::TEventID load1,loadQG,load2,loadY;
+    AscendC::TEventID l0Free;
+    AscendC::TEventID dFix,yFix,hoFix;
+    AscendC::TEventID cFree;
+    AscendC::TEventID dReady,yReady,hReady;
+    AscendC::TEventID hResetFree;
+    AscendC::TEventID readsRetired,dRetired;
+    __aicore__ inline void Init(AscendC::TPipe& p) {
+        gm1=p.AllocEventID<AscendC::HardEvent::MTE2_MTE1>();
+        gmQG=p.AllocEventID<AscendC::HardEvent::MTE2_MTE1>();
+        gm2=p.AllocEventID<AscendC::HardEvent::MTE2_MTE1>();
+        l1Free1=p.AllocEventID<AscendC::HardEvent::MTE1_MTE2>();
+        l1Free2=p.AllocEventID<AscendC::HardEvent::MTE1_MTE2>();
+        load1=p.AllocEventID<AscendC::HardEvent::MTE1_M>();
+        loadQG=p.AllocEventID<AscendC::HardEvent::MTE1_M>();
+        load2=p.AllocEventID<AscendC::HardEvent::MTE1_M>();
+        loadY=p.AllocEventID<AscendC::HardEvent::MTE1_M>();
+        l0Free=p.AllocEventID<AscendC::HardEvent::M_MTE1>();
+        dFix=p.AllocEventID<AscendC::HardEvent::M_FIX>();
+        yFix=p.AllocEventID<AscendC::HardEvent::M_FIX>();
+        hoFix=p.AllocEventID<AscendC::HardEvent::M_FIX>();
+        cFree=p.AllocEventID<AscendC::HardEvent::FIX_M>();
+        dReady=p.AllocEventID<AscendC::HardEvent::FIX_MTE1>();
+        yReady=p.AllocEventID<AscendC::HardEvent::FIX_MTE1>();
+        hReady=p.AllocEventID<AscendC::HardEvent::FIX_MTE1>();
+        hResetFree=p.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
+        readsRetired=p.AllocEventID<AscendC::HardEvent::MTE2_S>();
+        dRetired=p.AllocEventID<AscendC::HardEvent::FIX_S>();
+    }
+    __aicore__ inline void Prime() {
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(l1Free1));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(l1Free2));
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(l0Free));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(cFree));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(hReady));
+    }
+    __aicore__ inline void Drain() {
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(l1Free1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(l1Free2));
+        AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(l0Free));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(cFree));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(hReady));
+        AscendC::PipeBarrier<PIPE_ALL>();
+    }
+    __aicore__ inline void Release(AscendC::TPipe& p) {
+        p.ReleaseEventID<AscendC::HardEvent::MTE2_MTE1>(gm1);
+        p.ReleaseEventID<AscendC::HardEvent::MTE2_MTE1>(gmQG);
+        p.ReleaseEventID<AscendC::HardEvent::MTE2_MTE1>(gm2);
+        p.ReleaseEventID<AscendC::HardEvent::MTE1_MTE2>(l1Free1);
+        p.ReleaseEventID<AscendC::HardEvent::MTE1_MTE2>(l1Free2);
+        p.ReleaseEventID<AscendC::HardEvent::MTE1_M>(load1);
+        p.ReleaseEventID<AscendC::HardEvent::MTE1_M>(loadQG);
+        p.ReleaseEventID<AscendC::HardEvent::MTE1_M>(load2);
+        p.ReleaseEventID<AscendC::HardEvent::MTE1_M>(loadY);
+        p.ReleaseEventID<AscendC::HardEvent::M_MTE1>(l0Free);
+        p.ReleaseEventID<AscendC::HardEvent::M_FIX>(dFix);
+        p.ReleaseEventID<AscendC::HardEvent::M_FIX>(yFix);
+        p.ReleaseEventID<AscendC::HardEvent::M_FIX>(hoFix);
+        p.ReleaseEventID<AscendC::HardEvent::FIX_M>(cFree);
+        p.ReleaseEventID<AscendC::HardEvent::FIX_MTE1>(dReady);
+        p.ReleaseEventID<AscendC::HardEvent::FIX_MTE1>(yReady);
+        p.ReleaseEventID<AscendC::HardEvent::FIX_MTE1>(hReady);
+        p.ReleaseEventID<AscendC::HardEvent::FIX_MTE2>(hResetFree);
+        p.ReleaseEventID<AscendC::HardEvent::MTE2_S>(readsRetired);
+        p.ReleaseEventID<AscendC::HardEvent::FIX_S>(dRetired);
+    }
+};
 #endif
 }
 

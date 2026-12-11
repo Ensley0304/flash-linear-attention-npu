@@ -734,12 +734,9 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;
     AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,144*KiB);pipe.InitBuffer(l0a,64*KiB);pipe.InitBuffer(l0b,56*KiB);pipe.InitBuffer(l0c,128*KiB);
+    static_assert(Columns<=64);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    MapEvents e;e.Init(pipe);
-    auto localRead=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE1>();
-    auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
-    auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
-    auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
+    ConsumeCubePipeEvents ev;ev.Init(pipe);
     if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[80*KiB/2],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[80*KiB/2],state);
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
         AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(heads)));
@@ -747,12 +744,11 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     }
     AscendC::GlobalTensor<bfloat16_t> identity;identity.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(Heads)+32*KiB));
     LoadProjectFactor32<32>(nz[28*KiB/2],identity);
-    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
     BulkLeft<32,32>(aa[28*KiB/2],nz[28*KiB/2]);
-    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+    ev.Prime();
     for(uint32_t chunk=firstChunk;chunk<pastChunk;++chunk){
-        const bool reset=false;
-
         const bool sequenceEnd=chunk+1==endChunk;
         const uint32_t step=chunk,task=head;
         const uint32_t local=chunk;
@@ -760,92 +756,93 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         GM_ADDR rec=workspace+uint64_t(task)*HeadBytes+slot*RecordBytes;
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        if constexpr(KDA_NATIVE_MERGED_READY)PcWaitEpoch(GammaEpoch(workspace,heads,task,slot),epoch);
-        else PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        if constexpr(KDA_NATIVE_MERGED_READY)PcWaitEpochBackoff(GammaEpoch(workspace,heads,task,slot),epoch);
+        else PcWaitEpochBackoff(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
         const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
-        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[oldH],state);}
-        LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
-        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        // Accumulate raw online BV into the negative beta-scaled projection.
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        LoadProjectFactor32(nz,record[KplusP/2]);
         AscendC::Nd2NzParams bv{};bv.ndNum=1;bv.nValue=32;bv.dValue=Columns;bv.srcDValue=128;bv.dstNzNStride=1;bv.dstNzC0Stride=32;
-        AscendC::DataCopy(nz[32*KiB/2],record[Ccorr/2+band*Columns],bv);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[32*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        auto cp=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cp.quantPre=QuantMode_t::F322BF16;
-        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cp);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
-        mm.k=128;mm.cmatrixInitVal=true;
-        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        // FactorEven already dominates the actual Gamma DMA retirement.
-        if constexpr(KDA_NATIVE_TRACE)wg+=AscendC::GetSystemCycle()-at;
+        AscendC::DataCopy(nz[36*KiB/2],record[Ccorr/2+band*Columns],bv);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
+        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
         if constexpr(KDA_NATIVE_PACKED_GAMMA){
-            // Eight 16x16 diagonal NZ fractals; off-diagonal L1 initialized once.
             AscendC::DataCopyParams diag{8,16,0,128};AscendC::DataCopy(nz[48*KiB/2],record[State/2],diag);
         }else LoadProjectState128(nz[48*KiB/2],record[State/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        BulkLeft<32,128>(aa,nz);
+        BulkRight<32,Columns>(bb[48*KiB/2],nz[36*KiB/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
+        BulkRight<128,Columns>(bb,nz[oldH]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
+        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[48*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        auto cp=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cp.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cp);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);
+        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);
         BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        mm.m=32;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
         mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        PcWaitEpochBackoff(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)ws+=AscendC::GetSystemCycle()-at;
-        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
         AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
         AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
-        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        // No Corr AIV readers exist in this complete path. All AIC record
-        // reads precede this MTE2_S; the remaining recurrence uses only L0/L1.
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));
-        // This AIC is the sole final reader/releaser of the complete record.
-        // Every value band releases its own final-reader epoch.
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
         AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-        // D FIX must retire before its C storage is reused by Y.
-        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
-        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[32*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
+        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);
+        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[48*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));
         if constexpr(KDA_C32_Y_FULL_FIX){
             auto y=AscendC::FixpipeParamsV220(Columns,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;
-            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[32*KiB/4],y);
-        }else for(uint32_t col=0;col<Columns/16;++col){auto y=AscendC::FixpipeParamsV220(16,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2+col*512],cc[32*KiB/4+col*512],y);}
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
+            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[48*KiB/4],y);
+        }else for(uint32_t col=0;col<Columns/16;++col){auto y=AscendC::FixpipeParamsV220(16,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2+col*512],cc[48*KiB/4+col*512],y);}
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));
         BulkRight<32,Columns>(bb[40*KiB/2],nz[40*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));
         mm.m=128;mm.cmatrixInitVal=false;AscendC::Mmad(cc[64*KiB/4],aa[16*KiB/2],bb[40*KiB/2],mm);
         mm.m=32;AscendC::Mmad(cc,aa[26*KiB/2],bb[40*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));
         auto h=AscendC::FixpipeParamsV220(Columns,128,128,128,false);h.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,AscendC::CFG_NZ>(nz[newH],cc[64*KiB/4],h);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
         if(cfg->exportState && sequenceEnd){
             AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(scratch+sequence*32*KiB));
             auto hg=h;hg.dstStride=Columns;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
         }
         auto o=AscendC::FixpipeParamsV220(Columns,32,32,heads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(out[(uint64_t(chunk)*32*heads+head)*128+band*Columns],cc,o);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
-        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(dRetired);e.Release(pipe);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE1>(localRead);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE2>(localWrite);pipe.ReleaseEventID<AscendC::HardEvent::MTE2_S>(readsRetired);
+    ev.Drain();
+    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
+    ev.Release(pipe);
 }
 #endif
 template<uint32_t ActiveAic>
@@ -1599,12 +1596,9 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;
     AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,144*KiB);pipe.InitBuffer(l0a,64*KiB);pipe.InitBuffer(l0b,56*KiB);pipe.InitBuffer(l0c,128*KiB);
+    static_assert(Columns<=64);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    MapEvents e;e.Init(pipe);
-    auto localRead=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE1>();
-    auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
-    auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
-    auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
+    ConsumeCubePipeEvents ev;ev.Init(pipe);
     if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[80*KiB/2],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[80*KiB/2],state);
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
         AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(heads)));
@@ -1612,12 +1606,11 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     }
     AscendC::GlobalTensor<bfloat16_t> identity;identity.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(Heads)+32*KiB));
     LoadProjectFactor32<32>(nz[28*KiB/2],identity);
-    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
     BulkLeft<32,32>(aa[28*KiB/2],nz[28*KiB/2]);
-    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+    ev.Prime();
     for(uint32_t chunk=firstChunk;chunk<pastChunk;++chunk){
-        const bool reset=false;
-
         const bool sequenceEnd=chunk+1==endChunk;
         const uint32_t step=chunk,task=head;
         const uint32_t local=chunk;
@@ -1625,92 +1618,93 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         GM_ADDR rec=workspace+uint64_t(task)*HeadBytes+slot*RecordBytes;
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        if constexpr(KDA_NATIVE_MERGED_READY)PcWaitEpoch(GammaEpoch(workspace,heads,task,slot),epoch);
-        else PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        if constexpr(KDA_NATIVE_MERGED_READY)PcWaitEpochBackoff(GammaEpoch(workspace,heads,task,slot),epoch);
+        else PcWaitEpochBackoff(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
         const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
-        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[oldH],state);}
-        LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
-        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        // Accumulate raw online BV into the negative beta-scaled projection.
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        LoadProjectFactor32(nz,record[KplusP/2]);
         AscendC::Nd2NzParams bv{};bv.ndNum=1;bv.nValue=32;bv.dValue=Columns;bv.srcDValue=128;bv.dstNzNStride=1;bv.dstNzC0Stride=32;
-        AscendC::DataCopy(nz[32*KiB/2],record[Ccorr/2+band*Columns],bv);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[32*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        auto cp=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cp.quantPre=QuantMode_t::F322BF16;
-        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cp);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
-        mm.k=128;mm.cmatrixInitVal=true;
-        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        // FactorEven already dominates the actual Gamma DMA retirement.
-        if constexpr(KDA_NATIVE_TRACE)wg+=AscendC::GetSystemCycle()-at;
+        AscendC::DataCopy(nz[36*KiB/2],record[Ccorr/2+band*Columns],bv);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
+        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
         if constexpr(KDA_NATIVE_PACKED_GAMMA){
-            // Eight 16x16 diagonal NZ fractals; off-diagonal L1 initialized once.
             AscendC::DataCopyParams diag{8,16,0,128};AscendC::DataCopy(nz[48*KiB/2],record[State/2],diag);
         }else LoadProjectState128(nz[48*KiB/2],record[State/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        BulkLeft<32,128>(aa,nz);
+        BulkRight<32,Columns>(bb[48*KiB/2],nz[36*KiB/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
+        BulkRight<128,Columns>(bb,nz[oldH]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
+        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[48*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        auto cp=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cp.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cp);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);
+        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);
         BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        mm.m=32;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
         mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        PcWaitEpochBackoff(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)ws+=AscendC::GetSystemCycle()-at;
-        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
         AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
         AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
-        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        // No Corr AIV readers exist in this complete path. All AIC record
-        // reads precede this MTE2_S; the remaining recurrence uses only L0/L1.
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));
-        // This AIC is the sole final reader/releaser of the complete record.
-        // Every value band releases its own final-reader epoch.
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
         AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-        // D FIX must retire before its C storage is reused by Y.
-        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
-        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[32*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
+        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);
+        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[48*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));
         if constexpr(KDA_C32_Y_FULL_FIX){
             auto y=AscendC::FixpipeParamsV220(Columns,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;
-            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[32*KiB/4],y);
-        }else for(uint32_t col=0;col<Columns/16;++col){auto y=AscendC::FixpipeParamsV220(16,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2+col*512],cc[32*KiB/4+col*512],y);}
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
+            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[48*KiB/4],y);
+        }else for(uint32_t col=0;col<Columns/16;++col){auto y=AscendC::FixpipeParamsV220(16,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2+col*512],cc[48*KiB/4+col*512],y);}
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));
         BulkRight<32,Columns>(bb[40*KiB/2],nz[40*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));
         mm.m=128;mm.cmatrixInitVal=false;AscendC::Mmad(cc[64*KiB/4],aa[16*KiB/2],bb[40*KiB/2],mm);
         mm.m=32;AscendC::Mmad(cc,aa[26*KiB/2],bb[40*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));
         auto h=AscendC::FixpipeParamsV220(Columns,128,128,128,false);h.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,AscendC::CFG_NZ>(nz[newH],cc[64*KiB/4],h);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
         if(cfg->exportState && sequenceEnd){
             AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(scratch+sequence*32*KiB));
             auto hg=h;hg.dstStride=Columns;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
         }
         auto o=AscendC::FixpipeParamsV220(Columns,32,32,heads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(out[(uint64_t(chunk)*32*heads+head)*128+band*Columns],cc,o);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
-        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(dRetired);e.Release(pipe);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE1>(localRead);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE2>(localWrite);pipe.ReleaseEventID<AscendC::HardEvent::MTE2_S>(readsRetired);
+    ev.Drain();
+    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
+    ev.Release(pipe);
 }
 #endif
 template<uint32_t ActiveAic>
@@ -2475,12 +2469,9 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;
     AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,144*KiB);pipe.InitBuffer(l0a,64*KiB);pipe.InitBuffer(l0b,56*KiB);pipe.InitBuffer(l0c,128*KiB);
+    static_assert(Columns<=64);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    MapEvents e;e.Init(pipe);
-    auto localRead=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE1>();
-    auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
-    auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
-    auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
+    ConsumeCubePipeEvents ev;ev.Init(pipe);
     if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[80*KiB/2],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[80*KiB/2],state);
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
         AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(heads)));
@@ -2488,12 +2479,11 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     }
     AscendC::GlobalTensor<bfloat16_t> identity;identity.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(Heads)+32*KiB));
     LoadProjectFactor32<32>(nz[28*KiB/2],identity);
-    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
     BulkLeft<32,32>(aa[28*KiB/2],nz[28*KiB/2]);
-    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+    ev.Prime();
     for(uint32_t chunk=firstChunk;chunk<pastChunk;++chunk){
-        const bool reset=false;
-
         const bool sequenceEnd=chunk+1==endChunk;
         const uint32_t step=chunk,task=head;
         const uint32_t local=chunk;
@@ -2503,92 +2493,93 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         GM_ADDR rec=workspace+uint64_t(task)*HeadBytes+slot*RecordBytes;
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        if constexpr(KDA_NATIVE_MERGED_READY)PcWaitEpoch(GammaEpoch(workspace,heads,task,slot),epoch);
-        else PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        if constexpr(KDA_NATIVE_MERGED_READY)PcWaitEpochBackoff(GammaEpoch(workspace,heads,task,slot),epoch);
+        else PcWaitEpochBackoff(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
         const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
-        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[oldH],state);}
-        LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
-        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        // Accumulate raw online BV into the negative beta-scaled projection.
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        LoadProjectFactor32(nz,record[KplusP/2]);
         AscendC::Nd2NzParams bv{};bv.ndNum=1;bv.nValue=32;bv.dValue=Columns;bv.srcDValue=128;bv.dstNzNStride=1;bv.dstNzC0Stride=32;
-        AscendC::DataCopy(nz[32*KiB/2],record[Ccorr/2+band*Columns],bv);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[32*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        auto cp=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cp.quantPre=QuantMode_t::F322BF16;
-        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cp);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
-        mm.k=128;mm.cmatrixInitVal=true;
-        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        // FactorEven already dominates the actual Gamma DMA retirement.
-        if constexpr(KDA_NATIVE_TRACE)wg+=AscendC::GetSystemCycle()-at;
+        AscendC::DataCopy(nz[36*KiB/2],record[Ccorr/2+band*Columns],bv);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
+        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
         if constexpr(KDA_NATIVE_PACKED_GAMMA){
-            // Eight 16x16 diagonal NZ fractals; off-diagonal L1 initialized once.
             AscendC::DataCopyParams diag{8,16,0,128};AscendC::DataCopy(nz[48*KiB/2],record[State/2],diag);
         }else LoadProjectState128(nz[48*KiB/2],record[State/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        BulkLeft<32,128>(aa,nz);
+        BulkRight<32,Columns>(bb[48*KiB/2],nz[36*KiB/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
+        BulkRight<128,Columns>(bb,nz[oldH]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
+        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[48*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        auto cp=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cp.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cp);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);
+        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);
         BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        mm.m=32;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
         mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        PcWaitEpochBackoff(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)ws+=AscendC::GetSystemCycle()-at;
-        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
         AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
         AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
-        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        // No Corr AIV readers exist in this complete path. All AIC record
-        // reads precede this MTE2_S; the remaining recurrence uses only L0/L1.
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));
-        // This AIC is the sole final reader/releaser of the complete record.
-        // Every value band releases its own final-reader epoch.
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
         AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-        // D FIX must retire before its C storage is reused by Y.
-        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
-        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[32*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
+        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);
+        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[48*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));
         if constexpr(KDA_C32_Y_FULL_FIX){
             auto y=AscendC::FixpipeParamsV220(Columns,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;
-            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[32*KiB/4],y);
-        }else for(uint32_t col=0;col<Columns/16;++col){auto y=AscendC::FixpipeParamsV220(16,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2+col*512],cc[32*KiB/4+col*512],y);}
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
+            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[48*KiB/4],y);
+        }else for(uint32_t col=0;col<Columns/16;++col){auto y=AscendC::FixpipeParamsV220(16,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2+col*512],cc[48*KiB/4+col*512],y);}
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));
         BulkRight<32,Columns>(bb[40*KiB/2],nz[40*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));
         mm.m=128;mm.cmatrixInitVal=false;AscendC::Mmad(cc[64*KiB/4],aa[16*KiB/2],bb[40*KiB/2],mm);
         mm.m=32;AscendC::Mmad(cc,aa[26*KiB/2],bb[40*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));
         auto h=AscendC::FixpipeParamsV220(Columns,128,128,128,false);h.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,AscendC::CFG_NZ>(nz[newH],cc[64*KiB/4],h);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
         if(cfg->exportState && sequenceEnd){
             AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(scratch+sequence*32*KiB));
             auto hg=h;hg.dstStride=Columns;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
         }
         auto o=AscendC::FixpipeParamsV220(Columns,32,32,heads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(currentOut[(uint64_t(outputToken)*heads+head)*128+band*Columns],cc,o);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
-        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(dRetired);e.Release(pipe);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE1>(localRead);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE2>(localWrite);pipe.ReleaseEventID<AscendC::HardEvent::MTE2_S>(readsRetired);
+    ev.Drain();
+    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
+    ev.Release(pipe);
 }
 #endif
 template<uint32_t ActiveAic>
@@ -3377,12 +3368,9 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;
     AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,144*KiB);pipe.InitBuffer(l0a,64*KiB);pipe.InitBuffer(l0b,56*KiB);pipe.InitBuffer(l0c,128*KiB);
+    static_assert(Columns<=64);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    MapEvents e;e.Init(pipe);
-    auto localRead=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE1>();
-    auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
-    auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
-    auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
+    ConsumeCubePipeEvents ev;ev.Init(pipe);
     if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[80*KiB/2],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[80*KiB/2],state);
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
         AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(heads)));
@@ -3390,12 +3378,11 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     }
     AscendC::GlobalTensor<bfloat16_t> identity;identity.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(Heads)+32*KiB));
     LoadProjectFactor32<32>(nz[28*KiB/2],identity);
-    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
     BulkLeft<32,32>(aa[28*KiB/2],nz[28*KiB/2]);
-    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+    ev.Prime();
     for(uint32_t chunk=firstChunk;chunk<pastChunk;++chunk){
-        const bool reset=false;
-
         const bool sequenceEnd=chunk+1==endChunk;
         const uint32_t step=chunk,task=head;
         const uint32_t local=chunk;
@@ -3408,92 +3395,93 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         GM_ADDR rec=workspace+uint64_t(task)*HeadBytes+slot*RecordBytes;
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        if constexpr(KDA_NATIVE_MERGED_READY)PcWaitEpoch(GammaEpoch(workspace,heads,task,slot),epoch);
-        else PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        if constexpr(KDA_NATIVE_MERGED_READY)PcWaitEpochBackoff(GammaEpoch(workspace,heads,task,slot),epoch);
+        else PcWaitEpochBackoff(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
         const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
-        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,0,heads,head,band);else LoadProjectState128<Columns>(nz[oldH],state);}
-        LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
-        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        // Accumulate raw online BV into the negative beta-scaled projection.
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        LoadProjectFactor32(nz,record[KplusP/2]);
         AscendC::Nd2NzParams bv{};bv.ndNum=1;bv.nValue=32;bv.dValue=Columns;bv.srcDValue=128;bv.dstNzNStride=1;bv.dstNzC0Stride=32;
-        AscendC::DataCopy(nz[32*KiB/2],record[Ccorr/2+band*Columns],bv);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[32*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        auto cp=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cp.quantPre=QuantMode_t::F322BF16;
-        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cp);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
-        mm.k=128;mm.cmatrixInitVal=true;
-        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        // FactorEven already dominates the actual Gamma DMA retirement.
-        if constexpr(KDA_NATIVE_TRACE)wg+=AscendC::GetSystemCycle()-at;
+        AscendC::DataCopy(nz[36*KiB/2],record[Ccorr/2+band*Columns],bv);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
+        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
         if constexpr(KDA_NATIVE_PACKED_GAMMA){
-            // Eight 16x16 diagonal NZ fractals; off-diagonal L1 initialized once.
             AscendC::DataCopyParams diag{8,16,0,128};AscendC::DataCopy(nz[48*KiB/2],record[State/2],diag);
         }else LoadProjectState128(nz[48*KiB/2],record[State/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        BulkLeft<32,128>(aa,nz);
+        BulkRight<32,Columns>(bb[48*KiB/2],nz[36*KiB/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
+        BulkRight<128,Columns>(bb,nz[oldH]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
+        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[48*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        auto cp=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cp.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cp);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);
+        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);
         BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        mm.m=32;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
         mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        PcWaitEpochBackoff(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)ws+=AscendC::GetSystemCycle()-at;
-        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
         AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
         AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
-        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        // No Corr AIV readers exist in this complete path. All AIC record
-        // reads precede this MTE2_S; the remaining recurrence uses only L0/L1.
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));
-        // This AIC is the sole final reader/releaser of the complete record.
-        // Every value band releases its own final-reader epoch.
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
         AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-        // D FIX must retire before its C storage is reused by Y.
-        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
-        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[32*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
+        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);
+        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[48*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));
         if constexpr(KDA_C32_Y_FULL_FIX){
             auto y=AscendC::FixpipeParamsV220(Columns,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;
-            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[32*KiB/4],y);
-        }else for(uint32_t col=0;col<Columns/16;++col){auto y=AscendC::FixpipeParamsV220(16,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2+col*512],cc[32*KiB/4+col*512],y);}
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
+            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[48*KiB/4],y);
+        }else for(uint32_t col=0;col<Columns/16;++col){auto y=AscendC::FixpipeParamsV220(16,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2+col*512],cc[48*KiB/4+col*512],y);}
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));
         BulkRight<32,Columns>(bb[40*KiB/2],nz[40*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));
         mm.m=128;mm.cmatrixInitVal=false;AscendC::Mmad(cc[64*KiB/4],aa[16*KiB/2],bb[40*KiB/2],mm);
         mm.m=32;AscendC::Mmad(cc,aa[26*KiB/2],bb[40*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));
         auto h=AscendC::FixpipeParamsV220(Columns,128,128,128,false);h.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,AscendC::CFG_NZ>(nz[newH],cc[64*KiB/4],h);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
         if(cfg->exportState && sequenceEnd){
             AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(scratch+sequence*32*KiB));
             auto hg=h;hg.dstStride=Columns;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
         }
         auto o=AscendC::FixpipeParamsV220(Columns,outputRows,32,heads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(currentOut[(uint64_t(outputToken)*heads+head)*128+band*Columns],cc,o);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
-        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(dRetired);e.Release(pipe);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE1>(localRead);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE2>(localWrite);pipe.ReleaseEventID<AscendC::HardEvent::MTE2_S>(readsRetired);
+    ev.Drain();
+    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
+    ev.Release(pipe);
 }
 #endif
 template<uint32_t ActiveAic>
@@ -4213,12 +4201,9 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;
     AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
     pipe.InitBuffer(l1,144*KiB);pipe.InitBuffer(l0a,64*KiB);pipe.InitBuffer(l0b,56*KiB);pipe.InitBuffer(l0c,128*KiB);
+    static_assert(Columns<=64);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
-    MapEvents e;e.Init(pipe);
-    auto localRead=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE1>();
-    auto localWrite=pipe.AllocEventID<AscendC::HardEvent::FIX_MTE2>();
-    auto readsRetired=pipe.AllocEventID<AscendC::HardEvent::MTE2_S>();
-    auto dRetired=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
+    ConsumeCubePipeEvents ev;ev.Init(pipe);
     AscendC::GlobalTensor<bfloat16_t> zeroSeed;
     zeroSeed.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(Owners)));
     if constexpr(KDA_NATIVE_PACKED_GAMMA){
@@ -4227,9 +4212,10 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
     }
     AscendC::GlobalTensor<bfloat16_t> identity;identity.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+Identity(Heads)+32*KiB));
     LoadProjectFactor32<32>(nz[28*KiB/2],identity);
-    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
     BulkLeft<32,32>(aa[28*KiB/2],nz[28*KiB/2]);
-    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+    ev.Prime();
     for(uint32_t local=0;local<ownerChunks;++local){
         Job job{head,owner/RealHeads,owner,local,0,0,0,0};
         if constexpr(Stripes==2) job=LocateStriped(job,cu,uint32_t(packet->sequences),cursor,stripeBits,stripeMask);
@@ -4243,92 +4229,99 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         GM_ADDR rec=workspace+uint64_t(task)*HeadBytes+slot*RecordBytes;
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        if constexpr(KDA_NATIVE_MERGED_READY)PcWaitEpoch(GammaEpoch(workspace,heads,task,slot),epoch);
-        else PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        if constexpr(KDA_NATIVE_MERGED_READY)PcWaitEpochBackoff(GammaEpoch(workspace,heads,task,slot),epoch);
+        else PcWaitEpochBackoff(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)wf+=AscendC::GetSystemCycle()-at;
         const uint32_t oldH=(80+32*(step&1U))*KiB/2,newH=(112-32*(step&1U))*KiB/2;
-        if(reset){if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,job.sequence,RealHeads,head,band);else LoadProjectState128<Columns>(nz[oldH],zeroSeed);}
-        LoadProjectFactor32(nz,record[KplusP/2]);LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkLeft<32,128>(aa,nz);BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);BulkRight<128,Columns>(bb,nz[oldH]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
-        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        // Accumulate raw online BV into the negative beta-scaled projection.
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        LoadProjectFactor32(nz,record[KplusP/2]);
         AscendC::Nd2NzParams bv{};bv.ndNum=1;bv.nValue=32;bv.dValue=Columns;bv.srcDValue=128;bv.dstNzNStride=1;bv.dstNzC0Stride=32;
-        AscendC::DataCopy(nz[32*KiB/2],record[Ccorr/2+band*Columns],bv);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[32*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        auto cp=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cp.quantPre=QuantMode_t::F322BF16;
-        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cp);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
-        mm.k=128;mm.cmatrixInitVal=true;
-        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
-        if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        // FactorEven already dominates the actual Gamma DMA retirement.
-        if constexpr(KDA_NATIVE_TRACE)wg+=AscendC::GetSystemCycle()-at;
+        AscendC::DataCopy(nz[36*KiB/2],record[Ccorr/2+band*Columns],bv);
+        if(reset){
+            if(step>0)AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(ev.hResetFree));
+            if(cfg->hasInitial)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,job.sequence,RealHeads,head,band);
+            else LoadProjectState128<Columns>(nz[oldH],zeroSeed);
+        }
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
+        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
         if constexpr(KDA_NATIVE_PACKED_GAMMA){
-            // Eight 16x16 diagonal NZ fractals; off-diagonal L1 initialized once.
             AscendC::DataCopyParams diag{8,16,0,128};AscendC::DataCopy(nz[48*KiB/2],record[State/2],diag);
         }else LoadProjectState128(nz[48*KiB/2],record[State/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        BulkLeft<32,128>(aa,nz);
+        BulkRight<32,Columns>(bb[48*KiB/2],nz[36*KiB/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
+        BulkRight<128,Columns>(bb,nz[oldH]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
+        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[48*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        auto cp=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cp.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cp);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);
+        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);
         BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        mm.m=32;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
         mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
         if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
-        PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
+        PcWaitEpochBackoff(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*task),epoch);
         if constexpr(KDA_NATIVE_TRACE)ws+=AscendC::GetSystemCycle()-at;
-        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
         AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
         AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(e.gm));
-        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
-        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
-        // No Corr AIV readers exist in this complete path. All AIC record
-        // reads precede this MTE2_S; the remaining recurrence uses only L0/L1.
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(readsRetired));
-        // This AIC is the sole final reader/releaser of the complete record.
-        // Every value band releases its own final-reader epoch.
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
         AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-        // D FIX must retire before its C storage is reused by Y.
-        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
-        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[32*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(e.l1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
+        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);
+        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[48*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));
         if constexpr(KDA_C32_Y_FULL_FIX){
             auto y=AscendC::FixpipeParamsV220(Columns,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;
-            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[32*KiB/4],y);
-        }else for(uint32_t col=0;col<Columns/16;++col){auto y=AscendC::FixpipeParamsV220(16,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2+col*512],cc[32*KiB/4+col*512],y);}
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
+            AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[48*KiB/4],y);
+        }else for(uint32_t col=0;col<Columns/16;++col){auto y=AscendC::FixpipeParamsV220(16,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2+col*512],cc[48*KiB/4+col*512],y);}
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));
         BulkRight<32,Columns>(bb[40*KiB/2],nz[40*KiB/2]);
-        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(e.load));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));
         mm.m=128;mm.cmatrixInitVal=false;AscendC::Mmad(cc[64*KiB/4],aa[16*KiB/2],bb[40*KiB/2],mm);
         mm.m=32;AscendC::Mmad(cc,aa[26*KiB/2],bb[40*KiB/2],mm);
-        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(e.result));
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));
         auto h=AscendC::FixpipeParamsV220(Columns,128,128,128,false);h.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,AscendC::CFG_NZ>(nz[newH],cc[64*KiB/4],h);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
+        if(step+1<ownerChunks && sequenceEnd)AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(ev.hResetFree));
         if(cfg->exportState && sequenceEnd){
             AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(final+((uint64_t(job.sequence)*RealHeads+head)*16384+band*Columns)*sizeof(bfloat16_t)));
             auto hg=h;hg.dstStride=128;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
         }
         auto o=AscendC::FixpipeParamsV220(Columns,outputRows,32,RealHeads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(currentOut[(uint64_t(outputToken)*RealHeads+head)*128+band*Columns],cc,o);
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(localRead));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(localWrite));
-        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(e.free));
-        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(e.input));
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
-    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(dRetired);e.Release(pipe);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE1>(localRead);pipe.ReleaseEventID<AscendC::HardEvent::FIX_MTE2>(localWrite);pipe.ReleaseEventID<AscendC::HardEvent::MTE2_S>(readsRetired);
+    ev.Drain();
+    if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
+    ev.Release(pipe);
 }
 #endif
 template<uint32_t ActiveAic>
