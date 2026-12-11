@@ -851,6 +851,89 @@ __aicore__ inline void SolveScore32(
     AscendC::PipeBarrier<PIPE_V>();
 }
 
+// Two independent ready jobs; each retains the original FP32 operation order.
+struct Solve32PairView {
+    AscendC::LocalTensor<float> score,beta,inverse,negativeLowerByColumn,coefficients,rowCopy,gathered,negativeBeta;
+    AscendC::LocalTensor<int32_t> baseIndex,gatherIndex;
+    AscendC::LocalTensor<bfloat16_t> mOut,aOut;
+};
+__aicore__ inline void PrepareSolve32PairInput(
+    AscendC::LocalTensor<float> score,AscendC::LocalTensor<float> beta,
+    AscendC::LocalTensor<float> inverse,AscendC::LocalTensor<float> negativeLowerByColumn,
+    AscendC::LocalTensor<float> coefficients,AscendC::LocalTensor<int32_t> baseIndex,
+    AscendC::LocalTensor<int32_t> gatherIndex,AscendC::LocalTensor<float> gathered,
+    AscendC::LocalTensor<float> negativeBeta) {
+    AscendC::Duplicate(inverse,0.0F,Chunk*Chunk);
+    AscendC::Muls(negativeBeta,beta,-1.0F,Chunk);
+    for (uint32_t row=0;row+1<Chunk;++row) {
+        // Gather reads the entire first score matrix, so initialize its
+        // unused strict upper triangle before the batched transfer.
+        uint64_t upperMask[2]={0xffffffffULL & ~((uint64_t(1)<<(row+1))-1),0};
+        if constexpr (KDA_C32_SOLVE_PACK_BATCH) {
+            // Same row mask in B and Araw, separated by 128 32-byte blocks.
+            AscendC::Duplicate(score[row*Chunk],0.0F,upperMask,2,1,128);
+        } else {
+            AscendC::Duplicate(score[row*Chunk],0.0F,upperMask,1,1,1);
+            AscendC::Duplicate(score[Chunk*Chunk+row*Chunk],0.0F,upperMask,1,1,1);
+        }
+    }
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::SetFlag<AscendC::HardEvent::V_S>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::V_S>(0);
+    for (uint32_t row=0;row<Chunk;++row) {
+        inverse.SetValue(row*Chunk+row,1.0F);
+        // Gather consumes byte offsets. The 32 row bases are expanded into
+        // one 32x32 column-major offset table below.
+        baseIndex.SetValue(row,static_cast<int32_t>(row*Chunk*sizeof(float)));
+    }
+    AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+    for (uint32_t col=0;col<Chunk;++col)
+        AscendC::Adds(gatherIndex[col*Chunk],baseIndex,
+                      static_cast<int32_t>(col*sizeof(float)),Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Gather(gathered,score,gatherIndex.ReinterpretCast<uint32_t>(),0,Chunk*Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+    if constexpr (KDA_C32_SOLVE_PACK_BATCH) {
+        // Each repeat processes one contiguous column of the transposed B.
+        // negativeBeta is shared; the FP32 multiply operands/order are unchanged.
+        AscendC::Mul(negativeLowerByColumn,gathered,negativeBeta,Chunk,Chunk,
+                     {1,1,1,4,4,0});
+    } else {
+        for (uint32_t col=0;col<Chunk;++col)
+            AscendC::Mul(negativeLowerByColumn[col*Chunk],gathered[col*Chunk],negativeBeta,Chunk);
+    }
+    AscendC::PipeBarrier<PIPE_V>();
+    for (uint32_t col=0;col<Chunk;++col) {
+        // A row r contributes only when r > col.
+        uint64_t lowerMask[2]={((uint64_t(1)<<(col+1))-1),0};
+        AscendC::Duplicate(negativeLowerByColumn[col*Chunk],0.0F,lowerMask,1,1,1);
+    }
+    AscendC::PipeBarrier<PIPE_V>();
+    // Brcb uses four repeats per 32-element column and 31 columns fit the
+    // uint8 repeat budget. Its output is 31 disjoint 32x8 coefficient blocks.
+    AscendC::Brcb(coefficients,negativeLowerByColumn,4*(Chunk-1),{1,8});
+    AscendC::PipeBarrier<PIPE_V>();
+}
+__aicore__ inline void SolveScore32Pair(Solve32PairView a,Solve32PairView b) {
+    PrepareSolve32PairInput(a.score,a.beta,a.inverse,a.negativeLowerByColumn,a.coefficients,a.baseIndex,a.gatherIndex,a.gathered,a.negativeBeta);
+    PrepareSolve32PairInput(b.score,b.beta,b.inverse,b.negativeLowerByColumn,b.coefficients,b.baseIndex,b.gatherIndex,b.gathered,b.negativeBeta);
+    for(uint32_t k=0;k+1<Chunk;++k) {
+        const uint32_t first=k+1,remaining=Chunk-first;
+        AscendC::BinaryRepeatParams update{1,1,0,4,0,1};
+        AscendC::MulAddDst(a.inverse[first*Chunk],a.inverse[k*Chunk],a.coefficients[k*Chunk*8+first*8],Chunk,remaining,update);
+        AscendC::MulAddDst(b.inverse[first*Chunk],b.inverse[k*Chunk],b.coefficients[k*Chunk*8+first*8],Chunk,remaining,update);
+        // This barrier retires both disjoint updates before either next step.
+        AscendC::PipeBarrier<PIPE_V>();
+    }
+    AscendC::Cast(a.mOut,a.inverse,AscendC::RoundMode::CAST_RINT,Chunk*Chunk);
+    AscendC::Cast(a.aOut,a.score[Chunk*Chunk],AscendC::RoundMode::CAST_RINT,Chunk*Chunk);
+    AscendC::Cast(b.mOut,b.inverse,AscendC::RoundMode::CAST_RINT,Chunk*Chunk);
+    AscendC::Cast(b.aOut,b.score[Chunk*Chunk],AscendC::RoundMode::CAST_RINT,Chunk*Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+}
+
+
 } // namespace KdaForward::Arch22::Chunk32
 
 

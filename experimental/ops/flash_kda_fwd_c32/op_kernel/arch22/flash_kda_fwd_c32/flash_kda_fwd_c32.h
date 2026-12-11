@@ -4112,6 +4112,31 @@ __aicore__ inline void LoadSolveInput(AscendC::TBuf<AscendC::TPosition::VECCALC>
     AscendC::DataCopy(ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB),metadata,32);
     AscendC::DataCopy(ub.GetWithOffset<float>(2048,bank*16*KiB),scores,2048);
 }
+__aicore__ inline Solve32PairView MakeSolvePairView(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,uint32_t bank) {
+    const uint32_t x=WorkUb+bank*64*KiB;
+    static_assert(WorkUb+128*KiB<=UbBytes);
+    Solve32PairView v;
+    v.score=ub.GetWithOffset<float>(2048,bank*16*KiB);v.beta=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
+    v.inverse=ub.GetWithOffset<float>(1024,x+8*KiB);v.negativeLowerByColumn=ub.GetWithOffset<float>(1024,x+12*KiB);
+    v.negativeBeta=ub.GetWithOffset<float>(32,x+16*KiB);v.rowCopy=ub.GetWithOffset<float>(32,x+16*KiB+128);
+    v.baseIndex=ub.GetWithOffset<int32_t>(32,x+16*KiB+256);v.gatherIndex=ub.GetWithOffset<int32_t>(1024,x+20*KiB);
+    v.gathered=ub.GetWithOffset<float>(1024,x+24*KiB);v.coefficients=ub.GetWithOffset<float>(7936,x+28*KiB);
+    v.mOut=ub.GetWithOffset<bfloat16_t>(1024,x+60*KiB);v.aOut=ub.GetWithOffset<bfloat16_t>(1024,x+62*KiB);
+    return v;
+}
+__aicore__ inline void PublishSolvePair(GM_ADDR workspace,Counts counts,uint32_t f,uint32_t next,Solve32PairView a,Solve32PairView b) {
+    const auto j0=Decode(f,counts),j1=Decode(next,counts);
+    AscendC::GlobalTensor<bfloat16_t> r0,r1;
+    r0.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(Record(workspace,j0)));
+    r1.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(Record(workspace,j1)));
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::DataCopy(r0[MA/2],a.mOut,1024);AscendC::DataCopy(r0[MA/2+1024],a.aOut,1024);
+    AscendC::DataCopy(r1[MA/2],b.mOut,1024);AscendC::DataCopy(r1[MA/2+1024],b.aOut,1024);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    GM_ADDR flags=workspace+Flags(Heads);
+    AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,j0.local%Slots,2*j0.owner),int32_t(j0.local/Slots+1));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+    AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,j1.local%Slots,2*j1.owner),int32_t(j1.local/Slots+1));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+}
 template<bool Partial,uint32_t ScoreOrder>
 __aicore__ inline void PrepareJob(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
@@ -4182,32 +4207,35 @@ __aicore__ inline void ProduceVectorSplit(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR 
             if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace){++jobs;sumF+=f;xorF^=f;}
         }
     } else {
-        GM_ADDR flags=workspace+Flags(Owners);bool prefetched=false;
-        for(uint32_t f=worker-roles.prepare,n=0;f<total;f+=roles.solve,++n) {
-            const uint32_t bank=n&1U;
-            if(!prefetched) {
-                const auto j=Decode(f,counts);const uint32_t slot=j.local%Slots,epoch=j.local/Slots+1;
-                PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1),epoch);
-                PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1),epoch);
-                LoadSolveInput(ub,workspace,counts,f,bank);
-                if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace)++ordinary;
-            } else if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace)++consumed;
-            // Join current input before submitting next DMA. SolveScore32<true>
-            // then performs the original arithmetic without waiting for next.
+        GM_ADDR flags=workspace+Flags(Owners);
+        for(uint32_t f=worker-roles.prepare;f<total;) {
+            const auto current=Decode(f,counts);const uint32_t slot=current.local%Slots,epoch=current.local/Slots+1;
+            PcWaitEpoch(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*current.owner+1),epoch);
+            PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*current.owner+1),epoch);
+            LoadSolveInput(ub,workspace,counts,f,0);
             AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
             AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
-            bool queued=false;const uint32_t next=f+roles.solve;
+            const uint32_t next=f+roles.solve;bool paired=false;
             if(next<total) {
-                const auto j=Decode(next,counts);const uint32_t slot=j.local%Slots,epoch=j.local/Slots+1;
-                if(AscendC::ReadGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1))>=int32_t(epoch) &&
-                   AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1))>=int32_t(epoch)) {
-                    LoadSolveInput(ub,workspace,counts,next,bank^1U);queued=true;
-                    if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace)++issued;
+                const auto j=Decode(next,counts);const uint32_t ns=j.local%Slots,ne=j.local/Slots+1;
+                // Never wait for the second job: absent readiness falls back to one.
+                if(AscendC::ReadGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,ns,2*j.owner+1))>=int32_t(ne) &&
+                   AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,ns,2*j.owner+1))>=int32_t(ne)) {
+                    LoadSolveInput(ub,workspace,counts,next,1);
+                    AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(0);
+                    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+                    auto a=MakeSolvePairView(ub,0),b=MakeSolvePairView(ub,1);
+                    SolveScore32Pair(a,b);PublishSolvePair(workspace,counts,f,next,a,b);paired=true;
                 }
             }
-            SolveOne<true,true>(ub,workspace,counts,f,bank,bank*16*KiB);
-            prefetched=queued;
-            if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace){++jobs;sumF+=f;xorF^=f;}
+            if(!paired)SolveOne<true,true>(ub,workspace,counts,f,0,0);
+            if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace) {
+                ++jobs;sumF+=f;xorF^=f;
+                if(paired){++issued;++consumed;++jobs;sumF+=next;xorF^=next;}
+                // One ordinary first input per pair/single; second is paired.
+                ++ordinary;
+            }
+            f+=roles.solve*(paired?2:1);
         }
     }
     if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace) {
