@@ -455,6 +455,7 @@ __aicore__ inline void BuildScoreOperandsFirst16(
     AscendC::PipeBarrier<PIPE_V>();
 }
 
+template<bool ScaleKPlusNegBeta = false>
 __aicore__ inline void BuildProjectionOperandsAfterScore16(
     const AscendC::LocalTensor<float> q,
     const AscendC::LocalTensor<float> k,
@@ -463,7 +464,8 @@ __aicore__ inline void BuildProjectionOperandsAfterScore16(
     const ScoreFactors16 &out,
     const AscendC::LocalTensor<float> exponent,
     const AscendC::LocalTensor<float> product,
-    float scale)
+    float scale,
+    const AscendC::LocalTensor<float> negBetaRows = {})
 {
     constexpr uint32_t elems = (Chunk / 2) * KeyDim;
     AscendC::Adds(exponent, prefix, 0.0F, elems);
@@ -480,6 +482,15 @@ __aicore__ inline void BuildProjectionOperandsAfterScore16(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Cast(out.kPlus, product, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::PipeBarrier<PIPE_V>();
+    if constexpr (ScaleKPlusNegBeta) {
+        AscendC::Cast(product, out.kPlus, AscendC::RoundMode::CAST_NONE, elems);
+        AscendC::PipeBarrier<PIPE_V>();
+        AscendC::Mul(product, product, negBetaRows, 64, Chunk / 2, {1, 1, 0, 16, 16, 1});
+        AscendC::Mul(product[64], product[64], negBetaRows, 64, Chunk / 2, {1, 1, 0, 16, 16, 1});
+        AscendC::PipeBarrier<PIPE_V>();
+        AscendC::Cast(out.kPlus, product, AscendC::RoundMode::CAST_RINT, elems);
+        AscendC::PipeBarrier<PIPE_V>();
+    }
     RowVectorSub16<true>(exponent,prefix,lastPrefix);
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Exp(exponent, exponent, elems);
@@ -573,7 +584,7 @@ __aicore__ inline void PrepareGatePrefix32(
 // AIV0/1 write disjoint 16-row halves, then the caller signals AIC only after
 // the final MTE3 transfer has retired. This stage consumes no state.
 template <bool GatePrepared = false, bool PublishScoreEarly = false,
-          bool SignalScoreReady = true, uint32_t ScoreOnly = 0>
+          bool SignalScoreReady = true, uint32_t ScoreOnly = 0, bool ScaleKPlusNegBeta = false>
 __aicore__ inline void PrepareFactors32(
     AscendC::TBuf<AscendC::TPosition::VECCALC> &ub,
     AscendC::GlobalTensor<bfloat16_t> q,
@@ -665,8 +676,14 @@ __aicore__ inline void PrepareFactors32(
         if constexpr (SignalScoreReady)
             AscendC::CrossCoreSetFlag<0x2,PIPE_MTE3>(scoreReadyFlag);
         if constexpr (ScoreOnly!=0) return;
-        BuildProjectionOperandsAfterScore16(qNorm, kNorm,
-            gate[lane * 16 * KeyDim], last, factors, exponent, product, scale);
+        if constexpr (ScaleKPlusNegBeta) {
+            auto negBetaRows = ub.GetWithOffset<float>(128, W + 105 * KiB + lane * 512);
+            BuildProjectionOperandsAfterScore16<true>(qNorm, kNorm,
+                gate[lane * 16 * KeyDim], last, factors, exponent, product, scale, negBetaRows);
+        } else {
+            BuildProjectionOperandsAfterScore16<false>(qNorm, kNorm,
+                gate[lane * 16 * KeyDim], last, factors, exponent, product, scale);
+        }
         AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
         AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
         AscendC::DataCopy(record[(QplusP / 2) + lane * half], factors.qPlus, half);
@@ -692,7 +709,7 @@ __aicore__ inline void PrepareFactors32(
 }
 
 #if defined(__DAV_C220_VEC__)
-template<bool Cached>
+template<bool Cached, bool ScaleKPlusNegBeta = false>
 __aicore__ inline void G4ProjectHalf(
     AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     AscendC::GlobalTensor<bfloat16_t> record,uint32_t half,uint32_t bank,float scale)
@@ -708,7 +725,12 @@ __aicore__ inline void G4ProjectHalf(
     auto gate=ub.GetWithOffset<float>(4096,W+116*KiB);
     auto last=ub.GetWithOffset<float>(128,MetadataUb+bank*2*KiB+640);
     auto ex=ub.GetWithOffset<float>(2048,W+72*KiB),prod=ub.GetWithOffset<float>(2048,W+80*KiB);
-    BuildProjectionOperandsAfterScore16(qn,kn,gate[half*2048],last,f,ex,prod,scale);
+    if constexpr (ScaleKPlusNegBeta) {
+        auto negBetaRows=ub.GetWithOffset<float>(128,W+105*KiB+half*512);
+        BuildProjectionOperandsAfterScore16<true>(qn,kn,gate[half*2048],last,f,ex,prod,scale,negBetaRows);
+    } else {
+        BuildProjectionOperandsAfterScore16<false>(qn,kn,gate[half*2048],last,f,ex,prod,scale);
+    }
     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::DataCopy(record[QplusP/2+half*2048],f.qPlus,2048);
     AscendC::DataCopy(record[KplusP/2+half*2048],f.kPlus,2048);
