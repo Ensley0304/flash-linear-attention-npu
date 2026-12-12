@@ -1571,28 +1571,37 @@ __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,uint32_t chunks,uint32
     ScorePipeFused64 sp;sp.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(Heads);
     AscendC::GlobalTensor<bfloat16_t> record,nextRec;AscendC::GlobalTensor<float> score;
     uint64_t begin=0,at=0,factorWait=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
-    bool prefetched=false;
+    bool hasPending=false;uint32_t pSlot=0,pTask=0,pEpoch=0,pBank=0,unbarried=0;
     for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
         const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.task)*HeadBytes+slot*RecordBytes;record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
-        if(!prefetched){
+        if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1))<int32_t(epoch)){
+            if(hasPending){
+                sp.WaitStore(pBank);
+                AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pTask+1),int32_t(pEpoch));
+                hasPending=false;++unbarried;
+            }
+            if(unbarried){AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();unbarried=0;}
             if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
             PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),epoch);
             if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
-            sp.LoadToBank(b,record);
         }
-        prefetched=false;
+        sp.LoadToBank(b,record);
         sp.IssueCompute(b,score);
-        if(f+ProducerCount<total){
-            const auto nj=NativeH8CubeSchedule::Decode(f+ProducerCount);const uint32_t nslot=nj.local%PcSlots,nepoch=nj.local/PcSlots+1;
-            if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,nslot,2*nj.task+1))>=int32_t(nepoch)){
-                GM_ADDR nrec=workspace+uint64_t(nj.task)*HeadBytes+nslot*RecordBytes;nextRec.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(nrec));
-                sp.LoadToBank(b^1U,nextRec);prefetched=true;
-            }
+        if(hasPending){
+            sp.WaitStore(pBank);
+            AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pTask+1),int32_t(pEpoch));
+            ++unbarried;
+            if(unbarried>=4){AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();unbarried=0;}
         }
-        sp.WaitStore(b);
-        AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        pSlot=slot;pTask=j.task;pEpoch=epoch;pBank=b;hasPending=true;
     }
+    if(hasPending){
+        sp.WaitStore(pBank);
+        AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pTask+1),int32_t(pEpoch));
+        ++unbarried;
+    }
+    if(unbarried)AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     sp.Finish(pipe);
     if constexpr(KDA_NATIVE_TRACE){Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
 }
@@ -3374,28 +3383,37 @@ __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,uint32_t chunks,uint32
     ScorePipeFused64 sp;sp.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(Heads);
     AscendC::GlobalTensor<bfloat16_t> record,nextRec;AscendC::GlobalTensor<float> score;
     uint64_t begin=0,at=0,factorWait=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
-    bool prefetched=false;
+    bool hasPending=false;uint32_t pSlot=0,pTask=0,pEpoch=0,pBank=0,unbarried=0;
     for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
         const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.task)*HeadBytes+slot*RecordBytes;record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
-        if(!prefetched){
+        if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1))<int32_t(epoch)){
+            if(hasPending){
+                sp.WaitStore(pBank);
+                AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pTask+1),int32_t(pEpoch));
+                hasPending=false;++unbarried;
+            }
+            if(unbarried){AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();unbarried=0;}
             if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
             PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),epoch);
             if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
-            sp.LoadToBank(b,record);
         }
-        prefetched=false;
+        sp.LoadToBank(b,record);
         sp.IssueCompute(b,score);
-        if(f+ProducerCount<total){
-            const auto nj=NativeH8CubeSchedule::Decode(f+ProducerCount);const uint32_t nslot=nj.local%PcSlots,nepoch=nj.local/PcSlots+1;
-            if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,nslot,2*nj.task+1))>=int32_t(nepoch)){
-                GM_ADDR nrec=workspace+uint64_t(nj.task)*HeadBytes+nslot*RecordBytes;nextRec.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(nrec));
-                sp.LoadToBank(b^1U,nextRec);prefetched=true;
-            }
+        if(hasPending){
+            sp.WaitStore(pBank);
+            AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pTask+1),int32_t(pEpoch));
+            ++unbarried;
+            if(unbarried>=4){AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();unbarried=0;}
         }
-        sp.WaitStore(b);
-        AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.task+1),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        pSlot=slot;pTask=j.task;pEpoch=epoch;pBank=b;hasPending=true;
     }
+    if(hasPending){
+        sp.WaitStore(pBank);
+        AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pTask+1),int32_t(pEpoch));
+        ++unbarried;
+    }
+    if(unbarried)AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     sp.Finish(pipe);
     if constexpr(KDA_NATIVE_TRACE){Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
 }
@@ -4255,28 +4273,38 @@ __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,Counts counts){
     ScorePipeFused64 sp;sp.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(Heads);
     AscendC::GlobalTensor<bfloat16_t> record,nextRec;AscendC::GlobalTensor<float> score;
     uint64_t begin=0,at=0,factorWait=0;if constexpr(KDA_NATIVE_TRACE)begin=AscendC::GetSystemCycle();
-    bool prefetched=false;
+    const uint32_t barrierBatch=(Stripes==1 || counts.first==counts.second)?4U:1U;
+    bool hasPending=false;uint32_t pSlot=0,pOwner=0,pEpoch=0,pBank=0,unbarried=0;
     for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
         const auto j=Decode(f,counts);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.owner)*HeadBytes+slot*RecordBytes;record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
-        if(!prefetched){
+        if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1))<int32_t(epoch)){
+            if(hasPending){
+                sp.WaitStore(pBank);
+                AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pOwner+1),int32_t(pEpoch));
+                hasPending=false;++unbarried;
+            }
+            if(unbarried){AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();unbarried=0;}
             if constexpr(KDA_NATIVE_TRACE)at=AscendC::GetSystemCycle();
             PcWaitEpoch(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1),epoch);
             if constexpr(KDA_NATIVE_TRACE)factorWait+=AscendC::GetSystemCycle()-at;
-            sp.LoadToBank(b,record);
         }
-        prefetched=false;
+        sp.LoadToBank(b,record);
         sp.IssueCompute(b,score);
-        if(f+ProducerCount<total){
-            const auto nj=Decode(f+ProducerCount,counts);const uint32_t nslot=nj.local%PcSlots,nepoch=nj.local/PcSlots+1;
-            if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,nslot,2*nj.owner+1))>=int32_t(nepoch)){
-                GM_ADDR nrec=workspace+uint64_t(nj.owner)*HeadBytes+nslot*RecordBytes;nextRec.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(nrec));
-                sp.LoadToBank(b^1U,nextRec);prefetched=true;
-            }
+        if(hasPending){
+            sp.WaitStore(pBank);
+            AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pOwner+1),int32_t(pEpoch));
+            ++unbarried;
+            if(unbarried>=barrierBatch){AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();unbarried=0;}
         }
-        sp.WaitStore(b);
-        AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1),int32_t(epoch));AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        pSlot=slot;pOwner=j.owner;pEpoch=epoch;pBank=b;hasPending=true;
     }
+    if(hasPending){
+        sp.WaitStore(pBank);
+        AscendC::WriteGmBypassDCache<int32_t>(PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pOwner+1),int32_t(pEpoch));
+        ++unbarried;
+    }
+    if(unbarried)AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     sp.Finish(pipe);
     if constexpr(KDA_NATIVE_TRACE){Trace(workspace,Heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,Heads,1,factorWait);}
 }
