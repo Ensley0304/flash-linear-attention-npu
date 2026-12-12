@@ -1034,7 +1034,7 @@ __aicore__ inline void PrefetchGateBeta32Fast(
     AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(3);
 }
 
-template <bool Unaligned = false, bool ScaleKPlusNegBeta = true, bool DeferScoreBarrier = false>
+template <bool Unaligned = false, bool ScaleKPlusNegBeta = true, bool DeferScoreBarrier = false, bool PrefetchV = false>
 __aicore__ inline void PrepareGateAndFactors32Fast(
     AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     AscendC::GlobalTensor<bfloat16_t> q,
@@ -1051,7 +1051,8 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
     __gm__ int32_t* deferGammaPtr = nullptr,
     int32_t deferFactorEpoch = 0,
     __gm__ int32_t* deferSolvePtr = nullptr,
-    int32_t deferSolveEpoch = 0)
+    int32_t deferSolveEpoch = 0,
+    AscendC::GlobalTensor<bfloat16_t> vg = AscendC::GlobalTensor<bfloat16_t>())
 {
     constexpr uint32_t W = WorkUb;
     constexpr uint32_t count = Chunk * KeyDim;
@@ -1170,6 +1171,13 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
     AscendC::Muls(anchor, t1[7 * KeyDim], 0.5F, KeyDim);
     AscendC::Exp(gamma, t1[7 * KeyDim], KeyDim);
     AscendC::PipeBarrier<PIPE_V>();
+    if constexpr (PrefetchV) {
+        AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(2);
+        AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(2);
+        AscendC::DataCopyParams vcp{static_cast<uint16_t>(Chunk), 8, static_cast<uint16_t>((heads - 1) * 8), 0};
+        AscendC::DataCopy(ub.GetWithOffset<bfloat16_t>(4096, StateUb + 20 * KiB + 512), vg[(uint64_t(token) * heads + head) * KeyDim], vcp);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(4);
+    }
 
     auto qNorm = ub.GetWithOffset<float>(Chunk * KeyDim, W + 32 * KiB);
     auto kNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 40 * KiB);
