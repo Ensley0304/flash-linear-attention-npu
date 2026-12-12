@@ -779,9 +779,9 @@ __aicore__ inline float InitHeadGateCache(
     GM_ADDR alogAddr, GM_ADDR dtAddr, uint32_t head, uint32_t heads,
     float scale = 0.08837890625F)
 {
-    auto dtCached = ub.GetWithOffset<float>(KeyDim, VUb + 5 * KiB);
-    auto betaIdxCached = ub.GetWithOffset<uint32_t>(Chunk, VUb + 5 * KiB + 512);
-    auto onesScaleCached = ub.GetWithOffset<float>(Chunk, VUb + 5 * KiB + 640);
+    auto dtCached = ub.GetWithOffset<float>(KeyDim, VUb + 5 * KiB + 256);
+    auto betaIdxCached = ub.GetWithOffset<uint32_t>(Chunk, VUb + 5 * KiB + 768);
+    auto onesScaleCached = ub.GetWithOffset<float>(Chunk, VUb + 5 * KiB + 896);
     auto aLogTmp = ub.GetWithOffset<float>(8, WorkUb + 1 * KiB);
     AscendC::GlobalTensor<float> ag, dg;
     ag.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(alogAddr));
@@ -1050,20 +1050,20 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
     constexpr uint32_t W = WorkUb;
     constexpr uint32_t count = Chunk * KeyDim;
     auto gate = ub.GetWithOffset<float>(count, W + 116 * KiB);
-    auto scratch = ub.GetWithOffset<float>(count, W + 16 * KiB);
-    auto dtBias = ub.GetWithOffset<float>(KeyDim, VUb + 5 * KiB);
-    auto betaIdx = ub.GetWithOffset<uint32_t>(Chunk, VUb + 5 * KiB + 512);
+    auto scratch = ub.GetWithOffset<float>(count, StateUb + 4 * KiB + 256);
+    auto dtBias = ub.GetWithOffset<float>(KeyDim, VUb + 5 * KiB + 256);
+    auto betaIdx = ub.GetWithOffset<uint32_t>(Chunk, VUb + 5 * KiB + 768);
     auto betaScratch = ub.GetWithOffset<float>(Chunk, W + 101 * KiB + 544);
     auto betaRaw = ub.GetWithOffset<float>(Chunk * 8, W + 102 * KiB);
-    auto expAnchor = ub.GetWithOffset<float>(KeyDim, W + 106 * KiB);
+    auto expAnchor = ub.GetWithOffset<float>(KeyDim, W + 106 * KiB + 512);
     const uint32_t metaOffset = MetadataUb + bank * 2 * KiB;
     auto beta = ub.GetWithOffset<float>(Chunk, metaOffset);
     auto gamma = ub.GetWithOffset<float>(KeyDim, metaOffset + 128);
     auto anchor = ub.GetWithOffset<float>(KeyDim, metaOffset + 1152);
-    auto raw0 = ub.GetWithOffset<bfloat16_t>(4096, W + 88 * KiB);
-    auto rawK0 = ub.GetWithOffset<bfloat16_t>(2048, W + 92 * KiB);
-    auto raw1 = ub.GetWithOffset<bfloat16_t>(4096, W + 16 * KiB);
-    auto rawK1 = ub.GetWithOffset<bfloat16_t>(2048, W + 20 * KiB);
+    auto raw0 = ub.GetWithOffset<bfloat16_t>(4096, W + 89 * KiB + 256);
+    auto rawK0 = ub.GetWithOffset<bfloat16_t>(2048, W + 93 * KiB + 256);
+    auto raw1 = ub.GetWithOffset<bfloat16_t>(4096, W + 16 * KiB + 256);
+    auto rawK1 = ub.GetWithOffset<bfloat16_t>(2048, W + 20 * KiB + 256);
 
     if (!gatePrefetched) {
         if (heads == 1) {
@@ -1127,10 +1127,9 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
         AscendC::Duplicate(gate[validRows * KeyDim], 0.0F, (Chunk - validRows) * KeyDim);
         AscendC::PipeBarrier<PIPE_V>();
     }
-    // Phase 3h: 2-level 8x4 blocked prefix scan (160 repeats vs 318 in Hillis-Steele).
-    // Uses t0 [W+24..28K) and t1 [W+28..32K), disjoint from raw1/rawK1 [W+16..24K).
-    auto t0 = ub.GetWithOffset<float>(8 * KeyDim, W + 24 * KiB);
-    auto t1 = ub.GetWithOffset<float>(8 * KeyDim, W + 28 * KiB);
+    // Phase 3h/3k: 2-level 8x4 blocked prefix scan with bank-group staggered buffers.
+    auto t0 = ub.GetWithOffset<float>(8 * KeyDim, StateUb + 20 * KiB + 512);
+    auto t1 = ub.GetWithOffset<float>(8 * KeyDim, StateUb + 24 * KiB + 768);
     auto nb = ub.GetWithOffset<float>(32, W + 104 * KiB);
     auto nbr = ub.GetWithOffset<float>(256, W + 105 * KiB);
     AscendC::Add(gate[1 * KeyDim], gate[1 * KeyDim], gate[0 * KeyDim], uint64_t(64), uint8_t(8), {1, 1, 1, 64, 64, 64});
@@ -1169,20 +1168,20 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
     auto qNorm = ub.GetWithOffset<float>(Chunk * KeyDim, W + 32 * KiB);
     auto kNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 40 * KiB);
     ScoreFactors16 factors{
-        ub.GetWithOffset<bfloat16_t>(2048, W + 48 * KiB),
-        ub.GetWithOffset<bfloat16_t>(2048, W + 52 * KiB),
-        ub.GetWithOffset<bfloat16_t>(2048, W + 56 * KiB),
-        ub.GetWithOffset<bfloat16_t>(2048, W + 60 * KiB),
-        ub.GetWithOffset<bfloat16_t>(2048, W + 64 * KiB),
-        ub.GetWithOffset<bfloat16_t>(2048, W + 68 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 48 * KiB + 256),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 52 * KiB + 256),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 56 * KiB + 256),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 60 * KiB + 256),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 64 * KiB + 256),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 68 * KiB + 256),
     };
-    auto exponent = ub.GetWithOffset<float>(2048, W + 72 * KiB);
-    auto product = ub.GetWithOffset<float>(2048, W + 80 * KiB);
-    auto squares = ub.GetWithOffset<float>(4096, W);
-    auto product2 = ub.GetWithOffset<float>(2048, W);
-    auto product3 = ub.GetWithOffset<float>(2048, W + 8 * KiB);
+    auto exponent = ub.GetWithOffset<float>(2048, W + 72 * KiB + 512);
+    auto product = ub.GetWithOffset<float>(2048, W + 80 * KiB + 768);
+    auto squares = ub.GetWithOffset<float>(4096, StateUb + 4 * KiB + 256);
+    auto product2 = ub.GetWithOffset<float>(2048, StateUb + 4 * KiB + 256);
+    auto product3 = ub.GetWithOffset<float>(2048, W + 768);
     auto rstd = ub.GetWithOffset<float>(64, W + 100 * KiB);
-    auto onesScale = ub.GetWithOffset<float>(Chunk, VUb + 5 * KiB + 640);
+    auto onesScale = ub.GetWithOffset<float>(Chunk, VUb + 5 * KiB + 896);
     auto blocks = ub.GetWithOffset<float>(256, W + 100 * KiB + 512);
     constexpr uint32_t half = PHalfBytes / sizeof(bfloat16_t);
     (void)scale;

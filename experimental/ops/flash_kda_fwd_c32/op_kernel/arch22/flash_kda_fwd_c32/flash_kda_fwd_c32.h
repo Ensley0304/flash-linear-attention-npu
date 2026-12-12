@@ -537,10 +537,10 @@ __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>&
     AscendC::GlobalTensor<bfloat16_t> vg,AscendC::GlobalTensor<bfloat16_t> record,uint32_t chunk,uint32_t head,uint32_t bank){
     static_assert(KDA_NATIVE_PACKED_GAMMA);
     auto rawV=ub.GetWithOffset<bfloat16_t>(4096,WorkUb);
-    auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB);
-    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+24*KiB);
-    auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB);
-    auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB);
+    auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB+256);
+    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+24*KiB+512);
+    auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB+768);
+    auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB+256);
     auto rawGamma=ub.GetWithOffset<bfloat16_t>(2048,StateUb);
     auto beta=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
     auto gamma=ub.GetWithOffset<float>(136,MetadataUb+bank*2*KiB+128);
@@ -1387,10 +1387,10 @@ __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>&
     AscendC::GlobalTensor<bfloat16_t> vg,AscendC::GlobalTensor<bfloat16_t> record,uint32_t chunk,uint32_t head,uint32_t bank){
     static_assert(KDA_NATIVE_PACKED_GAMMA);
     auto rawV=ub.GetWithOffset<bfloat16_t>(4096,WorkUb);
-    auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB);
-    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+24*KiB);
-    auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB);
-    auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB);
+    auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB+256);
+    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+24*KiB+512);
+    auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB+768);
+    auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB+256);
     auto rawGamma=ub.GetWithOffset<bfloat16_t>(2048,StateUb);
     auto beta=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
     auto gamma=ub.GetWithOffset<float>(136,MetadataUb+bank*2*KiB+128);
@@ -2247,10 +2247,10 @@ __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>&
     AscendC::GlobalTensor<bfloat16_t> vg,AscendC::GlobalTensor<bfloat16_t> record,uint32_t token,uint32_t head,uint32_t bank){
     static_assert(KDA_NATIVE_PACKED_GAMMA);
     auto rawV=ub.GetWithOffset<bfloat16_t>(4096,WorkUb);
-    auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB);
-    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+24*KiB);
-    auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB);
-    auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB);
+    auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB+256);
+    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+24*KiB+512);
+    auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB+768);
+    auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB+256);
     auto rawGamma=ub.GetWithOffset<bfloat16_t>(2048,StateUb);
     auto beta=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
     auto gamma=ub.GetWithOffset<float>(136,MetadataUb+bank*2*KiB+128);
@@ -3137,10 +3137,10 @@ __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>&
     AscendC::GlobalTensor<bfloat16_t> vg,AscendC::GlobalTensor<bfloat16_t> record,uint32_t token,uint32_t head,uint32_t bank){
     static_assert(KDA_NATIVE_PACKED_GAMMA);
     auto rawV=ub.GetWithOffset<bfloat16_t>(4096,WorkUb);
-    auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB);
-    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+24*KiB);
-    auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB);
-    auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB);
+    auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB+256);
+    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+24*KiB+512);
+    auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB+768);
+    auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB+256);
     auto rawGamma=ub.GetWithOffset<bfloat16_t>(2048,StateUb);
     auto beta=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
     auto gamma=ub.GetWithOffset<float>(136,MetadataUb+bank*2*KiB+128);
@@ -3960,10 +3960,10 @@ __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>&
     AscendC::GlobalTensor<bfloat16_t> vg,AscendC::GlobalTensor<bfloat16_t> record,uint32_t token,uint32_t head,uint32_t bank){
     static_assert(KDA_NATIVE_PACKED_GAMMA);
     auto rawV=ub.GetWithOffset<bfloat16_t>(4096,WorkUb);
-    auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB);
-    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+24*KiB);
-    auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB);
-    auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB);
+    auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB+256);
+    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+24*KiB+512);
+    auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB+768);
+    auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB+256);
     auto rawGamma=ub.GetWithOffset<bfloat16_t>(2048,StateUb);
     auto beta=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
     auto gamma=ub.GetWithOffset<float>(136,MetadataUb+bank*2*KiB+128);
