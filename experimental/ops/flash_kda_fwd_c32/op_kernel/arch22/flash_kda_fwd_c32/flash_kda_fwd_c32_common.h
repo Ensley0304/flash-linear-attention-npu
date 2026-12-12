@@ -70,9 +70,10 @@ constexpr Plan Geometry(Family family,uint64_t active)
     const bool dense=family==Family::H4Dense || family==Family::H8Dense;
     const uint64_t heads=family==Family::H4Dense || family==Family::H4Cu ? 4:8;
     const uint64_t consumers=2*heads,producers=active-consumers;
+    const uint64_t slots=family==Family::H4Dense ? 16U:(dense?8U:4U);
     return {Version,uint64_t(family),active,producers,consumers,
         family==Family::H4Cu ? 2*producers:2*active,
-        family==Family::H4Cu ? 2*consumers:0,dense?2U:1U,dense?8U:4U,
+        family==Family::H4Cu ? 2*consumers:0,dense?2U:1U,slots,
         dense?heads:3*heads,uint64_t(family)};
 }
 constexpr bool SupportedFamily(Family family) {
@@ -159,12 +160,12 @@ inline Variant Select(uint64_t tokens,uint64_t heads,const int64_t* cu,size_t si
 inline uint64_t WorkspaceBytes(Variant variant)
 {
     switch (variant) {
-        case Variant::H4DenseShort: case Variant::H4DenseLong: return 7502336;
+        case Variant::H4DenseShort: case Variant::H4DenseLong: return 13494784;
         case Variant::H4CuShort: case Variant::H4CuLong: return 10453760;
         case Variant::H8Dense: return 14969856;
         case Variant::H8CuShort: case Variant::H8CuLong: return 20880896;
         case Variant::H4General:
-        case Variant::H4DenseTailShort: case Variant::H4DenseTailLong: return FlashKdaC32Tail::Layout<4,1,7502336>::Bytes;
+        case Variant::H4DenseTailShort: case Variant::H4DenseTailLong: return FlashKdaC32Tail::Layout<4,1,13494784>::Bytes;
         case Variant::H4CuTailShort: case Variant::H4CuTailLong: return FlashKdaC32Tail::Layout<4,3,10453760>::Bytes;
         case Variant::H4Persistent:case Variant::H8Persistent:return 14969856+512;
         case Variant::H8General:
@@ -307,9 +308,10 @@ constexpr Plan Geometry(Family family,uint64_t active)
     const bool dense=family==Family::H4Dense || family==Family::H8Dense;
     const uint64_t heads=family==Family::H4Dense || family==Family::H4Cu ? 4:8;
     const uint64_t consumers=2*heads,producers=active-consumers;
+    const uint64_t slots=family==Family::H4Dense ? 16U:(dense?8U:4U);
     return {Version,uint64_t(family),active,producers,consumers,
         family==Family::H4Cu ? 2*producers:2*active,
-        family==Family::H4Cu ? 2*consumers:0,dense?2U:1U,dense?8U:4U,
+        family==Family::H4Cu ? 2*consumers:0,dense?2U:1U,slots,
         dense?heads:3*heads,uint64_t(family)};
 }
 constexpr bool SupportedFamily(Family family) {
@@ -356,6 +358,14 @@ __aicore__ inline uint32_t Head(uint32_t heads,uint32_t producers,uint32_t group
 // ==========================================================================
 namespace KdaForward::Arch22::Chunk32::NativeSlots8Layout {
 constexpr uint32_t Slots=8,FlagsPerHeadBand=7232;
+__aicore__ inline uint64_t Free(uint32_t aiv,uint32_t slot,uint32_t index){return 2ULL*Slots*aiv*32+(uint64_t(slot)*aiv+index)*128;}
+__aicore__ inline uint64_t Factor(uint32_t aiv,uint32_t slot,uint32_t index){return 2ULL*Slots*aiv*32+uint64_t(Slots)*aiv*128+uint64_t(aiv)*32+(uint64_t(slot)*aiv+index)*128;}
+__aicore__ inline uint64_t Solve(uint32_t aiv,uint32_t slot,uint32_t index){return 2ULL*Slots*aiv*32+2ULL*Slots*aiv*128+uint64_t(aiv)*32+(uint64_t(slot)*aiv+index)*128;}
+__aicore__ inline uint64_t FlagBytes(uint32_t aiv){return uint64_t(aiv)*(448ULL*Slots+32);}
+}
+
+namespace KdaForward::Arch22::Chunk32::NativeSlots16Layout {
+constexpr uint32_t Slots=16,FlagsPerHeadBand=14400;
 __aicore__ inline uint64_t Free(uint32_t aiv,uint32_t slot,uint32_t index){return 2ULL*Slots*aiv*32+(uint64_t(slot)*aiv+index)*128;}
 __aicore__ inline uint64_t Factor(uint32_t aiv,uint32_t slot,uint32_t index){return 2ULL*Slots*aiv*32+uint64_t(Slots)*aiv*128+uint64_t(aiv)*32+(uint64_t(slot)*aiv+index)*128;}
 __aicore__ inline uint64_t Solve(uint32_t aiv,uint32_t slot,uint32_t index){return 2ULL*Slots*aiv*32+2ULL*Slots*aiv*128+uint64_t(aiv)*32+(uint64_t(slot)*aiv+index)*128;}

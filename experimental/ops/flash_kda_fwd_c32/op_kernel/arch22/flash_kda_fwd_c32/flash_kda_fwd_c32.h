@@ -426,6 +426,7 @@ namespace H8Persistent=FLC32V18_KdaForward::FLC32V18_Arch22::FLC32V18_Chunk32::P
 #define NativeH8CubeSchedule FLASH_KDA_C32_JOIN(FLASH_KDA_C32_PREFIX,NativeH8CubeSchedule)
 #define NativeOwnerHead FLASH_KDA_C32_JOIN(FLASH_KDA_C32_PREFIX,NativeOwnerHead)
 #define NativeSlots8Layout FLASH_KDA_C32_JOIN(FLASH_KDA_C32_PREFIX,NativeSlots8Layout)
+#define NativeSlots16Layout FLASH_KDA_C32_JOIN(FLASH_KDA_C32_PREFIX,NativeSlots16Layout)
 #define NativeTail FLASH_KDA_C32_JOIN(FLASH_KDA_C32_PREFIX,NativeTail)
 #define Repair FLASH_KDA_C32_JOIN(FLASH_KDA_C32_PREFIX,Repair)
 
@@ -461,10 +462,10 @@ namespace H8Persistent=FLC32V18_KdaForward::FLC32V18_Arch22::FLC32V18_Chunk32::P
 #endif
 namespace KdaForward::Arch22::Chunk32::CoreH4CubeCorr {
 static_assert(!KDA_NATIVE_TRACE,"CorePlan trace layout is not registered");
-constexpr uint32_t PcSlots=NativeSlots8Layout::Slots;
-__aicore__ inline __gm__ int32_t* PcFreeEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Free(aiv,slot,index));}
-__aicore__ inline __gm__ int32_t* PcFactorEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Factor(aiv,slot,index));}
-__aicore__ inline __gm__ int32_t* PcSolveEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Solve(aiv,slot,index));}
+constexpr uint32_t PcSlots=NativeSlots16Layout::Slots;
+__aicore__ inline __gm__ int32_t* PcFreeEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Free(aiv,slot,index));}
+__aicore__ inline __gm__ int32_t* PcFactorEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Factor(aiv,slot,index));}
+__aicore__ inline __gm__ int32_t* PcSolveEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Solve(aiv,slot,index));}
 
 constexpr uint32_t Bands=KDA_NATIVE_VALUE_BANDS,Columns=128/Bands;
 static_assert((Bands==2 || Bands==4) && KDA_NATIVE_PACKED_GAMMA && KDA_C32_Y_FULL_FIX && !KDA_NATIVE_TRACE);
@@ -472,7 +473,7 @@ constexpr uint32_t Heads=4,Tasks=4,ConsumerCount=Heads*Bands;
 constexpr uint32_t HeadBytes=PcSlots*(RecordBytes+PcMetadataBytes);
 __aicore__ inline uint64_t Scratch(uint32_t h){return uint64_t(h)*HeadBytes;}
 __aicore__ inline uint64_t Flags(uint32_t h){return Scratch(h)+uint64_t(h)*Bands*RecordBytes;}
-__aicore__ inline uint64_t GammaFlags(uint32_t h){return Flags(h)+uint64_t(h)*Bands*NativeSlots8Layout::FlagsPerHeadBand;}
+__aicore__ inline uint64_t GammaFlags(uint32_t h){return Flags(h)+uint64_t(h)*Bands*NativeSlots16Layout::FlagsPerHeadBand;}
 __aicore__ inline uint64_t Identity(uint32_t h){return GammaFlags(h)+uint64_t(h)*PcSlots*128;}
 __aicore__ inline __gm__ int32_t* GammaEpoch(GM_ADDR w,uint32_t h,uint32_t head,uint32_t slot){return reinterpret_cast<__gm__ int32_t*>(w+GammaFlags(h)+(head*PcSlots+slot)*128);}
 struct Config {uint64_t heads,chunks,dual,hasInitial,exportState,reserved;};
@@ -2169,12 +2170,12 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #endif
 namespace KdaForward::Arch22::Chunk32::CoreH4CubeCorrTail {
 static_assert(!KDA_NATIVE_TRACE,"CorePlan trace layout is not registered");
-using TailLayout=KdaC32Tail::Layout<4,1,7502336>;
+using TailLayout=KdaC32Tail::Layout<4,1,13494784>;
 using TailMemory=NativeTail::Memory<TailLayout>;
-constexpr uint32_t PcSlots=NativeSlots8Layout::Slots;
-__aicore__ inline __gm__ int32_t* PcFreeEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Free(aiv,slot,index));}
-__aicore__ inline __gm__ int32_t* PcFactorEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Factor(aiv,slot,index));}
-__aicore__ inline __gm__ int32_t* PcSolveEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Solve(aiv,slot,index));}
+constexpr uint32_t PcSlots=NativeSlots16Layout::Slots;
+__aicore__ inline __gm__ int32_t* PcFreeEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Free(aiv,slot,index));}
+__aicore__ inline __gm__ int32_t* PcFactorEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Factor(aiv,slot,index));}
+__aicore__ inline __gm__ int32_t* PcSolveEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Solve(aiv,slot,index));}
 
 constexpr uint32_t Bands=KDA_NATIVE_VALUE_BANDS,Columns=128/Bands;
 static_assert((Bands==2 || Bands==4) && KDA_NATIVE_PACKED_GAMMA && KDA_C32_Y_FULL_FIX && !KDA_NATIVE_TRACE);
@@ -2182,7 +2183,7 @@ constexpr uint32_t Heads=4,Tasks=4,ConsumerCount=Heads*Bands;
 constexpr uint32_t HeadBytes=PcSlots*(RecordBytes+PcMetadataBytes);
 __aicore__ inline uint64_t Scratch(uint32_t h){return uint64_t(h)*HeadBytes;}
 __aicore__ inline uint64_t Flags(uint32_t h){return Scratch(h)+uint64_t(h)*Bands*RecordBytes;}
-__aicore__ inline uint64_t GammaFlags(uint32_t h){return Flags(h)+uint64_t(h)*Bands*NativeSlots8Layout::FlagsPerHeadBand;}
+__aicore__ inline uint64_t GammaFlags(uint32_t h){return Flags(h)+uint64_t(h)*Bands*NativeSlots16Layout::FlagsPerHeadBand;}
 __aicore__ inline uint64_t Identity(uint32_t h){return GammaFlags(h)+uint64_t(h)*PcSlots*128;}
 __aicore__ inline __gm__ int32_t* GammaEpoch(GM_ADDR w,uint32_t h,uint32_t head,uint32_t slot){return reinterpret_cast<__gm__ int32_t*>(w+GammaFlags(h)+(head*PcSlots+slot)*128);}
 struct Config {uint64_t heads,chunks,dual,hasInitial,exportState,reserved;};
@@ -4387,6 +4388,7 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #undef NativeH8CubeSchedule
 #undef NativeOwnerHead
 #undef NativeSlots8Layout
+#undef NativeSlots16Layout
 #undef NativeTail
 #undef Repair
 #undef FLASH_KDA_C32_JOIN
