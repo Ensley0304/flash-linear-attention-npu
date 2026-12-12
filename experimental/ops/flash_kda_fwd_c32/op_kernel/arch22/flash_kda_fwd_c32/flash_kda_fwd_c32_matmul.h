@@ -176,18 +176,24 @@ public:
         }
     }
     __aicore__ inline void LoadToBank(uint32_t b, AscendC::GlobalTensor<bfloat16_t> record) {
-        const uint32_t pb = b * (PFieldBytes / 2);
+        const uint32_t bankOff = b * (24 * KiB / 2);
         AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(l1Free_[b]));
-        LoadScoreFactor32(nz_[QscoreL1 / 2 + pb], record[QscoreP / 2]);
-        LoadScoreFactor32(nz_[KscorePlusL1 / 2 + pb], record[KscorePlusP / 2]);
-        LoadScoreFactor32(nz_[KscoreMinusL1 / 2 + pb], record[KscoreMinusP / 2]);
+        // QscoreP (0..8K) and KscorePlusP (8K..16K) are contiguous 64x128 BF16 in GM.
+        AscendC::Nd2NzParams copy64{};
+        copy64.ndNum = 1;
+        copy64.nValue = 2 * Chunk;
+        copy64.dValue = KeyDim;
+        copy64.srcDValue = KeyDim;
+        copy64.dstNzNStride = 1;
+        copy64.dstNzC0Stride = 2 * Chunk;
+        AscendC::DataCopy(nz_[bankOff], record[QscoreP / 2], copy64);
+        LoadScoreFactor32(nz_[bankOff + 16 * KiB / 2], record[KscoreMinusP / 2]);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(gmReady_[b]));
     }
     __aicore__ inline void IssueCompute(uint32_t b, AscendC::GlobalTensor<float> score) {
-        const uint32_t pb = b * (PFieldBytes / 2);
-        auto l1Q = nz_[QscoreL1 / 2 + pb];
-        auto l1Kp = nz_[KscorePlusL1 / 2 + pb];
-        auto l1Km = nz_[KscoreMinusL1 / 2 + pb];
+        const uint32_t bankOff = b * (24 * KiB / 2);
+        auto l1QK = nz_[bankOff];
+        auto l1Km = nz_[bankOff + 16 * KiB / 2];
         auto l0a = aa_[b * (16 * KiB / 2)];
         auto l0b = bb_[b * (8 * KiB / 2)];
         auto l0c = cc_[(Short0L0C + b * 8 * KiB) / 4];
@@ -197,10 +203,13 @@ public:
         right.repeatTimes = (KeyDim / 16) * (Chunk / 16);
         right.srcStride = 1;
         AscendC::LoadData(l0b, l1Km, right);
-        LoadScoreLeft16(l0a[0 * KeyDim * 16], l1Kp, 0);
-        LoadScoreLeft16(l0a[1 * KeyDim * 16], l1Kp, 1);
-        LoadScoreLeft16(l0a[2 * KeyDim * 16], l1Q, 0);
-        LoadScoreLeft16(l0a[3 * KeyDim * 16], l1Q, 1);
+        AscendC::LoadData2DParams left{};
+        left.repeatTimes = KeyDim / 16;
+        left.srcStride = (2 * Chunk) / 16;
+        AscendC::LoadData(l0a[0 * KeyDim * 16], l1QK[2 * 16 * 16], left);
+        AscendC::LoadData(l0a[1 * KeyDim * 16], l1QK[3 * 16 * 16], left);
+        AscendC::LoadData(l0a[2 * KeyDim * 16], l1QK[0 * 16 * 16], left);
+        AscendC::LoadData(l0a[3 * KeyDim * 16], l1QK[1 * 16 * 16], left);
         AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(l1Free_[b]));
         AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(l0Ready_[b]));
         AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(l0Ready_[b]));
