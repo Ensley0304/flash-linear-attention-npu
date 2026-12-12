@@ -1377,10 +1377,12 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t chunk,uint32_t bank,uint32_t task,uint32_t local,float lower,float negEig,bool gatePrefetched=false){
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t chunk,uint32_t bank,uint32_t task,uint32_t local,float lower,float negEig,bool gatePrefetched=false,
+    bool prevMte3Pending=false,__gm__ int32_t* defFP=nullptr,__gm__ int32_t* defGP=nullptr,int32_t defFE=0,__gm__ int32_t* defSP=nullptr,int32_t defSE=0){
     (void)alog;(void)dt;(void)meta;(void)workspace;
     PrepareGateAndFactors32Fast<false,true>(ub,q,k,g,beta,p,chunk*32,head,heads,bank,lower,negEig,0.08837890625F,
-        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1),Chunk,gatePrefetched);
+        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1),Chunk,gatePrefetched,
+        prevMte3Pending,defFP,defGP,defFE,defSP,defSE);
 }
 
 __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
@@ -1388,7 +1390,7 @@ __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>&
     static_assert(KDA_NATIVE_PACKED_GAMMA);
     auto rawV=ub.GetWithOffset<bfloat16_t>(4096,WorkUb);
     auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB+256);
-    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,StateUb+4*KiB+512);
+    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+72*KiB+512);
     auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB+768);
     auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB+256);
     auto rawGamma=ub.GetWithOffset<bfloat16_t>(2048,StateUb);
@@ -1416,7 +1418,8 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     AscendC::GlobalTensor<bfloat16_t> qg,AscendC::GlobalTensor<bfloat16_t> kg,AscendC::GlobalTensor<bfloat16_t> vg,
     AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
     AscendC::GlobalTensor<float> ag,AscendC::GlobalTensor<float> dg,
-    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,float lower,float negEig,bool gatePrefetched=false,bool publishNow=true){
+    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,float lower,float negEig,bool gatePrefetched=false,bool publishNow=true,
+    bool prevMte3Pending=false,__gm__ int32_t* defFP=nullptr,__gm__ int32_t* defGP=nullptr,int32_t defFE=0,__gm__ int32_t* defSP=nullptr,int32_t defSE=0){
     const auto j=NativeH8CubeSchedule::Decode(f);
     const uint32_t head=j.head,chunk=j.chunk,task=j.task,local=j.local,slot=local%PcSlots,epoch=local/PcSlots+1;
     AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> meta,score;
@@ -1424,7 +1427,8 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+PcSlots*RecordBytes+slot*PcMetadataBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,chunk,bank,task,local,lower,negEig,gatePrefetched);
+    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,chunk,bank,task,local,lower,negEig,gatePrefetched,
+        prevMte3Pending,defFP,defGP,defFE,defSP,defSE);
     ScaleCubeCorr(ub,vg,record,chunk,head,bank,publishNow);
     if(publishNow){
         AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),int32_t(epoch));
@@ -1436,7 +1440,7 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,
     AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
     bool prefetchNext,uint32_t nextToken,uint32_t nextHead,
-    __gm__ int32_t* deferFactorPtr=nullptr,__gm__ int32_t* deferGammaPtr=nullptr,int32_t deferFactorEpoch=0){
+    __gm__ int32_t* deferFactorPtr=nullptr,__gm__ int32_t* deferGammaPtr=nullptr,int32_t deferFactorEpoch=0,bool deferMte3=false){
     const auto j=NativeH8CubeSchedule::Decode(f);
     const uint32_t task=j.task,local=j.local,slot=local%PcSlots,epoch=local/PcSlots+1;
     GM_ADDR flags=workspace+Flags(Heads);GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
@@ -1457,6 +1461,10 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     SolveScore32Fast<true>(ub,scores,betas,inverse,lower,coeff,row,indices.ReinterpretCast<float>(),gathered,neg,mo,ao);
     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::DataCopy(record[MA/2],mo,1024);AscendC::DataCopy(record[MA/2+1024],ao,1024);
+    if(deferMte3){
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(1);
+        return;
+    }
     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
     if(deferFactorPtr!=nullptr){
         AscendC::WriteGmBypassDCache<int32_t>(deferFactorPtr,deferFactorEpoch);
@@ -1489,26 +1497,38 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     qg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(q));kg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(k));vg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(v));
     gg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(g));bg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(beta));ag.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(alog));dg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(dt));
     GM_ADDR flags=workspace+Flags(Heads);
-    // Each worker owns one head and advances five chunks (+5 < 16 slots -> 1-deep Prepare/Solve is deadlock-free).
-    bool hasPrev=false,gatePrefetched=false;uint32_t prevF=0,prevBank=0;
+    // Each worker owns one head and advances five chunks (+5 < 16 slots -> 1-barrier/chunk 1-deep Prepare/Solve is deadlock-free).
+    bool hasPrev=false,gatePrefetched=false,mte3Pending=false;uint32_t prevF=0,prevBank=0;
+    __gm__ int32_t* defFP=nullptr,*defGP=nullptr,*defSP=nullptr;int32_t defFE=0,defSE=0;
     for(uint32_t f=worker,n=0;f<Heads*chunks;f+=SupplyCount,++n){
         const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t bank=n&1U;
         if(j.local>=PcSlots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%PcSlots,2*(j.head*Bands+b)),j.local/PcSlots);
-        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,lower,negEig,gatePrefetched,!hasPrev);
+        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,lower,negEig,gatePrefetched,!hasPrev,
+            mte3Pending,defFP,defGP,defFE,defSP,defSE);
+        mte3Pending=false;defFP=nullptr;defGP=nullptr;defSP=nullptr;
         const bool hasNext=(f+SupplyCount<Heads*chunks);
         uint32_t nextTok=0,nextHead=0;
         if(hasNext){const auto nj=NativeH8CubeSchedule::Decode(f+SupplyCount);nextTok=nj.chunk*32;nextHead=nj.head;}
         if(hasPrev){
             const uint32_t curSlot=j.local%PcSlots,curEpoch=j.local/PcSlots+1;
-            SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,hasNext,nextTok,nextHead,
-                PcFactorEpochPtr(flags,2*ConsumerCount,curSlot,2*j.task),GammaEpoch(workspace,Heads,j.task,curSlot),int32_t(curEpoch));
+            __gm__ int32_t* curFP=PcFactorEpochPtr(flags,2*ConsumerCount,curSlot,2*j.task);
+            __gm__ int32_t* curGP=KDA_NATIVE_MERGED_READY?GammaEpoch(workspace,Heads,j.task,curSlot):nullptr;
+            if(hasNext){
+                const auto pj=NativeH8CubeSchedule::Decode(prevF);
+                const uint32_t pSlot=pj.local%PcSlots,pEpoch=pj.local/PcSlots+1;
+                SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,true,nextTok,nextHead,nullptr,nullptr,0,true);
+                mte3Pending=true;defFP=curFP;defGP=curGP;defFE=int32_t(curEpoch);
+                defSP=PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pj.task);defSE=int32_t(pEpoch);
+            }else{
+                SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,false,0,0,curFP,curGP,int32_t(curEpoch),false);
+            }
             gatePrefetched=hasNext;
         }else{
             gatePrefetched=false;
         }
         prevF=f;prevBank=bank;hasPrev=true;
     }
-    if(hasPrev)SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,false,0,0);
+    if(hasPrev)SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,false,0,0,nullptr,nullptr,0,false);
     AscendC::PipeBarrier<PIPE_ALL>();
 }__aicore__ inline void ExportVector(GM_ADDR workspace,GM_ADDR final,uint32_t head){
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,80*KiB);
@@ -3140,10 +3160,12 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows,float lower,float negEig,bool gatePrefetched=false){
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows,float lower,float negEig,bool gatePrefetched=false,
+    bool prevMte3Pending=false,__gm__ int32_t* defFP=nullptr,__gm__ int32_t* defGP=nullptr,int32_t defFE=0,__gm__ int32_t* defSP=nullptr,int32_t defSE=0){
     (void)alog;(void)dt;(void)meta;(void)workspace;
     PrepareGateAndFactors32Fast<true,true>(ub,q,k,g,beta,p,token,head,heads,bank,lower,negEig,0.08837890625F,
-        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1),validRows,gatePrefetched);
+        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1),validRows,gatePrefetched,
+        prevMte3Pending,defFP,defGP,defFE,defSP,defSE);
 }
 
 __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
@@ -3151,7 +3173,7 @@ __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>&
     static_assert(KDA_NATIVE_PACKED_GAMMA);
     auto rawV=ub.GetWithOffset<bfloat16_t>(4096,WorkUb);
     auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB+256);
-    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,StateUb+4*KiB+512);
+    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+72*KiB+512);
     auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB+768);
     auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB+256);
     auto rawGamma=ub.GetWithOffset<bfloat16_t>(2048,StateUb);
@@ -3179,7 +3201,8 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     AscendC::GlobalTensor<bfloat16_t> qg,AscendC::GlobalTensor<bfloat16_t> kg,AscendC::GlobalTensor<bfloat16_t> vg,
     AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
     AscendC::GlobalTensor<float> ag,AscendC::GlobalTensor<float> dg,
-    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,GM_ADDR config,float lower,float negEig,bool gatePrefetched=false,bool publishNow=true){
+    GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,GM_ADDR config,float lower,float negEig,bool gatePrefetched=false,bool publishNow=true,
+    bool prevMte3Pending=false,__gm__ int32_t* defFP=nullptr,__gm__ int32_t* defGP=nullptr,int32_t defFE=0,__gm__ int32_t* defSP=nullptr,int32_t defSE=0){
     const auto j=NativeH8CubeSchedule::Decode(f);
     const uint32_t head=j.head,chunk=j.chunk,task=j.task,local=j.local,slot=local%PcSlots,epoch=local/PcSlots+1;
 
@@ -3192,7 +3215,8 @@ __aicore__ inline void PrepareOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(base+slot*RecordBytes));meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+PcSlots*RecordBytes+slot*PcMetadataBytes));
     score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(base+slot*RecordBytes+Score));
-    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,token,bank,task,local,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32,lower,negEig,gatePrefetched);
+    PrepareFactorsGlobal(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,Heads,head,token,bank,task,local,TailMemory::Partial(config,seq,local)?TailMemory::Rows(config,seq):32,lower,negEig,gatePrefetched,
+        prevMte3Pending,defFP,defGP,defFE,defSP,defSE);
     ScaleCubeCorr(ub,vg,record,token,head,bank,publishNow);
     if(publishNow){
         AscendC::WriteGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*task),int32_t(epoch));
@@ -3204,7 +3228,7 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     GM_ADDR workspace,uint32_t firstCut,uint32_t shortChunks,uint32_t f,uint32_t bank,
     AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
     bool prefetchNext,uint32_t nextToken,uint32_t nextHead,
-    __gm__ int32_t* deferFactorPtr=nullptr,__gm__ int32_t* deferGammaPtr=nullptr,int32_t deferFactorEpoch=0){
+    __gm__ int32_t* deferFactorPtr=nullptr,__gm__ int32_t* deferGammaPtr=nullptr,int32_t deferFactorEpoch=0,bool deferMte3=false){
     const auto j=NativeH8CubeSchedule::Decode(f);
     const uint32_t task=j.task,local=j.local,slot=local%PcSlots,epoch=local/PcSlots+1;
     GM_ADDR flags=workspace+Flags(Heads);GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
@@ -3225,6 +3249,10 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     SolveScore32Fast<true>(ub,scores,betas,inverse,lower,coeff,row,indices.ReinterpretCast<float>(),gathered,neg,mo,ao);
     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::DataCopy(record[MA/2],mo,1024);AscendC::DataCopy(record[MA/2+1024],ao,1024);
+    if(deferMte3){
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(1);
+        return;
+    }
     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
     if(deferFactorPtr!=nullptr){
         AscendC::WriteGmBypassDCache<int32_t>(deferFactorPtr,deferFactorEpoch);
@@ -3257,12 +3285,15 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     qg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(q));kg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(k));vg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(v));
     gg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(g));bg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(beta));ag.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(alog));dg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(dt));
     GM_ADDR flags=workspace+Flags(Heads);
-    // Each worker owns one head and advances five chunks (+5 < 16 slots -> 1-deep Prepare/Solve is deadlock-free).
-    bool hasPrev=false,gatePrefetched=false;uint32_t prevF=0,prevBank=0;
+    // Each worker owns one head and advances five chunks (+5 < 16 slots -> 1-barrier/chunk 1-deep Prepare/Solve is deadlock-free).
+    bool hasPrev=false,gatePrefetched=false,mte3Pending=false;uint32_t prevF=0,prevBank=0;
+    __gm__ int32_t* defFP=nullptr,*defGP=nullptr,*defSP=nullptr;int32_t defFE=0,defSE=0;
     for(uint32_t f=worker,n=0;f<Heads*chunks;f+=SupplyCount,++n){
         const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t bank=n&1U;
         if(j.local>=PcSlots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%PcSlots,2*(j.head*Bands+b)),j.local/PcSlots);
-        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,config,lower,negEig,gatePrefetched,!hasPrev);
+        PrepareOne(ub,qg,kg,vg,gg,bg,ag,dg,workspace,firstCut,shortChunks,f,bank,config,lower,negEig,gatePrefetched,!hasPrev,
+            mte3Pending,defFP,defGP,defFE,defSP,defSE);
+        mte3Pending=false;defFP=nullptr;defGP=nullptr;defSP=nullptr;
         bool nextPrefetch=false;uint32_t nextTok=0,nextHead=0;
         if(f+SupplyCount<Heads*chunks){
             const auto nj=NativeH8CubeSchedule::Decode(f+SupplyCount);
@@ -3271,15 +3302,24 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
         }
         if(hasPrev){
             const uint32_t curSlot=j.local%PcSlots,curEpoch=j.local/PcSlots+1;
-            SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,nextPrefetch,nextTok,nextHead,
-                PcFactorEpochPtr(flags,2*ConsumerCount,curSlot,2*j.task),GammaEpoch(workspace,Heads,j.task,curSlot),int32_t(curEpoch));
+            __gm__ int32_t* curFP=PcFactorEpochPtr(flags,2*ConsumerCount,curSlot,2*j.task);
+            __gm__ int32_t* curGP=KDA_NATIVE_MERGED_READY?GammaEpoch(workspace,Heads,j.task,curSlot):nullptr;
+            if(nextPrefetch){
+                const auto pj=NativeH8CubeSchedule::Decode(prevF);
+                const uint32_t pSlot=pj.local%PcSlots,pEpoch=pj.local/PcSlots+1;
+                SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,true,nextTok,nextHead,nullptr,nullptr,0,true);
+                mte3Pending=true;defFP=curFP;defGP=curGP;defFE=int32_t(curEpoch);
+                defSP=PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pj.task);defSE=int32_t(pEpoch);
+            }else{
+                SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,false,0,0,curFP,curGP,int32_t(curEpoch),false);
+            }
             gatePrefetched=nextPrefetch;
         }else{
             gatePrefetched=false;
         }
         prevF=f;prevBank=bank;hasPrev=true;
     }
-    if(hasPrev)SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,false,0,0);
+    if(hasPrev)SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,false,0,0,nullptr,nullptr,0,false);
     AscendC::PipeBarrier<PIPE_ALL>();
 }__aicore__ inline void ExportVector(GM_ADDR workspace,GM_ADDR final,uint32_t head){
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,80*KiB);
@@ -3976,10 +4016,12 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<float> g,AscendC::GlobalTensor<float> beta,
     AscendC::GlobalTensor<float> alog,AscendC::GlobalTensor<float> dt,
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
-    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows,float lower,float negEig,bool gatePrefetched=false){
+    GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows,float lower,float negEig,bool gatePrefetched=false,
+    bool prevMte3Pending=false,__gm__ int32_t* defFP=nullptr,__gm__ int32_t* defGP=nullptr,int32_t defFE=0,__gm__ int32_t* defSP=nullptr,int32_t defSE=0){
     (void)alog;(void)dt;(void)meta;(void)workspace;
     PrepareGateAndFactors32Fast<true,true>(ub,q,k,g,beta,p,token,head,heads,bank,lower,negEig,0.08837890625F,
-        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1),validRows,gatePrefetched);
+        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1),validRows,gatePrefetched,
+        prevMte3Pending,defFP,defGP,defFE,defSP,defSE);
 }
 template<uint32_t InputHeads>
 __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
@@ -3987,7 +4029,7 @@ __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>&
     static_assert(KDA_NATIVE_PACKED_GAMMA);
     auto rawV=ub.GetWithOffset<bfloat16_t>(4096,WorkUb);
     auto work=ub.GetWithOffset<float>(4096,WorkUb+8*KiB+256);
-    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,StateUb+4*KiB+512);
+    auto rounded=ub.GetWithOffset<bfloat16_t>(4096,WorkUb+72*KiB+512);
     auto rows=ub.GetWithOffset<float>(256,WorkUb+32*KiB+768);
     auto gWork=ub.GetWithOffset<float>(2048,WorkUb+40*KiB+256);
     auto rawGamma=ub.GetWithOffset<bfloat16_t>(2048,StateUb);
@@ -4015,7 +4057,7 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     GM_ADDR workspace,Counts counts,uint32_t f,uint32_t bank,
     AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
     bool prefetchNext,uint32_t nextToken,uint32_t nextHead,
-    __gm__ int32_t* deferFactorPtr=nullptr,__gm__ int32_t* deferGammaPtr=nullptr,int32_t deferFactorEpoch=0){
+    __gm__ int32_t* deferFactorPtr=nullptr,__gm__ int32_t* deferGammaPtr=nullptr,int32_t deferFactorEpoch=0,bool deferMte3=false){
     const auto j=Decode(f,counts);
     const uint32_t task=j.owner,local=j.local,slot=local%PcSlots,epoch=local/PcSlots+1;
     GM_ADDR flags=workspace+Flags(Heads);GM_ADDR base=workspace+uint64_t(task)*HeadBytes;
@@ -4036,6 +4078,10 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     SolveScore32Fast<true>(ub,scores,betas,inverse,lower,coeff,row,indices.ReinterpretCast<float>(),gathered,neg,mo,ao);
     AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
     AscendC::DataCopy(record[MA/2],mo,1024);AscendC::DataCopy(record[MA/2+1024],ao,1024);
+    if(deferMte3){
+        AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(1);
+        return;
+    }
     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
     if(deferFactorPtr!=nullptr){
         AscendC::WriteGmBypassDCache<int32_t>(deferFactorPtr,deferFactorEpoch);
@@ -4046,7 +4092,8 @@ __aicore__ inline void SolveOne(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
 template<bool Partial,uint32_t ScoreOrder>
 __aicore__ inline void PrepareJob(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
-    GM_ADDR workspace,const Job& job,uint32_t bank,float lower,float negEig,bool gatePrefetched=false,bool publishNow=true) {
+    GM_ADDR workspace,const Job& job,uint32_t bank,float lower,float negEig,bool gatePrefetched=false,bool publishNow=true,
+    bool prevMte3Pending=false,__gm__ int32_t* defFP=nullptr,__gm__ int32_t* defGP=nullptr,int32_t defFE=0,__gm__ int32_t* defSP=nullptr,int32_t defSE=0) {
     GM_ADDR rec=Record(workspace,job);GM_ADDR flags=workspace+Flags(Owners);
     constexpr uint32_t InputHeads=Partial ? 1:RealHeads;
     uint32_t token=job.token,head=job.head;
@@ -4062,7 +4109,8 @@ __aicore__ inline void PrepareJob(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub
     gg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(g));bg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(beta));ag.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(alog));dg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(dt));
     record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
     meta.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(workspace+uint64_t(job.owner)*HeadBytes+Slots*RecordBytes+uint64_t(job.local%Slots)*MetadataBytes));
-    PrepareFactorsGlobal<ScoreOrder>(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,InputHeads,head,token,bank,job.owner,job.local,job.rows,lower,negEig,Partial?false:gatePrefetched);
+    PrepareFactorsGlobal<ScoreOrder>(ub,qg,kg,gg,bg,ag,dg,record,meta,workspace,flags,InputHeads,head,token,bank,job.owner,job.local,job.rows,lower,negEig,Partial?false:gatePrefetched,
+        Partial?false:prevMte3Pending,defFP,defGP,defFE,defSP,defSE);
     ScaleCubeCorr<InputHeads>(ub,vg,record,token,head,bank,publishNow);
     if(publishNow) {
         const uint32_t epoch=job.local/Slots+1;
@@ -4104,7 +4152,8 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
         if constexpr(Stripes==2) j=LocateStriped(j,cu,uint32_t(packet->sequences),cursors[j.stripe],stripeBits,stripeMask);
         else j=Locate(j,cu,uint32_t(packet->sequences),cursors[j.stripe]);
         const bool deferSolve=(Stripes==1) || (counts.first==counts.second);
-        bool hasPrev=false,gatePrefetched=false;uint32_t prevF=0,prevBank=0;
+        bool hasPrev=false,gatePrefetched=false,mte3Pending=false;uint32_t prevF=0,prevBank=0;
+        __gm__ int32_t* defFP=nullptr,*defGP=nullptr,*defSP=nullptr;int32_t defFE=0,defSE=0;
         for(uint32_t n=0;;++n) {
             if(j.local>=Slots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%Slots,2*(j.owner*Bands+b)),j.local/Slots);
             if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace) {
@@ -4115,7 +4164,9 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
             const uint32_t bank=n&1U;
             const bool publishNow=!(deferSolve && hasPrev);
             if(j.rows<32)PrepareJob<true,0>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower,negEig,false,publishNow);
-            else PrepareJob<false,0>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower,negEig,gatePrefetched,publishNow);
+            else PrepareJob<false,0>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower,negEig,gatePrefetched,publishNow,
+                mte3Pending,defFP,defGP,defFE,defSP,defSE);
+            mte3Pending=false;defFP=nullptr;defGP=nullptr;defSP=nullptr;
             const uint32_t nf=f+CorePlan::Supply;
             const bool hasNext=(nf<total);
             Job nj{};bool nextPrefetch=false;
@@ -4128,8 +4179,17 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
             if(deferSolve) {
                 if(hasPrev) {
                     const uint32_t curSlot=j.local%Slots,curEpoch=j.local/Slots+1;
-                    SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,nextPrefetch,nj.token,nj.head,
-                        PcFactorEpochPtr(flags,2*ConsumerCount,curSlot,2*j.owner),GammaEpoch(workspace,Owners,j.owner,curSlot),int32_t(curEpoch));
+                    __gm__ int32_t* curFP=PcFactorEpochPtr(flags,2*ConsumerCount,curSlot,2*j.owner);
+                    __gm__ int32_t* curGP=KDA_NATIVE_MERGED_READY?GammaEpoch(workspace,Owners,j.owner,curSlot):nullptr;
+                    if(nextPrefetch) {
+                        const auto pj=Decode(prevF,counts);
+                        const uint32_t pSlot=pj.local%Slots,pEpoch=pj.local/Slots+1;
+                        SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,true,nj.token,nj.head,nullptr,nullptr,0,true);
+                        mte3Pending=true;defFP=curFP;defGP=curGP;defFE=int32_t(curEpoch);
+                        defSP=PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pj.owner);defSE=int32_t(pEpoch);
+                    } else {
+                        SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,false,0,0,curFP,curGP,int32_t(curEpoch),false);
+                    }
                     gatePrefetched=nextPrefetch;
                 } else {
                     gatePrefetched=false;
@@ -4142,7 +4202,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
             if(!hasNext)break;
             f=nf;j=nj;
         }
-        if(deferSolve && hasPrev)SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,false,0,0);
+        if(deferSolve && hasPrev)SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,false,0,0,nullptr,nullptr,0,false);
     }
     AscendC::PipeBarrier<PIPE_ALL>();
 }

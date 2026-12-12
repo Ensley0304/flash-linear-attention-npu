@@ -1045,7 +1045,13 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
     uint32_t token, uint32_t head, uint32_t heads,
     uint32_t bank, float lowerBound, float negEig, float scale,
     __gm__ int32_t* scoreEpochPtr, int32_t scoreEpoch,
-    uint32_t validRows = Chunk, bool gatePrefetched = false)
+    uint32_t validRows = Chunk, bool gatePrefetched = false,
+    bool prevMte3Pending = false,
+    __gm__ int32_t* deferFactorPtr = nullptr,
+    __gm__ int32_t* deferGammaPtr = nullptr,
+    int32_t deferFactorEpoch = 0,
+    __gm__ int32_t* deferSolvePtr = nullptr,
+    int32_t deferSolveEpoch = 0)
 {
     constexpr uint32_t W = WorkUb;
     constexpr uint32_t count = Chunk * KeyDim;
@@ -1190,6 +1196,9 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
     AscendC::Exp(expAnchor, anchor, KeyDim);
     AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(1);
     NormalizeQkRows32PreScaled(qNorm, raw0, squares, rstd, onesScale, blocks, 1.0e-6F);
+    if (prevMte3Pending) {
+        AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(1);
+    }
     if constexpr (ScaleKPlusNegBeta) {
         auto negBetaRows0 = ub.GetWithOffset<float>(128, W + 105 * KiB);
         BuildFactorsExpReuse16PreScaled<true, false>(qNorm, kNorm, gate,
@@ -1227,6 +1236,15 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
     AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
     AscendC::WriteGmBypassDCache<int32_t>(scoreEpochPtr, scoreEpoch);
+    if (deferFactorPtr != nullptr) {
+        AscendC::WriteGmBypassDCache<int32_t>(deferFactorPtr, deferFactorEpoch);
+        if (deferGammaPtr != nullptr) {
+            AscendC::WriteGmBypassDCache<int32_t>(deferGammaPtr, deferFactorEpoch);
+        }
+    }
+    if (deferSolvePtr != nullptr) {
+        AscendC::WriteGmBypassDCache<int32_t>(deferSolvePtr, deferSolveEpoch);
+    }
     AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     // Non-blocking lane=1 projection MTE3 (W+60..72K): overlaps with ScaleCubeCorr (W+0..48K, StateUb),
     // retired by ScaleCubeCorr's single MTE3_S before FactorEpoch publish.
