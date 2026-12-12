@@ -70,7 +70,7 @@ constexpr Plan Geometry(Family family,uint64_t active)
     const bool dense=family==Family::H4Dense || family==Family::H8Dense;
     const uint64_t heads=family==Family::H4Dense || family==Family::H4Cu ? 4:8;
     const uint64_t consumers=2*heads,producers=active-consumers;
-    const uint64_t slots=family==Family::H4Dense ? 16U:(dense?8U:4U);
+    const uint64_t slots=dense?16U:4U;
     return {Version,uint64_t(family),active,producers,consumers,
         family==Family::H4Cu ? 2*producers:2*active,
         family==Family::H4Cu ? 2*consumers:0,dense?2U:1U,slots,
@@ -162,14 +162,14 @@ inline uint64_t WorkspaceBytes(Variant variant)
     switch (variant) {
         case Variant::H4DenseShort: case Variant::H4DenseLong: return 13494784;
         case Variant::H4CuShort: case Variant::H4CuLong: return 10453760;
-        case Variant::H8Dense: return 14969856;
+        case Variant::H8Dense: return 26954752;
         case Variant::H8CuShort: case Variant::H8CuLong: return 20880896;
         case Variant::H4General:
         case Variant::H4DenseTailShort: case Variant::H4DenseTailLong: return FlashKdaC32Tail::Layout<4,1,13494784>::Bytes;
         case Variant::H4CuTailShort: case Variant::H4CuTailLong: return FlashKdaC32Tail::Layout<4,3,10453760>::Bytes;
-        case Variant::H4Persistent:case Variant::H8Persistent:return 14969856+512;
+        case Variant::H4Persistent:case Variant::H8Persistent:return 26954752+512;
         case Variant::H8General:
-        case Variant::H8DenseTail: return FlashKdaC32Tail::Layout<8,1,14969856>::Bytes;
+        case Variant::H8DenseTail: return FlashKdaC32Tail::Layout<8,1,26954752>::Bytes;
         case Variant::H8CuTailShort: case Variant::H8CuTailLong: return FlashKdaC32Tail::Layout<8,3,20880896>::Bytes;
         default: return 0;
     }
@@ -308,7 +308,7 @@ constexpr Plan Geometry(Family family,uint64_t active)
     const bool dense=family==Family::H4Dense || family==Family::H8Dense;
     const uint64_t heads=family==Family::H4Dense || family==Family::H4Cu ? 4:8;
     const uint64_t consumers=2*heads,producers=active-consumers;
-    const uint64_t slots=family==Family::H4Dense ? 16U:(dense?8U:4U);
+    const uint64_t slots=dense?16U:4U;
     return {Version,uint64_t(family),active,producers,consumers,
         family==Family::H4Cu ? 2*producers:2*active,
         family==Family::H4Cu ? 2*consumers:0,dense?2U:1U,slots,
@@ -389,8 +389,8 @@ __aicore__ inline uint32_t Band(uint32_t consumer,uint32_t bands){return consume
 // H8 Tasks
 // ==========================================================================
 namespace KdaForward::Arch22::Chunk32::NativeH8CubeSchedule {
-constexpr uint32_t Heads=8,Bands=2,Slots=8,Supply=40,Consumers=16,Producers=4;
-constexpr uint32_t RecordBytes=180*1024,MetadataBytes=1024,FlagsPerHeadBand=7232;
+constexpr uint32_t Heads=8,Bands=2,Slots=16,Supply=40,Consumers=16,Producers=4;
+constexpr uint32_t RecordBytes=180*1024,MetadataBytes=1024,FlagsPerHeadBand=14400;
 constexpr uint64_t HeadBytes=Slots*(RecordBytes+MetadataBytes);
 constexpr uint64_t ScratchBytes=Heads*Bands*RecordBytes;
 constexpr uint64_t FlagsBytes=Heads*Bands*FlagsPerHeadBand;
@@ -402,7 +402,7 @@ __aicore__ inline uint32_t Head(uint32_t consumer,uint32_t bands){return consume
 __aicore__ inline uint32_t Band(uint32_t consumer,uint32_t bands){return consumer%bands;}
 static_assert(Supply%Heads==0 && Supply/Heads<Slots);
 static_assert(Consumers==Heads*Bands && Consumers+Producers==20);
-static_assert(WorkspaceBytes==14969856);
+static_assert(WorkspaceBytes==26954752);
 }
 
 
@@ -688,11 +688,11 @@ template<class L> struct Memory {
 #if FLASH_KDA_C32_ROUTE==17 || FLASH_KDA_C32_ROUTE==18
 namespace KdaForward::Arch22::Chunk32::Persistent {
 constexpr uint32_t RealHeads=FLASH_KDA_C32_ROUTE==17 ? 4:8;
-constexpr uint32_t Stripes=8/RealHeads,Owners=8,Slots=8,Bands=2,Columns=64;
+constexpr uint32_t Stripes=8/RealHeads,Owners=8,Slots=16,Bands=2,Columns=64;
 constexpr uint32_t MetadataBytes=1024,HeadBytes=Slots*(RecordBytes+MetadataBytes);
 constexpr uint32_t RawQ=Delta,RawK=RawQ+8*KiB,RawV=RawK+8*KiB;
 constexpr uint32_t RawG=RawV+8*KiB,RawBeta=RawG+16*KiB,RawEnd=RawBeta+128;
-static_assert(RawEnd<=State && Slots==NativeSlots8Layout::Slots && Owners==NativeH8CubeSchedule::Heads);
+static_assert(RawEnd<=State && Slots==NativeSlots16Layout::Slots && Owners==NativeH8CubeSchedule::Heads);
 struct Counts {uint32_t first,second;};
 struct Job {uint32_t head,stripe,owner,local,sequence,realLocal,token,rows;};
 struct Cursor {uint32_t sequence,prefix;};

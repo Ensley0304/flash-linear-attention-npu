@@ -1309,22 +1309,22 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #endif
 namespace KdaForward::Arch22::Chunk32::CoreH8CubeCorr {
 static_assert(!KDA_NATIVE_TRACE,"CorePlan trace layout is not registered");
-constexpr uint32_t PcSlots=NativeSlots8Layout::Slots;
-__aicore__ inline __gm__ int32_t* PcFreeEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Free(aiv,slot,index));}
-__aicore__ inline __gm__ int32_t* PcFactorEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Factor(aiv,slot,index));}
-__aicore__ inline __gm__ int32_t* PcSolveEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Solve(aiv,slot,index));}
+constexpr uint32_t PcSlots=NativeSlots16Layout::Slots;
+__aicore__ inline __gm__ int32_t* PcFreeEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Free(aiv,slot,index));}
+__aicore__ inline __gm__ int32_t* PcFactorEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Factor(aiv,slot,index));}
+__aicore__ inline __gm__ int32_t* PcSolveEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Solve(aiv,slot,index));}
 
 constexpr uint32_t Bands=KDA_NATIVE_VALUE_BANDS,Columns=128/Bands;
 static_assert(Bands==2 && KDA_NATIVE_PACKED_GAMMA && KDA_C32_Y_FULL_FIX && !KDA_NATIVE_TRACE);
 constexpr uint32_t Heads=NativeH8CubeSchedule::Heads,Tasks=Heads,ConsumerCount=Heads*Bands;
-static_assert(ConsumerCount==16 && Columns==64 && PcSlots==8);
+static_assert(ConsumerCount==16 && Columns==64 && PcSlots==16);
 static_assert(RecordBytes==NativeH8CubeSchedule::RecordBytes && PcMetadataBytes==NativeH8CubeSchedule::MetadataBytes);
 constexpr uint32_t HeadBytes=PcSlots*(RecordBytes+PcMetadataBytes);
 __aicore__ inline uint64_t Scratch(uint32_t h){return uint64_t(h)*HeadBytes;}
 __aicore__ inline uint64_t Flags(uint32_t h){return Scratch(h)+uint64_t(h)*Bands*RecordBytes;}
-__aicore__ inline uint64_t GammaFlags(uint32_t h){return Flags(h)+uint64_t(h)*Bands*NativeSlots8Layout::FlagsPerHeadBand;}
+__aicore__ inline uint64_t GammaFlags(uint32_t h){return Flags(h)+uint64_t(h)*Bands*NativeSlots16Layout::FlagsPerHeadBand;}
 __aicore__ inline uint64_t Identity(uint32_t h){return GammaFlags(h)+uint64_t(h)*PcSlots*128;}
-static_assert(NativeH8CubeSchedule::WorkspaceBytes==14969856);
+static_assert(NativeH8CubeSchedule::WorkspaceBytes==26954752);
 __aicore__ inline __gm__ int32_t* GammaEpoch(GM_ADDR w,uint32_t h,uint32_t head,uint32_t slot){return reinterpret_cast<__gm__ int32_t*>(w+GammaFlags(h)+(head*PcSlots+slot)*128);}
 struct Config {uint64_t heads,chunks,dual,hasInitial,exportState,reserved;};
 __aicore__ inline void Trace(GM_ADDR workspace,uint32_t heads,uint32_t field,uint64_t value){
@@ -1483,9 +1483,8 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     qg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(q));kg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(k));vg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(v));
     gg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(g));bg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(beta));ag.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(alog));dg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(dt));
     GM_ADDR flags=workspace+Flags(Heads);
-    // Each worker owns one head and advances five chunks. No future-slot
-    // lookahead: +5 is smaller than the eight-slot credit depth.
-    bool gatePrefetched=false;
+    // Each worker owns one head and advances five chunks (+5 < 16 slots -> 1-deep Prepare/Solve is deadlock-free).
+    bool hasPrev=false,gatePrefetched=false;uint32_t prevF=0,prevBank=0;
     for(uint32_t f=worker,n=0;f<Heads*chunks;f+=SupplyCount,++n){
         const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t bank=n&1U;
         if(j.local>=PcSlots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%PcSlots,2*(j.head*Bands+b)),j.local/PcSlots);
@@ -1493,9 +1492,15 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
         const bool hasNext=(f+SupplyCount<Heads*chunks);
         uint32_t nextTok=0,nextHead=0;
         if(hasNext){const auto nj=NativeH8CubeSchedule::Decode(f+SupplyCount);nextTok=nj.chunk*32;nextHead=nj.head;}
-        SolveOne(ub,workspace,firstCut,shortChunks,f,bank,gg,bg,hasNext,nextTok,nextHead);
-        gatePrefetched=hasNext;
+        if(hasPrev){
+            SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,hasNext,nextTok,nextHead);
+            gatePrefetched=hasNext;
+        }else{
+            gatePrefetched=false;
+        }
+        prevF=f;prevBank=bank;hasPrev=true;
     }
+    if(hasPrev)SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,false,0,0);
     AscendC::PipeBarrier<PIPE_ALL>();
 }__aicore__ inline void ExportVector(GM_ADDR workspace,GM_ADDR final,uint32_t head){
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,80*KiB);
@@ -3057,24 +3062,24 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #endif
 namespace KdaForward::Arch22::Chunk32::CoreH8CubeCorrTail {
 static_assert(!KDA_NATIVE_TRACE,"CorePlan trace layout is not registered");
-using TailLayout=KdaC32Tail::Layout<8,1,14969856>;
+using TailLayout=KdaC32Tail::Layout<8,1,26954752>;
 using TailMemory=NativeTail::Memory<TailLayout>;
-constexpr uint32_t PcSlots=NativeSlots8Layout::Slots;
-__aicore__ inline __gm__ int32_t* PcFreeEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Free(aiv,slot,index));}
-__aicore__ inline __gm__ int32_t* PcFactorEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Factor(aiv,slot,index));}
-__aicore__ inline __gm__ int32_t* PcSolveEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots8Layout::Solve(aiv,slot,index));}
+constexpr uint32_t PcSlots=NativeSlots16Layout::Slots;
+__aicore__ inline __gm__ int32_t* PcFreeEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Free(aiv,slot,index));}
+__aicore__ inline __gm__ int32_t* PcFactorEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Factor(aiv,slot,index));}
+__aicore__ inline __gm__ int32_t* PcSolveEpochPtr(GM_ADDR base,uint32_t aiv,uint32_t slot,uint32_t index){return reinterpret_cast<__gm__ int32_t*>(base+NativeSlots16Layout::Solve(aiv,slot,index));}
 
 constexpr uint32_t Bands=KDA_NATIVE_VALUE_BANDS,Columns=128/Bands;
 static_assert(Bands==2 && KDA_NATIVE_PACKED_GAMMA && KDA_C32_Y_FULL_FIX && !KDA_NATIVE_TRACE);
 constexpr uint32_t Heads=NativeH8CubeSchedule::Heads,Tasks=Heads,ConsumerCount=Heads*Bands;
-static_assert(ConsumerCount==16 && Columns==64 && PcSlots==8);
+static_assert(ConsumerCount==16 && Columns==64 && PcSlots==16);
 static_assert(RecordBytes==NativeH8CubeSchedule::RecordBytes && PcMetadataBytes==NativeH8CubeSchedule::MetadataBytes);
 constexpr uint32_t HeadBytes=PcSlots*(RecordBytes+PcMetadataBytes);
 __aicore__ inline uint64_t Scratch(uint32_t h){return uint64_t(h)*HeadBytes;}
 __aicore__ inline uint64_t Flags(uint32_t h){return Scratch(h)+uint64_t(h)*Bands*RecordBytes;}
-__aicore__ inline uint64_t GammaFlags(uint32_t h){return Flags(h)+uint64_t(h)*Bands*NativeSlots8Layout::FlagsPerHeadBand;}
+__aicore__ inline uint64_t GammaFlags(uint32_t h){return Flags(h)+uint64_t(h)*Bands*NativeSlots16Layout::FlagsPerHeadBand;}
 __aicore__ inline uint64_t Identity(uint32_t h){return GammaFlags(h)+uint64_t(h)*PcSlots*128;}
-static_assert(NativeH8CubeSchedule::WorkspaceBytes==14969856);
+static_assert(NativeH8CubeSchedule::WorkspaceBytes==26954752);
 __aicore__ inline __gm__ int32_t* GammaEpoch(GM_ADDR w,uint32_t h,uint32_t head,uint32_t slot){return reinterpret_cast<__gm__ int32_t*>(w+GammaFlags(h)+(head*PcSlots+slot)*128);}
 struct Config {uint64_t heads,chunks,dual,hasInitial,exportState,reserved;};
 __aicore__ inline void Trace(GM_ADDR workspace,uint32_t heads,uint32_t field,uint64_t value){
@@ -3238,9 +3243,8 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
     qg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(q));kg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(k));vg.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(v));
     gg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(g));bg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(beta));ag.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(alog));dg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(dt));
     GM_ADDR flags=workspace+Flags(Heads);
-    // Each worker owns one head and advances five chunks. No future-slot
-    // lookahead: +5 is smaller than the eight-slot credit depth.
-    bool gatePrefetched=false;
+    // Each worker owns one head and advances five chunks (+5 < 16 slots -> 1-deep Prepare/Solve is deadlock-free).
+    bool hasPrev=false,gatePrefetched=false;uint32_t prevF=0,prevBank=0;
     for(uint32_t f=worker,n=0;f<Heads*chunks;f+=SupplyCount,++n){
         const auto j=NativeH8CubeSchedule::Decode(f);const uint32_t bank=n&1U;
         if(j.local>=PcSlots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%PcSlots,2*(j.head*Bands+b)),j.local/PcSlots);
@@ -3251,9 +3255,15 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
             const uint32_t nseq=nj.task/8;
             if(!TailMemory::Partial(config,nseq,nj.local)){nextPrefetch=true;nextTok=TailMemory::Token(config,nseq,nj.local);nextHead=nj.head;}
         }
-        SolveOne(ub,workspace,firstCut,shortChunks,f,bank,gg,bg,nextPrefetch,nextTok,nextHead);
-        gatePrefetched=nextPrefetch;
+        if(hasPrev){
+            SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,nextPrefetch,nextTok,nextHead);
+            gatePrefetched=nextPrefetch;
+        }else{
+            gatePrefetched=false;
+        }
+        prevF=f;prevBank=bank;hasPrev=true;
     }
+    if(hasPrev)SolveOne(ub,workspace,firstCut,shortChunks,prevF,prevBank,gg,bg,false,0,0);
     AscendC::PipeBarrier<PIPE_ALL>();
 }__aicore__ inline void ExportVector(GM_ADDR workspace,GM_ADDR final,uint32_t head){
     AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,80*KiB);
@@ -4071,7 +4081,7 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
         Job j=Decode(f,counts);
         if constexpr(Stripes==2) j=LocateStriped(j,cu,uint32_t(packet->sequences),cursors[j.stripe],stripeBits,stripeMask);
         else j=Locate(j,cu,uint32_t(packet->sequences),cursors[j.stripe]);
-        bool gatePrefetched=false;
+        bool hasPrev=false,gatePrefetched=false;uint32_t prevF=0,prevBank=0;
         for(uint32_t n=0;;++n) {
             if(j.local>=Slots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%Slots,2*(j.owner*Bands+b)),j.local/Slots);
             if constexpr(FlashKdaC32Core::PersistentDiagnosticTrace) {
@@ -4091,9 +4101,23 @@ __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_
                 else nj=Locate(nj,cu,uint32_t(packet->sequences),cursors[nj.stripe]);
                 nextPrefetch=(nj.rows==32);
             }
-            SolveOne(ub,workspace,counts,f,bank,ggPref,bgPref,nextPrefetch,nj.token,nj.head);
+            if constexpr(Stripes==1) {
+                if(hasPrev) {
+                    SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,nextPrefetch,nj.token,nj.head);
+                    gatePrefetched=nextPrefetch;
+                } else {
+                    gatePrefetched=false;
+                }
+                prevF=f;prevBank=bank;hasPrev=true;
+            } else {
+                SolveOne(ub,workspace,counts,f,bank,ggPref,bgPref,nextPrefetch,nj.token,nj.head);
+                gatePrefetched=nextPrefetch;
+            }
             if(!hasNext)break;
-            f=nf;j=nj;gatePrefetched=nextPrefetch;
+            f=nf;j=nj;
+        }
+        if constexpr(Stripes==1) {
+            if(hasPrev)SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,false,0,0);
         }
     }
     AscendC::PipeBarrier<PIPE_ALL>();
