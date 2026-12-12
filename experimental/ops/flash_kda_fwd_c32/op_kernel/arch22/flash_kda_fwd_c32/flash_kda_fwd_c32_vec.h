@@ -917,6 +917,30 @@ __aicore__ inline void BuildFactorsExpReuse16(
     AscendC::PipeBarrier<PIPE_V>();
 }
 
+template <bool Unaligned = false>
+__aicore__ inline void PrefetchGateBeta32Fast(
+    AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    AscendC::GlobalTensor<float> g,
+    AscendC::GlobalTensor<float> betaInput,
+    uint32_t token, uint32_t head, uint32_t heads)
+{
+    constexpr uint32_t W = WorkUb;
+    auto gate = ub.GetWithOffset<float>(Chunk * KeyDim, W + 116 * KiB);
+    auto betaRaw = ub.GetWithOffset<float>(Chunk * 8, W + 102 * KiB);
+    if constexpr (Unaligned) {
+        AscendC::DataCopyExtParams betaCopy{1, uint32_t(Chunk * heads * sizeof(float)), 0, 0, 0};
+        AscendC::DataCopyPadExtParams<float> betaPad{false, 0, 0, 0.0F};
+        AscendC::DataCopyPad(betaRaw, betaInput[uint64_t(token) * heads], betaCopy, betaPad);
+    } else {
+        AscendC::DataCopy(betaRaw, betaInput[uint64_t(token) * heads], Chunk * heads);
+    }
+    AscendC::DataCopyParams gateRows{
+        static_cast<uint16_t>(Chunk), 16,
+        static_cast<uint16_t>((heads - 1) * 16), 0};
+    AscendC::DataCopy(gate, g[(uint64_t(token) * heads + head) * KeyDim], gateRows);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(3);
+}
+
 template <bool Unaligned = false, bool ScaleKPlusNegBeta = true>
 __aicore__ inline void PrepareGateAndFactors32Fast(
     AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
@@ -928,7 +952,7 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
     uint32_t token, uint32_t head, uint32_t heads,
     uint32_t bank, float lowerBound, float negEig, float scale,
     __gm__ int32_t* scoreEpochPtr, int32_t scoreEpoch,
-    uint32_t validRows = Chunk)
+    uint32_t validRows = Chunk, bool gatePrefetched = false)
 {
     constexpr uint32_t W = WorkUb;
     constexpr uint32_t count = Chunk * KeyDim;
@@ -948,20 +972,22 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
     auto raw1 = ub.GetWithOffset<bfloat16_t>(4096, W + 16 * KiB);
     auto rawK1 = ub.GetWithOffset<bfloat16_t>(2048, W + 20 * KiB);
 
-    if (heads == 1) {
-        AscendC::DataCopy(beta, betaInput[token], Chunk);
-    } else if constexpr (Unaligned) {
-        AscendC::DataCopyExtParams betaCopy{1, uint32_t(Chunk * heads * sizeof(float)), 0, 0, 0};
-        AscendC::DataCopyPadExtParams<float> betaPad{false, 0, 0, 0.0F};
-        AscendC::DataCopyPad(betaRaw, betaInput[uint64_t(token) * heads], betaCopy, betaPad);
-    } else {
-        AscendC::DataCopy(betaRaw, betaInput[uint64_t(token) * heads], Chunk * heads);
+    if (!gatePrefetched) {
+        if (heads == 1) {
+            AscendC::DataCopy(beta, betaInput[token], Chunk);
+        } else if constexpr (Unaligned) {
+            AscendC::DataCopyExtParams betaCopy{1, uint32_t(Chunk * heads * sizeof(float)), 0, 0, 0};
+            AscendC::DataCopyPadExtParams<float> betaPad{false, 0, 0, 0.0F};
+            AscendC::DataCopyPad(betaRaw, betaInput[uint64_t(token) * heads], betaCopy, betaPad);
+        } else {
+            AscendC::DataCopy(betaRaw, betaInput[uint64_t(token) * heads], Chunk * heads);
+        }
+        AscendC::DataCopyParams gateRows{
+            static_cast<uint16_t>(Chunk), 16,
+            static_cast<uint16_t>((heads - 1) * 16), 0};
+        AscendC::DataCopy(gate, g[(uint64_t(token) * heads + head) * KeyDim], gateRows);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
     }
-    AscendC::DataCopyParams gateRows{
-        static_cast<uint16_t>(Chunk), 16,
-        static_cast<uint16_t>((heads - 1) * 16), 0};
-    AscendC::DataCopy(gate, g[(uint64_t(token) * heads + head) * KeyDim], gateRows);
-    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
 
     // Prefetch lane=0 Q/K into W+88..96K while gate prefix runs on PIPE_V.
     AscendC::DataCopyParams qkRows{
@@ -973,7 +999,11 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
     AscendC::DataCopy(rawK0, k[qkOff0], qkRows);
     AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(1);
 
-    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    if (gatePrefetched) {
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(3);
+    } else {
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    }
     if (heads != 1) {
         AscendC::Gather(beta, betaRaw, betaIdx, 0, Chunk);
     }
@@ -1325,6 +1355,7 @@ __aicore__ inline void InitSolveTables(AscendC::TBuf<AscendC::TPosition::VECCALC
     AscendC::PipeBarrier<PIPE_V>();
 }
 
+template <bool ScoreEventSet = false>
 __aicore__ inline void SolveScore32Fast(
     AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     AscendC::LocalTensor<float> score,
@@ -1345,7 +1376,9 @@ __aicore__ inline void SolveScore32Fast(
     auto nonDiag = ub.GetWithOffset<uint8_t>(128, VUb + 4 * KiB + 256);
     auto zeros8 = ub.GetWithOffset<float>(8, VUb + 4 * KiB + 384);
     auto ones8 = ub.GetWithOffset<float>(8, VUb + 4 * KiB + 416);
-    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    if constexpr (!ScoreEventSet) {
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    }
     // Overlap -beta and 32x32 Identity construction with scores GM->UB DMA.
     AscendC::Muls(negativeBeta, beta, -1.0F, Chunk);
     AscendC::Duplicate(negativeLowerByColumn, 0.0F, Chunk * Chunk);
