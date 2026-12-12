@@ -796,9 +796,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
         AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
-        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
-        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
         AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
         AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
         BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
@@ -830,6 +828,9 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         auto o=AscendC::FixpipeParamsV220(Columns,32,32,heads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(out[(uint64_t(chunk)*32*heads+head)*128+band*Columns],cc,o);
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
+        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
     ev.Drain();
     if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
@@ -1691,9 +1692,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
         AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
-        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
-        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
         AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
         AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
         BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
@@ -1725,6 +1724,9 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         auto o=AscendC::FixpipeParamsV220(Columns,32,32,heads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(out[(uint64_t(chunk)*32*heads+head)*128+band*Columns],cc,o);
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
+        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
     ev.Drain();
     if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
@@ -2559,9 +2561,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
         AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
-        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
-        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
         AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
         AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
         BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
@@ -2593,6 +2593,9 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         auto o=AscendC::FixpipeParamsV220(Columns,32,32,heads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(currentOut[(uint64_t(outputToken)*heads+head)*128+band*Columns],cc,o);
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
+        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
     ev.Drain();
     if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
@@ -3497,9 +3500,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
         AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
-        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
-        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
         AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
         AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
         BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
@@ -3531,6 +3532,9 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         auto o=AscendC::FixpipeParamsV220(Columns,outputRows,32,heads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(currentOut[(uint64_t(outputToken)*heads+head)*128+band*Columns],cc,o);
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
+        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
     ev.Drain();
     if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
@@ -4392,9 +4396,7 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
         AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
         AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
-        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
-        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
         AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
         AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
         BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
@@ -4427,6 +4429,9 @@ __aicore__ inline void ConsumeCube(GM_ADDR v,GM_ADDR initial,GM_ADDR workspace,G
         auto o=AscendC::FixpipeParamsV220(Columns,outputRows,32,RealHeads*128,false);o.quantPre=QuantMode_t::F322BF16;
         AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(currentOut[(uint64_t(outputToken)*RealHeads+head)*128+band*Columns],cc,o);
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
+        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
     ev.Drain();
     if constexpr(KDA_NATIVE_TRACE){AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ev.dRetired));Trace(workspace,heads,0,AscendC::GetSystemCycle()-begin);Trace(workspace,heads,1,wf);Trace(workspace,heads,2,wg);Trace(workspace,heads,3,ws);Trace(workspace,heads,4,wc);}
