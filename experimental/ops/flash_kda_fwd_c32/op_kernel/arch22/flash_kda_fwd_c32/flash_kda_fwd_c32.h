@@ -528,9 +528,7 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
     GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t chunk,uint32_t bank,uint32_t task,uint32_t local,float lower,float negEig){
     (void)alog;(void)dt;(void)meta;(void)workspace;
-    PrepareGatePrefix32Fast<false>(ub,g,beta,chunk*32,head,heads,bank,lower,negEig);
-    PrepareFactors32Fast<true>(ub,q,k,p,chunk*32,head,heads,0,bank,0.08837890625F);
-    PrepareFactors32Fast<true>(ub,q,k,p,chunk*32,head,heads,1,bank,0.08837890625F,
+    PrepareGateAndFactors32Fast<false,true>(ub,q,k,g,beta,p,chunk*32,head,heads,bank,lower,negEig,0.08837890625F,
         PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1));
 }
 
@@ -1370,9 +1368,7 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
     GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t chunk,uint32_t bank,uint32_t task,uint32_t local,float lower,float negEig){
     (void)alog;(void)dt;(void)meta;(void)workspace;
-    PrepareGatePrefix32Fast<false>(ub,g,beta,chunk*32,head,heads,bank,lower,negEig);
-    PrepareFactors32Fast<true>(ub,q,k,p,chunk*32,head,heads,0,bank,0.08837890625F);
-    PrepareFactors32Fast<true>(ub,q,k,p,chunk*32,head,heads,1,bank,0.08837890625F,
+    PrepareGateAndFactors32Fast<false,true>(ub,q,k,g,beta,p,chunk*32,head,heads,bank,lower,negEig,0.08837890625F,
         PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1));
 }
 
@@ -2222,10 +2218,8 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
     GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows,float lower,float negEig){
     (void)alog;(void)dt;(void)meta;(void)workspace;
-    PrepareGatePrefix32Fast<true>(ub,g,beta,token,head,heads,bank,lower,negEig,validRows);
-    PrepareFactors32Fast<true>(ub,q,k,p,token,head,heads,0,bank,0.08837890625F);
-    PrepareFactors32Fast<true>(ub,q,k,p,token,head,heads,1,bank,0.08837890625F,
-        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1));
+    PrepareGateAndFactors32Fast<true,true>(ub,q,k,g,beta,p,token,head,heads,bank,lower,negEig,0.08837890625F,
+        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1),validRows);
 }
 
 __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
@@ -3101,10 +3095,8 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
     GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows,float lower,float negEig){
     (void)alog;(void)dt;(void)meta;(void)workspace;
-    PrepareGatePrefix32Fast<true>(ub,g,beta,token,head,heads,bank,lower,negEig,validRows);
-    PrepareFactors32Fast<true>(ub,q,k,p,token,head,heads,0,bank,0.08837890625F);
-    PrepareFactors32Fast<true>(ub,q,k,p,token,head,heads,1,bank,0.08837890625F,
-        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1));
+    PrepareGateAndFactors32Fast<true,true>(ub,q,k,g,beta,p,token,head,heads,bank,lower,negEig,0.08837890625F,
+        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1),validRows);
 }
 
 __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
@@ -3913,10 +3905,8 @@ __aicore__ inline void PrepareFactorsGlobal(AscendC::TBuf<AscendC::TPosition::VE
     AscendC::GlobalTensor<bfloat16_t> p,AscendC::GlobalTensor<float> meta,
     GM_ADDR workspace,GM_ADDR flags,uint32_t heads,uint32_t head,uint32_t token,uint32_t bank,uint32_t task,uint32_t local,uint32_t validRows,float lower,float negEig){
     (void)alog;(void)dt;(void)meta;(void)workspace;
-    PrepareGatePrefix32Fast<true>(ub,g,beta,token,head,heads,bank,lower,negEig,validRows);
-    PrepareFactors32Fast<true>(ub,q,k,p,token,head,heads,0,bank,0.08837890625F);
-    PrepareFactors32Fast<true>(ub,q,k,p,token,head,heads,1,bank,0.08837890625F,
-        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1));
+    PrepareGateAndFactors32Fast<true,true>(ub,q,k,g,beta,p,token,head,heads,bank,lower,negEig,0.08837890625F,
+        PcFactorEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*task+1),int32_t(local/PcSlots+1),validRows);
 }
 template<uint32_t InputHeads>
 __aicore__ inline void ScaleCubeCorr(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,

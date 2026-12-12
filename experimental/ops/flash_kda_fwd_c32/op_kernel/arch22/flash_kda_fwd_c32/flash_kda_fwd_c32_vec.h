@@ -853,7 +853,7 @@ __aicore__ inline void PrepareGatePrefix32Fast(
     AscendC::PipeBarrier<PIPE_V>();
 }
 
-template <bool ScaleKPlusNegBeta = true>
+template <bool ScaleKPlusNegBeta = true, bool WaitMte3BeforeOut = false>
 __aicore__ inline void BuildFactorsExpReuse16(
     const AscendC::LocalTensor<float> q,
     const AscendC::LocalTensor<float> k,
@@ -878,6 +878,9 @@ __aicore__ inline void BuildFactorsExpReuse16(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Muls(product, product, scale, elems);
     AscendC::PipeBarrier<PIPE_V>();
+    if constexpr (WaitMte3BeforeOut) {
+        AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);
+    }
     // q is dead after Mul(product, q, exponent); reuse q buffer for scaled qPlus.
     AscendC::Cast(out.qScore, product, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::Mul(q, product, expAnchor, 64, rows, bcastRow);
@@ -912,6 +915,183 @@ __aicore__ inline void BuildFactorsExpReuse16(
     AscendC::PipeBarrier<PIPE_V>();
     AscendC::Cast(out.kResidual, q, AscendC::RoundMode::CAST_RINT, elems);
     AscendC::PipeBarrier<PIPE_V>();
+}
+
+template <bool Unaligned = false, bool ScaleKPlusNegBeta = true>
+__aicore__ inline void PrepareGateAndFactors32Fast(
+    AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    AscendC::GlobalTensor<bfloat16_t> q,
+    AscendC::GlobalTensor<bfloat16_t> k,
+    AscendC::GlobalTensor<float> g,
+    AscendC::GlobalTensor<float> betaInput,
+    AscendC::GlobalTensor<bfloat16_t> record,
+    uint32_t token, uint32_t head, uint32_t heads,
+    uint32_t bank, float lowerBound, float negEig, float scale,
+    __gm__ int32_t* scoreEpochPtr, int32_t scoreEpoch,
+    uint32_t validRows = Chunk)
+{
+    constexpr uint32_t W = WorkUb;
+    constexpr uint32_t count = Chunk * KeyDim;
+    auto gate = ub.GetWithOffset<float>(count, W + 116 * KiB);
+    auto scratch = ub.GetWithOffset<float>(count, W + 16 * KiB);
+    auto dtBias = ub.GetWithOffset<float>(KeyDim, VUb + 5 * KiB);
+    auto betaIdx = ub.GetWithOffset<uint32_t>(Chunk, VUb + 5 * KiB + 512);
+    auto betaScratch = ub.GetWithOffset<float>(Chunk, W + 101 * KiB + 544);
+    auto betaRaw = ub.GetWithOffset<float>(Chunk * 8, W + 102 * KiB);
+    auto expAnchor = ub.GetWithOffset<float>(KeyDim, W + 106 * KiB);
+    const uint32_t metaOffset = MetadataUb + bank * 2 * KiB;
+    auto beta = ub.GetWithOffset<float>(Chunk, metaOffset);
+    auto gamma = ub.GetWithOffset<float>(KeyDim, metaOffset + 128);
+    auto anchor = ub.GetWithOffset<float>(KeyDim, metaOffset + 1152);
+    auto raw0 = ub.GetWithOffset<bfloat16_t>(4096, W + 88 * KiB);
+    auto rawK0 = ub.GetWithOffset<bfloat16_t>(2048, W + 92 * KiB);
+    auto raw1 = ub.GetWithOffset<bfloat16_t>(4096, W + 16 * KiB);
+    auto rawK1 = ub.GetWithOffset<bfloat16_t>(2048, W + 20 * KiB);
+
+    if (heads == 1) {
+        AscendC::DataCopy(beta, betaInput[token], Chunk);
+    } else if constexpr (Unaligned) {
+        AscendC::DataCopyExtParams betaCopy{1, uint32_t(Chunk * heads * sizeof(float)), 0, 0, 0};
+        AscendC::DataCopyPadExtParams<float> betaPad{false, 0, 0, 0.0F};
+        AscendC::DataCopyPad(betaRaw, betaInput[uint64_t(token) * heads], betaCopy, betaPad);
+    } else {
+        AscendC::DataCopy(betaRaw, betaInput[uint64_t(token) * heads], Chunk * heads);
+    }
+    AscendC::DataCopyParams gateRows{
+        static_cast<uint16_t>(Chunk), 16,
+        static_cast<uint16_t>((heads - 1) * 16), 0};
+    AscendC::DataCopy(gate, g[(uint64_t(token) * heads + head) * KeyDim], gateRows);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+
+    // Prefetch lane=0 Q/K into W+88..96K while gate prefix runs on PIPE_V.
+    AscendC::DataCopyParams qkRows{
+        static_cast<uint16_t>(Chunk / 2), 8,
+        static_cast<uint16_t>((heads - 1) * 8), 0};
+    const uint64_t qkOff0 = (uint64_t(token) * heads + head) * KeyDim;
+    const uint64_t qkOff1 = (uint64_t(token + 16) * heads + head) * KeyDim;
+    AscendC::DataCopy(raw0, q[qkOff0], qkRows);
+    AscendC::DataCopy(rawK0, k[qkOff0], qkRows);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(1);
+
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
+    if (heads != 1) {
+        AscendC::Gather(beta, betaRaw, betaIdx, 0, Chunk);
+    }
+    AscendC::Add(gate, gate, dtBias, 64, Chunk, {1, 1, 1, 16, 16, 0});
+    AscendC::Add(gate[64], gate[64], dtBias[64], 64, Chunk, {1, 1, 1, 16, 16, 0});
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Muls(scratch, gate, negEig, count);
+    AscendC::Muls(betaScratch, beta, -1.0F, Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Exp(scratch, scratch, count);
+    AscendC::Exp(betaScratch, betaScratch, Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Adds(scratch, scratch, 1.0F, count);
+    AscendC::Duplicate(gate, lowerBound, count);
+    AscendC::Adds(betaScratch, betaScratch, 1.0F, Chunk);
+    AscendC::Duplicate(beta, 1.0F, Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Div(gate, gate, scratch, count);
+    AscendC::Div(beta, beta, betaScratch, Chunk);
+    AscendC::PipeBarrier<PIPE_V>();
+    if (validRows < Chunk) {
+        AscendC::Duplicate(gate[validRows * KeyDim], 0.0F, (Chunk - validRows) * KeyDim);
+        AscendC::PipeBarrier<PIPE_V>();
+    }
+    // Hillis-Steele levels 0..3 ping-pong; level 4 runs in-place on gate[16..31],
+    // eliminating 6144 float copies and freeing scratch (W+16..32K) early for raw1.
+    for (uint32_t level = 0; level < 4; ++level) {
+        const uint32_t step = 1U << level;
+        auto src = (level & 1U) ? scratch : gate;
+        auto dst = (level & 1U) ? gate : scratch;
+        AscendC::Copy(dst.ReinterpretCast<uint32_t>(), src.ReinterpretCast<uint32_t>(), uint64_t(64), uint8_t(2 * step), {1, 1, 8, 8});
+        AscendC::Add(dst[step * KeyDim], src[step * KeyDim], src, uint64_t(64), uint8_t(2 * (Chunk - step)), {1, 1, 1, 8, 8, 8});
+        AscendC::PipeBarrier<PIPE_V>();
+    }
+    // scratch (W+16..32K) is now dead on PIPE_V; prefetch lane=1 Q/K into W+16..24K.
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(0);
+    AscendC::DataCopy(raw1, q[qkOff1], qkRows);
+    AscendC::DataCopy(rawK1, k[qkOff1], qkRows);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(2);
+
+    // Level 4 in-place: gate[16..31] += gate[0..15] (disjoint ranges).
+    AscendC::Add(gate[16 * KeyDim], gate[16 * KeyDim], gate, uint64_t(64), uint8_t(32), {1, 1, 1, 8, 8, 8});
+    auto nb = ub.GetWithOffset<float>(32, W + 104 * KiB);
+    auto nbr = ub.GetWithOffset<float>(256, W + 105 * KiB);
+    AscendC::Muls(nb, beta, -1.0F, 32);
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Muls(anchor, gate[(Chunk - 1) * KeyDim], 0.5F, KeyDim);
+    AscendC::Exp(gamma, gate[(Chunk - 1) * KeyDim], KeyDim);
+    AscendC::Brcb(nbr, nb, 4, {1, 8});
+    AscendC::PipeBarrier<PIPE_V>();
+    AscendC::Exp(expAnchor, anchor, KeyDim);
+    AscendC::PipeBarrier<PIPE_V>();
+
+    auto qNorm = ub.GetWithOffset<float>(Chunk * KeyDim, W + 32 * KiB);
+    auto kNorm = ub.GetWithOffset<float>((Chunk / 2) * KeyDim, W + 40 * KiB);
+    ScoreFactors16 factors{
+        ub.GetWithOffset<bfloat16_t>(2048, W + 48 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 52 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 56 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 60 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 64 * KiB),
+        ub.GetWithOffset<bfloat16_t>(2048, W + 68 * KiB),
+    };
+    auto exponent = ub.GetWithOffset<float>(2048, W + 72 * KiB);
+    auto product = ub.GetWithOffset<float>(2048, W + 80 * KiB);
+    auto squares = ub.GetWithOffset<float>(4096, W);
+    auto rstd = ub.GetWithOffset<float>(64, W + 100 * KiB);
+    auto ones = ub.GetWithOffset<float>(64, W + 100 * KiB + 256);
+    auto blocks = ub.GetWithOffset<float>(256, W + 100 * KiB + 512);
+    constexpr uint32_t half = PHalfBytes / sizeof(bfloat16_t);
+
+    // Lane 0: raw0 already prefetched; overlap lane=0 MTE3 with lane=1 Normalize+Exp.
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(1);
+    NormalizeQkRows32(qNorm, raw0, squares, rstd, ones, blocks, 1.0e-6F);
+    if constexpr (ScaleKPlusNegBeta) {
+        auto negBetaRows0 = ub.GetWithOffset<float>(128, W + 105 * KiB);
+        BuildFactorsExpReuse16<true, false>(qNorm, kNorm, gate,
+            anchor, expAnchor, factors, exponent, product, scale, negBetaRows0);
+    } else {
+        BuildFactorsExpReuse16<false, false>(qNorm, kNorm, gate,
+            anchor, expAnchor, factors, exponent, product, scale);
+    }
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::DataCopy(record[QscoreP / 2], factors.qScore, half);
+    AscendC::DataCopy(record[KscorePlusP / 2], factors.kScorePlus, half);
+    AscendC::DataCopy(record[KscoreMinusP / 2], factors.kScoreMinus, half);
+    AscendC::DataCopy(record[QplusP / 2], factors.qPlus, half);
+    AscendC::DataCopy(record[KplusP / 2], factors.kPlus, half);
+    AscendC::DataCopy(record[KresP / 2], factors.kResidual, half);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);
+
+    // Lane 1: raw1 already prefetched; MTE3_V waits only right before writing factors.
+    AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(2);
+    NormalizeQkRows32(qNorm, raw1, squares, rstd, ones, blocks, 1.0e-6F);
+    if constexpr (ScaleKPlusNegBeta) {
+        auto negBetaRows1 = ub.GetWithOffset<float>(128, W + 105 * KiB + 512);
+        BuildFactorsExpReuse16<true, true>(qNorm, kNorm, gate[16 * KeyDim],
+            anchor, expAnchor, factors, exponent, product, scale, negBetaRows1);
+    } else {
+        BuildFactorsExpReuse16<false, true>(qNorm, kNorm, gate[16 * KeyDim],
+            anchor, expAnchor, factors, exponent, product, scale);
+    }
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::DataCopy(record[(QscoreP / 2) + half], factors.qScore, half);
+    AscendC::DataCopy(record[(KscorePlusP / 2) + half], factors.kScorePlus, half);
+    AscendC::DataCopy(record[(KscoreMinusP / 2) + half], factors.kScoreMinus, half);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    AscendC::WriteGmBypassDCache<int32_t>(scoreEpochPtr, scoreEpoch);
+    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+    // Non-blocking lane=1 projection MTE3 (W+60..72K): overlaps with ScaleCubeCorr (W+0..48K, StateUb),
+    // retired by ScaleCubeCorr's single MTE3_S before FactorEpoch publish.
+    AscendC::DataCopy(record[(QplusP / 2) + half], factors.qPlus, half);
+    AscendC::DataCopy(record[(KplusP / 2) + half], factors.kPlus, half);
+    AscendC::DataCopy(record[(KresP / 2) + half], factors.kResidual, half);
 }
 
 template <bool ScaleKPlusNegBeta = true>
