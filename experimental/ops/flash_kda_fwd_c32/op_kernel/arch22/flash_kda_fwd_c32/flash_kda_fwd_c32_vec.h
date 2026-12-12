@@ -1034,7 +1034,7 @@ __aicore__ inline void PrefetchGateBeta32Fast(
     AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(3);
 }
 
-template <bool Unaligned = false, bool ScaleKPlusNegBeta = true>
+template <bool Unaligned = false, bool ScaleKPlusNegBeta = true, bool DeferScoreBarrier = false>
 __aicore__ inline void PrepareGateAndFactors32Fast(
     AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     AscendC::GlobalTensor<bfloat16_t> q,
@@ -1234,23 +1234,28 @@ __aicore__ inline void PrepareGateAndFactors32Fast(
     AscendC::DataCopy(record[(KscorePlusP / 2) + half], factors.kScorePlus, half);
     AscendC::DataCopy(record[(KscoreMinusP / 2) + half], factors.kScoreMinus, half);
     AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);
-    AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
-    AscendC::WriteGmBypassDCache<int32_t>(scoreEpochPtr, scoreEpoch);
-    if (deferFactorPtr != nullptr) {
-        AscendC::WriteGmBypassDCache<int32_t>(deferFactorPtr, deferFactorEpoch);
-        if (deferGammaPtr != nullptr) {
-            AscendC::WriteGmBypassDCache<int32_t>(deferGammaPtr, deferFactorEpoch);
+    if constexpr (!DeferScoreBarrier) {
+        AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+        AscendC::WriteGmBypassDCache<int32_t>(scoreEpochPtr, scoreEpoch);
+        if (deferFactorPtr != nullptr) {
+            AscendC::WriteGmBypassDCache<int32_t>(deferFactorPtr, deferFactorEpoch);
+            if (deferGammaPtr != nullptr) {
+                AscendC::WriteGmBypassDCache<int32_t>(deferGammaPtr, deferFactorEpoch);
+            }
         }
+        if (deferSolvePtr != nullptr) {
+            AscendC::WriteGmBypassDCache<int32_t>(deferSolvePtr, deferSolveEpoch);
+        }
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
-    if (deferSolvePtr != nullptr) {
-        AscendC::WriteGmBypassDCache<int32_t>(deferSolvePtr, deferSolveEpoch);
-    }
-    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     // Non-blocking lane=1 projection MTE3 (W+60..72K): overlaps with ScaleCubeCorr (W+0..48K, StateUb),
     // retired by ScaleCubeCorr's single MTE3_S before FactorEpoch publish.
     AscendC::DataCopy(record[(QplusP / 2) + half], factors.qPlus, half);
     AscendC::DataCopy(record[(KplusP / 2) + half], factors.kPlus, half);
     AscendC::DataCopy(record[(KresP / 2) + half], factors.kResidual, half);
+    if constexpr (DeferScoreBarrier) {
+        AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(1);
+    }
 }
 
 template <bool ScaleKPlusNegBeta = true>
