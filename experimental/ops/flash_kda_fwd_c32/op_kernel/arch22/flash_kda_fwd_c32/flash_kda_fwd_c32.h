@@ -1860,20 +1860,22 @@ static __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADD
     ggPref.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(g));
     bgPref.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(beta));
     const uint32_t total=RealHeads*(counts.first+counts.second);
+    const uint32_t minCount=counts.first<counts.second ? counts.first:counts.second;
+    const uint32_t balancedLimit=(Stripes==1) ? total : (RealHeads*2U*minCount);
     uint32_t f=AscendC::GetBlockIdx();
     if(f<total) {
         Job j=Decode(f,counts);
         if constexpr(Stripes==2) j=LocateStriped(j,cu,uint32_t(packet->sequences),cursors[j.stripe],stripeBits,stripeMask);
         else j=Locate(j,cu,uint32_t(packet->sequences),cursors[j.stripe]);
-        const bool deferSolve=(Stripes==1) || (counts.first==counts.second);
         bool hasPrev=false,gatePrefetched=false,mte3Pending=false;uint32_t prevF=0,prevBank=0;
         __gm__ int32_t* defFP=nullptr,*defGP=nullptr,*defSP=nullptr;int32_t defFE=0,defSE=0;
         for(uint32_t n=0;;++n) {
+            const bool curDefer=(f<balancedLimit);
             if(j.local>=Slots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%Slots,2*(j.owner*Bands+b)),j.local/Slots);
             const uint32_t bank=n&1U;
-            const bool publishNow=!(deferSolve && hasPrev);
+            const bool publishNow=!(curDefer && hasPrev);
             __gm__ int32_t* pSD=nullptr;int32_t pSE=0;GM_ADDR pSGm=nullptr;
-            if(deferSolve && hasPrev) {
+            if(curDefer && hasPrev) {
                 const auto pj=Decode(prevF,counts);
                 const uint32_t pSlot=pj.local%Slots;
                 pSD=PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pj.owner+1);
@@ -1894,12 +1896,13 @@ static __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADD
                 else nj=Locate(nj,cu,uint32_t(packet->sequences),cursors[nj.stripe]);
                 nextPrefetch=(nj.rows==32);
             }
-            if(deferSolve) {
+            if(curDefer) {
+                const bool nextInBalanced=(hasNext && nf<balancedLimit);
                 if(hasPrev) {
                     const uint32_t curSlot=j.local%Slots,curEpoch=j.local/Slots+1;
                     __gm__ int32_t* curFP=PcFactorEpochPtr(flags,2*ConsumerCount,curSlot,2*j.owner);
                     __gm__ int32_t* curGP=nullptr;
-                    if(nextPrefetch) {
+                    if(nextInBalanced && nextPrefetch) {
                         const auto pj=Decode(prevF,counts);
                         const uint32_t pSlot=pj.local%Slots,pEpoch=pj.local/Slots+1;
                         SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,true,nj.token,nj.head,nullptr,nullptr,0,true,false,scorePref);
@@ -1908,11 +1911,18 @@ static __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADD
                     } else {
                         SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,false,0,0,curFP,curGP,int32_t(curEpoch),false,false,scorePref);
                     }
-                    gatePrefetched=nextPrefetch;
+                    gatePrefetched=(nextInBalanced && nextPrefetch);
                 } else {
                     gatePrefetched=false;
                 }
-                prevF=f;prevBank=bank;hasPrev=true;
+                if(hasNext && !nextInBalanced) {
+                    // Flush current balanced chunk before entering single-stripe tail (W_h=10, Slots=16).
+                    SolveOne(ub,workspace,counts,f,bank,ggPref,bgPref,nextPrefetch,nj.token,nj.head,nullptr,nullptr,0,false,true,false);
+                    gatePrefetched=nextPrefetch;
+                    hasPrev=false;
+                } else {
+                    prevF=f;prevBank=bank;hasPrev=true;
+                }
             } else {
                 SolveOne(ub,workspace,counts,f,bank,ggPref,bgPref,nextPrefetch,nj.token,nj.head);
                 gatePrefetched=nextPrefetch;
@@ -1920,7 +1930,7 @@ static __aicore__ inline void ProduceVector(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADD
             if(!hasNext)break;
             f=nf;j=nj;
         }
-        if(deferSolve && hasPrev)SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,false,0,0,nullptr,nullptr,0,false,true);
+        if(hasPrev)SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,false,0,0,nullptr,nullptr,0,false,true);
     }
     AscendC::PipeBarrier<PIPE_ALL>();
 }
@@ -1936,11 +1946,13 @@ static __aicore__ inline void ProduceScoreCube(GM_ADDR workspace,Counts counts){
     pipe.InitBuffer(l1,L1Bytes);pipe.InitBuffer(l0a,32*KiB);pipe.InitBuffer(l0b,32*KiB);pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
     const uint32_t total=RealHeads*(counts.first+counts.second);if(Repair::Group()>=total)return;
+    const uint32_t minCount=counts.first<counts.second ? counts.first:counts.second;
+    const uint32_t balancedLimit=(Stripes==1) ? total : (RealHeads*2U*minCount);
     ScorePipeFused64 sp;sp.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(Heads);
     AscendC::GlobalTensor<bfloat16_t> record,nextRec;AscendC::GlobalTensor<float> score;
-    const uint32_t barrierBatch=(Stripes==1 || counts.first==counts.second)?4U:1U;
     bool hasPending=false;uint32_t pSlot=0,pOwner=0,pEpoch=0,pBank=0,unbarried=0;
     for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
+        const uint32_t barrierBatch=(f<balancedLimit) ? 4U : 1U;
         const auto j=Decode(f,counts);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.owner)*HeadBytes+slot*RecordBytes;record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
         if(AscendC::ReadGmBypassDCache<int32_t>(PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*j.owner+1))<int32_t(epoch)){
