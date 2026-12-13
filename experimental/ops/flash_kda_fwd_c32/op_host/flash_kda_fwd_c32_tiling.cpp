@@ -100,6 +100,10 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
     if(error!=FlashKdaC32Contract::Error::None) {
         OP_LOGE_FOR_INVALID_VALUE(context->GetNodeName(),"sequence metadata","unsupported",FlashKdaC32Contract::Reason(error));return ge::GRAPH_FAILED;
     }
+    const float lower=*context->GetAttrs()->GetAttrPointer<float>(3);
+    if(variant==FlashKdaC32Plan::Variant::H4Dense && FlashKdaC32Cp::ShouldUseCp(uint64_t(tokens),lower)) {
+        variant=FlashKdaC32Plan::Variant::H4DenseCp;
+    }
     if(context->GetPlatformInfo()==nullptr) {
         OP_LOGE_WITH_INVALID_INPUT(context->GetNodeName(),"platform info");return ge::GRAPH_FAILED;
     }
@@ -140,7 +144,6 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
     std::memcpy(&packet,&config,sizeof(config));
     uint64_t userBytes=FlashKdaC32Plan::WorkspaceBytes(variant);
     packet.state={FlashKdaC32Core::StateIOVersion,uint64_t(*stateVFirst),0,0};
-    const float lower=*context->GetAttrs()->GetAttrPointer<float>(3);
     std::memcpy(&packet.lowerBits,&lower,sizeof(lower));
     packet.metadataVersion=1;
     const bool persistent=variant==FlashKdaC32Plan::Variant::H4Persistent || variant==FlashKdaC32Plan::Variant::H8Persistent;

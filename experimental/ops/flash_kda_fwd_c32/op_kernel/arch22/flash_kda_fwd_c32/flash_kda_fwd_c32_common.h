@@ -78,9 +78,27 @@ template<Family F,uint32_t Active> struct StaticPlan {
 };
 } // namespace FlashKdaC32Core
 
+namespace FlashKdaC32Cp {
+constexpr uint32_t MinTokens=16384;
+constexpr float MaxLower=-3.0F;
+constexpr uint32_t NumP2Ckpts=18;
+constexpr uint32_t MaxCheckpoints=NumP2Ckpts+1;
+constexpr uint64_t BaseBytes=26954752ULL;
+constexpr uint64_t StateBytes=4ULL*2ULL*16ULL*1024ULL;
+constexpr uint64_t HMidOffset=BaseBytes;
+constexpr uint64_t HCurOffset=HMidOffset+StateBytes;
+constexpr uint64_t HCkptOffset=HCurOffset+2ULL*StateBytes;
+constexpr uint64_t SyncFlagsOffset=HCkptOffset+uint64_t(MaxCheckpoints)*StateBytes;
+constexpr uint64_t WorkspaceBytes=SyncFlagsOffset+8192ULL;
+static_assert(BaseBytes%512ULL==0 && WorkspaceBytes%512ULL==0);
+inline bool ShouldUseCp(uint64_t tokens,float lower) {
+    return tokens>=MinTokens && (tokens%32ULL)==0 && lower<=MaxLower;
+}
+} // namespace FlashKdaC32Cp
+
 namespace FlashKdaC32Plan {
 enum class Variant : uint32_t {
-    None=0, H4Dense=1, H8Dense=2, H4DenseTail=3, H8DenseTail=4, H4Persistent=5, H8Persistent=6
+    None=0, H4Dense=1, H8Dense=2, H4DenseTail=3, H8DenseTail=4, H4Persistent=5, H8Persistent=6, H4DenseCp=7
 };
 
 struct Config {
@@ -115,6 +133,7 @@ inline uint64_t WorkspaceBytes(Variant variant)
         case Variant::H8DenseTail:  return FlashKdaC32Tail::Layout<8,1,26954752>::Bytes;
         case Variant::H4Persistent:
         case Variant::H8Persistent: return 26954752+512;
+        case Variant::H4DenseCp:    return FlashKdaC32Cp::WorkspaceBytes;
         default: return 0;
     }
 }
@@ -122,7 +141,9 @@ inline uint64_t WorkspaceBytes(Variant variant)
 inline bool MakeConfig(Variant variant,uint64_t tokens,uint64_t heads,
     const int64_t* cu,size_t size,Config& config)
 {
-    if (variant==Variant::None || Select(tokens,heads,cu,size)!=variant) return false;
+    const Variant base=Select(tokens,heads,cu,size);
+    const bool cpMatch=(variant==Variant::H4DenseCp && base==Variant::H4Dense && tokens>=FlashKdaC32Cp::MinTokens);
+    if (variant==Variant::None || (base!=variant && !cpMatch)) return false;
     config={heads,FlashKdaC32Tail::Ceil32(tokens),0,0,0,size ? size-1:1,{0,static_cast<int64_t>(tokens),0,0}};
     if(size) {
         config.chunks=0;
