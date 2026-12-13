@@ -47,13 +47,9 @@ inline FlashKdaC32Core::Family Family(Variant v)
 {
     using F=FlashKdaC32Core::Family;
     switch(v) {
-        case Variant::H4DenseShort:case Variant::H4DenseLong:
-        case Variant::H4DenseTailShort:case Variant::H4DenseTailLong:case Variant::H4General:return F::H4Dense;
-        case Variant::H4CuShort:case Variant::H4CuLong:
-        case Variant::H4CuTailShort:case Variant::H4CuTailLong:return F::H4Cu;
-        case Variant::H8Dense:case Variant::H8DenseTail:case Variant::H8General:
-        case Variant::H4Persistent:case Variant::H8Persistent:return F::H8Dense;
-        default:return F::H8Cu;
+        case Variant::H4Dense:
+        case Variant::H4DenseTail: return F::H4Dense;
+        default: return F::H8Dense;
     }
 }
 template<class Shape> inline bool QueryShape(const Shape& s) {

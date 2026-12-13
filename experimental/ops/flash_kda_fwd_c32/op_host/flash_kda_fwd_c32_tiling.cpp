@@ -143,10 +143,6 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
     const float lower=*context->GetAttrs()->GetAttrPointer<float>(3);
     std::memcpy(&packet.lowerBits,&lower,sizeof(lower));
     packet.metadataVersion=1;
-    if(variant==FlashKdaC32Plan::Variant::H4General || variant==FlashKdaC32Plan::Variant::H8General) {
-        packet.roundsOffset=FlashKdaC32Tail::Align512(userBytes);
-        userBytes=packet.roundsOffset+sequences*256;
-    }
     const bool persistent=variant==FlashKdaC32Plan::Variant::H4Persistent || variant==FlashKdaC32Plan::Variant::H8Persistent;
     if(persistent) {
         packet.metadataVersion=2;
