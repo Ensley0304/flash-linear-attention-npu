@@ -2969,6 +2969,679 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 }
 } // namespace KdaForward::Arch22::Chunk32::CoreH4DenseCp
 
+namespace KdaForward::Arch22::Chunk32::CoreH4PersistentCp {
+constexpr uint32_t RealHeads=4,Owners=8,Bands=2,Columns=64,ConsumerCount=Owners*Bands,PcSlots=NativeSlots16Layout::Slots;
+constexpr uint32_t HeadBytes=PersistentCommon::HeadBytes,NumP2Ckpts=FlashKdaC32Cp::NumP2Ckpts;
+using P4=Persistent<4>;
+using Counts=PersistentCommon::Counts;
+using Job=PersistentCommon::Job;
+using Cursor=PersistentCommon::Cursor;
+using Config=FlashKdaC32Core::Packet;
+
+struct CpMeta {
+    uint32_t sMax,lLeft,warm,lRight,s1Start,origC1;
+};
+__aicore__ inline CpMeta ReadCpMeta(GM_ADDR workspace,GM_ADDR config){
+    const auto* packet=reinterpret_cast<const __gm__ Config*>(config);
+    __gm__ int32_t* p=reinterpret_cast<__gm__ int32_t*>(workspace+packet->countsOffset+256);
+    CpMeta m{};
+    m.sMax=uint32_t(AscendC::ReadGmBypassDCache<int32_t>(p+0));
+    m.lLeft=uint32_t(AscendC::ReadGmBypassDCache<int32_t>(p+1));
+    m.warm=uint32_t(AscendC::ReadGmBypassDCache<int32_t>(p+2));
+    m.lRight=uint32_t(AscendC::ReadGmBypassDCache<int32_t>(p+3));
+    m.s1Start=uint32_t(AscendC::ReadGmBypassDCache<int32_t>(p+4));
+    m.origC1=uint32_t(AscendC::ReadGmBypassDCache<int32_t>(p+5));
+    return m;
+}
+__aicore__ inline Job LocateCp(Job job,GM_ADDR cu,uint32_t sequences,Cursor& cursor,
+    __gm__ uint32_t* stripeBits,const uint32_t (&stripeMask)[4],const CpMeta& cp){
+    const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
+    if(job.stripe==0U){
+        for(;cursor.sequence<sequences;++cursor.sequence){
+            const uint32_t s=cursor.sequence;
+            const uint32_t w=s<128U ? stripeMask[s>>5]:AscendC::ReadGmBypassDCache<uint32_t>(stripeBits+(s>>5));
+            if(((w>>(s&31U))&1U)!=0U)continue;
+            const uint32_t begin=uint32_t(boundaries[s]),end=uint32_t(boundaries[s+1]);
+            const uint32_t chunks=(s==cp.sMax) ? cp.lLeft : ((end-begin)/32U+((end-begin)%32U!=0U));
+            if(job.local<cursor.prefix+chunks){
+                job.sequence=s;job.realLocal=job.local-cursor.prefix;
+                job.token=begin+32U*job.realLocal;
+                const uint32_t rem=end-job.token;
+                job.rows=rem<32U ? rem:32U;
+                return job;
+            }
+            cursor.prefix+=chunks;
+        }
+        job.sequence=sequences;return job;
+    }
+    if(job.local<cp.origC1){
+        return PersistentCommon::LocateStriped(job,cu,sequences,cursor,stripeBits,stripeMask);
+    }
+    const uint32_t segLocal=job.local-cp.origC1;
+    const uint32_t begin=uint32_t(boundaries[cp.sMax]),end=uint32_t(boundaries[cp.sMax+1]);
+    job.sequence=cp.sMax;job.realLocal=cp.s1Start+segLocal;
+    job.token=begin+32U*job.realLocal;
+    const uint32_t rem=end-job.token;
+    job.rows=rem<32U ? rem:32U;
+    return job;
+}
+#if defined(__DAV_C220_VEC__)
+__aicore__ inline void CountSequencesCp(GM_ADDR workspace,GM_ADDR config,GM_ADDR cu){
+    if(AscendC::GetBlockIdx()!=0)return;
+    const auto* packet=reinterpret_cast<const __gm__ Config*>(config);
+    const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
+    const uint32_t sequences=uint32_t(packet->sequences);
+    uint32_t seqChunks[128],counts[2]={0U,0U},words[4]={0U,0U,0U,0U};
+    uint8_t used[128];
+    uint32_t sMax=0U,lMax=0U;
+    for(uint32_t s=0;s<sequences;++s){
+        const uint32_t n=uint32_t(boundaries[s+1]-boundaries[s]);
+        const uint32_t c=n/32U+(n%32U!=0U);
+        seqChunks[s]=c;used[s]=0;
+        if(c>lMax){lMax=c;sMax=s;}
+    }
+    for(uint32_t step=0;step<sequences;++step){
+        uint32_t best=0U,bestLen=0U;
+        for(uint32_t s=0;s<sequences;++s){
+            if(!used[s] && seqChunks[s]>bestLen){bestLen=seqChunks[s];best=s;}
+        }
+        used[best]=1;
+        const uint32_t stripe=counts[0]<=counts[1] ? 0U:1U;
+        counts[stripe]+=bestLen;
+        if(stripe==1U)words[best>>5]|=(1U<<(best&31U));
+    }
+    __gm__ uint32_t* bits=P4::StripeBitsPtr(workspace,config);
+    const uint32_t nwords=(sequences+31U)/32U;
+    for(uint32_t w=0;w<nwords;++w)AscendC::WriteGmBypassDCache<uint32_t>(bits+w,words[w]);
+    const uint32_t imb=counts[0]-counts[1];
+    const uint32_t totalChunks=counts[0]+counts[1];
+    const uint32_t capHalf=imb/2U;
+    const uint32_t target=(totalChunks/8U)<capHalf ? (totalChunks/8U):capHalf;
+    const uint32_t rawWarm=target&~15U;
+    const uint32_t warm=rawWarm<64U ? 64U:(rawWarm>384U ? 384U:rawWarm);
+    const uint32_t lRight=(imb-warm)/2U;
+    const uint32_t lLeft=lMax-lRight;
+    const uint32_t s1Start=lLeft-warm;
+    const uint32_t origC1=counts[1];
+    const uint32_t newC0=counts[0]-lRight;
+    const uint32_t newC1=origC1+warm+lRight;
+    GM_ADDR p=workspace+packet->countsOffset;
+    AscendC::WriteGmBypassDCache<int32_t>(reinterpret_cast<__gm__ int32_t*>(p),int32_t(newC0));
+    AscendC::WriteGmBypassDCache<int32_t>(reinterpret_cast<__gm__ int32_t*>(p+128),int32_t(newC1));
+    __gm__ int32_t* mp=reinterpret_cast<__gm__ int32_t*>(p+256);
+    AscendC::WriteGmBypassDCache<int32_t>(mp+0,int32_t(sMax));
+    AscendC::WriteGmBypassDCache<int32_t>(mp+1,int32_t(lLeft));
+    AscendC::WriteGmBypassDCache<int32_t>(mp+2,int32_t(warm));
+    AscendC::WriteGmBypassDCache<int32_t>(mp+3,int32_t(lRight));
+    AscendC::WriteGmBypassDCache<int32_t>(mp+4,int32_t(s1Start));
+    AscendC::WriteGmBypassDCache<int32_t>(mp+5,int32_t(origC1));
+    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+}
+__aicore__ inline bool SolveOneP2(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
+    GM_ADDR workspace,uint32_t owner,uint32_t local,uint32_t bank,
+    AscendC::GlobalTensor<float> gg,AscendC::GlobalTensor<float> bg,
+    bool prefetchNext,uint32_t nextToken,uint32_t nextHead,__gm__ int32_t* stopPtr){
+    const uint32_t slot=local%PcSlots,epoch=local/PcSlots+1U;
+    GM_ADDR flags=workspace+P4::Flags(Owners);
+    GM_ADDR rec=workspace+uint64_t(owner)*HeadBytes+slot*RecordBytes;
+    AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
+    record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
+    score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
+    constexpr uint32_t x=WorkUb;
+    auto betas=ub.GetWithOffset<float>(32,MetadataUb+bank*2*KiB);
+    auto scores=ub.GetWithOffset<float>(2048,x),inverse=ub.GetWithOffset<float>(1024,x+8*KiB),lower=ub.GetWithOffset<float>(1024,x+12*KiB);
+    auto neg=ub.GetWithOffset<float>(32,x+16*KiB),row=ub.GetWithOffset<float>(32,x+16*KiB+128);
+    auto indices=ub.GetWithOffset<int32_t>(1024,x+20*KiB);
+    auto gathered=ub.GetWithOffset<float>(1024,x+24*KiB),coeff=ub.GetWithOffset<float>(7936,x+28*KiB);
+    auto mo=ub.GetWithOffset<bfloat16_t>(1024,x+108*KiB+256),ao=ub.GetWithOffset<bfloat16_t>(1024,x+110*KiB+512);
+    if(!CoreH4DenseCp::PcWaitEpochOrStop(P4::PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*owner+1),epoch,stopPtr))return false;
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(1);AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(1);
+    AscendC::DataCopy(scores,score,2048);AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);
+    if(prefetchNext)PrefetchGateBeta32Fast<true>(ub,gg,bg,nextToken,nextHead,RealHeads);
+    SolveScore32Fast<true>(ub,scores,betas,inverse,lower,coeff,row,indices.ReinterpretCast<float>(),gathered,neg,mo,ao);
+    AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
+    AscendC::DataCopy(record[MA/2],mo,1024);AscendC::DataCopy(record[MA/2+1024],ao,1024);
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    AscendC::WriteGmBypassDCache<int32_t>(P4::PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*owner),int32_t(epoch));
+    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+    return true;
+}
+template<uint32_t ActiveAic>
+__aicore__ inline void ProduceVectorP1AndCheck0(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR cu,GM_ADDR workspace,GM_ADDR config,Counts counts,const CpMeta& cp,float lower){
+    using CorePlan=FlashKdaC32Core::StaticPlan<FlashKdaC32Core::Family::H8Dense,ActiveAic>;
+    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,UbBytes+8*KiB);
+    auto indices=ub.GetWithOffset<uint32_t>(2048,UbBytes);AscendC::Duplicate(indices,uint32_t(512),2048);
+    AscendC::SetFlag<AscendC::HardEvent::V_S>(0);AscendC::WaitFlag<AscendC::HardEvent::V_S>(0);
+    for(uint32_t b=0;b<8;++b)for(uint32_t r=0;r<16;++r)indices.SetValue(b*256+r*17,(b*16+r)*4);
+    InitSolveTables(ub);
+    const uint32_t wid=AscendC::GetBlockIdx();
+    const float negEig=InitHeadGateCache(ub,alog,dt,wid%RealHeads,RealHeads);
+    ub.GetWithOffset<float>(136,MetadataUb+128).SetValue(128,0.0F);
+    ub.GetWithOffset<float>(136,MetadataUb+2*KiB+128).SetValue(128,0.0F);
+    AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+    const auto* packet=reinterpret_cast<const __gm__ Config*>(config);
+    GM_ADDR flags=workspace+P4::Flags(Owners);
+    Cursor cursors[2]={{0,0},{0,0}};
+    __gm__ uint32_t* stripeBits=P4::StripeBitsPtr(workspace,config);
+    uint32_t stripeMask[4];
+    P4::LoadStripeMask(workspace,config,uint32_t(packet->sequences),stripeMask);
+    AscendC::GlobalTensor<float> ggPref,bgPref;
+    ggPref.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(g));
+    bgPref.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(beta));
+    const uint32_t total=RealHeads*(counts.first+counts.second);
+    const uint32_t minCount=counts.first<counts.second ? counts.first:counts.second;
+    const uint32_t balancedLimit=RealHeads*2U*minCount;
+    uint32_t f=wid;
+    if(f<total){
+        const Job jd=P4::Decode(f,counts);
+        Job j=LocateCp(jd,cu,uint32_t(packet->sequences),cursors[jd.stripe],stripeBits,stripeMask,cp);
+        bool hasPrev=false,gatePrefetched=false,mte3Pending=false;uint32_t prevF=0,prevBank=0;
+        __gm__ int32_t* defFP=nullptr,*defGP=nullptr,*defSP=nullptr;int32_t defFE=0,defSE=0;
+        for(uint32_t n=0;;++n){
+            const bool curDefer=(f<balancedLimit);
+            if(j.local>=PcSlots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(P4::PcFreeEpochPtr(flags,2*ConsumerCount,j.local%PcSlots,2*(j.owner*Bands+b)),j.local/PcSlots);
+            const uint32_t bank=n&1U;
+            const bool publishNow=!(curDefer && hasPrev);
+            __gm__ int32_t* pSD=nullptr;int32_t pSE=0;GM_ADDR pSGm=nullptr;
+            if(curDefer && hasPrev){
+                const auto pj=P4::Decode(prevF,counts);
+                const uint32_t pSlot=pj.local%PcSlots;
+                pSD=P4::PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pj.owner+1);
+                pSE=int32_t(pj.local/PcSlots+1U);
+                pSGm=workspace+uint64_t(pj.owner)*HeadBytes+pSlot*RecordBytes+Score;
+            }
+            const bool scorePref=(j.rows<32U)
+                ? P4::template PrepareJob<true,0>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower,negEig,false,publishNow,false,nullptr,nullptr,0,nullptr,0,pSD,pSE,pSGm)
+                : P4::template PrepareJob<false,0>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower,negEig,gatePrefetched,publishNow,
+                    mte3Pending,defFP,defGP,defFE,defSP,defSE,pSD,pSE,pSGm);
+            mte3Pending=false;defFP=nullptr;defGP=nullptr;defSP=nullptr;
+            const uint32_t nf=f+CorePlan::Supply;
+            const bool hasNext=(nf<total);
+            Job nj{};bool nextPrefetch=false;
+            if(hasNext){
+                const Job njd=P4::Decode(nf,counts);
+                nj=LocateCp(njd,cu,uint32_t(packet->sequences),cursors[njd.stripe],stripeBits,stripeMask,cp);
+                nextPrefetch=(nj.rows==32U);
+            }
+            if(curDefer){
+                const bool nextInBalanced=(hasNext && nf<balancedLimit);
+                if(hasPrev){
+                    const uint32_t curSlot=j.local%PcSlots,curEpoch=j.local/PcSlots+1U;
+                    __gm__ int32_t* curFP=P4::PcFactorEpochPtr(flags,2*ConsumerCount,curSlot,2*j.owner);
+                    if(nextInBalanced && nextPrefetch){
+                        const auto pj=P4::Decode(prevF,counts);
+                        const uint32_t pSlot=pj.local%PcSlots,pEpoch=pj.local/PcSlots+1U;
+                        P4::SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,true,nj.token,nj.head,nullptr,nullptr,0,true,false,scorePref);
+                        mte3Pending=true;defFP=curFP;defGP=nullptr;defFE=int32_t(curEpoch);
+                        defSP=P4::PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*pj.owner);defSE=int32_t(pEpoch);
+                    }else{
+                        P4::SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,false,0,0,curFP,nullptr,int32_t(curEpoch),false,false,scorePref);
+                    }
+                    gatePrefetched=(nextInBalanced && nextPrefetch);
+                }else{
+                    gatePrefetched=false;
+                }
+                if(hasNext && !nextInBalanced){
+                    P4::SolveOne(ub,workspace,counts,f,bank,ggPref,bgPref,nextPrefetch,nj.token,nj.head,nullptr,nullptr,0,false,true,false);
+                    gatePrefetched=nextPrefetch;
+                    hasPrev=false;
+                }else{
+                    prevF=f;prevBank=bank;hasPrev=true;
+                }
+            }else{
+                P4::SolveOne(ub,workspace,counts,f,bank,ggPref,bgPref,nextPrefetch,nj.token,nj.head);
+                gatePrefetched=nextPrefetch;
+            }
+            if(!hasNext)break;
+            f=nf;j=nj;
+        }
+        if(hasPrev)P4::SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,false,0,0,nullptr,nullptr,0,false,true);
+    }
+    AscendC::PipeBarrier<PIPE_ALL>();
+    if(wid<8U){
+        PcWaitEpoch(CoreH4DenseCp::MidReadyPtr(workspace,wid),1U);
+        PcWaitEpoch(CoreH4DenseCp::Ckpt0ReadyPtr(workspace,wid),1U);
+        const bool eq=CoreH4DenseCp::CompareBandExact(ub,CoreH4DenseCp::HMidAddr(workspace,wid),CoreH4DenseCp::HCkptAddr(workspace,0U,wid));
+        AscendC::WriteGmBypassDCache<int32_t>(CoreH4DenseCp::BandEqPtr(workspace,wid),eq ? 1:0);
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        AscendC::PipeBarrier<PIPE_ALL>();
+    }
+}
+template<uint32_t ActiveAic>
+__aicore__ inline void ProduceVectorP2(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
+    GM_ADDR alog,GM_ADDR dt,GM_ADDR cu,GM_ADDR workspace,const CpMeta& cp,
+    const uint32_t (&activeHeads)[RealHeads],uint32_t activeCount,uint32_t activeMask,uint32_t wid,float lower){
+    if(wid<8U){
+        CoreH4DenseCp::WatcherP2(workspace,cp.lRight,activeMask,wid);
+        return;
+    }
+    using CorePlan=FlashKdaC32Core::StaticPlan<FlashKdaC32Core::Family::H8Dense,ActiveAic>;
+    const uint32_t maxWorkers=CorePlan::Supply-8U;
+    const uint32_t desired=16U*activeCount;
+    const uint32_t workers=desired<maxWorkers ? desired:maxWorkers;
+    const uint32_t w=wid-8U;
+    const uint32_t stride=(workers/activeCount)*activeCount;
+    if(w>=stride)return;
+    const uint32_t total=activeCount*cp.lRight;
+    if(w>=total)return;
+    const uint32_t myHead=activeHeads[w%activeCount];
+    __gm__ int32_t* stopPtr=CoreH4DenseCp::HeadConvPtr(workspace,myHead);
+    const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
+    const uint32_t seqBegin=uint32_t(boundaries[cp.sMax]),seqEnd=uint32_t(boundaries[cp.sMax+1]);
+    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> ub;pipe.InitBuffer(ub,UbBytes+8*KiB);
+    auto indices=ub.GetWithOffset<uint32_t>(2048,UbBytes);AscendC::Duplicate(indices,uint32_t(512),2048);
+    AscendC::SetFlag<AscendC::HardEvent::V_S>(0);AscendC::WaitFlag<AscendC::HardEvent::V_S>(0);
+    for(uint32_t b=0;b<8;++b)for(uint32_t r=0;r<16;++r)indices.SetValue(b*256+r*17,(b*16+r)*4);
+    InitSolveTables(ub);
+    const float negEig=InitHeadGateCache(ub,alog,dt,myHead,RealHeads);
+    ub.GetWithOffset<float>(136,MetadataUb+128).SetValue(128,0.0F);
+    ub.GetWithOffset<float>(136,MetadataUb+2*KiB+128).SetValue(128,0.0F);
+    AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+    AscendC::GlobalTensor<float> ggPref,bgPref;
+    ggPref.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(g));
+    bgPref.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(beta));
+    GM_ADDR flags=workspace+P4::Flags(Owners);
+    bool gatePrefetched=false;
+    for(uint32_t f=w,n=0;f<total;f+=stride,++n){
+        if(AscendC::ReadGmBypassDCache<int32_t>(stopPtr)!=0)break;
+        const uint32_t local=f/activeCount,bank=n&1U;
+        const uint32_t realLocal=cp.lLeft+local;
+        const uint32_t token=seqBegin+32U*realLocal;
+        const uint32_t rem=seqEnd-token;
+        const uint32_t rows=rem<32U ? rem:32U;
+        const Job j{myHead,0U,myHead,local,cp.sMax,realLocal,token,rows};
+        bool ok=true;
+        if(local>=PcSlots){
+            for(uint32_t b=0;b<Bands;++b){
+                if(!CoreH4DenseCp::PcWaitEpochOrStop(P4::PcFreeEpochPtr(flags,2*ConsumerCount,local%PcSlots,2*(myHead*Bands+b)),local/PcSlots,stopPtr)){ok=false;break;}
+            }
+        }
+        if(!ok)break;
+        if(rows<32U){
+            P4::template PrepareJob<true,0>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower,negEig,false,true,false,nullptr,nullptr,0,nullptr,0,nullptr,0,nullptr);
+        }else{
+            P4::template PrepareJob<false,0>(ub,q,k,v,g,beta,alog,dt,workspace,j,bank,lower,negEig,gatePrefetched,true,false,nullptr,nullptr,0,nullptr,0,nullptr,0,nullptr);
+        }
+        gatePrefetched=false;
+        const bool hasNext=(f+stride<total);
+        uint32_t nextTok=0U;bool nextPrefetch=false;
+        if(hasNext){
+            const uint32_t nextLocal=(f+stride)/activeCount;
+            nextTok=seqBegin+32U*(cp.lLeft+nextLocal);
+            nextPrefetch=(seqEnd-nextTok>=32U);
+        }
+        if(!SolveOneP2(ub,workspace,myHead,local,bank,ggPref,bgPref,nextPrefetch,nextTok,myHead,stopPtr))break;
+        gatePrefetched=nextPrefetch;
+    }
+    if(gatePrefetched)AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(3);
+    AscendC::PipeBarrier<PIPE_ALL>();
+}
+#endif
+#if defined(__DAV_C220_CUBE__)
+template<uint32_t ActiveAic>
+__aicore__ inline void ConsumeCubeP1(GM_ADDR initial,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,Counts counts,const CpMeta& cp){
+    using CorePlan=FlashKdaC32Core::StaticPlan<FlashKdaC32Core::Family::H8Dense,ActiveAic>;
+    constexpr uint32_t ProducerCount=CorePlan::Producers;
+    const auto* cfg=reinterpret_cast<const __gm__ Config*>(config);
+    const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
+    const uint32_t ordinal=Repair::Group()-ProducerCount,owner=ordinal/Bands,band=ordinal%Bands;
+    const uint32_t stripe=owner/RealHeads,head=owner%RealHeads,hbIdx=head*Bands+band;
+    const uint32_t ownerChunks=(stripe==0U) ? counts.first:counts.second;
+    Cursor cursor{0U,0U};
+    __gm__ uint32_t* stripeBits=P4::StripeBitsPtr(workspace,config);
+    uint32_t stripeMask[4];
+    P4::LoadStripeMask(workspace,config,uint32_t(cfg->sequences),stripeMask);
+    GM_ADDR flags=workspace+P4::Flags(Owners);
+    AscendC::TPipe pipe;
+    AscendC::GlobalTensor<bfloat16_t> record,out,zeroSeed;
+    out.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(output));
+    zeroSeed.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+P4::Identity(Owners)));
+    AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;
+    AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
+    pipe.InitBuffer(l1,144*KiB);pipe.InitBuffer(l0a,64*KiB);pipe.InitBuffer(l0b,56*KiB);pipe.InitBuffer(l0c,128*KiB);
+    auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
+    ConsumeCubePipeEvents ev;ev.Init(pipe);
+    AscendC::TEventID ckptFix=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
+    LoadProjectState128(nz[48*KiB/2],zeroSeed);
+    AscendC::GlobalTensor<bfloat16_t> identity;identity.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+P4::Identity(Owners)+32*KiB));
+    LoadProjectFactor32<32>(nz[28*KiB/2],identity);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+    BulkLeft<32,32>(aa[28*KiB/2],nz[28*KiB/2]);
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+    ev.Prime();
+    uint32_t nextCkptIdx=0U;
+    for(uint32_t local=0;local<ownerChunks;++local){
+        Job job{head,stripe,owner,local,0,0,0,0};
+        job=LocateCp(job,cu,uint32_t(cfg->sequences),cursor,stripeBits,stripeMask,cp);
+        const bool isCpSeg=(stripe==1U && local>=cp.origC1);
+        const uint32_t segLocal=isCpSeg ? (local-cp.origC1):0U;
+        const bool reset=isCpSeg ? (segLocal==0U):(job.realLocal==0U);
+        const bool isWarmup=isCpSeg && (segLocal<cp.warm);
+        const bool isHMid=(stripe==0U && job.sequence==cp.sMax && job.realLocal+1U==cp.lLeft);
+        const bool sequenceEnd=isHMid ? false:(job.token+job.rows==uint32_t(boundaries[job.sequence+1]));
+        const uint32_t slot=local%PcSlots,epoch=local/PcSlots+1U;
+        GM_ADDR rec=workspace+uint64_t(owner)*HeadBytes+slot*RecordBytes;
+        record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
+        PcWaitEpochBackoff(P4::PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*owner),epoch);
+        const uint32_t oldH=(80+32*(local&1U))*KiB/2,newH=(112-32*(local&1U))*KiB/2;
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        LoadProjectFactor32(nz,record[KplusP/2]);
+        AscendC::Nd2NzParams bv{};bv.ndNum=1;bv.nValue=32;bv.dValue=Columns;bv.srcDValue=128;bv.dstNzNStride=1;bv.dstNzC0Stride=32;
+        AscendC::DataCopy(nz[36*KiB/2],record[Ccorr/2+band*Columns],bv);
+        if(reset){
+            if(local>0U)AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(ev.hResetFree));
+            if(cfg->hasInitial && !isCpSeg)FlashKdaC32StateIO::LoadSeedBand<Columns>(nz[oldH],initial,job.sequence,RealHeads,head,band);
+            else LoadProjectState128<Columns>(nz[oldH],zeroSeed);
+        }
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
+        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
+        AscendC::DataCopyParams diag{8,16,0,128};AscendC::DataCopy(nz[48*KiB/2],record[State/2],diag);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        BulkLeft<32,128>(aa,nz);
+        BulkRight<32,Columns>(bb[48*KiB/2],nz[36*KiB/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
+        BulkRight<128,Columns>(bb,nz[oldH]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
+        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[48*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        auto cpP=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cpP.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cpP);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);
+        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);
+        BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        mm.m=32;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
+        mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
+        PcWaitEpochBackoff(P4::PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*owner),epoch);
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
+        AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
+        AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
+        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);
+        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[48*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));
+        auto y=AscendC::FixpipeParamsV220(Columns,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[48*KiB/4],y);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));
+        BulkRight<32,Columns>(bb[40*KiB/2],nz[40*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));
+        mm.m=128;mm.cmatrixInitVal=false;AscendC::Mmad(cc[64*KiB/4],aa[16*KiB/2],bb[40*KiB/2],mm);
+        mm.m=32;AscendC::Mmad(cc,aa[26*KiB/2],bb[40*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));
+        auto h=AscendC::FixpipeParamsV220(Columns,128,128,128,false);h.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,AscendC::CFG_NZ>(nz[newH],cc[64*KiB/4],h);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
+        if(local+1U<ownerChunks && (sequenceEnd || isHMid))AscendC::SetFlag<AscendC::HardEvent::FIX_MTE2>(static_cast<event_t>(ev.hResetFree));
+        bool signalMid=false,signalCkpt0=false;
+        if(isHMid){
+            AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(CoreH4DenseCp::HMidAddr(workspace,hbIdx)));
+            auto hg=h;hg.dstStride=Columns;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
+            AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ckptFix));
+            signalMid=true;
+        }else if(isCpSeg){
+            if(segLocal+1U==cp.warm){
+                AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(CoreH4DenseCp::HCkptAddr(workspace,0U,hbIdx)));
+                auto hg=h;hg.dstStride=Columns;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
+                AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ckptFix));
+                signalCkpt0=true;
+            }else if(segLocal>=cp.warm && !sequenceEnd){
+                const uint32_t rel=segLocal-cp.warm+1U;
+                if(nextCkptIdx<NumP2Ckpts && rel==CoreH4DenseCp::P2CkptRel(nextCkptIdx)){
+                    AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(CoreH4DenseCp::HCkptAddr(workspace,nextCkptIdx+1U,hbIdx)));
+                    auto hg=h;hg.dstStride=Columns;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
+                    ++nextCkptIdx;
+                }
+            }
+        }
+        if(cfg->exportState && sequenceEnd){
+            AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(final+((uint64_t(job.sequence)*RealHeads+head)*16384+band*Columns)*sizeof(bfloat16_t)));
+            auto hg=h;hg.dstStride=128;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
+        }
+        if(!isWarmup){
+            auto o=AscendC::FixpipeParamsV220(Columns,job.rows,32,RealHeads*128,false);o.quantPre=QuantMode_t::F322BF16;
+            AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(out[(uint64_t(job.token)*RealHeads+head)*128+band*Columns],cc,o);
+        }
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
+        AscendC::WriteGmBypassDCache<int32_t>(P4::PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
+        if(signalMid){
+            AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ckptFix));
+            AscendC::WriteGmBypassDCache<int32_t>(CoreH4DenseCp::MidReadyPtr(workspace,hbIdx),1);
+            AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        }else if(signalCkpt0){
+            AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ckptFix));
+            AscendC::WriteGmBypassDCache<int32_t>(CoreH4DenseCp::Ckpt0ReadyPtr(workspace,hbIdx),1);
+            AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        }else if((local&3U)==3U || local+1U==ownerChunks){
+            AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        }
+    }
+    ev.Drain();
+    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(ckptFix);
+    ev.Release(pipe);
+}
+template<uint32_t ActiveAic>
+__aicore__ inline void ConsumeCubeP2(GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR config,GM_ADDR cu,
+    const CpMeta& cp,uint32_t activeMask){
+    using CorePlan=FlashKdaC32Core::StaticPlan<FlashKdaC32Core::Family::H8Dense,ActiveAic>;
+    constexpr uint32_t ProducerCount=CorePlan::Producers;
+    const uint32_t ordinal=Repair::Group()-ProducerCount;
+    if(ordinal>=8U)return;
+    const uint32_t head=ordinal/Bands,band=ordinal%Bands;
+    if((activeMask&(1U<<head))==0U)return;
+    const auto* cfg=reinterpret_cast<const __gm__ Config*>(config);
+    const auto* boundaries=reinterpret_cast<const __gm__ int64_t*>(cu);
+    const uint32_t seqBegin=uint32_t(boundaries[cp.sMax]),seqEnd=uint32_t(boundaries[cp.sMax+1]);
+    GM_ADDR flags=workspace+P4::Flags(Owners);
+    __gm__ int32_t* stopPtr=CoreH4DenseCp::HeadConvPtr(workspace,head);
+    AscendC::TPipe pipe;
+    AscendC::GlobalTensor<bfloat16_t> prevState,record,out;
+    prevState.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(CoreH4DenseCp::HMidAddr(workspace,ordinal)));
+    out.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(output));
+    AscendC::TBuf<AscendC::TPosition::A1> l1;AscendC::TBuf<AscendC::TPosition::A2> l0a;
+    AscendC::TBuf<AscendC::TPosition::B2> l0b;AscendC::TBuf<AscendC::TPosition::CO1> l0c;
+    pipe.InitBuffer(l1,144*KiB);pipe.InitBuffer(l0a,64*KiB);pipe.InitBuffer(l0b,56*KiB);pipe.InitBuffer(l0c,128*KiB);
+    auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
+    ConsumeCubePipeEvents ev;ev.Init(pipe);
+    AscendC::TEventID ckptFix=pipe.AllocEventID<AscendC::HardEvent::FIX_S>();
+    LoadProjectState128<Columns>(nz[80*KiB/2],prevState);
+    AscendC::GlobalTensor<bfloat16_t> zero;zero.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+P4::Identity(Owners)));
+    LoadProjectState128(nz[48*KiB/2],zero);
+    AscendC::GlobalTensor<bfloat16_t> identity;identity.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(workspace+P4::Identity(Owners)+32*KiB));
+    LoadProjectFactor32<32>(nz[28*KiB/2],identity);
+    AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+    BulkLeft<32,32>(aa[28*KiB/2],nz[28*KiB/2]);
+    AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+    ev.Prime();
+    uint32_t nextCkptIdx=0U;
+    for(uint32_t local=0;local<cp.lRight;++local){
+        if(local>=16U && (local&15U)==0U && AscendC::ReadGmBypassDCache<int32_t>(stopPtr)!=0)break;
+        const uint32_t token=seqBegin+32U*(cp.lLeft+local);
+        const uint32_t rem=seqEnd-token;
+        const uint32_t outputRows=rem<32U ? rem:32U;
+        const uint32_t slot=local%PcSlots,epoch=local/PcSlots+1U;
+        GM_ADDR rec=workspace+uint64_t(head)*HeadBytes+slot*RecordBytes;
+        record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));
+        if(!CoreH4DenseCp::PcWaitEpochBackoffOrStop(P4::PcFactorEpochPtr(flags,2*ConsumerCount,slot,2*head),epoch,stopPtr))break;
+        const uint32_t oldH=(80+32*(local&1U))*KiB/2,newH=(112-32*(local&1U))*KiB/2;
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        LoadProjectFactor32(nz,record[KplusP/2]);
+        AscendC::Nd2NzParams bv{};bv.ndNum=1;bv.nValue=32;bv.dValue=Columns;bv.srcDValue=128;bv.dstNzNStride=1;bv.dstNzC0Stride=32;
+        AscendC::DataCopy(nz[36*KiB/2],record[Ccorr/2+band*Columns],bv);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        LoadProjectFactor32(nz[8*KiB/2],record[QplusP/2]);
+        LoadProjectFactor32(nz[16*KiB/2],record[KresP/2]);
+        AscendC::DataCopyParams diag{8,16,0,128};AscendC::DataCopy(nz[48*KiB/2],record[State/2],diag);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm1));
+        AscendC::WaitFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        BulkLeft<32,128>(aa,nz);
+        BulkRight<32,Columns>(bb[48*KiB/2],nz[36*KiB/2]);
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
+        BulkRight<128,Columns>(bb,nz[oldH]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load1));
+        AscendC::MmadParams mm{};mm.m=32;mm.n=Columns;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc[32*KiB/4],aa,bb,mm);
+        mm.k=32;mm.cmatrixInitVal=false;AscendC::Mmad(cc[32*KiB/4],aa[28*KiB/2],bb[48*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.dFix));
+        auto cpP=AscendC::FixpipeParamsV220(Columns,32,32,32,false);cpP.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[32*KiB/2],cc[32*KiB/4],cpP);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gmQG));
+        BulkLeft<32,128>(aa[8*KiB/2],nz[8*KiB/2]);
+        BulkDeltaLeft(aa[16*KiB/2],nz[16*KiB/2]);
+        BulkLeft<128,128>(aa[32*KiB/2],nz[48*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free1));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadQG));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        mm.m=32;mm.k=128;mm.cmatrixInitVal=true;
+        AscendC::Mmad(cc,aa[8*KiB/2],bb,mm);
+        mm.m=128;AscendC::Mmad(cc[64*KiB/4],aa[32*KiB/2],bb,mm);
+        if(!CoreH4DenseCp::PcWaitEpochBackoffOrStop(P4::PcSolveEpochPtr(flags,2*ConsumerCount,slot,2*head),epoch,stopPtr)){
+            AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+            AscendC::PipeBarrier<PIPE_ALL>();
+            AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+            AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
+            AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+            break;
+        }
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
+        AscendC::Nd2NzParams ma{};ma.ndNum=1;ma.nValue=32;ma.dValue=32;ma.srcDValue=32;ma.dstNzNStride=1;ma.dstNzC0Stride=32;
+        AscendC::DataCopy(nz[24*KiB/2],record[MA/2],ma);AscendC::DataCopy(nz[26*KiB/2],record[MA/2+1024],ma);
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_MTE1>(static_cast<event_t>(ev.gm2));
+        AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.dReady));
+        BulkLeft<32,32>(aa[24*KiB/2],nz[24*KiB/2]);
+        BulkLeft<32,32>(aa[26*KiB/2],nz[26*KiB/2]);
+        BulkRight<32,Columns>(bb[32*KiB/2],nz[32*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_MTE2>(static_cast<event_t>(ev.l1Free2));
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.load2));
+        mm.m=32;mm.k=32;mm.cmatrixInitVal=true;AscendC::Mmad(cc[48*KiB/4],aa[24*KiB/2],bb[32*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.yFix));
+        auto y=AscendC::FixpipeParamsV220(Columns,32,32,32,false);y.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,YNzOutput>(nz[40*KiB/2],cc[48*KiB/4],y);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));AscendC::WaitFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.yReady));
+        BulkRight<32,Columns>(bb[40*KiB/2],nz[40*KiB/2]);
+        AscendC::SetFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));AscendC::WaitFlag<AscendC::HardEvent::MTE1_M>(static_cast<event_t>(ev.loadY));
+        mm.m=128;mm.cmatrixInitVal=false;AscendC::Mmad(cc[64*KiB/4],aa[16*KiB/2],bb[40*KiB/2],mm);
+        mm.m=32;AscendC::Mmad(cc,aa[26*KiB/2],bb[40*KiB/2],mm);
+        AscendC::SetFlag<AscendC::HardEvent::M_MTE1>(static_cast<event_t>(ev.l0Free));
+        AscendC::SetFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));AscendC::WaitFlag<AscendC::HardEvent::M_FIX>(static_cast<event_t>(ev.hoFix));
+        auto h=AscendC::FixpipeParamsV220(Columns,128,128,128,false);h.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,AscendC::CFG_NZ>(nz[newH],cc[64*KiB/4],h);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_MTE1>(static_cast<event_t>(ev.hReady));
+        bool signalP2Ckpt=false;
+        if(local+1U==cp.lRight){
+            if(cfg->exportState){
+                AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(final+((uint64_t(cp.sMax)*RealHeads+head)*16384+band*Columns)*sizeof(bfloat16_t)));
+                auto hg=h;hg.dstStride=128;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
+            }
+        }else if(nextCkptIdx<NumP2Ckpts && local+1U==CoreH4DenseCp::P2CkptRel(nextCkptIdx)){
+            if(nextCkptIdx>=2U)CoreH4DenseCp::PcWaitEpochOrStop(CoreH4DenseCp::WatcherAckPtr(workspace,ordinal),nextCkptIdx-1U,stopPtr);
+            AscendC::GlobalTensor<bfloat16_t> aux;aux.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(CoreH4DenseCp::HCurAddr(workspace,nextCkptIdx&1U,ordinal)));
+            auto hg=h;hg.dstStride=Columns;AscendC::Fixpipe<bfloat16_t,float,DeltaNdOutput>(aux,cc[64*KiB/4],hg);
+            AscendC::SetFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ckptFix));
+            signalP2Ckpt=true;
+        }
+        auto o=AscendC::FixpipeParamsV220(Columns,outputRows,32,RealHeads*128,false);o.quantPre=QuantMode_t::F322BF16;
+        AscendC::Fixpipe<bfloat16_t,float,ProjectNdOutput>(out[(uint64_t(token)*RealHeads+head)*128+band*Columns],cc,o);
+        AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
+        AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
+        AscendC::WriteGmBypassDCache<int32_t>(P4::PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
+        if(signalP2Ckpt){
+            AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ckptFix));
+            AscendC::WriteGmBypassDCache<int32_t>(CoreH4DenseCp::P2ReadyPtr(workspace,ordinal),int32_t(nextCkptIdx+1U));
+            AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+            ++nextCkptIdx;
+        }else if((local&3U)==3U || local+1U==cp.lRight){
+            AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        }
+    }
+    ev.Drain();
+    AscendC::WriteGmBypassDCache<int32_t>(CoreH4DenseCp::P2FinishedPtr(workspace,ordinal),1);
+    AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+    pipe.ReleaseEventID<AscendC::HardEvent::FIX_S>(ckptFix);
+    ev.Release(pipe);
+}
+#endif
+template<uint32_t ActiveAic>
+__aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,GM_ADDR alog,GM_ADDR dt,
+    GM_ADDR initial,GM_ADDR cu,GM_ADDR workspace,GM_ADDR output,GM_ADDR final,GM_ADDR publicFinal,GM_ADDR config,float lower){
+    using CorePlan=FlashKdaC32Core::StaticPlan<FlashKdaC32Core::Family::H8Dense,ActiveAic>;
+    constexpr uint32_t ProducerCount=CorePlan::Producers;
+    const auto* packet=reinterpret_cast<const __gm__ Config*>(config);
+    const uint32_t group=Repair::Group();
+    CoreH8CubeCorrTail::Initialize<ActiveAic>(workspace,Owners);
+#if defined(__DAV_C220_VEC__)
+    const uint32_t wid=2U*group+AscendC::GetSubBlockIdx();
+    CoreH4DenseCp::InitSyncFlags(workspace,wid);
+    CountSequencesCp(workspace,config,cu);
+#endif
+    AscendC::SyncAll<false>();
+    const Counts counts=P4::ReadCounts(workspace,config);
+    const CpMeta cp=ReadCpMeta(workspace,config);
+    const bool valid=packet->heads==RealHeads && packet->sequences>0 && cu!=nullptr && counts.first+counts.second>0;
+    if(valid){
+#if defined(__DAV_C220_VEC__)
+        ProduceVectorP1AndCheck0<ActiveAic>(q,k,v,g,beta,alog,dt,cu,workspace,config,counts,cp,lower);
+#elif defined(__DAV_C220_CUBE__)
+        if(group<ProducerCount)P4::template ProduceScoreCube<ActiveAic>(workspace,counts);
+        else ConsumeCubeP1<ActiveAic>(initial,workspace,output,final,config,cu,counts,cp);
+#endif
+    }
+    AscendC::SyncAll<false>();
+    if(valid){
+        const uint32_t activeMask=CoreH4DenseCp::ReadActiveMask(workspace);
+        if(activeMask!=0U && cp.lRight>0U){
+#if defined(__DAV_C220_VEC__)
+            CoreH4DenseCp::ResetOwners03Flags(workspace,wid);
+#endif
+            AscendC::SyncAll<false>();
+            uint32_t activeHeads[RealHeads]={0,0,0,0},activeCount=0U;
+            for(uint32_t h=0;h<RealHeads;++h)if((activeMask&(1U<<h))!=0U)activeHeads[activeCount++]=h;
+#if defined(__DAV_C220_CUBE__)
+            if(group<ProducerCount)CoreH4DenseCp::ProduceScoreCubeP2<ActiveAic>(workspace,cp.lRight,activeHeads,activeCount,activeMask);
+            else ConsumeCubeP2<ActiveAic>(workspace,output,final,config,cu,cp,activeMask);
+#elif defined(__DAV_C220_VEC__)
+            ProduceVectorP2<ActiveAic>(q,k,v,g,beta,alog,dt,cu,workspace,cp,activeHeads,activeCount,activeMask,wid,lower);
+#endif
+            AscendC::SyncAll<false>();
+        }
+#if defined(__DAV_C220_VEC__)
+        if(packet->exportState)P4::template ExportCanonical<ActiveAic>(final,publicFinal,config);
+#endif
+    }
+}
+} // namespace KdaForward::Arch22::Chunk32::CoreH4PersistentCp
+
 namespace FlashKdaC32 {
 namespace H4Dense = KdaForward::Arch22::Chunk32::CoreH4CubeCorr;
 namespace H8Dense = KdaForward::Arch22::Chunk32::CoreH8CubeCorr;
@@ -2977,5 +3650,6 @@ namespace H8DenseTail = KdaForward::Arch22::Chunk32::CoreH8CubeCorrTail;
 using H4Persistent = KdaForward::Arch22::Chunk32::Persistent<4>;
 using H8Persistent = KdaForward::Arch22::Chunk32::Persistent<8>;
 namespace H4DenseCp = KdaForward::Arch22::Chunk32::CoreH4DenseCp;
+namespace H4PersistentCp = KdaForward::Arch22::Chunk32::CoreH4PersistentCp;
 } // namespace FlashKdaC32
 

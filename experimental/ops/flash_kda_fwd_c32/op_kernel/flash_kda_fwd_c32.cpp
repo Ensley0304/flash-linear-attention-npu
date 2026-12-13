@@ -12,11 +12,11 @@ __global__ __aicore__ void flash_kda_fwd_c32(
     GM_ADDR dt,GM_ADDR initial,GM_ADDR cu,GM_ADDR chunkIndices,GM_ADDR output,GM_ADDR final,GM_ADDR workspace,GM_ADDR tiling)
 {
     KERNEL_TASK_TYPE_DEFAULT(KERNEL_TYPE_MIX_AIC_1_2);
-    static_assert(NATIVE_VARIANT>=1 && NATIVE_VARIANT<=7);
+    static_assert(NATIVE_VARIANT>=1 && NATIVE_VARIANT<=8);
     static_assert(ACTIVE_AIC==20 || ACTIVE_AIC==24);
 #if defined(__NPU_ARCH__) && __NPU_ARCH__ == 2201
     (void)chunkIndices;
-    constexpr bool IsPersistent=(NATIVE_VARIANT==5 || NATIVE_VARIANT==6);
+    constexpr bool IsPersistent=(NATIVE_VARIANT==5 || NATIVE_VARIANT==6 || NATIVE_VARIANT==8);
     GM_ADDR userWorkspace=AscendC::GetUserWorkspace(workspace);
     const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(tiling);
     if(packet->state.version!=FlashKdaC32Core::StateIOVersion || packet->metadataVersion!=(IsPersistent ? 2:1))return;
@@ -45,6 +45,8 @@ __global__ __aicore__ void flash_kda_fwd_c32(
         FlashKdaC32::H8Persistent::Run<ACTIVE_AIC>(q,k,v,g,beta,alog,dt,seed,cu,userWorkspace,output,stateOutput,final,tiling,lower);
     } else if constexpr(NATIVE_VARIANT==7) {
         FlashKdaC32::H4DenseCp::Run<ACTIVE_AIC>(q,k,v,g,beta,alog,dt,seed,userWorkspace,output,stateOutput,tiling,tiling+48,lower);
+    } else if constexpr(NATIVE_VARIANT==8) {
+        FlashKdaC32::H4PersistentCp::Run<ACTIVE_AIC>(q,k,v,g,beta,alog,dt,seed,cu,userWorkspace,output,stateOutput,final,tiling,lower);
     }
 
     if constexpr(!IsPersistent) if(packet->exportState && packet->state.valueFirst) {

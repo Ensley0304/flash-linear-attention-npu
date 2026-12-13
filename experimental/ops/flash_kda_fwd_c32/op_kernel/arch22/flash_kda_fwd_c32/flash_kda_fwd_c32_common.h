@@ -94,11 +94,59 @@ static_assert(BaseBytes%512ULL==0 && WorkspaceBytes%512ULL==0);
 inline bool ShouldUseCp(uint64_t tokens,float lower) {
     return tokens>=MinTokens && (tokens%32ULL)==0 && lower<=MaxLower;
 }
+struct VarlenSplit {
+    bool useCp;
+    uint32_t sMax,lLeft,warm,lRight,s1Start,c0,c1,origC1;
+};
+inline VarlenSplit PlanVarlenCp(const int64_t* cu,size_t cuSize,float lower) {
+    VarlenSplit out{};
+    if(cu==nullptr || cuSize<3 || lower>-4.0F)return out;
+    const size_t sequences=cuSize-1;
+    if(sequences>128)return out;
+    uint32_t seqChunks[128],counts[2]={0U,0U};
+    uint8_t used[128];
+    uint32_t sMax=0U,lMax=0U;
+    for(size_t s=0;s<sequences;++s) {
+        const uint64_t n=uint64_t(cu[s+1]-cu[s]);
+        const uint32_t c=uint32_t(n/32ULL+(n%32ULL!=0ULL));
+        seqChunks[s]=c;used[s]=0;
+        if(c>lMax){lMax=c;sMax=uint32_t(s);}
+    }
+    for(size_t step=0;step<sequences;++step) {
+        uint32_t best=0U,bestLen=0U;
+        for(size_t s=0;s<sequences;++s) {
+            if(!used[s] && seqChunks[s]>bestLen){bestLen=seqChunks[s];best=uint32_t(s);}
+        }
+        used[best]=1;
+        const uint32_t stripe=counts[0]<=counts[1] ? 0U:1U;
+        counts[stripe]+=bestLen;
+    }
+    if(counts[0]<=counts[1] || lMax<1024U)return out;
+    const uint32_t imb=counts[0]-counts[1];
+    if(imb<1024U)return out;
+    const uint32_t totalChunks=counts[0]+counts[1];
+    const uint32_t capHalf=imb/2U;
+    const uint32_t target=(totalChunks/8U)<capHalf ? (totalChunks/8U):capHalf;
+    const uint32_t rawWarm=target&~15U;
+    const uint32_t warm=rawWarm<64U ? 64U:(rawWarm>384U ? 384U:rawWarm);
+    if(imb<=warm)return out;
+    const uint32_t lRight=(imb-warm)/2U;
+    if(lRight<64U || lMax<=lRight+warm+64U)return out;
+    if(29ULL*uint64_t(imb)<47ULL*uint64_t(warm)+5000ULL)return out;
+    const uint32_t lLeft=lMax-lRight;
+    out.useCp=true;
+    out.sMax=sMax;out.lLeft=lLeft;out.warm=warm;out.lRight=lRight;
+    out.s1Start=lLeft-warm;
+    out.c0=counts[0]-lRight;
+    out.c1=counts[1]+warm+lRight;
+    out.origC1=counts[1];
+    return out;
+}
 } // namespace FlashKdaC32Cp
 
 namespace FlashKdaC32Plan {
 enum class Variant : uint32_t {
-    None=0, H4Dense=1, H8Dense=2, H4DenseTail=3, H8DenseTail=4, H4Persistent=5, H8Persistent=6, H4DenseCp=7
+    None=0, H4Dense=1, H8Dense=2, H4DenseTail=3, H8DenseTail=4, H4Persistent=5, H8Persistent=6, H4DenseCp=7, H4PersistentCp=8
 };
 
 struct Config {
@@ -133,7 +181,8 @@ inline uint64_t WorkspaceBytes(Variant variant)
         case Variant::H8DenseTail:  return FlashKdaC32Tail::Layout<8,1,26954752>::Bytes;
         case Variant::H4Persistent:
         case Variant::H8Persistent: return 26954752+512;
-        case Variant::H4DenseCp:    return FlashKdaC32Cp::WorkspaceBytes;
+        case Variant::H4DenseCp:      return FlashKdaC32Cp::WorkspaceBytes;
+        case Variant::H4PersistentCp: return FlashKdaC32Cp::WorkspaceBytes+512;
         default: return 0;
     }
 }
@@ -142,7 +191,8 @@ inline bool MakeConfig(Variant variant,uint64_t tokens,uint64_t heads,
     const int64_t* cu,size_t size,Config& config)
 {
     const Variant base=Select(tokens,heads,cu,size);
-    const bool cpMatch=(variant==Variant::H4DenseCp && base==Variant::H4Dense && tokens>=FlashKdaC32Cp::MinTokens);
+    const bool cpMatch=(variant==Variant::H4DenseCp && base==Variant::H4Dense && tokens>=FlashKdaC32Cp::MinTokens) ||
+                       (variant==Variant::H4PersistentCp && base==Variant::H4Persistent);
     if (variant==Variant::None || (base!=variant && !cpMatch)) return false;
     config={heads,FlashKdaC32Tail::Ceil32(tokens),0,0,0,size ? size-1:1,{0,static_cast<int64_t>(tokens),0,0}};
     if(size) {

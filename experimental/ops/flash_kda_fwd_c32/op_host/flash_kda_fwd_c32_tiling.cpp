@@ -103,6 +103,8 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
     const float lower=*context->GetAttrs()->GetAttrPointer<float>(3);
     if(variant==FlashKdaC32Plan::Variant::H4Dense && FlashKdaC32Cp::ShouldUseCp(uint64_t(tokens),lower)) {
         variant=FlashKdaC32Plan::Variant::H4DenseCp;
+    } else if(variant==FlashKdaC32Plan::Variant::H4Persistent && FlashKdaC32Cp::PlanVarlenCp(values[0],counts[0],lower).useCp) {
+        variant=FlashKdaC32Plan::Variant::H4PersistentCp;
     }
     if(context->GetPlatformInfo()==nullptr) {
         OP_LOGE_WITH_INVALID_INPUT(context->GetNodeName(),"platform info");return ge::GRAPH_FAILED;
@@ -146,11 +148,11 @@ static ge::graphStatus Tiling(gert::TilingContext* context) {
     packet.state={FlashKdaC32Core::StateIOVersion,uint64_t(*stateVFirst),0,0};
     std::memcpy(&packet.lowerBits,&lower,sizeof(lower));
     packet.metadataVersion=1;
-    const bool persistent=variant==FlashKdaC32Plan::Variant::H4Persistent || variant==FlashKdaC32Plan::Variant::H8Persistent;
+    const bool persistent=variant==FlashKdaC32Plan::Variant::H4Persistent || variant==FlashKdaC32Plan::Variant::H8Persistent || variant==FlashKdaC32Plan::Variant::H4PersistentCp;
     if(persistent) {
         packet.metadataVersion=2;
         packet.countsOffset=FlashKdaC32Plan::WorkspaceBytes(variant)-512;
-        if(variant==FlashKdaC32Plan::Variant::H4Persistent) {
+        if(variant==FlashKdaC32Plan::Variant::H4Persistent || variant==FlashKdaC32Plan::Variant::H4PersistentCp) {
             const uint64_t maskBytes=FlashKdaC32Tail::Align512((sequences+7)/8);
             userBytes=packet.countsOffset+512+maskBytes;
         }
