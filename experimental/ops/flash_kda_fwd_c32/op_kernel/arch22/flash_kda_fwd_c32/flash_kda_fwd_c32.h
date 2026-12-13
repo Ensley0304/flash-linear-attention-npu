@@ -2147,10 +2147,12 @@ static __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADD
         else ConsumeCube<ActiveAic>(v,initial,workspace,output,final,config,cu,counts);
 #endif
     }
-    AscendC::SyncAll<false>();
+    if(valid && packet->exportState) {
+        AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)
-    if(valid && packet->exportState)ExportCanonical<ActiveAic>(final,publicFinal,config);
+        ExportCanonical<ActiveAic>(final,publicFinal,config);
 #endif
+    }
 }
 };
 } // namespace KdaForward::Arch22::Chunk32
@@ -2174,7 +2176,9 @@ __aicore__ inline uint32_t P2CkptRel(uint32_t c){
 }
 struct Split {uint32_t warm,mid,s1Start,c0,c1;};
 __aicore__ inline Split ComputeSplit(uint32_t chunks){
-    const uint32_t warm=(chunks>=256U)?64U:(chunks/4U);
+    const uint32_t rawWarm=(chunks/8U)&~15U;
+    const uint32_t clampedWarm=rawWarm<64U ? 64U:(rawWarm>384U ? 384U:rawWarm);
+    const uint32_t warm=(chunks>=256U)?clampedWarm:(chunks/4U);
     const uint32_t mid=(chunks+warm)/2U;
     const uint32_t s1Start=mid-warm;
     return {warm,mid,s1Start,mid,chunks-s1Start};
@@ -2373,15 +2377,17 @@ __aicore__ inline void ProduceVectorP1AndCheck0(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM
     gg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(g));bg.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(beta));
     GM_ADDR flags=workspace+Flags(Owners);
     const uint32_t total=RealHeads*(sp.c0+sp.c1);
-    const bool deferSolve=(sp.c0==sp.c1);
+    const uint32_t minC=sp.c0<sp.c1 ? sp.c0:sp.c1;
+    const uint32_t balancedLimit=RealHeads*2U*minC;
     bool hasPrev=false,gatePrefetched=false,mte3Pending=false;JobP1 prevJ{};uint32_t prevBank=0;
     __gm__ int32_t* defFP=nullptr,*defGP=nullptr,*defSP=nullptr;int32_t defFE=0,defSE=0;
     for(uint32_t f=worker,n=0;f<total;f+=SupplyCount,++n){
+        const bool curDefer=(f<balancedLimit);
         const JobP1 j=DecodeP1(f,sp);const uint32_t bank=n&1U;
         if(j.local>=PcSlots)for(uint32_t b=0;b<Bands;++b)PcWaitEpoch(PcFreeEpochPtr(flags,2*ConsumerCount,j.local%PcSlots,2*(j.owner*Bands+b)),j.local/PcSlots);
-        const bool publishNow=!(deferSolve && hasPrev);
+        const bool publishNow=!(curDefer && hasPrev);
         __gm__ int32_t* pSD=nullptr;int32_t pSE=0;GM_ADDR pSGm=nullptr;
-        if(deferSolve && hasPrev){
+        if(curDefer && hasPrev){
             const uint32_t pSlot=prevJ.local%PcSlots;
             pSD=PcSolveEpochPtr(flags,2*ConsumerCount,pSlot,2*prevJ.owner+1);
             pSE=int32_t(prevJ.local/PcSlots+1U);
@@ -2390,14 +2396,16 @@ __aicore__ inline void ProduceVectorP1AndCheck0(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM
         const bool scorePref=PrepareOneP1(ub,qg,kg,vg,gg,bg,workspace,j,bank,lower,negEig,gatePrefetched,publishNow,
             mte3Pending,defFP,defGP,defFE,defSP,defSE,pSD,pSE,pSGm);
         mte3Pending=false;defFP=nullptr;defGP=nullptr;defSP=nullptr;
-        const bool hasNext=(f+SupplyCount<total);
+        const uint32_t nf=f+SupplyCount;
+        const bool hasNext=(nf<total);
         uint32_t nextTok=0,nextHead=0;
-        if(hasNext){const JobP1 nj=DecodeP1(f+SupplyCount,sp);nextTok=nj.chunk*32U;nextHead=nj.head;}
-        if(deferSolve){
+        if(hasNext){const JobP1 nj=DecodeP1(nf,sp);nextTok=nj.chunk*32U;nextHead=nj.head;}
+        if(curDefer){
+            const bool nextInBalanced=(hasNext && nf<balancedLimit);
             if(hasPrev){
                 const uint32_t curSlot=j.local%PcSlots,curEpoch=j.local/PcSlots+1U;
                 __gm__ int32_t* curFP=PcFactorEpochPtr(flags,2*ConsumerCount,curSlot,2*j.owner);
-                if(hasNext){
+                if(nextInBalanced){
                     const uint32_t pSlot=prevJ.local%PcSlots,pEpoch=prevJ.local/PcSlots+1U;
                     SolveOneP1(ub,workspace,prevJ,prevBank,gg,bg,true,nextTok,nextHead,nullptr,0,true,false,scorePref);
                     mte3Pending=true;defFP=curFP;defFE=int32_t(curEpoch);
@@ -2405,17 +2413,23 @@ __aicore__ inline void ProduceVectorP1AndCheck0(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM
                 }else{
                     SolveOneP1(ub,workspace,prevJ,prevBank,gg,bg,false,0,0,curFP,int32_t(curEpoch),false,false,scorePref);
                 }
-                gatePrefetched=hasNext;
+                gatePrefetched=nextInBalanced;
             }else{
                 gatePrefetched=false;
             }
-            prevJ=j;prevBank=bank;hasPrev=true;
+            if(hasNext && !nextInBalanced){
+                SolveOneP1(ub,workspace,j,bank,gg,bg,true,nextTok,nextHead,nullptr,0,false,true,false);
+                gatePrefetched=true;
+                hasPrev=false;
+            }else{
+                prevJ=j;prevBank=bank;hasPrev=true;
+            }
         }else{
             SolveOneP1(ub,workspace,j,bank,gg,bg,hasNext,nextTok,nextHead,nullptr,0,false,true,false);
             gatePrefetched=hasNext;
         }
     }
-    if(deferSolve && hasPrev)SolveOneP1(ub,workspace,prevJ,prevBank,gg,bg,false,0,0,nullptr,0,false,true,false);
+    if(hasPrev)SolveOneP1(ub,workspace,prevJ,prevBank,gg,bg,false,0,0,nullptr,0,false,true,false);
     AscendC::PipeBarrier<PIPE_ALL>();
     // Overlap Check 0 right behind Pass 1 tail (reusing already-allocated UB, zero extra SyncAll).
     if(worker<8U){
@@ -2523,11 +2537,13 @@ __aicore__ inline void ProduceScoreCubeP1(GM_ADDR workspace,Split sp){
     pipe.InitBuffer(l1,L1Bytes);pipe.InitBuffer(l0a,32*KiB);pipe.InitBuffer(l0b,32*KiB);pipe.InitBuffer(l0c,L0CBytes);
     auto nz=l1.Get<bfloat16_t>(),aa=l0a.Get<bfloat16_t>(),bb=l0b.Get<bfloat16_t>();auto cc=l0c.Get<float>();
     const uint32_t total=RealHeads*(sp.c0+sp.c1);if(Repair::Group()>=total)return;
+    const uint32_t minC=sp.c0<sp.c1 ? sp.c0:sp.c1;
+    const uint32_t balancedLimit=RealHeads*2U*minC;
     ScorePipeFused64 spipe;spipe.Init(pipe,nz,aa,bb,cc);GM_ADDR flags=workspace+Flags(Owners);
     AscendC::GlobalTensor<bfloat16_t> record;AscendC::GlobalTensor<float> score;
-    const uint32_t barrierBatch=(sp.c0==sp.c1)?4U:1U;
     bool hasPending=false;uint32_t pSlot=0,pOwner=0,pEpoch=0,pBank=0,unbarried=0;
     for(uint32_t f=Repair::Group(),n=0;f<total;f+=ProducerCount,++n){
+        const uint32_t barrierBatch=(f<balancedLimit)?4U:1U;
         const JobP1 j=DecodeP1(f,sp);const uint32_t slot=j.local%PcSlots,epoch=j.local/PcSlots+1U,b=n&1U;
         GM_ADDR rec=workspace+uint64_t(j.owner)*HeadBytes+slot*RecordBytes;
         record.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(rec));score.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(rec+Score));
