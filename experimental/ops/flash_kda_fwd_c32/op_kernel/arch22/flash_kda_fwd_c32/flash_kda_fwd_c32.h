@@ -2194,8 +2194,9 @@ __aicore__ inline JobP1 DecodeP1(uint32_t f,Split sp){
     return {head,stripe,owner,local,chunk};
 }
 // Sync flags layout (each slot 128B-aligned inside SyncFlagsOffset + 8192B):
-// [0..7]   MidReady,   [8..15]  Ckpt0Ready, [16..23] BandEq,
-// [24..31] P2Ready,    [32..39] P2Finished, [40..47] WatcherAck, [48..51] HeadConv
+// [0..7]   MidReady,   [8..15]  Ckpt0Ready, [16..23] BandEq (0=pending,1=eq,-1=neq),
+// [24..31] P2Ready,    [32..39] P2Finished, [40..47] WatcherAck, [48..51] HeadConv,
+// [52]     ActiveMaskPlus1 (0=pending, activeMask+1 when Check 0 done)
 __aicore__ inline __gm__ int32_t* SyncSlotPtr(GM_ADDR ws,uint32_t slot){
     return reinterpret_cast<__gm__ int32_t*>(ws+FlashKdaC32Cp::SyncFlagsOffset+uint64_t(slot)*128ULL);
 }
@@ -2206,6 +2207,7 @@ __aicore__ inline __gm__ int32_t* P2ReadyPtr(GM_ADDR ws,uint32_t i){return SyncS
 __aicore__ inline __gm__ int32_t* P2FinishedPtr(GM_ADDR ws,uint32_t i){return SyncSlotPtr(ws,32U+i);}
 __aicore__ inline __gm__ int32_t* WatcherAckPtr(GM_ADDR ws,uint32_t i){return SyncSlotPtr(ws,40U+i);}
 __aicore__ inline __gm__ int32_t* HeadConvPtr(GM_ADDR ws,uint32_t h){return SyncSlotPtr(ws,48U+h);}
+__aicore__ inline __gm__ int32_t* ActiveMaskPtr(GM_ADDR ws){return SyncSlotPtr(ws,52U);}
 
 __aicore__ inline GM_ADDR HMidAddr(GM_ADDR ws,uint32_t idx){
     return ws+FlashKdaC32Cp::HMidOffset+uint64_t(idx)*16ULL*KiB;
@@ -2216,14 +2218,15 @@ __aicore__ inline GM_ADDR HCurAddr(GM_ADDR ws,uint32_t slot,uint32_t idx){
 __aicore__ inline GM_ADDR HCkptAddr(GM_ADDR ws,uint32_t ckpt,uint32_t idx){
     return ws+FlashKdaC32Cp::HCkptOffset+uint64_t(ckpt)*FlashKdaC32Cp::StateBytes+uint64_t(idx)*16ULL*KiB;
 }
-__aicore__ inline uint32_t ReadActiveMask(GM_ADDR ws){
-    uint32_t mask=0U;
-    for(uint32_t h=0;h<RealHeads;++h){
-        const int32_t e0=AscendC::ReadGmBypassDCache<int32_t>(BandEqPtr(ws,2U*h));
-        const int32_t e1=AscendC::ReadGmBypassDCache<int32_t>(BandEqPtr(ws,2U*h+1U));
-        if(e0==0 || e1==0)mask|=(1U<<h);
+__aicore__ inline uint32_t WaitActiveMask(GM_ADDR ws){
+    uint64_t delay=128;
+    int32_t v=0;
+    while((v=AscendC::ReadGmBypassDCache<int32_t>(ActiveMaskPtr(ws)))<=0){
+        const uint64_t retry=AscendC::GetSystemCycle()+delay;
+        while(AscendC::GetSystemCycle()<retry){}
+        if(delay<512)delay=delay*2;
     }
-    return mask;
+    return uint32_t(v-1);
 }
 __aicore__ inline bool AllHeadsConverged(GM_ADDR ws,uint32_t activeMask){
     for(uint32_t h=0;h<RealHeads;++h){
@@ -2253,14 +2256,12 @@ __aicore__ inline bool PcWaitEpochBackoffOrStop(__gm__ int32_t* epoch,uint32_t e
 }
 #if defined(__DAV_C220_VEC__)
 __aicore__ inline void InitSyncFlags(GM_ADDR workspace,uint32_t wid){
-    if(wid<8U){
-        AscendC::WriteGmBypassDCache<int32_t>(MidReadyPtr(workspace,wid),0);
-        AscendC::WriteGmBypassDCache<int32_t>(Ckpt0ReadyPtr(workspace,wid),0);
-        AscendC::WriteGmBypassDCache<int32_t>(BandEqPtr(workspace,wid),0);
-        AscendC::WriteGmBypassDCache<int32_t>(P2ReadyPtr(workspace,wid),0);
-        AscendC::WriteGmBypassDCache<int32_t>(P2FinishedPtr(workspace,wid),0);
-        AscendC::WriteGmBypassDCache<int32_t>(WatcherAckPtr(workspace,wid),0);
-        if(wid<4U)AscendC::WriteGmBypassDCache<int32_t>(HeadConvPtr(workspace,wid),0);
+    // Use idle AIVs [2..7] during Initialize (group==0 is [0..1], consumers are [8..39]).
+    if(wid>=2U && wid<8U){
+        const uint32_t k=wid-2U;
+        for(uint32_t slot=k;slot<53U;slot+=6U){
+            AscendC::WriteGmBypassDCache<int32_t>(SyncSlotPtr(workspace,slot),0);
+        }
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
     }
 }
@@ -2297,6 +2298,30 @@ __aicore__ inline bool CompareBandExact(AscendC::TBuf<AscendC::TPosition::VECCAL
     auto words=a.ReinterpretCast<uint64_t>();
     for(uint32_t i=0;i<32U;++i)diff|=words.GetValue(i);
     return diff==0ULL;
+}
+__aicore__ inline void FinishCheck0(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,GM_ADDR workspace,uint32_t worker){
+    // Earliest-finishing AIVs [32..39] run Check 0; AIV 32 packs single-word ActiveMaskPtr.
+    if(worker>=32U && worker<40U){
+        const uint32_t hb=worker-32U;
+        PcWaitEpoch(MidReadyPtr(workspace,hb),1U);
+        PcWaitEpoch(Ckpt0ReadyPtr(workspace,hb),1U);
+        const bool eq=CompareBandExact(ub,HMidAddr(workspace,hb),HCkptAddr(workspace,0U,hb));
+        AscendC::WriteGmBypassDCache<int32_t>(BandEqPtr(workspace,hb),eq ? 1:-1);
+        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        if(hb==0U){
+            uint32_t mask=eq ? 0U:1U;
+            for(uint32_t i=1U;i<8U;++i){
+                int32_t v=0;
+                while((v=AscendC::ReadGmBypassDCache<int32_t>(BandEqPtr(workspace,i)))==0){
+                    const uint64_t retry=AscendC::GetSystemCycle()+16;
+                    while(AscendC::GetSystemCycle()<retry){}
+                }
+                if(v<0)mask|=(1U<<(i>>1));
+            }
+            AscendC::WriteGmBypassDCache<int32_t>(ActiveMaskPtr(workspace),int32_t(mask+1U));
+            AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
+        }
+    }
 }
 __aicore__ inline bool PrepareOneP1(AscendC::TBuf<AscendC::TPosition::VECCALC>& ub,
     AscendC::GlobalTensor<bfloat16_t> qg,AscendC::GlobalTensor<bfloat16_t> kg,AscendC::GlobalTensor<bfloat16_t> vg,
@@ -2430,16 +2455,7 @@ __aicore__ inline void ProduceVectorP1AndCheck0(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM
         }
     }
     if(hasPrev)SolveOneP1(ub,workspace,prevJ,prevBank,gg,bg,false,0,0,nullptr,0,false,true,false);
-    AscendC::PipeBarrier<PIPE_ALL>();
-    // Overlap Check 0 right behind Pass 1 tail (reusing already-allocated UB, zero extra SyncAll).
-    if(worker<8U){
-        PcWaitEpoch(MidReadyPtr(workspace,worker),1U);
-        PcWaitEpoch(Ckpt0ReadyPtr(workspace,worker),1U);
-        const bool eq=CompareBandExact(ub,HMidAddr(workspace,worker),HCkptAddr(workspace,0U,worker));
-        AscendC::WriteGmBypassDCache<int32_t>(BandEqPtr(workspace,worker),eq ? 1:0);
-        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-        AscendC::PipeBarrier<PIPE_ALL>();
-    }
+    FinishCheck0(ub,workspace,worker);
 }
 __aicore__ inline void WatcherP2(GM_ADDR workspace,uint32_t seg1Remain,uint32_t activeMask,uint32_t wid){
     const uint32_t head=wid/2U;
@@ -2448,7 +2464,7 @@ __aicore__ inline void WatcherP2(GM_ADDR workspace,uint32_t seg1Remain,uint32_t 
     __gm__ int32_t* p2Ready=P2ReadyPtr(workspace,wid);
     __gm__ int32_t* p2Fin=P2FinishedPtr(workspace,wid);
     __gm__ int32_t* headConv=HeadConvPtr(workspace,head);
-    bool myEq=(AscendC::ReadGmBypassDCache<int32_t>(BandEqPtr(workspace,wid))!=0);
+    bool myEq=(AscendC::ReadGmBypassDCache<int32_t>(BandEqPtr(workspace,wid))>0);
     for(uint32_t c=0;c<NumP2Ckpts && P2CkptRel(c)<seg1Remain;++c){
         while(AscendC::ReadGmBypassDCache<int32_t>(p2Ready)<int32_t(c+1U)){
             if(AscendC::ReadGmBypassDCache<int32_t>(headConv)!=0 || AscendC::ReadGmBypassDCache<int32_t>(p2Fin)!=0)return;
@@ -2465,7 +2481,7 @@ __aicore__ inline void WatcherP2(GM_ADDR workspace,uint32_t seg1Remain,uint32_t 
         }
         AscendC::WriteGmBypassDCache<int32_t>(WatcherAckPtr(workspace,wid),int32_t(c+1U));
         AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-        if(myEq && AscendC::ReadGmBypassDCache<int32_t>(BandEqPtr(workspace,wid^1U))!=0){
+        if(myEq && AscendC::ReadGmBypassDCache<int32_t>(BandEqPtr(workspace,wid^1U))>0){
             AscendC::WriteGmBypassDCache<int32_t>(headConv,1);
             AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
             return;
@@ -2762,7 +2778,7 @@ __aicore__ inline void ConsumeCubeP1(GM_ADDR initial,GM_ADDR workspace,GM_ADDR o
         }
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
         AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
-        AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
+        if(local+1U<ownerChunks)AscendC::WriteGmBypassDCache<int32_t>(PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
         if(signalMid){
             AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ckptFix));
             AscendC::WriteGmBypassDCache<int32_t>(MidReadyPtr(workspace,hbIdx),1);
@@ -2771,7 +2787,7 @@ __aicore__ inline void ConsumeCubeP1(GM_ADDR initial,GM_ADDR workspace,GM_ADDR o
             AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ckptFix));
             AscendC::WriteGmBypassDCache<int32_t>(Ckpt0ReadyPtr(workspace,hbIdx),1);
             AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-        }else if((local&3U)==3U || local+1U==ownerChunks){
+        }else if((local&3U)==3U && local+1U<ownerChunks){
             AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
         }
     }
@@ -2943,10 +2959,10 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #elif defined(__DAV_C220_VEC__)
     ProduceVectorP1AndCheck0<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,sp,wid,lower);
 #endif
-    AscendC::SyncAll<false>();
-    const uint32_t activeMask=ReadActiveMask(workspace);
+    const uint32_t activeMask=WaitActiveMask(workspace);
     const uint32_t seg1Remain=chunks-sp.mid;
     if(activeMask!=0U && seg1Remain>0U){
+        AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)
         ResetOwners03Flags(workspace,wid);
 #endif
@@ -2959,6 +2975,8 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #elif defined(__DAV_C220_VEC__)
         ProduceVectorP2<ActiveAic>(q,k,v,g,beta,alog,dt,workspace,sp.mid,seg1Remain,activeHeads,activeCount,activeMask,wid,lower);
 #endif
+        if(cfg->exportState)AscendC::SyncAll<false>();
+    }else if(cfg->exportState){
         AscendC::SyncAll<false>();
     }
     if(cfg->exportState){
@@ -3198,15 +3216,7 @@ __aicore__ inline void ProduceVectorP1AndCheck0(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM
         }
         if(hasPrev)P4::SolveOne(ub,workspace,counts,prevF,prevBank,ggPref,bgPref,false,0,0,nullptr,nullptr,0,false,true);
     }
-    AscendC::PipeBarrier<PIPE_ALL>();
-    if(wid<8U){
-        PcWaitEpoch(CoreH4DenseCp::MidReadyPtr(workspace,wid),1U);
-        PcWaitEpoch(CoreH4DenseCp::Ckpt0ReadyPtr(workspace,wid),1U);
-        const bool eq=CoreH4DenseCp::CompareBandExact(ub,CoreH4DenseCp::HMidAddr(workspace,wid),CoreH4DenseCp::HCkptAddr(workspace,0U,wid));
-        AscendC::WriteGmBypassDCache<int32_t>(CoreH4DenseCp::BandEqPtr(workspace,wid),eq ? 1:0);
-        AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-        AscendC::PipeBarrier<PIPE_ALL>();
-    }
+    CoreH4DenseCp::FinishCheck0(ub,workspace,wid);
 }
 template<uint32_t ActiveAic>
 __aicore__ inline void ProduceVectorP2(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
@@ -3426,7 +3436,7 @@ __aicore__ inline void ConsumeCubeP1(GM_ADDR initial,GM_ADDR workspace,GM_ADDR o
         }
         AscendC::SetFlag<AscendC::HardEvent::FIX_M>(static_cast<event_t>(ev.cFree));
         AscendC::WaitFlag<AscendC::HardEvent::MTE2_S>(static_cast<event_t>(ev.readsRetired));
-        AscendC::WriteGmBypassDCache<int32_t>(P4::PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
+        if(local+1U<ownerChunks)AscendC::WriteGmBypassDCache<int32_t>(P4::PcFreeEpochPtr(flags,2*ConsumerCount,slot,2*ordinal),int32_t(epoch));
         if(signalMid){
             AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ckptFix));
             AscendC::WriteGmBypassDCache<int32_t>(CoreH4DenseCp::MidReadyPtr(workspace,hbIdx),1);
@@ -3435,7 +3445,7 @@ __aicore__ inline void ConsumeCubeP1(GM_ADDR initial,GM_ADDR workspace,GM_ADDR o
             AscendC::WaitFlag<AscendC::HardEvent::FIX_S>(static_cast<event_t>(ckptFix));
             AscendC::WriteGmBypassDCache<int32_t>(CoreH4DenseCp::Ckpt0ReadyPtr(workspace,hbIdx),1);
             AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
-        }else if((local&3U)==3U || local+1U==ownerChunks){
+        }else if((local&3U)==3U && local+1U<ownerChunks){
             AscendC::DataSyncBarrier<AscendC::MemDsbT::DDR>();
         }
     }
@@ -3617,10 +3627,10 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
         else ConsumeCubeP1<ActiveAic>(initial,workspace,output,final,config,cu,counts,cp);
 #endif
     }
-    AscendC::SyncAll<false>();
     if(valid){
-        const uint32_t activeMask=CoreH4DenseCp::ReadActiveMask(workspace);
+        const uint32_t activeMask=CoreH4DenseCp::WaitActiveMask(workspace);
         if(activeMask!=0U && cp.lRight>0U){
+            AscendC::SyncAll<false>();
 #if defined(__DAV_C220_VEC__)
             CoreH4DenseCp::ResetOwners03Flags(workspace,wid);
 #endif
@@ -3633,6 +3643,8 @@ __aicore__ inline void Run(GM_ADDR q,GM_ADDR k,GM_ADDR v,GM_ADDR g,GM_ADDR beta,
 #elif defined(__DAV_C220_VEC__)
             ProduceVectorP2<ActiveAic>(q,k,v,g,beta,alog,dt,cu,workspace,cp,activeHeads,activeCount,activeMask,wid,lower);
 #endif
+            if(packet->exportState)AscendC::SyncAll<false>();
+        }else if(packet->exportState){
             AscendC::SyncAll<false>();
         }
 #if defined(__DAV_C220_VEC__)
