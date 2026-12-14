@@ -4,59 +4,117 @@
 
 #if defined(__DAV_C220_VEC__)
 namespace FlashKdaC32StateIO {
+__aicore__ inline void InitTranspose128x64Indices(
+    AscendC::LocalTensor<int32_t> indices,
+    AscendC::LocalTensor<int32_t> base)
+{
+    for (uint32_t i = 0; i < 128; ++i) {
+        base.SetValue(i, int32_t(i * 64 * sizeof(float)));
+    }
+    AscendC::SetFlag<AscendC::HardEvent::S_V>(0);
+    AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
+    for (uint32_t row = 0; row < 64; ++row) {
+        AscendC::Adds(indices[row * 128], base, int32_t(row * sizeof(float)), 128);
+    }
+    AscendC::PipeBarrier<PIPE_V>();
+}
+
 template<uint32_t ActiveAic>
 __aicore__ inline void PrepareSeed(GM_ADDR initial,GM_ADDR cache,uint32_t states,bool valueFirst) {
     const uint32_t worker=AscendC::GetBlockIdx();
-    if(worker>=2*states)return;
-    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> arena;pipe.InitBuffer(arena,145*1024);
-    auto input=arena.Get<float>(),packed=arena.GetWithOffset<float>(8192,64*1024);
-    auto indices=arena.GetWithOffset<int32_t>(8192,96*1024);
-    auto bf=arena.GetWithOffset<bfloat16_t>(8192,128*1024);
-    auto base=arena.GetWithOffset<int32_t>(128,144*1024);
-    for(uint32_t task=worker;task<2*states;task+=2*ActiveAic) {
-        const uint32_t state=task/2,lane=task%2;
-        AscendC::GlobalTensor<float> source;source.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(initial)+uint64_t(state)*16384);
-        AscendC::GlobalTensor<bfloat16_t> destination;destination.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(cache)+uint64_t(state)*16384+lane*8192);
-        if(valueFirst) {
-            AscendC::DataCopy(input,source,16384);
-            for(uint32_t i=0;i<128;++i)base.SetValue(i,int32_t(i*128*sizeof(float)));
-            AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
-            for(uint32_t row=0;row<64;++row)AscendC::Adds(indices[row*128],base,int32_t((lane*64+row)*sizeof(float)),128);
-            AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
-            AscendC::PipeBarrier<PIPE_V>();AscendC::Gather(packed,input,indices.ReinterpretCast<uint32_t>(),0,8192);
-            AscendC::PipeBarrier<PIPE_V>();AscendC::Cast(bf,packed,AscendC::RoundMode::CAST_RINT,8192);
-        } else {
-            AscendC::DataCopy(input,source[lane*8192],8192);
-            AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
-            AscendC::Cast(bf,input,AscendC::RoundMode::CAST_RINT,8192);
+    const uint32_t total=2*states;
+    if(worker>=total)return;
+    const uint32_t lane=worker&1U,stride=2*ActiveAic;
+    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> arena;
+    if(valueFirst) {
+        pipe.InitBuffer(arena,160*1024);
+        auto indices=arena.Get<int32_t>();
+        auto in0=arena.GetWithOffset<float>(8192,32*1024),in1=arena.GetWithOffset<float>(8192,64*1024);
+        auto packed=arena.GetWithOffset<float>(8192,96*1024);
+        auto bf0=arena.GetWithOffset<bfloat16_t>(8192,128*1024),bf1=arena.GetWithOffset<bfloat16_t>(8192,144*1024);
+        InitTranspose128x64Indices(indices,arena.GetWithOffset<int32_t>(128,96*1024));
+        auto idxU32=indices.ReinterpretCast<uint32_t>();
+        const AscendC::DataCopyParams halfRows{128,8,8,0};
+        for(uint32_t task=worker,iter=0;task<total;task+=stride,++iter) {
+            const uint32_t state=task>>1,s=iter&1U;
+            const bool nextSame=task+2*stride<total;
+            auto in=s==0 ? in0:in1;auto bf=s==0 ? bf0:bf1;
+            AscendC::GlobalTensor<float> source;source.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(initial)+uint64_t(state)*16384);
+            AscendC::GlobalTensor<bfloat16_t> destination;destination.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(cache)+uint64_t(state)*16384+lane*8192);
+            if(iter>=2) {if(s==0)AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(0);else AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(1);}
+            AscendC::DataCopy(in,source[lane*64],halfRows);
+            if(s==0) {AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);}
+            else {AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(1);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(1);}
+            if(iter>0)AscendC::PipeBarrier<PIPE_V>();
+            AscendC::Gather(packed,in,idxU32,0,8192);
+            if(nextSame) {if(s==0)AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(0);else AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(1);}
+            AscendC::PipeBarrier<PIPE_V>();
+            if(iter>=2) {if(s==0)AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);else AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(1);}
+            AscendC::Cast(bf,packed,AscendC::RoundMode::CAST_RINT,8192);
+            if(s==0) {AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);}
+            else {AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(1);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(1);}
+            AscendC::DataCopy(destination,bf,8192);
+            if(nextSame) {if(s==0)AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);else AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(1);}
         }
-        AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
-        AscendC::DataCopy(destination,bf,8192);
-        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    } else {
+        pipe.InitBuffer(arena,96*1024);
+        auto in0=arena.Get<float>(),in1=arena.GetWithOffset<float>(8192,32*1024);
+        auto bf0=arena.GetWithOffset<bfloat16_t>(8192,64*1024),bf1=arena.GetWithOffset<bfloat16_t>(8192,80*1024);
+        for(uint32_t task=worker,iter=0;task<total;task+=stride,++iter) {
+            const uint32_t state=task>>1,s=iter&1U;
+            const bool nextSame=task+2*stride<total;
+            auto in=s==0 ? in0:in1;auto bf=s==0 ? bf0:bf1;
+            AscendC::GlobalTensor<float> source;source.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(initial)+uint64_t(state)*16384);
+            AscendC::GlobalTensor<bfloat16_t> destination;destination.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(cache)+uint64_t(state)*16384+lane*8192);
+            if(iter>=2) {if(s==0)AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(0);else AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(1);}
+            AscendC::DataCopy(in,source[lane*8192],8192);
+            if(s==0) {AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);}
+            else {AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(1);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(1);}
+            if(iter>=2) {if(s==0)AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);else AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(1);}
+            AscendC::Cast(bf,in,AscendC::RoundMode::CAST_RINT,8192);
+            if(nextSame) {if(s==0)AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(0);else AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(1);}
+            if(s==0) {AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);}
+            else {AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(1);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(1);}
+            AscendC::DataCopy(destination,bf,8192);
+            if(nextSame) {if(s==0)AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);else AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(1);}
+        }
     }
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
 }
 
 template<uint32_t ActiveAic>
 __aicore__ inline void TransposeFinal(GM_ADDR canonical,GM_ADDR final,uint32_t states) {
-    const uint32_t worker=AscendC::GetBlockIdx();if(worker>=2*states)return;
-    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> arena;pipe.InitBuffer(arena,129*1024);
-    auto input=arena.Get<float>(),output=arena.GetWithOffset<float>(8192,64*1024);
-    auto indices=arena.GetWithOffset<int32_t>(8192,96*1024),base=arena.GetWithOffset<int32_t>(128,128*1024);
-    for(uint32_t task=worker;task<2*states;task+=2*ActiveAic) {
-        const uint32_t state=task/2,lane=task%2;
+    const uint32_t worker=AscendC::GetBlockIdx();
+    const uint32_t total=2*states;
+    if(worker>=total)return;
+    const uint32_t lane=worker&1U,stride=2*ActiveAic;
+    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> arena;pipe.InitBuffer(arena,160*1024);
+    auto indices=arena.Get<int32_t>();
+    auto in0=arena.GetWithOffset<float>(8192,32*1024),in1=arena.GetWithOffset<float>(8192,64*1024);
+    auto out0=arena.GetWithOffset<float>(8192,96*1024),out1=arena.GetWithOffset<float>(8192,128*1024);
+    InitTranspose128x64Indices(indices,arena.GetWithOffset<int32_t>(128,96*1024));
+    auto idxU32=indices.ReinterpretCast<uint32_t>();
+    const AscendC::DataCopyParams halfRows{128,8,8,0};
+    for(uint32_t task=worker,iter=0;task<total;task+=stride,++iter) {
+        const uint32_t state=task>>1,s=iter&1U;
+        const bool nextSame=task+2*stride<total;
+        auto in=s==0 ? in0:in1;auto out=s==0 ? out0:out1;
         AscendC::GlobalTensor<float> source,destination;
         source.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(canonical)+uint64_t(state)*16384);
         destination.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(final)+uint64_t(state)*16384+lane*8192);
-        AscendC::DataCopy(input,source,16384);
-        for(uint32_t i=0;i<128;++i)base.SetValue(i,int32_t(i*128*sizeof(float)));
-        AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
-        for(uint32_t row=0;row<64;++row)AscendC::Adds(indices[row*128],base,int32_t((lane*64+row)*sizeof(float)),128);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
-        AscendC::PipeBarrier<PIPE_V>();AscendC::Gather(output,input,indices.ReinterpretCast<uint32_t>(),0,8192);
-        AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
-        AscendC::DataCopy(destination,output,8192);
-        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+        if(iter>=2) {if(s==0)AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(0);else AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(1);}
+        AscendC::DataCopy(in,source[lane*64],halfRows);
+        if(s==0) {AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);}
+        else {AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(1);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(1);}
+        if(iter>=2) {if(s==0)AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);else AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(1);}
+        AscendC::Gather(out,in,idxU32,0,8192);
+        if(nextSame) {if(s==0)AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(0);else AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(1);}
+        if(s==0) {AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);}
+        else {AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(1);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(1);}
+        AscendC::DataCopy(destination,out,8192);
+        if(nextSame) {if(s==0)AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);else AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(1);}
     }
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
 }
 } // namespace FlashKdaC32StateIO
 
@@ -576,32 +634,64 @@ template<uint32_t RealHeads, uint32_t ActiveAic>
 __aicore__ inline void ExportCanonical(GM_ADDR canonical,GM_ADDR final,GM_ADDR config) {
     const auto* packet=reinterpret_cast<const __gm__ FlashKdaC32Core::Packet*>(config);
     const uint32_t states=uint32_t(packet->sequences)*RealHeads,worker=AscendC::GetBlockIdx();
-    if(worker>=2*states)return;
-    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> arena;pipe.InitBuffer(arena,161*KiB);
-    auto bf=arena.Get<bfloat16_t>();auto fp=arena.GetWithOffset<float>(16384,32*KiB);
-    auto output=arena.GetWithOffset<float>(8192,96*KiB);auto indices=arena.GetWithOffset<int32_t>(8192,128*KiB);
-    auto base=arena.GetWithOffset<int32_t>(128,160*KiB);
-    for(uint32_t task=worker;task<2*states;task+=2*ActiveAic) {
-        const uint32_t state=task/2,lane=task%2;
-        AscendC::GlobalTensor<bfloat16_t> source;source.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(canonical)+uint64_t(state)*16384);
-        AscendC::GlobalTensor<float> destination;destination.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(final)+uint64_t(state)*16384+lane*8192);
-        AscendC::DataCopy(bf,source,16384);
-        AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);
-        AscendC::Cast(fp,bf,AscendC::RoundMode::CAST_NONE,8192);
-        AscendC::Cast(fp[8192],bf[8192],AscendC::RoundMode::CAST_NONE,8192);
-        if(packet->state.valueFirst) {
-            for(uint32_t i=0;i<128;++i)base.SetValue(i,int32_t(i*128*sizeof(float)));
-            AscendC::SetFlag<AscendC::HardEvent::S_V>(0);AscendC::WaitFlag<AscendC::HardEvent::S_V>(0);
-            for(uint32_t row=0;row<64;++row)AscendC::Adds(indices[row*128],base,int32_t((lane*64+row)*sizeof(float)),128);
-            AscendC::PipeBarrier<PIPE_V>();AscendC::Gather(output,fp,indices.ReinterpretCast<uint32_t>(),0,8192);
-            AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
-            AscendC::DataCopy(destination,output,8192);
-        } else {
-            AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);
-            AscendC::DataCopy(destination,fp[lane*8192],8192);
+    const uint32_t total=2*states;
+    if(worker>=total)return;
+    const uint32_t lane=worker&1U,stride=2*ActiveAic;
+    AscendC::TPipe pipe;AscendC::TBuf<AscendC::TPosition::VECCALC> arena;
+    if(packet->state.valueFirst) {
+        pipe.InitBuffer(arena,160*KiB);
+        auto indices=arena.Get<int32_t>();
+        auto bf0=arena.GetWithOffset<bfloat16_t>(8192,32*KiB),bf1=arena.GetWithOffset<bfloat16_t>(8192,48*KiB);
+        auto fp=arena.GetWithOffset<float>(8192,64*KiB);
+        auto out0=arena.GetWithOffset<float>(8192,96*KiB),out1=arena.GetWithOffset<float>(8192,128*KiB);
+        FlashKdaC32StateIO::InitTranspose128x64Indices(indices,arena.GetWithOffset<int32_t>(128,64*KiB));
+        auto idxU32=indices.ReinterpretCast<uint32_t>();
+        const AscendC::DataCopyParams halfRows{128,4,4,0};
+        for(uint32_t task=worker,iter=0;task<total;task+=stride,++iter) {
+            const uint32_t state=task>>1,s=iter&1U;
+            const bool nextSame=task+2*stride<total;
+            auto bf=s==0 ? bf0:bf1;auto out=s==0 ? out0:out1;
+            AscendC::GlobalTensor<bfloat16_t> source;source.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(canonical)+uint64_t(state)*16384);
+            AscendC::GlobalTensor<float> destination;destination.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(final)+uint64_t(state)*16384+lane*8192);
+            if(iter>=2) {if(s==0)AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(0);else AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(1);}
+            AscendC::DataCopy(bf,source[lane*64],halfRows);
+            if(s==0) {AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);}
+            else {AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(1);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(1);}
+            if(iter>0)AscendC::PipeBarrier<PIPE_V>();
+            AscendC::Cast(fp,bf,AscendC::RoundMode::CAST_NONE,8192);
+            if(nextSame) {if(s==0)AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(0);else AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(1);}
+            AscendC::PipeBarrier<PIPE_V>();
+            if(iter>=2) {if(s==0)AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);else AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(1);}
+            AscendC::Gather(out,fp,idxU32,0,8192);
+            if(s==0) {AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);}
+            else {AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(1);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(1);}
+            AscendC::DataCopy(destination,out,8192);
+            if(nextSame) {if(s==0)AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);else AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(1);}
         }
-        AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
+    } else {
+        pipe.InitBuffer(arena,96*KiB);
+        auto bf0=arena.Get<bfloat16_t>(),bf1=arena.GetWithOffset<bfloat16_t>(8192,16*KiB);
+        auto out0=arena.GetWithOffset<float>(8192,32*KiB),out1=arena.GetWithOffset<float>(8192,64*KiB);
+        for(uint32_t task=worker,iter=0;task<total;task+=stride,++iter) {
+            const uint32_t state=task>>1,s=iter&1U;
+            const bool nextSame=task+2*stride<total;
+            auto bf=s==0 ? bf0:bf1;auto out=s==0 ? out0:out1;
+            AscendC::GlobalTensor<bfloat16_t> source;source.SetGlobalBuffer(reinterpret_cast<__gm__ bfloat16_t*>(canonical)+uint64_t(state)*16384);
+            AscendC::GlobalTensor<float> destination;destination.SetGlobalBuffer(reinterpret_cast<__gm__ float*>(final)+uint64_t(state)*16384+lane*8192);
+            if(iter>=2) {if(s==0)AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(0);else AscendC::WaitFlag<AscendC::HardEvent::V_MTE2>(1);}
+            AscendC::DataCopy(bf,source[lane*8192],8192);
+            if(s==0) {AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(0);}
+            else {AscendC::SetFlag<AscendC::HardEvent::MTE2_V>(1);AscendC::WaitFlag<AscendC::HardEvent::MTE2_V>(1);}
+            if(iter>=2) {if(s==0)AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(0);else AscendC::WaitFlag<AscendC::HardEvent::MTE3_V>(1);}
+            AscendC::Cast(out,bf,AscendC::RoundMode::CAST_NONE,8192);
+            if(nextSame) {if(s==0)AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(0);else AscendC::SetFlag<AscendC::HardEvent::V_MTE2>(1);}
+            if(s==0) {AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(0);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(0);}
+            else {AscendC::SetFlag<AscendC::HardEvent::V_MTE3>(1);AscendC::WaitFlag<AscendC::HardEvent::V_MTE3>(1);}
+            AscendC::DataCopy(destination,out,8192);
+            if(nextSame) {if(s==0)AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(0);else AscendC::SetFlag<AscendC::HardEvent::MTE3_V>(1);}
+        }
     }
+    AscendC::SetFlag<AscendC::HardEvent::MTE3_S>(0);AscendC::WaitFlag<AscendC::HardEvent::MTE3_S>(0);
 }
 } // namespace KdaForward::Arch22::Chunk32::PersistentCommon
 #endif
